@@ -126,7 +126,7 @@ def test_heat_pump_delivery_template_carries_the_field_average_seasonal_cop():
     assert template.template_id == "epsm.heating.heat_pump_field_average"
     assert heating["carrier"] == "heat_pump"
     assert set(heating["heat_pump_cop"]["values"]) == {2.75} and len(heating["heat_pump_cop"]["values"]) == 24
-    assert template.source_references and any("rejected" in note for note in template.notes)
+    assert template.source_references and any("field-average" in note for note in template.notes)
     with pytest.raises(ValueError, match="No heating delivery template"):
         heating_delivery_template("district_heating")
 
