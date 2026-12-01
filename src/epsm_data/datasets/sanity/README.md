@@ -6,7 +6,7 @@ catalogue value does not update a reference or make a failing check pass.
 
 | File | Expectations |
 | --- | --- |
-| `policy.json` | User-approved tolerances, severity meanings and generic/MF contract. |
+| `policy.json` | Screening tolerances chosen by the EPSM team, severity meanings and the generic/multi-family contract. |
 | `construction_rules.json` | Material-family thickness ranges, prefab precision, units and explicit assembly roles. These are screening policies, not regulatory certification. |
 | `tabula_u_values.json` | SF/MF SE.01–SE.05 element U-values, all states and three zones, with source variants and workbook cell locators. |
 | `tabula_renovations.json` | Actual renovation measures, nominal additions, source locators and package-to-era mappings. |
@@ -32,7 +32,7 @@ SFH source variants are collapsed with both variant identities retained.
 Coverage is deliberately limited: no invented SE.06/SE.07, office or school
 TABULA targets. Insulation `U_measure` is not a final renovated assembly target.
 The nonresidential table separately labels broad engineering review ranges for
-the user-authored masonry, school timber-frame and office concrete period families. Its ranges do not establish
+the EPSM-authored masonry, school timber-frame and office concrete period families. Its ranges do not establish
 historical prevalence or independent source agreement. Contradictory physical
 boundaries are errors; plausible-range departures and unverified representative
 assumptions remain review findings. Synthetic mutation tests cover missing soil
