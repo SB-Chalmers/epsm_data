@@ -1,14 +1,34 @@
-RETAINED USER INSTRUCTION / AUTHORING HISTORY
-Reviewed 2026-10-24: original quantities below are preserved. They are not an exact executable specification of every current catalogue state. Current representative choices, boundary roles and source limits are documented in nonresidential_current_recipe_contract.md.
+# Office construction layers
 
-Below is the office recipe structure for all three scenarios. The baseline layers are retained in renovated and advanced scenarios unless an intervention below says otherwise.
+Layer recipes written by the EPSM team for nine construction periods (P01–P09), with
+the material crosswalk to catalogue materials. They are the source of many layer
+locators in `src/epsm_data/datasets/lod2/catalogue.json`. They are representative
+modelled constructions, not a survey of real buildings.
 
-The current office archetypes use two baseline families:
+The catalogue uses seven eras (SE.01–SE.07), so some periods fall in two eras and not
+every quantity below appears in the current catalogue. Thicknesses are in metres unless
+stated.
+
+| Period | Built | Catalogue era |
+| --- | --- | --- |
+| P01 | before 1945 | SE.01 |
+| P02 | 1945–1960 | SE.01 |
+| P03 | 1961–1970 | SE.02 |
+| P04 | 1971–1980 | SE.02 / SE.03 |
+| P05 | 1981–1990 | SE.03 / SE.04 |
+| P06 | 1991–2000 | SE.04 / SE.05 |
+| P07 | 2001–2010 | SE.05 / SE.06 |
+| P08 | 2011–2020 | SE.06 |
+| P09 | 2021–2026 | SE.06 / SE.07 |
+
+Recipes are given for the existing, standard and advanced states. Baseline layers stay in the renovated states unless an intervention says otherwise. Current choices are in `../nonresidential_current_recipe_contract.md`.
+
+Offices use two baseline families:
 
 - P01–P02: masonry office with an unheated basement and cold attic.
 - P03–P09: concrete office with slab foundation, concrete intermediate floors, and a warm roof.
 
-The window values below should be replaced by the newer office matrix assumptions you provided:
+Office window U-values assumed per period (the catalogue values are in `../nonresidential_current_recipe_contract.md`):
 
 | EPSM period | Office baseline `Uw` |
 |---|---:|
@@ -20,6 +40,7 @@ The window values below should be replaced by the newer office matrix assumption
 | P07–P09 | 1.99 or 1.95 |
 
 These are assumed whole-window values, not source-verified universal values.
+
 
 ## P01 — before 1945
 

@@ -5,7 +5,7 @@ SE.01–SE.07: which layer families are used, how roofs, ground floors and inter
 floors are split into roles, the renovation packages, and the resulting U-values.
 
 The layer recipes were written by the EPSM team from period construction notes (the
-`office_period_user_stacks.txt` and `school_period_user_stacks.txt` files in this folder,
+`constructions/office_layers.md` and `constructions/school_layers.md` in this folder,
 written for nine construction periods). The catalogue now has seven eras, so not every
 quantity in those notes appears in the current recipes. No layer was changed to reach a
 target U-value or to match measured heating.

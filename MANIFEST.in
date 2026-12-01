@@ -16,10 +16,10 @@ include evidence/mf_se01_wall_material.json
 include evidence/mf_se01_ground_boundaries.json
 include evidence/mfh_tabula_measures.json
 include evidence/sfh_tabula_measures.json
-include evidence/mfh_baseline_user_stacks.txt
-include evidence/sfh_baseline_user_stacks.txt
-include evidence/office_period_user_stacks.txt
-include evidence/school_period_user_stacks.txt
+include evidence/constructions/multi_family_layers.md
+include evidence/constructions/single_family_layers.md
+include evidence/constructions/office_layers.md
+include evidence/constructions/school_layers.md
 include evidence/nonresidential_current_recipe_contract.md
 
 global-exclude *.py[cod]
