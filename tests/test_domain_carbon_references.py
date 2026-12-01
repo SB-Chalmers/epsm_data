@@ -28,7 +28,7 @@ def reference(**changes):
         "url": "https://www.environdec.com/library/epd5222",
         "method": "EN 15804+A2 GWP-GHG",
         "unit": "kg",
-        "modules": {"A1A3": 0.002, "A4": None, "A5": None},
+        "modules": {"A1A3": 0.005, "A4": None, "A5": None},
         "proxy_for": "Retained dry sand fill",
         "declared_unit": "1 tonne (1000 kg)",
         "notes": ["Crushed aggregate proxy; transport and installation undeclared."],
@@ -57,7 +57,7 @@ def archetype():
 
 
 def test_reference_freezes_inputs_and_roundtrips_nulls_without_source_lookup():
-    modules = {"A1A3": 0.002, "A4": None, "A5": None}
+    modules = {"A1A3": 0.005, "A4": None, "A5": None}
     notes = ["A4 and A5 are not declared."]
     source = reference(modules=modules, notes=notes)
     modules["A4"] = 99
@@ -83,7 +83,7 @@ def test_known_factors_preserve_the_declared_indicator_and_unknowns_are_omitted(
     assert set(factors) == {"A1A3"}
     factor = factors["A1A3"]
     assert isinstance(factor, EnvironmentalFactor)
-    assert factor.value == 0.002 and factor.unit == "kg" and factor.module == "A1A3"
+    assert factor.value == 0.005 and factor.unit == "kg" and factor.module == "A1A3"
     for label in (source.identifier, source.method, source.url, source.proxy_for):
         assert label in factor.source
     assert "AR4" not in factor.source

@@ -30,6 +30,7 @@ from ..contract import QuantityDriver
 from ..domain import CarbonReference, Component, WindowElement
 from ..domain.enums import BuildingElement
 from ..profiles import HVACTemplate
+from ..sources.epd import is_on_use, resolve_reference, strip_on_use
 from .operations import (
     AirtightnessOperation,
     ConstructionOperation,
@@ -216,6 +217,17 @@ class Product:
                 "basis": self.basis,
                 "carbon_reference": None if self.carbon_reference is None
                 else self.carbon_reference.to_dict()}
+
+
+def _resolved_product(product):
+    """Fill an on-use EPD reference from values saved on this machine.
+
+    Until they are saved the reference stays in place with unknown factors.
+    """
+    if not isinstance(product, Mapping) or not is_on_use(product.get("carbon_reference")):
+        return product
+    reference, _ = resolve_reference(product["carbon_reference"])
+    return {**product, "carbon_reference": strip_on_use(reference)}
 
 
 @dataclass(frozen=True)
@@ -720,6 +732,8 @@ class RenovationCatalogue:
         candidates = []
         for record in data["candidates"]:
             values = dict(record)
+            if values.get("products"):
+                values["products"] = [_resolved_product(product) for product in values["products"]]
             payload = Payload.from_dict(values["payload"])
             try:
                 values["payload"] = payload.resolve(records)

@@ -20,14 +20,14 @@
     "epd-ies-0005222": {
       "release": "003",
       "records_path": "epd-ies-0005222.json",
-      "sha256": "c3b4243045426229e7ee9dcf84b0ba34a2de03be11ac1cc3063362c20be957b7",
+      "sha256": "790862f5030f9ab98a0df3bf18b9bb2066457fec491cefb81fa203f70977d997",
       "kind": "carbon_reference",
       "source_url": "https://www.environdec.com/library/epd5222"
     },
     "epd-ies-0013025": {
       "release": "003",
       "records_path": "epd-ies-0013025.json",
-      "sha256": "7207762e561fed6f0a48c12e135036db1af6c9af4bd91029b00db42c4cd5db9c",
+      "sha256": "9263b68e4e3dc96e4199d2aafdd4d48f12a398c391d08efe99ea7c5126a5a373",
       "kind": "carbon_reference",
       "source_url": "https://www.environdec.com/library/epd13025"
     },

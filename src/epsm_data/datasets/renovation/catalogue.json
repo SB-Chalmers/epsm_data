@@ -900,16 +900,34 @@
           "carbon_reference": {
             "identifier": "epsm-derived:dhw.low_flow_fitting_set",
             "name": "Low-flow mixer set, per m2 Atemp",
-            "url": "https://api.environdec.com/api/v1/EPDLibrary/Files/4b820f7d-0204-4462-f105-08daa04473b0/Data",
+            "url": "https://www.environdec.com/library/epd7034",
             "method": "EN 15804+A2 GWP-GHG A1-A3 of two product EPDs, combined by EPSM",
             "unit": "m2",
             "modules": {
-              "A1A3": 0.2,
+              "A1A3": null,
               "A4": null,
               "A5": null
             },
+            "resolve": "on_use",
+            "parts": [
+              {
+                "identifier": "S-P-07034",
+                "name": "Gustavsberg Atlantic basin mixer",
+                "url": "https://www.environdec.com/library/epd7034",
+                "read": "GWP-GHG, A1-A3, kg CO2 eq. per kg of product",
+                "kg_per_unit": 0.0242
+              },
+              {
+                "identifier": "EPD-IES-0014428",
+                "name": "FM Mattsson MMIX II shower mixer",
+                "url": "https://www.environdec.com/library/epd14428",
+                "read": "GWP-GHG, A1-A3, kg CO2 eq. per kg of product",
+                "kg_per_unit": 0.0178
+              }
+            ],
             "notes": [
-              "Three mixers per 100 m2 apartment: Gustavsberg Atlantic basin mixer EPD S-P-07034 (4.96 kg CO2e/kg x 1.21 kg) for basin and kitchen, FM Mattsson MMIX II EPD-IES-0014428 (4.51 kg CO2e/kg x 1.78 kg) for shower: 20 kg CO2e per apartment."
+              "Three mixers per 100 m2 apartment: two basin or kitchen mixers of 1.21 kg (EPD S-P-07034) and one shower mixer of 1.78 kg (EPD-IES-0014428).",
+              "Values are not shipped: EPD International's terms do not allow EPD data to be redistributed. Resolve them on your machine with `epsm-catalogue --epd`."
             ]
           },
           "basis": "Removed fittings are not inventoried."

@@ -190,13 +190,13 @@ def test_external_epd_keeps_null_placeholders_and_source_method(raw):
     raw["carbon_references"]["EPD-1"] = {
         "identifier": "EPD-1", "name": "Timber product", "url": "https://example.org/epd",
         "method": "GWP-GHG EN15804+A2", "unit": "kg", "proxy_for": "Historic timber",
-        "modules": {"A1A3": 0.002, "A4": None, "A5": None},
+        "modules": {"A1A3": 0.005, "A4": None, "A5": None},
     }
     before = deepcopy(raw)
     epd = [item for item in findings(raw, "carbon.modules") if item["path"].startswith("carbon_references")]
     assert epd[0]["missing_modules"] == ["A4", "A5"]
     assert epd[0]["severity"] == "review"
-    assert epd[0]["known_modules"]["A1A3"] == 0.002
+    assert epd[0]["known_modules"]["A1A3"] == 0.005
     assert epd[0]["actual"]["A4"] is None
     assert raw == before
     assert findings(raw, "carbon.mapping")[0]["proxy"] is True

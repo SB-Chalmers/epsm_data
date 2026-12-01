@@ -24,6 +24,7 @@ from ..domain import (
     Material,
     WindowElement,
 )
+from ..sources.epd import is_on_use, strip_on_use
 from ..sources.records import OPAQUE_FIELDS, WINDOW_FIELDS, boverket_carbon_modules, carbon_record
 from .keys import (
     CATEGORIES,
@@ -285,19 +286,26 @@ class Catalogue:
             if str(record.get("ResourceId")) != identifier:
                 raise ValueError(f"Boverket ResourceId disagrees with source key: {identifier}")
 
+        unresolved = []
         for identifier, record in self._data["carbon_references"].items():
             if record.get("identifier") != identifier:
                 raise ValueError(f"Carbon reference identifier disagrees with source key: {identifier}")
+            on_use = is_on_use(record)
             try:
-                reference = CarbonReference.from_dict(record)
+                reference = CarbonReference.from_dict(strip_on_use(record) if on_use else record)
             except (TypeError, ValueError) as exc:
                 raise ValueError(f"carbon_references.{identifier}: {exc}") from exc
             self._carbon_references[identifier] = reference
+            if on_use:
+                # Not shipped by licence and not yet resolved here: unknown, but not a data gap.
+                unresolved.append(identifier)
+                continue
             self._missing["carbon_references"][identifier] = tuple(
                 f"carbon_references.{identifier}.modules.{module}"
                 for module in ("A1A3",)
                 if reference.modules.get(module) is None
             )
+        self._unresolved_epds = tuple(unresolved)
         self._carbon_references = MappingProxyType(self._carbon_references)
 
     def _hydrate(self):
@@ -649,6 +657,15 @@ class Catalogue:
         """Return the stored catalogue, retaining material names and source references."""
         return deepcopy(self._definition)
 
+    @property
+    def unresolved_epds(self):
+        """Identifiers of EPD carbon references not yet resolved on this machine.
+
+        EPD International does not allow its data to be redistributed, so these values
+        are entered locally with ``epsm-catalogue --epd``; until then they are unknown.
+        """
+        return self._unresolved_epds
+
     def resolved_dict(self):
         """Return a detached snapshot with the captured source properties resolved."""
         return deepcopy(self._data)
@@ -909,6 +926,7 @@ class Catalogue:
             "complete_slots": sum(slot.complete for slot in slots),
             "incomplete_slots": sum(not slot.complete for slot in slots),
             "expected_slot_count": 228,
+            "unresolved_epds": self._unresolved_epds,
             "missing_families": tuple(
                 f"{category}:{era}"
                 for category in CATEGORIES

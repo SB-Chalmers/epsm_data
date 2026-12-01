@@ -43,7 +43,7 @@
   ],
   "source_module_placeholder": {
     "source_id": "EPD-IES-0005222:003",
-    "known_production_kgco2e_per_kg": 0.002,
+    "known_production_kgco2e_per_kg": 0.005,
     "missing_modules": [
       "A4",
       "A5"
