@@ -9,6 +9,7 @@ recursive-include .github/workflows *.yml
 
 # Source provenance used by the verification suite and fixed sanity references.
 # Other curation history remains in the repository, outside distributions.
+include evidence/README.md
 include evidence/source-index.json
 recursive-include evidence/historical_sources *.json
 include evidence/betsi_review/audit.json
