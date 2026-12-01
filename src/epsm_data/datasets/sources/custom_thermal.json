@@ -829,7 +829,7 @@
         "basis": "Period mineral wool at a declared-style 0.040 for pre-1975 production.",
         "sources": [
           {
-            "reference": "evidence/sfh_baseline_user_stacks.txt"
+            "reference": "evidence/constructions/single_family_layers.md"
           },
           {
             "reference": "evidence/sf_se02_source_review.json"
@@ -859,7 +859,7 @@
             "reference": "evidence/sf_se01_source_review.json"
           },
           {
-            "reference": "evidence/sfh_baseline_user_stacks.txt"
+            "reference": "evidence/constructions/single_family_layers.md"
           }
         ],
         "tier": "historical"
@@ -1718,7 +1718,7 @@
             "reference": "evidence/poirazis_2008_office_building.md"
           },
           {
-            "reference": "evidence/office_period_user_stacks.txt"
+            "reference": "evidence/constructions/office_layers.md"
           }
         ],
         "tier": "derived"
@@ -1740,7 +1740,7 @@
             "reference": "evidence/poirazis_2008_office_building.md"
           },
           {
-            "reference": "evidence/office_period_user_stacks.txt"
+            "reference": "evidence/constructions/office_layers.md"
           }
         ],
         "tier": "derived"
@@ -1762,7 +1762,7 @@
             "reference": "evidence/poirazis_2008_office_building.md"
           },
           {
-            "reference": "evidence/office_period_user_stacks.txt"
+            "reference": "evidence/constructions/office_layers.md"
           }
         ],
         "tier": "derived"
@@ -1784,7 +1784,7 @@
             "reference": "evidence/poirazis_2008_office_building.md"
           },
           {
-            "reference": "evidence/office_period_user_stacks.txt"
+            "reference": "evidence/constructions/office_layers.md"
           }
         ],
         "tier": "derived"

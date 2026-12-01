@@ -1094,7 +1094,7 @@
               "layer_order": "outside_to_inside",
               "physical_boundary": "soil",
               "physical_role": "basement_floor",
-              "source": "evidence/office_period_user_stacks.txt#P01-ground-basement-slab",
+              "source": "evidence/constructions/office_layers.md#P01-ground-basement-slab",
               "value_meaning": "nominal_material_layers_not_effective_ground_u"
             },
             "BASEMENT_WALL": {
@@ -1158,7 +1158,7 @@
               "rationale": "Current authored advanced office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -1176,7 +1176,7 @@
               "layer_order": "outside_to_inside",
               "physical_boundary": "soil",
               "physical_role": "basement_floor",
-              "source": "evidence/office_period_user_stacks.txt#P01-ground-basement-slab",
+              "source": "evidence/constructions/office_layers.md#P01-ground-basement-slab",
               "value_meaning": "nominal_material_layers_not_effective_ground_u"
             },
             "BASEMENT_WALL": {
@@ -1240,7 +1240,7 @@
               "rationale": "Explicit representative office SE.01 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/office_period_user_stacks.txt",
+                "evidence/constructions/office_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -1259,7 +1259,7 @@
               "layer_order": "outside_to_inside",
               "physical_boundary": "soil",
               "physical_role": "basement_floor",
-              "source": "evidence/office_period_user_stacks.txt#P01-ground-basement-slab",
+              "source": "evidence/constructions/office_layers.md#P01-ground-basement-slab",
               "value_meaning": "nominal_material_layers_not_effective_ground_u"
             },
             "BASEMENT_WALL": {
@@ -1323,7 +1323,7 @@
               "rationale": "Current authored standard office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -1394,7 +1394,7 @@
               "rationale": "Current authored advanced office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -1458,7 +1458,7 @@
               "rationale": "Explicit representative office SE.02 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/office_period_user_stacks.txt",
+                "evidence/constructions/office_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -1523,7 +1523,7 @@
               "rationale": "Current authored standard office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -1594,7 +1594,7 @@
               "rationale": "Current authored advanced office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -1658,7 +1658,7 @@
               "rationale": "Explicit representative office SE.03 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/office_period_user_stacks.txt",
+                "evidence/constructions/office_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -1723,7 +1723,7 @@
               "rationale": "Current authored standard office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -1794,7 +1794,7 @@
               "rationale": "Current authored advanced office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -1858,7 +1858,7 @@
               "rationale": "Explicit representative office SE.04 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/office_period_user_stacks.txt",
+                "evidence/constructions/office_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -1923,7 +1923,7 @@
               "rationale": "Current authored standard office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -1994,7 +1994,7 @@
               "rationale": "Current authored advanced office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -2058,7 +2058,7 @@
               "rationale": "Explicit representative office SE.05 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/office_period_user_stacks.txt",
+                "evidence/constructions/office_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -2123,7 +2123,7 @@
               "rationale": "Current authored standard office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -2194,7 +2194,7 @@
               "rationale": "Current authored advanced office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -2258,7 +2258,7 @@
               "rationale": "Explicit representative office SE.06 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/office_period_user_stacks.txt",
+                "evidence/constructions/office_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -2323,7 +2323,7 @@
               "rationale": "Current authored standard office scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/office_period_user_stacks.txt"
+                "evidence/constructions/office_layers.md"
               ]
             },
             "window_optics": {
@@ -2394,7 +2394,7 @@
               "rationale": "Explicit representative office SE.07 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/office_period_user_stacks.txt",
+                "evidence/constructions/office_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -2420,7 +2420,7 @@
               "layer_order": "outside_to_inside",
               "physical_boundary": "soil",
               "physical_role": "basement_floor",
-              "source": "evidence/school_period_user_stacks.txt#P01-ground-basement-slab",
+              "source": "evidence/constructions/school_layers.md#P01-ground-basement-slab",
               "value_meaning": "nominal_material_layers_not_effective_ground_u"
             },
             "BASEMENT_WALL": {
@@ -2476,7 +2476,7 @@
               "rationale": "Current authored advanced school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -2494,7 +2494,7 @@
               "layer_order": "outside_to_inside",
               "physical_boundary": "soil",
               "physical_role": "basement_floor",
-              "source": "evidence/school_period_user_stacks.txt#P01-ground-basement-slab",
+              "source": "evidence/constructions/school_layers.md#P01-ground-basement-slab",
               "value_meaning": "nominal_material_layers_not_effective_ground_u"
             },
             "BASEMENT_WALL": {
@@ -2550,7 +2550,7 @@
               "rationale": "Explicit representative school SE.01 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/school_period_user_stacks.txt",
+                "evidence/constructions/school_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -2569,7 +2569,7 @@
               "layer_order": "outside_to_inside",
               "physical_boundary": "soil",
               "physical_role": "basement_floor",
-              "source": "evidence/school_period_user_stacks.txt#P01-ground-basement-slab",
+              "source": "evidence/constructions/school_layers.md#P01-ground-basement-slab",
               "value_meaning": "nominal_material_layers_not_effective_ground_u"
             },
             "BASEMENT_WALL": {
@@ -2625,7 +2625,7 @@
               "rationale": "Current authored standard school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -2694,7 +2694,7 @@
               "rationale": "Current authored advanced school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -2756,7 +2756,7 @@
               "rationale": "Explicit representative school SE.02 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/school_period_user_stacks.txt",
+                "evidence/constructions/school_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -2819,7 +2819,7 @@
               "rationale": "Current authored standard school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -2888,7 +2888,7 @@
               "rationale": "Current authored advanced school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -2950,7 +2950,7 @@
               "rationale": "Explicit representative school SE.03 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/school_period_user_stacks.txt",
+                "evidence/constructions/school_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -3013,7 +3013,7 @@
               "rationale": "Current authored standard school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -3082,7 +3082,7 @@
               "rationale": "Current authored advanced school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -3144,7 +3144,7 @@
               "rationale": "Explicit representative school SE.04 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/school_period_user_stacks.txt",
+                "evidence/constructions/school_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -3207,7 +3207,7 @@
               "rationale": "Current authored standard school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -3276,7 +3276,7 @@
               "rationale": "Current authored advanced school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -3338,7 +3338,7 @@
               "rationale": "Explicit representative school SE.05 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/school_period_user_stacks.txt",
+                "evidence/constructions/school_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -3401,7 +3401,7 @@
               "rationale": "Current authored standard school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -3470,7 +3470,7 @@
               "rationale": "Current authored advanced school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -3532,7 +3532,7 @@
               "rationale": "Explicit representative school SE.06 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/school_period_user_stacks.txt",
+                "evidence/constructions/school_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },
@@ -3595,7 +3595,7 @@
               "rationale": "Current authored standard school scenario applied to the retained baseline, not a literal reproduction of every earlier nine-period instruction or an observed intervention. Roof/wall/window choices are listed in the current contract. Basement excavation and suspended-floor retrofit are not inferred; no material property is fitted to annual heating or an effective-ground U.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-renovations",
-                "evidence/school_period_user_stacks.txt"
+                "evidence/constructions/school_layers.md"
               ]
             },
             "window_optics": {
@@ -3664,7 +3664,7 @@
               "rationale": "Explicit representative school SE.07 construction, not a verified as-built building or a stock-weighted national mean. The current nominal families and properties are retained for forward modelling; historical source specificity, internal partition product depths and floor-side interpretation require the separate checks recorded in the current recipe contract. Modern SE.06 is 2006–2021 and SE.07 begins in 2022; their exact layers/windows are current authored assumptions, not extrapolated survey facts.",
               "sources": [
                 "evidence/nonresidential_current_recipe_contract.md#current-representatives",
-                "evidence/school_period_user_stacks.txt",
+                "evidence/constructions/school_layers.md",
                 "evidence/intermediate_floor_extraction_review.json#recommendation"
               ]
             },

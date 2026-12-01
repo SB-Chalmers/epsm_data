@@ -1,5 +1,7 @@
 # Sanity checks
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 The sanity checks screen the catalogue for errors and gaps. They calculate
 forward from the stored materials and layers and compare the results with fixed
 references, such as TABULA U-values. They never change the catalogue, repair a

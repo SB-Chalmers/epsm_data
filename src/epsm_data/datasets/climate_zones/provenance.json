@@ -46,5 +46,5 @@
     "25": "SE.Zone1"
   },
   "original_requested_lantmateriet_url": "https://dl1-ver.lantmateriet.se/administrativ-indelning/kommun-lan-rike/kommun-lan-rike_aktuell.zip",
-  "lantmateriet_download_result": "HTTP 401, Basic authentication required; no access bypass or silent substitution. User supplied and approved this SCB alternative."
+  "lantmateriet_download_result": "Lantmäteriet's boundary download needs a login, so SCB's open boundaries are used instead."
 }

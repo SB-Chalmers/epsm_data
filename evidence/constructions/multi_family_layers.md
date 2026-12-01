@@ -1,6 +1,28 @@
-Below are the current **MFH baseline** stacks in EPSM. They are the selected baseline constructions, before renovation. Thicknesses are in metres. Layers are listed from the conditioned side toward the exterior or adjacent space.
+# Multi-family construction layers
 
-These are modelled representative stacks; only MFH-P03 has a source-specific construction replacement currently prepared in the review work.
+Layer recipes written by the EPSM team for nine construction periods (P01–P09), with
+the material crosswalk to catalogue materials. They are the source of many layer
+locators in `src/epsm_data/datasets/lod2/catalogue.json`. They are representative
+modelled constructions, not a survey of real buildings.
+
+The catalogue uses seven eras (SE.01–SE.07), so some periods fall in two eras and not
+every quantity below appears in the current catalogue. Thicknesses are in metres unless
+stated.
+
+| Period | Built | Catalogue era |
+| --- | --- | --- |
+| P01 | before 1945 | SE.01 |
+| P02 | 1945–1960 | SE.01 |
+| P03 | 1961–1970 | SE.02 |
+| P04 | 1971–1980 | SE.02 / SE.03 |
+| P05 | 1981–1990 | SE.03 / SE.04 |
+| P06 | 1991–2000 | SE.04 / SE.05 |
+| P07 | 2001–2010 | SE.05 / SE.06 |
+| P08 | 2011–2020 | SE.06 |
+| P09 | 2021–2026 | SE.06 / SE.07 |
+
+Layers run from the conditioned side to the exterior or adjacent space. When these notes
+were written, only P03 had a construction replaced from a named source.
 
 ## MFH-P01 — before 1945
 

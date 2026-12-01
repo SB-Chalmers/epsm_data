@@ -31,7 +31,7 @@
     }
   },
   "sources": {
-    "project_policy": "User-approved Catalogue sanity-check rules; tolerances are project screening policies, not Swedish regulatory limits.",
+    "project_policy": "Catalogue sanity-check rules chosen by the EPSM team for screening; the tolerances are not Swedish regulatory limits.",
     "swedish_practice_context": "https://www.boverket.se/sv/energiguiden/energirenovera-smahus/5.valja_atgarder/tillaggsisolera-fasaden/"
   }
 }
