@@ -1,5 +1,16 @@
 # Release notes
 
+## Unreleased
+
+### Changed
+
+- EPD values are no longer shipped. EPD International's terms do not allow EPD data to
+  be redistributed, so the three EPD-based carbon references (the Tagene rock fines, the
+  Knauf glass wool and the low-flow mixer set) now ship only the EPD identifier, link and
+  where to read the value. Enter the values once with `epsm-catalogue --epd-set`; until
+  then they are unknown and listed in `Catalogue.unresolved_epds`. They do not make
+  archetypes incomplete. See `docs/sources.md`.
+
 ## 0.9.0rc2 — release candidate (27 November 2026)
 
 A candidate for 0.9.0, for testing with EPSM 0.8.0rc2. It replaces 0.9.0rc1, which was

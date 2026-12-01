@@ -152,7 +152,8 @@ def test_pv_and_dhw_candidates_and_carbon_references(renovations):
     assert 0 < dhw.payload.fraction < 1 and dhw.cost.items[0].driver == "floor_area_m2"
     fittings = dhw.products[0].carbon_reference
     assert isinstance(fittings, CarbonReference) and fittings.unit == "m2"
-    assert fittings.modules["A1A3"] == 0.2 and fittings.modules["A4"] is None
+    # EPD values are not shipped; until resolved on this machine they stay unknown.
+    assert fittings.modules["A1A3"] is None and fittings.modules["A4"] is None
     reference = fittings.to_dict()
     with pytest.raises(ValueError, match="per m2, the product per m"):
         Product("x", "x", "building", "m", carbon_reference=reference)
@@ -172,3 +173,14 @@ def test_payloads_round_trip_and_the_contract_names_every_driver(renovations):
         RenovationCandidate("x", "replace_window", "x",
                             {"kind": "dhw_reduction", "fraction": 0.2})
     assert boundary_name(["fans", "space_heating"]) == "space_heating_and_fans"
+
+
+def test_mixer_reference_combines_locally_resolved_epds(resolved_epds):
+    from epsm_data import Catalogue
+    from epsm_data.renovation import RenovationCatalogue
+
+    renovations = RenovationCatalogue.load(Catalogue.load())
+    fittings = renovations.get("reduce_dhw.low_flow_fittings").products[0].carbon_reference
+    # Synthetic values: 0.0242 kg/m2 at 4.0 plus 0.0178 kg/m2 at 6.0 kg CO2e/kg.
+    assert fittings.modules["A1A3"] == pytest.approx(0.0242 * 4.0 + 0.0178 * 6.0)
+    assert fittings.modules["A4"] is None

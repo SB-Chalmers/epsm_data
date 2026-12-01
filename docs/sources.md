@@ -12,7 +12,7 @@ needs no network. The code is in `epsm_data/sources/cache.py` and
 | --- | --- | --- |
 | `boverket` | 02.07.000 | Boverket's climate database: the full response, 230 resources and metadata |
 | `epsm-custom` | 0.9.0 | 57 EPSM-authored thermal records |
-| `epd-ies-0005222`, `epd-ies-0013025` | 003 | Two declared external carbon records (EPDs) |
+| `epd-ies-0005222`, `epd-ies-0013025` | 003 | Two external carbon records (EPDs); values entered on your machine, see below |
 
 `manifest.json` records each source's kind, release, file path, format and
 SHA-256 checksum. The catalogue's `source_versions` pins each namespace to one
@@ -56,14 +56,47 @@ tools.
 
 Materials link to a Boverket resource or to an external EPD record through
 `carbon_ref`. External factors keep their source, method, declared unit and any
-proxy description, converted to a per-unit material basis. For example, 2 kg
-CO₂e per 1000 kg of product becomes 0.002 kg/kg.
+proxy description, converted to a per-unit material basis. For example, a value
+given per 1000 kg of product is divided by 1000 to give kg CO₂e per kg.
 
 - An unknown factor is `None`; zero is a known zero.
 - Undeclared life-cycle modules stay `null`. A5.1 (installation waste) is only
   part of A5.
-- The retained sand fill uses the Tagene rock-fines EPD as a proxy: its A1–A3
-  production factor is known, while A4 and A5 are unknown.
+- The retained sand fill uses the Tagene rock-fines EPD as a proxy. A4 and A5 are
+  not declared in that EPD and stay unknown.
+
+### EPD values are entered on your machine
+
+EPD International's terms do not allow EPD data to be redistributed, so the
+package ships only each EPD's identifier, link and the place in the EPD to read
+(the `read` field). Until you enter the values, these factors are unknown
+(`None`) and the sanity report lists them for review. They are not counted as
+catalogue gaps, so they do not make archetypes incomplete.
+
+List them, with links and where to read:
+
+```bash
+epsm-catalogue --epd
+```
+
+Enter a value exactly as printed in the EPD, per its declared unit. The command
+divides by the listed `per_declared_unit` (for example 1000 for a declared unit of
+1000 kg) and saves the result:
+
+```bash
+epsm-catalogue --epd-set EPD-IES-0005222:003 A1A3=<value from the EPD>
+```
+
+Values are saved as one small JSON file per EPD in `~/.cache/epsm_data/epd`
+(`%LOCALAPPDATA%\epsm_data\epd` on Windows), or in the folder named by the
+`EPSM_DATA_EPD_DIR` environment variable. `Catalogue.load()` and
+`RenovationCatalogue.load()` then fill the factors from these files, and the
+source cache identity changes so results stay traceable.
+`Catalogue.unresolved_epds` names any that are still missing.
+
+The low-flow mixer set in the renovation catalogue combines two EPDs
+(S-P-07034 and EPD-IES-0014428). Enter each one per kg of product and the set's
+factor per m² is worked out from the masses in the catalogue.
 
 Unchanged historic stock with no suitable factor can declare
 `carbon_assessment.status = "retained_existing_unmapped"` with a reason. This

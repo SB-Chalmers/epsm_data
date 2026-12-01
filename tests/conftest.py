@@ -61,3 +61,33 @@ def make_example():
 @pytest.fixture
 def archetype():
     return make_example()
+
+
+# Synthetic stand-ins for EPD values. EPD International's terms do not allow EPD data
+# to be redistributed, so tests never use the real figures.
+SYNTHETIC_EPD = {
+    "EPD-IES-0005222:003": ({"A1A3": 5.0}, 1000),
+    "EPD-IES-0013025:003": ({"A1A3": 3.0, "A4": 0.2, "A5": 0.1}, 2),
+    "S-P-07034": ({"A1A3": 4.0}, 1),
+    "EPD-IES-0014428": ({"A1A3": 6.0}, 1),
+}
+
+
+@pytest.fixture(autouse=True)
+def _isolated_epd_folder(tmp_path_factory, monkeypatch):
+    """Point resolved EPD values at an empty folder, never the user's own cache."""
+    from epsm_data.sources.epd import ENV_VAR
+
+    monkeypatch.setenv(ENV_VAR, str(tmp_path_factory.mktemp("epd")))
+
+
+@pytest.fixture
+def resolved_epds(tmp_path, monkeypatch):
+    """Resolve the packaged EPD references with synthetic values; return the folder."""
+    from epsm_data.sources.epd import ENV_VAR, save_resolved
+
+    folder = tmp_path / "epd-resolved"
+    for identifier, (modules, per_declared_unit) in SYNTHETIC_EPD.items():
+        save_resolved(identifier, modules, per_declared_unit=per_declared_unit, folder=folder)
+    monkeypatch.setenv(ENV_VAR, str(folder))
+    return folder
