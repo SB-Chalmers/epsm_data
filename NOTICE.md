@@ -18,9 +18,10 @@ A few carbon factors come from environmental product declarations (EPDs) publish
 International (the International EPD System): EPD-IES-0005222, EPD-IES-0013025,
 EPD-IES-0014428 and S-P-07034. EPD International's
 [general terms](https://environdec.com/general-terms) do not allow EPD data to be
-redistributed. How these factors are provided is being changed so that they are not
-redistributed in the package. Data from these EPDs is EPD International AB data, sourced
-from the International EPD System.
+redistributed, so the package does not ship these values. It ships only each EPD's
+identifier, link and where in the EPD to read the value. You enter the values yourself
+with `epsm-catalogue --epd-set`, and they stay on your machine (see `docs/sources.md`).
+EPD data is EPD International AB data, sourced from the International EPD System®.
 
 ## Values cited from publications
 
