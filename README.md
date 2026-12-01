@@ -107,6 +107,8 @@ repository at the release tag.
 
 ## Development
 
+To report a wrong value or propose a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ```sh
 python -m pip install -e '.[dev]'
 python -m pytest -q
