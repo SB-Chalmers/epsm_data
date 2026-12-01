@@ -9,10 +9,6 @@ authors:
   - family-names: Hollberg
     given-names: Alexander
     affiliation: Chalmers University of Technology
-  - family-names: Yu
-    given-names: Yinan
-  - family-names: Wästberg
-    given-names: Dag
 repository-code: "https://github.com/SB-Chalmers/epsm_data"
 license: MIT
 version: 0.8.0
