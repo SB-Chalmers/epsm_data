@@ -14,7 +14,7 @@ The code is in `epsm_data/catalogue/catalogue.py`; the data is in
 | Dimension | Values |
 | --- | --- |
 | Building type (`category`) | `single_family`, `multi_family`, `office`, `school` |
-| Construction era | SE.01 to SE.07. SE.06 covers 2006–2021; SE.07 starts in 2022. |
+| Construction era | SE.01 to SE.07, by construction year ([table below](#construction-eras)) |
 | Renovation state | `existing`, `standard`, `advanced` for SE.01–SE.06. SE.07 has one state, selected with `state=None`. |
 | Climate zone | `SE.Zone1`, `SE.Zone2`, `SE.Zone3` |
 
@@ -25,6 +25,21 @@ for a location.
 
 *Existing* is the original construction. *Standard* and *Advanced* are
 renovated fabric states. An omitted state selects `existing`.
+
+### Construction eras
+
+| Era | Built |
+| --- | --- |
+| SE.01 | up to 1960 |
+| SE.02 | 1961–1975 |
+| SE.03 | 1976–1985 |
+| SE.04 | 1986–1995 |
+| SE.05 | 1996–2005 |
+| SE.06 | 2006–2021 |
+| SE.07 | 2022 onwards |
+
+`catalogue.for_year(category, year)` picks the era from the construction year. The
+boundaries are in `epsm_data/catalogue/keys.py` (`ERAS`).
 
 ## Select an archetype
 

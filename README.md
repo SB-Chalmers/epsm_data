@@ -22,7 +22,8 @@ dependencies and works offline. It owns:
 
 - **Construction classes** shared with Core: Material → Layer → Component →
   Element / Window → ConstructionSet → Archetype.
-- **The catalogue**: four building types, eras SE.01–SE.07, three renovation
+- **The catalogue**: four building types, seven construction eras from SE.01 (up to
+  1960) to SE.07 (2022 onwards; [all eras](docs/catalogue.md#construction-eras)), three renovation
   states and three climate zones (228 assignments of 76 configurations).
 - **Operating profiles, system templates, renovation definitions**, pinned
   thermal and carbon **sources**, and **sanity checks** against TABULA.
