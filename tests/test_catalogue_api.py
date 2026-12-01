@@ -142,7 +142,8 @@ def test_invalid_record_version_and_role(archetype):
 
 
 def test_core_boundary_resistance_import_remains_available():
-    from epsm_data.thermal.boundary_conditions import get_boundary_resistances
+    with pytest.warns(DeprecationWarning, match="removed in epsm_data 0.10.0"):
+        from epsm_data.thermal.boundary_conditions import get_boundary_resistances
 
     assert get_boundary_resistances(BuildingElement.EXT_WALL) == (0.13, 0.04)
     assert get_boundary_resistances(BuildingElement.INTERMEDIATE_FLOOR) == (0.13, 0.13)
@@ -175,3 +176,29 @@ def test_handover_supplies_the_catalogue_metadata():
     with pytest.raises(ValueError, match="SE.07 has no renovation states"):
         catalogue.handover("mf_se07", state="existing")
     assert repr(catalogue).startswith("Catalogue(id='epsm-lod2', archetypes=")
+
+
+@pytest.mark.parametrize("old, new", [
+    ("classification", "epsm_data.catalogue.keys"),
+    ("library", "epsm_data.catalogue.catalogue"),
+    ("nominal", "epsm_data.catalogue.handover"),
+    ("operations", "epsm_data.renovation.operations"),
+    ("serialization", "epsm_data.catalogue.serialization"),
+])
+def test_old_module_paths_warn_and_resolve_to_their_replacements(old, new, monkeypatch):
+    import importlib
+    import sys
+
+    monkeypatch.delitem(sys.modules, f"epsm_data.{old}", raising=False)
+    with pytest.warns(DeprecationWarning, match=f"epsm_data.{old} is deprecated"):
+        module = importlib.import_module(f"epsm_data.{old}")
+    assert module is importlib.import_module(new)
+
+
+def test_current_paths_do_not_warn():
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        import epsm_data.catalogue.keys  # noqa: F401
+        from epsm_data import Catalogue, validate_nominal_handover  # noqa: F401

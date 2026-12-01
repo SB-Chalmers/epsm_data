@@ -1,5 +1,22 @@
 # Release notes
 
+## Unreleased
+
+### Deprecated
+
+These old names still work but now emit a `DeprecationWarning` that names the new import.
+They will be removed in **0.10.0**.
+
+| Old | Use instead |
+| --- | --- |
+| `epsm_data.classification` | `epsm_data.catalogue.keys` |
+| `epsm_data.library` | `epsm_data.catalogue.catalogue` |
+| `epsm_data.nominal` | `epsm_data.catalogue.handover`, or the package root |
+| `epsm_data.operations` | `epsm_data.renovation.operations` |
+| `epsm_data.serialization` | `epsm_data.catalogue.serialization`, or the package root |
+| `epsm_data.thermal.boundary_conditions.get_boundary_resistances` | `epsm_data.domain.element.surface_resistances` |
+| `Catalogue.honeybee_materials` | `Catalogue.thermal_materials` |
+
 ## 0.9.0rc2 — release candidate (27 November 2026)
 
 A candidate for 0.9.0, for testing with EPSM 0.8.0rc2. It replaces 0.9.0rc1, which was
