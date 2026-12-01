@@ -9,6 +9,10 @@ authors:
   - family-names: Hollberg
     given-names: Alexander
     affiliation: Chalmers University of Technology
+  - family-names: Mamedova
+    given-names: Djamila
+  - family-names: Blomsterberg
+    given-names: Johan
 repository-code: "https://github.com/SB-Chalmers/epsm_data"
 license: MIT
 version: 0.8.0

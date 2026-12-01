@@ -144,3 +144,4 @@ Funded by the Swedish Energy Agency, project P2024-04053. Partners: Lindholmen
 Science Park AB, Sinom AB and Stiftelsen Chalmers Industriteknik.
 
 Lead developer: Sanjay Somanath. Principal investigator: Alexander Hollberg.
+Contributors: Djamila Mamedova and Johan Blomsterberg.
