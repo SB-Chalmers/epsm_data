@@ -1,0 +1,13 @@
+Statistics Sweden (SCB) county boundaries
+=========================================
+
+File: boundaries.json.gz (derived from SCB "Digitala gränser", county layer, 25 February 2026)
+Provider: Statistics Sweden (SCB)
+Source and terms: https://www.scb.se/hitta-statistik/regional-statistik-och-kartor/regionala-indelningar/digitala-granser/
+
+Licence: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). SCB allows the data to
+be used, shared and made available without naming the source. SCB recommends the credit
+"Källa: SCB" (Source: Statistics Sweden), which we give here.
+
+SCB describes these as simplified boundaries for thematic statistics, not suitable for
+precise analysis. See provenance.json for the original file and its checksum.

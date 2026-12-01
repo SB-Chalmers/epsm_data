@@ -1,0 +1,15 @@
+TABULA and EPISCOPE building typology data
+==========================================
+
+Files: tabula_u_values.json and tabula_renovations.json (values extracted from the Swedish
+TABULA typology tables)
+Provider: Institut Wohnen und Umwelt GmbH (IWU) for the IEE projects TABULA and EPISCOPE
+Source and rules for usage: https://episcope.eu/communication/download/
+
+The projects allow non-exclusive use of their data, and third-party use is intended,
+provided the projects are visibly named as the source. No formal licence is stated.
+
+Attribution: IEE Projects TABULA + EPISCOPE (www.episcope.eu).
+
+The projects ask users to tell them about publications and applications that use the
+data (see the page above).
