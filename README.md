@@ -126,6 +126,11 @@ Pull requests run [ci.yml](.github/workflows/ci.yml) (Ruff, tests with the
 manual [tests.yml](.github/workflows/tests.yml), which covers every extra on
 Python 3.11 to 3.13. The library adds no logging handler.
 
+## How to cite
+
+If you use EPSM Data in research, please cite the version you used. GitHub's
+"Cite this repository" button gives the reference from [CITATION.cff](CITATION.cff).
+
 ## License and attribution
 
 EPSM-owned software and documentation use the [MIT license](LICENSE). Boverket,

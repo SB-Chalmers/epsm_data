@@ -1,4 +1,4 @@
-include README.md RELEASE_NOTES.md pyproject.toml LICENSE
+include README.md RELEASE_NOTES.md pyproject.toml LICENSE CITATION.cff
 recursive-include src/epsm_data/datasets *.json *.gz
 recursive-include src/epsm_data/datasets/sources LICENSE-*.txt
 recursive-include examples *.py *.ipynb *.md

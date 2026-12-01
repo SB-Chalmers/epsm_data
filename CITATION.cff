@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use EPSM Data in your research, please cite it as below, with the version you used."
+title: "EPSM Data: a catalogue of representative Swedish buildings for urban building energy modelling"
+type: software
+authors:
+  - family-names: Somanath
+    given-names: Sanjay
+    affiliation: Chalmers University of Technology
+  - family-names: Hollberg
+    given-names: Alexander
+    affiliation: Chalmers University of Technology
+  - family-names: Yu
+    given-names: Yinan
+  - family-names: Wästberg
+    given-names: Dag
+repository-code: "https://github.com/SB-Chalmers/epsm_data"
+license: MIT
+version: 0.8.0
+date-released: 2026-11-21
+keywords:
+  - urban building energy modelling
+  - UBEM
+  - building archetypes
+  - building stock
+  - Sweden
+  - renovation
