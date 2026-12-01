@@ -76,6 +76,7 @@ print(climate_zone_for_point(674571.866, 6580743.008))  # SE.Zone3
 - [Sanity checks](docs/sanity.md): the screens, the report and the `epsm-catalogue` command
 - [Climate zones](docs/climate-zones.md): offline location-to-zone lookup
 - [Validation](docs/validation.md): the measured-data validation contract
+- [Glossary](docs/glossary.md): terms, abbreviations and Swedish sources
 
 Notebooks: [01 Select an archetype](examples/01_select_an_archetype.ipynb),
 [02 Operation and systems](examples/02_operation_and_systems.ipynb),

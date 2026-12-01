@@ -1,5 +1,7 @@
 # The archetype catalogue
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 The catalogue holds representative Swedish buildings, called archetypes. Each
 archetype gives the constructions (walls, roofs, floors, windows) that were
 typical for one building type and construction era. It is a stock

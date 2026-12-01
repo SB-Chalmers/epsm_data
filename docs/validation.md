@@ -1,5 +1,7 @@
 # Measured-data validation
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 The catalogue does not try to explain every building. It succeeds when a building
 that matches a cohort (type and construction era) can be simulated with that
 cohort's three renovation states, and the plausible range they span contains the

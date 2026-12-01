@@ -1,5 +1,7 @@
 # Operating profiles and system templates
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 An archetype describes the building fabric. How the building is used and
 ventilated comes from two further inputs:
 

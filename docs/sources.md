@@ -1,5 +1,7 @@
 # Material and carbon sources
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 Every catalogue material points to a thermal record and, where one exists, an
 embodied-carbon record. These records are kept in a pinned local copy, the
 **source cache**, in `src/epsm_data/datasets/sources/`. Loading and checking it
