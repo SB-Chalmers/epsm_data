@@ -1,9 +1,8 @@
 # EPSM Data
 
-<!-- EPSM introduction: Pocket CAD -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/epsm_data-dark.png">
-  <img src="docs/assets/logo/epsm_data.png" width="160" height="160" alt="EPSM Data — Three material and assumption panels; the middle panel is the effective selection.">
+  <img src="docs/assets/logo/epsm_data.png" width="160" height="160" alt="EPSM Data logo">
 </picture>
 
 Meet the materials and constructions behind an EPSM building. EPSM Data helps
@@ -12,7 +11,6 @@ archetypes, operating profiles and renovation measures. Explore the catalogue
 offline, without Core, a database or a simulation engine.
 
 **[Explore the EPSM platform →](https://github.com/SB-Chalmers/epsm/blob/main/docs/platform.md)**
-<!-- /EPSM introduction -->
 
 EPSM Data is a Python library and the catalogue of representative Swedish
 buildings (LoD2 archetypes) for the EPSM platform. It serves researchers and
