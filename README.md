@@ -2,8 +2,8 @@
 
 <!-- EPSM introduction: Pocket CAD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/welcome/epsm_data-dark.png">
-  <img src="docs/assets/welcome/epsm_data.png" width="160" height="160" alt="EPSM Data — Three material and assumption panels; the middle panel is the effective selection.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/epsm_data-dark.png">
+  <img src="docs/assets/logo/epsm_data.png" width="160" height="160" alt="EPSM Data — Three material and assumption panels; the middle panel is the effective selection.">
 </picture>
 
 Meet the materials and constructions behind an EPSM building. EPSM Data helps
