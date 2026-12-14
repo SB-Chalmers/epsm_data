@@ -17,6 +17,9 @@
 
 ### Documentation
 
+- [Validation](docs/validation.md#area-basis-and-per-m-reporting) requires per-m²
+  heating and the Atemp-to-model area ratio for every building, and puts any oracle or
+  ceiling on the same area basis as the score.
 - A [glossary](docs/glossary.md), a table of construction-era years in
   [catalogue](docs/catalogue.md#construction-eras), a citation file
   ([CITATION.cff](CITATION.cff)) and a [contributing guide](CONTRIBUTING.md).
