@@ -9,6 +9,7 @@
     "replace_window",
     "upgrade_window",
     "upgrade_ventilation",
+    "install_heat_pump",
     "install_pv",
     "reduce_dhw",
     "seal_envelope"
@@ -26,6 +27,7 @@
     "riser_count",
     "pv_area_m2",
     "pv_capacity_kwp",
+    "heating_capacity_kw",
     "building"
   ],
   "candidates": [
@@ -792,6 +794,43 @@
         "from_ventilation": [
           "S"
         ]
+      }
+    },
+    {
+      "candidate_id": "install_heat_pump.air_water",
+      "measure_type": "install_heat_pump",
+      "name": "Air-to-water heat pump",
+      "description": "Outdoor air-to-water heat pump connected to the existing hydronic distribution, replacing the current space-heat generator.",
+      "performance": {
+        "seasonal_cop": 2.4
+      },
+      "products": [
+        {
+          "product_id": "heat_pump.air_water_unit",
+          "description": "Air-to-water heat pump, outdoor and indoor units, per kW rated capacity",
+          "driver": "heating_capacity_kw",
+          "unit": "kW",
+          "basis": "Carbon and mass incomplete: no Boverket generic record exists for heat pumps and no product EPD is selected yet."
+        }
+      ],
+      "source_references": [
+        "TemaNord 2019:502 (Nordsyn, air-to-water): Nordic field SPFH3/H4 1.2-4.3; lab-derived SPFH3 2.0-3.2 in an average climate",
+        "epsm_data:heating_delivery_v1.json (air_water)"
+      ],
+      "service_life_years": 20,
+      "notes": [
+        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+      ],
+      "payload": {
+        "kind": "heating_swap",
+        "heat_pump_type": "air_water",
+        "from_heating": [
+          "district_heat",
+          "electric_direct",
+          "fuel",
+          "heat_pump"
+        ],
+        "basis": "Seasonal COP 2.4 from epsm_data's heating delivery profile (air_water): a Nordic field value, used for new units too because field performance sits below rated SCOP. Core sizes the unit from the design heat load and keeps the existing distribution. Space heating only; hot water keeps its current supply."
       }
     },
     {

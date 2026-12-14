@@ -23,6 +23,7 @@ class QuantityDriver(StrEnum):
     RISER_COUNT = "riser_count"
     PV_AREA_M2 = "pv_area_m2"
     PV_CAPACITY_KWP = "pv_capacity_kwp"
+    HEATING_CAPACITY_KW = "heating_capacity_kw"
     BUILDING = "building"
 
 
@@ -39,6 +40,7 @@ DRIVER_DESCRIPTIONS = {
     QuantityDriver.RISER_COUNT: "Vertical duct risers",
     QuantityDriver.PV_AREA_M2: "Roof area used by PV",
     QuantityDriver.PV_CAPACITY_KWP: "Installed PV peak power",
+    QuantityDriver.HEATING_CAPACITY_KW: "Rated heating capacity of the new heat generator",
     QuantityDriver.BUILDING: "One per renovated building",
 }
 

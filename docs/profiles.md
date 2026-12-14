@@ -1,5 +1,7 @@
 # Operating profiles and system templates
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 An archetype describes the building fabric. How the building is used and
 ventilated comes from two further inputs:
 
@@ -165,9 +167,16 @@ The template covers airflow only. Airflow inputs are merged in the order
 operating profile → template → envelope, so the profile keeps its occupied
 ventilation rates and `EnvelopePerformance` keeps infiltration.
 
+**Self-draught exchange.** The quantity behind the S template is the BBR minimum
+outdoor-air flow, 0.35 L/(s m²) Atemp. The 0.5 ACH in the template is that flow at a
+2.5 m room height. A consumer that knows the building's own conditioned volume may
+apply the per-area flow on that volume, and it then gets a different ACH: a building
+with 4 m of conditioned volume per m² Atemp gets about 0.32 ACH, and an occupancy
+timetable lowers the annual mean further. Neither is a change to the catalogue value.
+
 **Observed system.** S, F and FT are used as observed. An observed FTX gets
 recovery 0.75 before 1976 (it must be a retrofit), 0.60 in 1976–2005, 0.75 in
-2006–2021 and 0.80 from 2022. An exhaust-air heat pump counts as F; the heat
+2006–2021 and an in-use 0.60 from 2022 (SE.07), for every building type. An exhaust-air heat pump counts as F; the heat
 pump is a heating-system input.
 
 **Era default**, used only when the system is unknown:
@@ -180,8 +189,10 @@ pump is a heating-system input.
 | SE.04 | F | F | FTX 0.60 | FTX 0.60 |
 | SE.05 | F | F | FTX 0.60 | FTX 0.60 |
 | SE.06 | FTX 0.75 | FTX 0.75 | FTX 0.75 | FTX 0.75 |
-| SE.07 | FTX 0.60 | FTX 0.80 | FTX 0.80 | FTX 0.80 |
+| SE.07 | FTX 0.60 | FTX 0.60 | FTX 0.60 | FTX 0.60 |
 
+SE.07 uses 0.60, the recovery measured in use, rather than the rated 0.80 of new
+units; the sources are in the `se07_note` of `ventilation_templates.json`.
 The Standard renovation keeps the existing system. Advanced installs FTX 0.80.
 These are period assumptions from typical Swedish practice, not measured stock
 shares. The rules are in `datasets/profiles/ventilation_templates.json`.

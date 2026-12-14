@@ -1,5 +1,7 @@
 # Climate-zone lookup
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 The catalogue uses the three Swedish climate zones of BBR 19. This lookup maps a
 location to `SE.Zone1`, `SE.Zone2` or `SE.Zone3` offline, using bundled county
 boundaries. The code is in `epsm_data/climate_zones.py`.

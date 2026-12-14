@@ -202,3 +202,22 @@ def test_current_paths_do_not_warn():
         warnings.simplefilter("error")
         import epsm_data.catalogue.keys  # noqa: F401
         from epsm_data import Catalogue, validate_nominal_handover  # noqa: F401
+
+
+def test_docs_era_table_matches_era_boundaries():
+    import re
+    from pathlib import Path
+
+    from epsm_data.catalogue.keys import ERAS
+
+    text = (Path(__file__).resolve().parents[1] / "docs" / "catalogue.md").read_text(encoding="utf-8")
+    rows = dict(re.findall(r"^\| (SE\.0\d) \| ([^|]+?) \|$", text, flags=re.MULTILINE))
+    expected = {}
+    for era, (start, end) in ERAS.items():
+        if start == 1:
+            expected[era] = f"up to {end}"
+        elif end is None:
+            expected[era] = f"{start} onwards"
+        else:
+            expected[era] = f"{start}–{end}"
+    assert rows == expected

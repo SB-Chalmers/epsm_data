@@ -1035,3 +1035,27 @@ class Catalogue:
             self.get(archetype_id, state=state, ventilation=ventilation),
             metadata=self.nominal_metadata(archetype_id, state=state),
         )
+
+    def reduced_order_inputs(self, archetype_id, *, state=None, ventilation=None):
+        """Return one configuration's values for a reduced-order (RC) model.
+
+        Collects U-values, window properties and ratios, infiltration, the ventilation
+        template and the room-side layers that store heat, as a portable mapping. It
+        replaces hard-coded era presets such as epsm_rc's ``create_swedish_villa``:
+        the geometry stays with the caller. ``state`` and ``ventilation`` follow
+        ``get``. See ``docs/reduced-order.md``.
+
+        Examples
+        --------
+        >>> catalogue = Catalogue.load()
+        >>> inputs = catalogue.reduced_order_inputs("sf_se02")
+        >>> round(inputs["u_values_w_m2k"]["EXT_WALL"], 2)
+        0.31
+        """
+        from .reduced_order import reduced_order_inputs
+
+        return reduced_order_inputs(
+            self.get(archetype_id, state=state, ventilation=ventilation),
+            metadata=self.nominal_metadata(archetype_id, state=state),
+            facade=self.facade_assumptions(archetype_id),
+        )

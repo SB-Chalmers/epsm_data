@@ -1,5 +1,7 @@
 # Author and edit archetypes
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 You can write your own archetype with the same classes the catalogue uses. A
 custom archetype and a catalogue selection behave the same way.
 

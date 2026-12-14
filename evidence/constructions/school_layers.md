@@ -1,9 +1,29 @@
-RETAINED USER INSTRUCTION / AUTHORING HISTORY
-Reviewed 2026-10-24: original quantities below are preserved. They are not an exact executable specification of every current catalogue state. Current representative choices, boundary roles and source limits are documented in nonresidential_current_recipe_contract.md.
+# School construction layers
 
-Below is the current **school baseline, renovated and advanced structure**, with the material crosswalk. The baseline stacks are the same school families described earlier; renovated and advanced scenarios derive from those baselines through explicit interventions.
+Layer recipes written by the EPSM team for nine construction periods (P01–P09), with
+the material crosswalk to catalogue materials. They are the source of many layer
+locators in `src/epsm_data/datasets/lod2/catalogue.json`. They are representative
+modelled constructions, not a survey of real buildings.
 
-The source-matrix window assumptions should be used as the school baseline central values:
+The catalogue uses seven eras (SE.01–SE.07), so some periods fall in two eras and not
+every quantity below appears in the current catalogue. Thicknesses are in metres unless
+stated.
+
+| Period | Built | Catalogue era |
+| --- | --- | --- |
+| P01 | before 1945 | SE.01 |
+| P02 | 1945–1960 | SE.01 |
+| P03 | 1961–1970 | SE.02 |
+| P04 | 1971–1980 | SE.02 / SE.03 |
+| P05 | 1981–1990 | SE.03 / SE.04 |
+| P06 | 1991–2000 | SE.04 / SE.05 |
+| P07 | 2001–2010 | SE.05 / SE.06 |
+| P08 | 2011–2020 | SE.06 |
+| P09 | 2021–2026 | SE.06 / SE.07 |
+
+Recipes are given for the existing, standard and advanced states. Current choices are in `../nonresidential_current_recipe_contract.md`.
+
+School window U-values assumed per period (the catalogue values are in `../school_window_period_profile.md`):
 
 | EPSM period | School baseline Uw |
 |---|---:|
@@ -15,6 +35,7 @@ The source-matrix window assumptions should be used as the school baseline centr
 | P07–P09, 2001 onward | 1.14 |
 
 These are assumed whole-window values from the source matrix, not universal measured values.
+
 
 ## P01 — before 1945
 

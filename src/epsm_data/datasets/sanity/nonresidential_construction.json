@@ -8,8 +8,8 @@
   "provenance": {
     "rationale": "Explicit engineering screening policy informed by the retained user period recipes: masonry early offices/schools, later timber-frame school walls, and concrete office walls/floors. Bounds deliberately allow multiple assemblies and omitted period variation; they are neither survey confidence intervals nor Swedish regulatory limits. Full material capacity screens check the declared construction family and units, not effective RC capacitance. Passing is not independent validation.",
     "sources": [
-      "evidence/office_period_user_stacks.txt#P01-P09",
-      "evidence/school_period_user_stacks.txt#period-recipes",
+      "evidence/constructions/office_layers.md#P01-P09",
+      "evidence/constructions/school_layers.md#period-recipes",
       "src/epsm_data/datasets/sanity/nonresidential_construction.json#project-policy"
     ]
   },
@@ -67,8 +67,8 @@
       "provenance": {
         "rationale": "Broad family-specific project review screen: early masonry school/office walls, later timber-frame school walls and concrete office walls, with optional timber/concrete intermediate floors. The seven-era mapping spans older nine-bin source recipes. These are engineering review triggers, not fitted nominal values or source U benchmarks.",
         "sources": [
-          "evidence/office_period_user_stacks.txt#P01-P09",
-          "evidence/school_period_user_stacks.txt#period-recipes"
+          "evidence/constructions/office_layers.md#P01-P09",
+          "evidence/constructions/school_layers.md#period-recipes"
         ]
       },
       "wall_u_w_m2k": [
@@ -117,8 +117,8 @@
       "provenance": {
         "rationale": "Broad family-specific project review screen: early masonry school/office walls, later timber-frame school walls and concrete office walls, with optional timber/concrete intermediate floors. The seven-era mapping spans older nine-bin source recipes. These are engineering review triggers, not fitted nominal values or source U benchmarks.",
         "sources": [
-          "evidence/office_period_user_stacks.txt#P01-P09",
-          "evidence/school_period_user_stacks.txt#period-recipes"
+          "evidence/constructions/office_layers.md#P01-P09",
+          "evidence/constructions/school_layers.md#period-recipes"
         ]
       },
       "wall_u_w_m2k": [
@@ -167,8 +167,8 @@
       "provenance": {
         "rationale": "Broad family-specific project review screen: early masonry school/office walls, later timber-frame school walls and concrete office walls, with optional timber/concrete intermediate floors. The seven-era mapping spans older nine-bin source recipes. These are engineering review triggers, not fitted nominal values or source U benchmarks.",
         "sources": [
-          "evidence/office_period_user_stacks.txt#P01-P09",
-          "evidence/school_period_user_stacks.txt#period-recipes"
+          "evidence/constructions/office_layers.md#P01-P09",
+          "evidence/constructions/school_layers.md#period-recipes"
         ]
       },
       "wall_u_w_m2k": [
@@ -217,8 +217,8 @@
       "provenance": {
         "rationale": "Broad family-specific project review screen: early masonry school/office walls, later timber-frame school walls and concrete office walls, with optional timber/concrete intermediate floors. The seven-era mapping spans older nine-bin source recipes. These are engineering review triggers, not fitted nominal values or source U benchmarks.",
         "sources": [
-          "evidence/office_period_user_stacks.txt#P01-P09",
-          "evidence/school_period_user_stacks.txt#period-recipes"
+          "evidence/constructions/office_layers.md#P01-P09",
+          "evidence/constructions/school_layers.md#period-recipes"
         ]
       },
       "wall_u_w_m2k": [
@@ -267,8 +267,8 @@
       "provenance": {
         "rationale": "Broad family-specific project review screen: early masonry school/office walls, later timber-frame school walls and concrete office walls, with optional timber/concrete intermediate floors. The seven-era mapping spans older nine-bin source recipes. These are engineering review triggers, not fitted nominal values or source U benchmarks.",
         "sources": [
-          "evidence/office_period_user_stacks.txt#P01-P09",
-          "evidence/school_period_user_stacks.txt#period-recipes"
+          "evidence/constructions/office_layers.md#P01-P09",
+          "evidence/constructions/school_layers.md#period-recipes"
         ]
       },
       "wall_u_w_m2k": [
@@ -317,8 +317,8 @@
       "provenance": {
         "rationale": "Broad family-specific project review screen: early masonry school/office walls, later timber-frame school walls and concrete office walls, with optional timber/concrete intermediate floors. The seven-era mapping spans older nine-bin source recipes. These are engineering review triggers, not fitted nominal values or source U benchmarks.",
         "sources": [
-          "evidence/office_period_user_stacks.txt#P01-P09",
-          "evidence/school_period_user_stacks.txt#period-recipes"
+          "evidence/constructions/office_layers.md#P01-P09",
+          "evidence/constructions/school_layers.md#period-recipes"
         ]
       },
       "wall_u_w_m2k": [
@@ -367,8 +367,8 @@
       "provenance": {
         "rationale": "Broad family-specific project review screen: early masonry school/office walls, later timber-frame school walls and concrete office walls, with optional timber/concrete intermediate floors. The seven-era mapping spans older nine-bin source recipes. These are engineering review triggers, not fitted nominal values or source U benchmarks.",
         "sources": [
-          "evidence/office_period_user_stacks.txt#P01-P09",
-          "evidence/school_period_user_stacks.txt#period-recipes"
+          "evidence/constructions/office_layers.md#P01-P09",
+          "evidence/constructions/school_layers.md#period-recipes"
         ]
       },
       "wall_u_w_m2k": [

@@ -1,4 +1,4 @@
-"""Inspect LoD2 completeness or check the catalogue against its sanity fixture."""
+"""Inspect LoD2 completeness, check the catalogue against its sanity fixture, or export it."""
 
 import argparse
 import json
@@ -20,7 +20,25 @@ def main(argv=None):
     parser.add_argument("--sanity", action="store_true", help="Report forward sanity checks against the maintained fixture")
     parser.add_argument("--fixture", help="Explicit sanity fixture directory; requires --sanity")
     parser.add_argument("--check", action="store_true", help="Exit nonzero for errors or missing required values; review findings remain visible")
+    parser.add_argument("--export", metavar="FILE", help="Write the versioned catalogue export (JSON) to FILE")
+    parser.add_argument("--revision", help="Source revision to stamp on the export; requires --export")
+    parser.add_argument("--overwrite", action="store_true", help="Replace an existing export file; requires --export")
     args = parser.parse_args(argv)
+    if (args.revision or args.overwrite) and not args.export:
+        parser.error("--revision and --overwrite require --export")
+    if args.export and (args.check_sources or args.sanity):
+        parser.error("Choose one of --export, --check-sources or --sanity")
+    if args.export:
+        from .catalogue.export import write_catalogue_export
+
+        try:
+            path = write_catalogue_export(
+                args.export, Catalogue.load(args.path, source_cache=args.source_cache),
+                source_revision=args.revision, overwrite=args.overwrite)
+        except (OSError, TypeError, ValueError) as exc:
+            parser.error(str(exc))
+        print(json.dumps({"export": str(path)}))
+        return 0
     if args.fixture and not args.sanity:
         parser.error("--fixture requires --sanity")
     if args.online and not args.check_sources:

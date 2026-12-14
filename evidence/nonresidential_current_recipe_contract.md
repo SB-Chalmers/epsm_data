@@ -1,11 +1,14 @@
-# Current nonresidential recipe contract
+# Office and school constructions
 
-Reviewed 2026-10-24. This is the current portable catalogue contract for
-Office and School SE.01–SE.07. The retained nine-period user stack notes are
-source instructions and authoring history. Their exact quantities are not a
-claim that every current six-era/state recipe implements every earlier item.
-This note states the current choices without changing layers to match a target
-U-value, annual heating output or residential benchmark.
+This note describes how the catalogue builds office and school constructions for
+SE.01–SE.07: which layer families are used, how roofs, ground floors and intermediate
+floors are split into roles, the renovation packages, and the resulting U-values.
+
+The layer recipes were written by the EPSM team from period construction notes (the
+`constructions/office_layers.md` and `constructions/school_layers.md` in this folder,
+written for nine construction periods). The catalogue now has seven eras, so not every
+quantity in those notes appears in the current recipes. No layer was changed to reach a
+target U-value or to match measured heating.
 
 ## Current representatives
 
@@ -39,7 +42,7 @@ source representative context. `GROUND_FLOOR` is the conditioned floor above
 that basement: its lower-room-to-upper-room placement is the retained
 plaster/boards/timber-infill/floorboards assembly. It is not a soil slab.
 `BASEMENT_FLOOR` is a distinct 100 mm concrete soil-contact slab from the
-supplied P01 recipe. It uses the existing registered concrete properties; no
+P01 period recipe. It uses the existing registered concrete properties; no
 soil correction is embedded in its layers. Both remain unchanged through the
 current standard/advanced packages. The thin damp-proofing and gravel subbase
 remain omitted functional details, not a fixed soil temperature or added
@@ -66,7 +69,7 @@ an alias must not replace a cold-attic ceiling with its weather shell.
 
 ### Intermediate-floor order
 
-The supplied intermediate-floor sequence is upper-room finish to lower-room
+The period notes list the intermediate floor from upper-room finish to lower-room
 soffit. Canonical nonresidential `INTERMEDIATE_FLOOR` elements are now stored in
 bottom-to-top order, equivalent to outside-to-inside for the upper floor face.
 The lower ceiling is its reciprocal reversed construction. Component order and
@@ -84,11 +87,8 @@ airtightness value. They do not imply observed renovation history, an installed
 HVAC system or a universal intervention at the construction year.
 
 School SE.01–SE.06 currently add 100/200 mm facade board and 150/200 mm attic
-wool for standard/advanced respectively. These common packages differ from the
-earlier varying nine-period additions. The old notes' basement EPS, ceiling
-wool/fire-lining and recent-building unchanged-fabric instructions are retained
-as source history; the current default keeps basement assemblies unchanged and
-does not infer excavation or a suspended-floor retrofit. An actual intervention
+wool for standard/advanced respectively. The period notes also describe basement insulation and ceiling linings; the
+catalogue does not apply these and keeps basement assemblies unchanged. An actual intervention
 requires an explicit project selection. Office packages are the current
 registered overlays summarized by the forward U-values below, not a promise of
 literal equality to every earlier period-note quantity.
@@ -101,14 +101,11 @@ choices; their values are not recomputed from an obsolete open-ended SE.06 bin.
 
 ### Windows and optics
 
-The original school window profile records user-supplied whole-window U-values
-and an equal-construction-year averaging convention. Its original model export
-and stock weights were not provided. The old six-era SE.06 averaging included
-2006–2026; it is source history after the era split. Current SE.06 and SE.07
-values in the table below are explicit retained modelling choices. Standard
-school U=1.22 for SE.01–SE.05 is the retained numerical replacement definition,
-not an exact transcription of the earlier U=1.20 request. The modern current
-values and their source limits are detailed in `school_window_period_profile.md`.
+School window U-values come from a period profile of an earlier EPSM school model,
+averaged over construction years within each era; SE.01 and SE.02 existing windows use
+measured STIL2 values instead. Standard school windows use Uw 1.22 (an Elitfönster
+product option) rather than the profile's 1.20. The values and their limits are in
+`school_window_period_profile.md`.
 
 SHGC and visible transmittance are whole-window values derived as glazing g and
 light transmittance times (1 - frame fraction 0.30). Office existing optics
@@ -122,14 +119,11 @@ savings, especially when the original envelope is already insulated.
 
 ### Forward nominal values
 
-Update 25 November 2026: the office SE.02 existing wall and window row now carries the STIL2
-school-proxy values. See `docs/validation.md#office-se02-existing-state-stil2-school-proxy`.
-
-Update 25 November 2026: the office SE.01 existing wall and window row now carries the STIL2
-school-proxy values. See `docs/validation.md#office-se01-existing-state-stil2-school-proxy`.
-
-Update 25 November 2026: the school SE.01 and SE.02 existing wall and window rows now
-carry the STIL2 as-found values (ER 2007:11). See `docs/validation.md#school-existing-state-stil2`.
+The existing wall and window of school SE.01–SE.02 use the measured STIL2 values
+(ER 2007:11), and office SE.01–SE.02 use the same values as a proxy. See
+`docs/validation.md#school-existing-state-stil2`,
+`docs/validation.md#office-se01-existing-state-stil2-school-proxy` and
+`docs/validation.md#office-se02-existing-state-stil2-school-proxy`.
 
 Values are W/(m² K), computed from stored nominal layers and declared films.
 The ground column is the lowest conditioned-floor construction; for SE.01 it
@@ -194,7 +188,5 @@ missing lifecycle factors. Successful parser, schema or engine checks do not
 establish historical prevalence, construction compliance, measured-energy
 accuracy or complete LCA.
 
-Fridhemsskolan remains source-specific evidence and an earlier provisional
-alternative, not a canonical period validation. Its thesis-supplied depths and
-window observations must be distinguished from inferred densities, capacity,
-framing fractions and detailed glazing assumptions.
+Fridhemsskolan (`fridhemsskolan_2017_school.md`) was drafted as an alternative school
+representative and not adopted.
