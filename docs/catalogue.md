@@ -139,7 +139,9 @@ The shared definitions are read-only mappings from ID to object:
 - An intermediate floor lists layers bottom to top, seen from the room above. Its
   matching ceiling lists them in reverse.
 - A cold attic has two roles: `TOP_FLOOR`, the insulated ceiling, and `ROOF`, the
-  weather shell.
+  weather shell. Construction sets with a `TOP_FLOOR` record the weather shell
+  per configuration instead: `catalogue.weather_shell(archetype_id, state=...)`
+  returns it as a `ROOF` element.
 - Early school and office sets have both a suspended `GROUND_FLOOR` above an
   unheated basement and a concrete `BASEMENT_FLOOR` against soil.
 

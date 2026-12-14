@@ -4,6 +4,10 @@
 
 ### New
 
+- `Catalogue.weather_shell(archetype_id, state=None)` returns a configuration's
+  representative weather shell as a layered `ROOF` element, so an authoring model
+  over a cold attic can carry the same roof that the handover's thermal values
+  describe ([#115](https://github.com/SB-Chalmers/epsm_data/issues/115)).
 - Carbon references and environmental factors can be stated per `kW` of rated
   capacity, so a heat pump's carbon can follow its size.
 - A heat-pump renovation measure, `install_heat_pump.air_water`: a new `install_heat_pump`
