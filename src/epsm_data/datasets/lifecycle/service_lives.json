@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "basis": "Service lives of building components, for scheduling the replacement of existing parts. An entry may be limited to construction eras (SE.01-SE.07); an entry without eras applies to every era. The construction era otherwise gives a component's install year. Values with status 'missing' are reported as incomplete, never as zero.",
+  "sources": {
+    "epsm-renovation-assumption": {
+      "title": "EPSM renovation catalogue service lives",
+      "publisher": "EPSM (epsm_data)",
+      "version": "tools/build_renovation_catalogue.py SERVICE_LIFE",
+      "year": 2026,
+      "url": "https://github.com/SB-Chalmers/epsm_data",
+      "licence": "MIT (this package)",
+      "note": "Reference service lives already used for renovation candidates. Assumptions, to be replaced by a sourced table."
+    },
+    "bbsr-bnb-2017": {
+      "title": "Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB",
+      "publisher": "Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR)",
+      "version": "2017-02-24",
+      "year": 2017,
+      "url": "https://www.nachhaltigesbauen.de/",
+      "licence": "Free download; reuse terms still to be confirmed.",
+      "note": "Proposed source for component service lives (data#92). Values not yet transcribed. Published on the BNB portal (nachhaltigesbauen.de); link to the table itself still to be added."
+    }
+  },
+  "service_lives": [
+    {
+      "component": "window",
+      "service_life_years": 40,
+      "eras": null,
+      "source": "epsm-renovation-assumption",
+      "status": "assumed",
+      "note": "Same as the replace_window candidate."
+    },
+    {
+      "component": "ventilation_unit",
+      "service_life_years": 25,
+      "eras": null,
+      "source": "epsm-renovation-assumption",
+      "status": "assumed",
+      "note": "Same as the upgrade_ventilation candidate."
+    },
+    {
+      "component": "heat_pump",
+      "service_life_years": 20,
+      "eras": null,
+      "source": "epsm-renovation-assumption",
+      "status": "assumed",
+      "note": "Same as the install_heat_pump candidate."
+    },
+    {
+      "component": "pv_array",
+      "service_life_years": 30,
+      "eras": null,
+      "source": "epsm-renovation-assumption",
+      "status": "assumed",
+      "note": "Same as the install_pv candidate."
+    },
+    {
+      "component": "external_wall_insulation",
+      "service_life_years": 50,
+      "eras": null,
+      "source": "epsm-renovation-assumption",
+      "status": "assumed",
+      "note": "Same as the insulate_wall candidate; normally lasts as long as the wall."
+    },
+    {
+      "component": "roof_insulation",
+      "service_life_years": 50,
+      "eras": null,
+      "source": "epsm-renovation-assumption",
+      "status": "assumed",
+      "note": "Same as the insulate_roof candidate."
+    },
+    {
+      "component": "roof_covering",
+      "service_life_years": null,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "component": "facade_render",
+      "service_life_years": null,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "component": "external_door",
+      "service_life_years": null,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "component": "district_heating_substation",
+      "service_life_years": null,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "component": "boiler",
+      "service_life_years": null,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "component": "radiators",
+      "service_life_years": null,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "missing",
+      "note": ""
+    },
+    {
+      "component": "hot_water_heater",
+      "service_life_years": null,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "missing",
+      "note": ""
+    }
+  ]
+}

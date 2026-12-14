@@ -39,6 +39,7 @@ epsm-catalogue = "epsm_data.cli:main"
 "epsm_data.datasets.sources" = ["*.json", "LICENSE-*.txt"]
 "epsm_data.datasets.renovation" = ["*.json"]
 "epsm_data.datasets.schemas" = ["*.json"]
+"epsm_data.datasets.lifecycle" = ["*.json"]
 
 [tool.setuptools.dynamic]
 version = {attr = "epsm_data._version.__version__"}

@@ -4,6 +4,10 @@
 
 ### New
 
+- `epsm_data.lifecycle`: yearly carrier climate factors and prices
+  (`load_carrier_scenarios`) and component service lives (`load_service_lives`), each
+  value with its source. Missing values raise `IncompleteValueError`, never zero. See
+  [lifecycle inputs](docs/lifecycle-inputs.md).
 - A heat-pump renovation measure, `install_heat_pump.air_water`: a new `install_heat_pump`
   measure type with a `HeatingSwap` payload that replaces the heating delivery
   (seasonal COP 2.4), a `heating_capacity_kw` quantity driver, products per `kW`, and a

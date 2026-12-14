@@ -1,0 +1,75 @@
+# Lifecycle inputs
+
+LCA and LCC need two inputs that do not come from the building model:
+
+- the climate factor and price of each energy carrier, year by year, over the operating period;
+- how long each component lasts, so existing parts can be replaced at the right time.
+
+`epsm_data.lifecycle` holds both, each value with its source. A value that is not in the dataset yet has the status `missing`. Asking for it raises `IncompleteValueError`, so a result can show it as incomplete. It is never read as zero.
+
+The bundled values are a first set from public sources. Which sources EPSM adopts is still being decided ([data#92](https://github.com/SB-Chalmers/epsm_data/issues/92)), so expect the `missing` entries to be filled and some sources to change.
+
+## Carrier scenarios
+
+```python
+from epsm_data.lifecycle import load_carrier_scenarios
+
+scenarios = load_carrier_scenarios()
+grid = scenarios.get("electricity", "climate_factor", "constant")
+grid.values_for(2026, 50)        # one kgCO2e/kWh value per year, 2026-2075
+grid.describe()                  # "Boverket, Boverkets klimatdatabas (02.07.000)"
+scenarios.names("district_heating", "climate_factor")
+scenarios.incomplete()           # trajectories without values yet
+```
+
+Each trajectory is one carrier (`electricity`, `district_heating`, `fuel`), one quantity and one scenario:
+
+| Quantity | Unit | Meaning |
+|---|---|---|
+| `climate_factor` | kgCO2e/kWh | Delivered energy, for module B6 |
+| `price` | SEK/kWh | Real price at `price_year` |
+
+A `constant` trajectory has one value for every year. A `yearly` trajectory has one value per calendar year from `first_year`. It is never extended: asking for years outside it raises `ValueError`.
+
+| Carrier | Scenario | Status | Source |
+|---|---|---|---|
+| Electricity | `constant` | sourced | Boverket klimatdatabas, Swedish mix: 0.037 |
+| District heating | `constant` | sourced | Boverket klimatdatabas, Swedish average: 0.056 |
+| District heating | `historical` | sourced | Energiföretagen, national averages 2010–2024 |
+| Electricity, district heating | `decarbonising` | missing | Energimyndigheten, *Långsiktiga scenarier 2023* |
+| Electricity | price `constant` | missing | SCB, *Elpriser och elavtal* |
+| District heating | price `constant` | missing | Nils Holgersson survey |
+
+To use a trajectory in epsm_lca, pass its values for the assessment period:
+
+```python
+from epsm_lca.profiles import FactorTrajectory
+
+values = grid.values_for(2026, 50)
+factor = FactorTrajectory.from_values(values, grid.unit, grid.describe())
+```
+
+## Service lives
+
+```python
+from epsm_data.lifecycle import load_service_lives
+
+lives = load_service_lives()
+lives.years("window")                                  # 40.0
+lives.years("window", era="SE.02")                     # era entry if there is one
+lives.remaining("window", installed=1995, assessment_year=2026)   # 9.0
+```
+
+An entry can be limited to construction eras. An era entry takes precedence over the general entry for the same component. No public source we know of gives service life by era, so for now the era only sets the install year of an original part. `remaining` returns 0 for a part that is already past its service life.
+
+The values marked `assumed` are the ones the renovation candidates already use. The `missing` entries are the components where the proposed source, the BBSR table *Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB* (2017), still has to be transcribed and its reuse terms confirmed.
+
+## Replacing a source
+
+Every entry names a source in the file's `sources` table, so a source can be replaced without touching code:
+
+1. Copy `src/epsm_data/datasets/lifecycle/carrier_scenarios.json` (or `service_lives.json`).
+2. Add the new source to `sources`. Then point the entries at it and give their values and status.
+3. Load the copy with `load_carrier_scenarios(path)` or `load_service_lives(path)`.
+
+The same route works for licensed values that cannot be shipped publicly: keep the edited file private and load it by path.

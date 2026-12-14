@@ -75,6 +75,7 @@ print(climate_zone_for_point(674571.866, 6580743.008))  # SE.Zone3
 - [Climate zones](docs/climate-zones.md): offline location-to-zone lookup
 - [Validation](docs/validation.md): the measured-data validation contract
 - [Reduced-order models](docs/reduced-order.md): catalogue values for an RC model, in place of era presets
+- [Lifecycle inputs](docs/lifecycle-inputs.md): carrier climate factors and prices by year, component service lives
 - [Glossary](docs/glossary.md): terms, abbreviations and Swedish sources
 
 Notebooks: [01 Select an archetype](examples/01_select_an_archetype.ipynb),

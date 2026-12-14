@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "basis": "Yearly climate factors and energy prices by carrier for dated operating periods. Each trajectory names one source; replace a source by editing its entry or loading another file. Values with status 'missing' are not yet extracted and are reported as incomplete, never as zero.",
+  "sources": {
+    "boverket-klimatdatabas-2.07": {
+      "title": "Boverkets klimatdatabas",
+      "publisher": "Boverket",
+      "version": "02.07.000",
+      "year": 2026,
+      "url": "https://www.boverket.se/sv/klimatdeklaration/klimatdatabas/",
+      "licence": "Public authority data; cite Boverket. Already bundled in datasets/sources/boverket.json.",
+      "note": "Electricity, Swedish mix (resource 6000000008): 2015-2017 average, IVL report C433 method. District heating, Swedish average (6000000014): 2020, Naturvårdsverket."
+    },
+    "energiforetagen-miljovarden-2024": {
+      "title": "Miljövärden, historiska medelvärden (fjärrvärme)",
+      "publisher": "Energiföretagen Sverige",
+      "version": "2024 edition, dated 2025-06-18",
+      "year": 2025,
+      "url": "https://www.energiforetagen.se/49dccf/globalassets/energiforetagen/statistik/fjarrvarme/miljovardering-av-fjarrvarme/2024/miljovarden-historiska-medelvarden.pdf",
+      "licence": "Published statistics; no licence stated. Cite Energiföretagen.",
+      "note": "National average including combustion, transport and fuel production, g CO2e per kWh delivered heat, converted to kg. Energiföretagen advise network-specific values for a customer's own reporting."
+    },
+    "energimyndigheten-ls-2023": {
+      "title": "Långsiktiga scenarier över Sveriges energisystem 2023",
+      "publisher": "Energimyndigheten",
+      "version": "ER 2023 and the updated higher-electrification scenario",
+      "year": 2023,
+      "url": "https://www.energimyndigheten.se/49428c/globalassets/statistik/prognoser-och-scenarier/langsiktiga-scenarier/langsiktiga-scenarier-over-sveriges-energisystem-2023.pdf",
+      "licence": "Public authority report; cite Energimyndigheten.",
+      "note": "Annex A electricity and district heating results, to be converted to kgCO2e/kWh. Not yet extracted: the host is blocked in cloud sessions."
+    },
+    "scb-en0301": {
+      "title": "Elpriser och elavtal (EN0301)",
+      "publisher": "Statistiska centralbyrån (SCB)",
+      "version": "latest annual",
+      "year": 2026,
+      "url": "https://www.scb.se/en0301",
+      "licence": "SCB open data, CC BY 4.0.",
+      "note": "Total household price including network fee, energy tax and VAT. Not yet extracted: the API host is blocked in cloud sessions."
+    },
+    "nils-holgersson": {
+      "title": "Nils Holgersson-undersökningen",
+      "publisher": "Nils Holgersson-gruppen (Fastighetsägarna, HSB, Riksbyggen, Hyresgästföreningen, Sveriges Allmännytta)",
+      "version": "latest annual",
+      "year": 2026,
+      "url": "https://nilsholgersson.nu/",
+      "licence": "Published survey; cite the Nils Holgersson group.",
+      "note": "National average district heating price for a reference multi-family building. Not yet extracted."
+    }
+  },
+  "trajectories": [
+    {
+      "carrier": "electricity",
+      "quantity": "climate_factor",
+      "scenario": "constant",
+      "unit": "kgCO2e/kWh",
+      "method": "constant",
+      "first_year": null,
+      "values": [
+        0.037
+      ],
+      "source": "boverket-klimatdatabas-2.07",
+      "status": "sourced",
+      "note": "Current Swedish mix held flat: the EN 15978 current-conditions case."
+    },
+    {
+      "carrier": "district_heating",
+      "quantity": "climate_factor",
+      "scenario": "constant",
+      "unit": "kgCO2e/kWh",
+      "method": "constant",
+      "first_year": null,
+      "values": [
+        0.056
+      ],
+      "source": "boverket-klimatdatabas-2.07",
+      "status": "sourced",
+      "note": "Swedish average held flat: the EN 15978 current-conditions case."
+    },
+    {
+      "carrier": "district_heating",
+      "quantity": "climate_factor",
+      "scenario": "historical",
+      "unit": "kgCO2e/kWh",
+      "method": "yearly",
+      "first_year": 2010,
+      "values": [
+        0.09123,
+        0.0866,
+        0.0801,
+        0.0782,
+        0.0724,
+        0.0658,
+        0.0662,
+        0.0638,
+        0.0701,
+        0.0592,
+        0.0537,
+        0.052,
+        0.0514,
+        0.0535,
+        0.0553
+      ],
+      "source": "energiforetagen-miljovarden-2024",
+      "status": "sourced",
+      "note": "Observed national averages, 2010-2024; for back-casting and checks, not forecasts."
+    },
+    {
+      "carrier": "electricity",
+      "quantity": "climate_factor",
+      "scenario": "decarbonising",
+      "unit": "kgCO2e/kWh",
+      "method": "yearly",
+      "first_year": null,
+      "values": [],
+      "source": "energimyndigheten-ls-2023",
+      "status": "missing",
+      "note": "Waiting for the Annex A values."
+    },
+    {
+      "carrier": "district_heating",
+      "quantity": "climate_factor",
+      "scenario": "decarbonising",
+      "unit": "kgCO2e/kWh",
+      "method": "yearly",
+      "first_year": null,
+      "values": [],
+      "source": "energimyndigheten-ls-2023",
+      "status": "missing",
+      "note": "Waiting for the Annex A values."
+    },
+    {
+      "carrier": "electricity",
+      "quantity": "price",
+      "scenario": "constant",
+      "unit": "SEK/kWh",
+      "method": "constant",
+      "first_year": null,
+      "values": [],
+      "source": "scb-en0301",
+      "status": "missing",
+      "note": "Constant real price; use LCA's price_escalation for sensitivity."
+    },
+    {
+      "carrier": "district_heating",
+      "quantity": "price",
+      "scenario": "constant",
+      "unit": "SEK/kWh",
+      "method": "constant",
+      "first_year": null,
+      "values": [],
+      "source": "nils-holgersson",
+      "status": "missing",
+      "note": "Constant real price; use LCA's price_escalation for sensitivity."
+    }
+  ]
+}
