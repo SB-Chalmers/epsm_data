@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### New
+
+- Three ready-made renovation packages, `envelope`, `windows_ftx` and `deep`, built from
+  existing candidates: `RenovationCatalogue.packages`, `RenovationCatalogue.package(id)`
+  and `StandardPackage.select(...)`, which picks the candidates that fit one building
+  and lists the steps that don't apply. See
+  [ready-made packages](docs/renovation-catalogue.md#ready-made-packages).
+
 ### Documentation
 
 - A [glossary](docs/glossary.md), a table of construction-era years in

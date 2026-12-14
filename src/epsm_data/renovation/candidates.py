@@ -654,10 +654,12 @@ class RenovationCatalogue:
         Definitions with unique identities.
     boverket_resources : mapping, optional
         Source records for products' Boverket references.
+    packages : iterable of StandardPackage, optional
+        Ready-made packages; every candidate they name must be in this catalogue.
     """
 
     def __init__(self, candidates: Iterable[RenovationCandidate] = (), *,
-                 boverket_resources=None, dataset_id=None):
+                 boverket_resources=None, dataset_id=None, packages=()):
         self._candidates = {}
         for candidate in candidates:
             if candidate.candidate_id in self._candidates:
@@ -673,6 +675,30 @@ class RenovationCatalogue:
                                tuple(self._candidates[i] for i in candidate.companions))
         self.boverket_resources = dict(boverket_resources or {})
         self.dataset_id = dataset_id
+        self._packages = {}
+        for package in packages:
+            if package.package_id in self._packages:
+                raise ValueError(f"Duplicate package: {package.package_id}")
+            for step in package.steps:
+                for candidate_id in step.candidates:
+                    candidate = self._candidates.get(candidate_id)
+                    if candidate is None or candidate.measure_type != step.measure_type:
+                        raise ValueError(f"Package {package.package_id} names {candidate_id}, "
+                                         f"which is not a {step.measure_type} candidate here")
+            self._packages[package.package_id] = package
+
+    @property
+    def packages(self):
+        """Ready-made packages, as ``StandardPackage`` records (see ``docs/renovation-catalogue.md``)."""
+        return tuple(self._packages.values())
+
+    def package(self, package_id):
+        """Return one ready-made package by ID, for example ``"envelope"``."""
+        try:
+            return self._packages[package_id]
+        except KeyError:
+            raise KeyError(f"Unknown package {package_id!r}; available: "
+                           f"{', '.join(self._packages)}") from None
 
     def __iter__(self):
         return iter(self._candidates.values())
@@ -692,7 +718,7 @@ class RenovationCatalogue:
                      and (role is None or c.role == role))
 
     @classmethod
-    def load(cls, library, path=None, *, costs=None):
+    def load(cls, library, path=None, *, costs=None, packages=None):
         """Load candidates and resolve their references against a loaded LoD2 catalogue.
 
         Parameters
@@ -705,6 +731,9 @@ class RenovationCatalogue:
             Cost overlay keyed by candidate ID, ``"<measure_type>/<role>"`` or
             ``"<measure_type>"``; the most specific key wins. Licensed price data
             belongs in such an overlay, outside the repository.
+        packages : path-like, optional
+            Package definitions. The bundled ``packages.json`` is read when both
+            ``path`` and ``packages`` are omitted; a custom ``path`` alone has none.
         """
         if path is None:
             source = files("epsm_data.datasets.renovation").joinpath("catalogue.json")
@@ -733,8 +762,13 @@ class RenovationCatalogue:
                     break
             candidates.append(RenovationCandidate(**values))
         referenced = {p.boverket_id for c in candidates for p in c.products if p.boverket_id}
+        from .packages import load_packages
+
+        bundled = path is None and packages is None
         return cls(candidates, boverket_resources=_boverket_resources(referenced),
-                   dataset_id=data.get("dataset_id"))
+                   dataset_id=data.get("dataset_id"),
+                   packages=load_packages() if bundled else
+                   load_packages(packages) if packages is not None else ())
 
     def readiness(self, library):
         """Check that every measure type can be installed on every archetype as it stands.

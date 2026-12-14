@@ -19,7 +19,8 @@ installs, never where, how much or at what impact.
 
 `standard` and `advanced` archetype states describe buildings that were
 renovated **before** they entered the stock. They are baselines, not outcomes of
-this catalogue. The catalogue holds no packages per state, and its readiness check
+this catalogue. The catalogue holds no packages per state (the ready-made packages
+below apply to any state), and its readiness check
 never compares against them. Candidates only reuse the shared LoD2 physical
 library (components and window records).
 
@@ -169,6 +170,44 @@ For each conditioned part, with a conditioned basement counted as a storey:
 
 Existing networks are retained. S → FTX adds two networks and both terminal kinds;
 F → FTX adds the supply network and supply terminals.
+
+## Ready-made packages
+
+Three packages bundle existing candidates for quick studies and the sample dataset.
+They are stored in `datasets/renovation/packages.json` and loaded with the bundled
+catalogue:
+
+| Package | Steps (candidates, preferred first) |
+|---|---|
+| `envelope` | wall: stone wool 100 mm; roof: attic loose glass wool 200 mm, or roof board 150 mm on a compact roof; windows: U 0.90 |
+| `windows_ftx` | windows: U 0.90; ventilation: FTX 0.80 |
+| `deep` | wall: stone wool 200 mm; roof: attic loose glass wool 500 mm, or roof board 250 mm; ground floor: EPS 45 mm + screed; windows: U 0.76; ventilation: FTX 0.80 |
+
+The envelope and deep packages follow the usual and advanced refurbishment levels of
+the Swedish TABULA typology for roofs, floors and windows. The walls use the nearest
+candidates here (TABULA adds 45 mm or 70 mm with panelling, which this catalogue does
+not have). They are EPSM assumptions, not measured renovation practice. Sealing is
+added by Core with its hosts, as for single candidates.
+
+A package is data: it chooses no targets and computes nothing. `select` picks, for one
+building, the first candidate of each step that applies to its construction, roof and
+ventilation. A step with no applicable candidate is listed in `not_applicable`, and the
+rest of the package still applies.
+
+```python
+from epsm_data import Catalogue
+from epsm_data.renovation import RenovationCatalogue
+
+catalogue = Catalogue.load()
+renovations = RenovationCatalogue.load(catalogue)
+deep = renovations.package("deep")
+selection = deep.select(renovations, catalogue.get("sf_se02").construction_set,
+                        roof_topology="cold_attic", ventilation="S")
+selection.candidate_ids   # pass these to Core's Building.renovate, in this order
+```
+
+`RenovationCatalogue.load(..., packages=path)` reads your own package file in the same
+format.
 
 ## Readiness
 
