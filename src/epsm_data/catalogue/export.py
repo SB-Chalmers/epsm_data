@@ -3,7 +3,7 @@
 EPSM Studio and other consumers read the catalogue from this file instead of from
 the library. The file holds the resolved catalogue (materials, windows, layers,
 components, elements, construction sets and archetype configurations, with their
-native IDs) under a header that states the format version, the EPSM Data version,
+native IDs) and the renovation catalogue with its ready-made packages, under a header that states the format version, the EPSM Data version,
 the source revision and a content hash. Its schema ships with the package
 (``epsm_data/datasets/schemas/catalogue-export-v1.schema.json``).
 """
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import tempfile
 from importlib.resources import files
 from pathlib import Path
@@ -27,6 +28,8 @@ EPD_WITHHELD = (
     "EPD values are not redistributed: EPD International's general terms do not allow "
     "it. Use the identifier to read the values in the EPD itself."
 )
+
+_EPD_INTERNATIONAL = re.compile(r"environdec|EPD-IES-|S-P-\d")
 
 _SECTIONS = ("materials", "layers", "components", "elements", "construction_sets",
              "archetypes", "aliases", "thermal", "boverket", "carbon_references")
@@ -51,6 +54,35 @@ def _withhold_epd_values(references):
     return withheld
 
 
+def _renovation_section():
+    """The bundled renovation catalogue and packages, with EPD-derived values withheld."""
+    data_files = files("epsm_data.datasets.renovation")
+    renovation = json.loads(data_files.joinpath("catalogue.json").read_text(encoding="utf-8"))
+    packages = json.loads(data_files.joinpath("packages.json").read_text(encoding="utf-8"))
+    for candidate in renovation["candidates"]:
+        for product in candidate.get("products", ()):
+            reference = product.get("carbon_reference")
+            if reference and _EPD_INTERNATIONAL.search(json.dumps(reference)):
+                product["carbon_reference"] = {
+                    key: reference[key] for key in ("identifier", "name", "method", "unit")
+                    if key in reference
+                } | {"modules": {m: None for m in reference.get("modules", {})},
+                     "values_withheld": EPD_WITHHELD}
+    return {
+        "dataset_id": renovation.get("dataset_id"),
+        "schema_version": renovation.get("schema_version"),
+        "measure_types": renovation.get("measure_types", []),
+        "quantity_drivers": renovation.get("quantity_drivers", []),
+        "candidates": {c["candidate_id"]: c for c in renovation["candidates"]},
+        "windows": renovation.get("windows", {}),
+        "materials": renovation.get("materials", {}),
+        "layers": renovation.get("layers", {}),
+        "components": renovation.get("components", {}),
+        "packages": {p["package_id"]: p for p in packages["packages"]},
+        "packages_basis": packages.get("basis", ""),
+    }
+
+
 def catalogue_export(catalogue, *, source_revision=None):
     """Return the export of a loaded catalogue as a portable mapping.
 
@@ -66,11 +98,14 @@ def catalogue_export(catalogue, *, source_revision=None):
     dict
         ``format``, ``format_version``, ``epsm_data_version``, ``source_revision``,
         ``dataset_id``, ``content_sha256`` (of ``catalogue``), ``counts`` and the
-        ``catalogue`` sections. EPD module values are withheld (set to None).
+        ``catalogue`` sections and ``renovation`` (the bundled renovation candidates,
+        their renovation-only records and the ready-made packages). EPD module values
+        are withheld (set to None).
     """
     resolved = catalogue.resolved_dict()
     sections = {name: resolved.get(name, {}) for name in _SECTIONS}
     sections["carbon_references"] = _withhold_epd_values(sections["carbon_references"])
+    renovation = _renovation_section()
     return {
         "format": FORMAT,
         "format_version": FORMAT_VERSION,
@@ -82,6 +117,8 @@ def catalogue_export(catalogue, *, source_revision=None):
         "counts": {name: len(value) for name, value in sections.items()
                    if isinstance(value, dict)},
         "catalogue": sections,
+        "renovation": renovation,
+        "renovation_sha256": content_hash(renovation),
     }
 
 

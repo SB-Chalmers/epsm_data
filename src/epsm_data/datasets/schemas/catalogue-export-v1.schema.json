@@ -4,33 +4,106 @@
   "title": "EPSM Data catalogue export, format version 1",
   "description": "The resolved EPSM Data catalogue for tools that cannot import Python. Records keep their native IDs (material:, window:, layer:, component:, element:, construction_set:). A new format_version is issued only for a change a consumer must handle; new optional fields can appear within a version.",
   "type": "object",
-  "required": ["format", "format_version", "epsm_data_version", "source_revision", "dataset_id", "catalogue_schema_version", "content_sha256", "counts", "catalogue"],
+  "required": [
+    "format",
+    "format_version",
+    "epsm_data_version",
+    "source_revision",
+    "dataset_id",
+    "catalogue_schema_version",
+    "content_sha256",
+    "counts",
+    "catalogue",
+    "renovation",
+    "renovation_sha256"
+  ],
   "properties": {
-    "format": {"const": "epsm-data-catalogue-export"},
-    "format_version": {"const": 1},
-    "epsm_data_version": {"type": "string", "description": "Version of the EPSM Data release that wrote the file."},
-    "source_revision": {"type": ["string", "null"], "description": "Git revision the release was built from; null for a local export."},
-    "dataset_id": {"type": "string"},
-    "catalogue_schema_version": {"type": "integer", "description": "Schema version of the stored catalogue the sections come from."},
-    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 of the catalogue object serialised with sorted keys and no extra whitespace (Python json.dumps(sort_keys=True, ensure_ascii=False))."},
-    "counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "format": {
+      "const": "epsm-data-catalogue-export"
+    },
+    "format_version": {
+      "const": 1
+    },
+    "epsm_data_version": {
+      "type": "string",
+      "description": "Version of the EPSM Data release that wrote the file."
+    },
+    "source_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Git revision the release was built from; null for a local export."
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "catalogue_schema_version": {
+      "type": "integer",
+      "description": "Schema version of the stored catalogue the sections come from."
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the catalogue object serialised with sorted keys and no extra whitespace (Python json.dumps(sort_keys=True, ensure_ascii=False))."
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
     "catalogue": {
       "type": "object",
-      "required": ["materials", "layers", "components", "elements", "construction_sets", "archetypes"],
+      "required": [
+        "materials",
+        "layers",
+        "components",
+        "elements",
+        "construction_sets",
+        "archetypes"
+      ],
       "properties": {
         "materials": {
           "description": "Opaque materials (kind opaque) and whole-window definitions (kind window), keyed by ID.",
           "type": "object",
           "additionalProperties": {
             "type": "object",
-            "required": ["kind", "name", "properties"],
+            "required": [
+              "kind",
+              "name",
+              "properties"
+            ],
             "properties": {
-              "kind": {"enum": ["opaque", "window"]},
-              "name": {"type": "string"},
-              "thermal_id": {"type": "string"},
-              "boverket_id": {"type": ["string", "null"]},
-              "properties": {"type": "object", "description": "Opaque: conductivity W/(m K), density kg/m3, specific_heat J/(kg K), absorptances, roughness. Window: u_value W/(m2 K), shgc, vt."},
-              "notes": {"type": "array", "items": {"type": "string"}}
+              "kind": {
+                "enum": [
+                  "opaque",
+                  "window"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "thermal_id": {
+                "type": "string"
+              },
+              "boverket_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "properties": {
+                "type": "object",
+                "description": "Opaque: conductivity W/(m K), density kg/m3, specific_heat J/(kg K), absorptances, roughness. Window: u_value W/(m2 K), shgc, vt."
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
             }
           }
         },
@@ -38,12 +111,34 @@
           "type": "object",
           "additionalProperties": {
             "type": "object",
-            "required": ["name", "thickness", "materials"],
+            "required": [
+              "name",
+              "thickness",
+              "materials"
+            ],
             "properties": {
-              "name": {"type": "string"},
-              "thickness": {"type": "number", "exclusiveMinimum": 0, "description": "Metres."},
-              "is_composite": {"type": "boolean"},
-              "materials": {"type": "array", "items": {"type": "object", "required": ["material_id", "area_fraction", "thickness"]}}
+              "name": {
+                "type": "string"
+              },
+              "thickness": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Metres."
+              },
+              "is_composite": {
+                "type": "boolean"
+              },
+              "materials": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "material_id",
+                    "area_fraction",
+                    "thickness"
+                  ]
+                }
+              }
             }
           }
         },
@@ -51,23 +146,51 @@
           "type": "object",
           "additionalProperties": {
             "type": "object",
-            "required": ["name", "application", "layers"],
+            "required": [
+              "name",
+              "application",
+              "layers"
+            ],
             "properties": {
-              "layers": {"type": "array", "items": {"type": "object", "required": ["layer_id", "position"]}}
+              "layers": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "layer_id",
+                    "position"
+                  ]
+                }
+              }
             }
           }
         },
         "elements": {
           "description": "Opaque elements list components (outside to inside unless side_convention says otherwise); window elements name a window material.",
           "type": "object",
-          "additionalProperties": {"type": "object", "required": ["name", "role"]}
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "name",
+              "role"
+            ]
+          }
         },
         "construction_sets": {
           "type": "object",
           "additionalProperties": {
             "type": "object",
-            "required": ["elements"],
-            "properties": {"elements": {"type": "object", "additionalProperties": {"type": "string"}}}
+            "required": [
+              "elements"
+            ],
+            "properties": {
+              "elements": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
           }
         },
         "archetypes": {
@@ -75,23 +198,115 @@
           "type": "object",
           "additionalProperties": {
             "type": "object",
-            "required": ["category", "era", "name", "states"],
+            "required": [
+              "category",
+              "era",
+              "name",
+              "states"
+            ],
             "properties": {
-              "states": {"type": "object", "additionalProperties": {"type": "object", "required": ["construction_set_id"]}}
+              "states": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "required": [
+                    "construction_set_id"
+                  ]
+                }
+              }
             }
           }
         },
-        "aliases": {"type": "object"},
-        "thermal": {"type": "object", "description": "Pinned thermal source records by thermal_id."},
-        "boverket": {"type": "object", "description": "Pinned Boverket climate database records by resource ID."},
+        "aliases": {
+          "type": "object"
+        },
+        "thermal": {
+          "type": "object",
+          "description": "Pinned thermal source records by thermal_id."
+        },
+        "boverket": {
+          "type": "object",
+          "description": "Pinned Boverket climate database records by resource ID."
+        },
         "carbon_references": {
           "type": "object",
           "description": "External carbon references (EPDs). Their module values are withheld (null): EPD International's terms do not allow redistribution.",
           "additionalProperties": {
             "type": "object",
-            "required": ["identifier", "modules", "values_withheld"],
+            "required": [
+              "identifier",
+              "modules",
+              "values_withheld"
+            ],
             "properties": {
-              "modules": {"type": "object", "additionalProperties": {"type": "null"}}
+              "modules": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "renovation_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the renovation object, computed like content_sha256."
+    },
+    "renovation": {
+      "type": "object",
+      "description": "The bundled renovation catalogue (schema 2): measure types, quantity drivers, candidates keyed by candidate_id with their typed payloads, products and costs, the renovation-only windows, materials, layers and components, and the ready-made packages keyed by package_id. Product carbon references derived from EPD International data have their module values withheld (null).",
+      "required": [
+        "dataset_id",
+        "schema_version",
+        "measure_types",
+        "quantity_drivers",
+        "candidates",
+        "packages"
+      ],
+      "properties": {
+        "candidates": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "candidate_id",
+              "measure_type",
+              "name",
+              "payload"
+            ],
+            "properties": {
+              "payload": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ]
+              }
+            }
+          }
+        },
+        "packages": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "package_id",
+              "name",
+              "steps"
+            ],
+            "properties": {
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "measure_type",
+                    "candidates"
+                  ]
+                }
+              }
             }
           }
         }

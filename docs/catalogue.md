@@ -191,13 +191,15 @@ The file has a header and the resolved catalogue:
 | `content_sha256` | Hash of the `catalogue` object, to tell whether two files hold the same content |
 | `counts` | Records per section |
 | `catalogue` | `materials` (opaque materials and whole-window definitions, `kind` `opaque` or `window`), `layers`, `components`, `elements`, `construction_sets`, `archetypes`, `aliases` and the pinned `thermal` and `boverket` source records |
+| `renovation`, `renovation_sha256` | The [renovation catalogue](renovation-catalogue.md): measure types, quantity drivers, candidates by ID with their payloads, products and costs, renovation-only records, and the ready-made `packages` |
 
 Records keep their native IDs, so references resolve inside the file. The JSON
 Schema ships with the package at `epsm_data/datasets/schemas/catalogue-export-v1.schema.json`
 (`epsm_data.catalogue.export.export_schema()`). A new `format_version` comes only with a
 change that consumers must handle; new optional fields can appear within a version.
 
-EPD module values in `carbon_references` are left empty: EPD International's terms do not
+EPD module values in `carbon_references`, and in renovation products derived from EPD
+International data, are left empty: EPD International's terms do not
 allow redistribution. The identifier tells you which EPD to read.
 
 ## Hand the archetype to Core

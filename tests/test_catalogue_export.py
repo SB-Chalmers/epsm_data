@@ -78,3 +78,20 @@ def test_command_writes_the_export(tmp_path, capsys):
     assert json.loads(target.read_text(encoding="utf-8"))["source_revision"] == "abc"
     with pytest.raises(SystemExit):
         main(["--revision", "abc"])
+
+
+def test_renovation_candidates_and_packages_are_included(export):
+    renovation = export["renovation"]
+    assert export["renovation_sha256"] == content_hash(renovation)
+    assert "insulate_wall.stone_wool_200" in renovation["candidates"]
+    assert set(renovation["packages"]) >= {"envelope", "windows_ftx", "deep"}
+    for package in renovation["packages"].values():
+        for step in package["steps"]:
+            assert set(step["candidates"]) <= set(renovation["candidates"])
+    text = json.dumps(renovation)
+    for candidate in renovation["candidates"].values():
+        for product in candidate.get("products", ()):
+            reference = product.get("carbon_reference")
+            if reference and ("S-P-" in json.dumps(reference) or "environdec" in json.dumps(reference)):
+                assert all(v is None for v in reference["modules"].values())
+    assert "4.96 kg CO2e" not in text
