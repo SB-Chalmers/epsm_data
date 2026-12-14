@@ -4,6 +4,8 @@
 
 ### New
 
+- Carbon references and environmental factors can be stated per `kW` of rated
+  capacity, so a heat pump's carbon can follow its size.
 - A heat-pump renovation measure, `install_heat_pump.air_water`: a new `install_heat_pump`
   measure type with a `HeatingSwap` payload that replaces the heating delivery
   (seasonal COP 2.4), a `heating_capacity_kw` quantity driver, products per `kW`, and a
