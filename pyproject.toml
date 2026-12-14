@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE.md"]
 name = "epsm_data"
 dynamic = ["version"]
 description = "Building archetype data library for energy performance and stock modelling"
@@ -34,8 +34,8 @@ epsm-catalogue = "epsm_data.cli:main"
 [tool.setuptools.package-data]
 "epsm_data.datasets.profiles" = ["*.json"]
 "epsm_data.datasets.lod2" = ["*.json"]
-"epsm_data.datasets.sanity" = ["*.json"]
-"epsm_data.datasets.climate_zones" = ["*.json", "*.json.gz"]
+"epsm_data.datasets.sanity" = ["*.json", "LICENSE-*.txt"]
+"epsm_data.datasets.climate_zones" = ["*.json", "*.json.gz", "LICENSE-*.txt"]
 "epsm_data.datasets.sources" = ["*.json", "LICENSE-*.txt"]
 "epsm_data.datasets.renovation" = ["*.json"]
 

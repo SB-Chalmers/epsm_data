@@ -135,9 +135,11 @@ If you use EPSM Data in research, please cite the version you used. GitHub's
 
 ## License and attribution
 
-EPSM-owned software and documentation use the [MIT license](LICENSE). Boverket,
-EPD and other third-party source data keep their providers' terms and
-attribution.
+EPSM-owned software and documentation use the [MIT license](LICENSE). Bundled
+third-party data keeps its providers' terms: Boverket's climate database (open data,
+credit Boverket), SCB county boundaries (CC0) and TABULA typology values (credit IEE
+Projects TABULA + EPISCOPE). [NOTICE.md](NOTICE.md) lists each source, its terms and
+how to credit it.
 
 Developed at Chalmers University of Technology for the EPSM research platform.
 Funded by the Swedish Energy Agency, project P2024-04053. Partners: Lindholmen

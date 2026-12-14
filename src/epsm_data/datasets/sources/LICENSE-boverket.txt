@@ -1,0 +1,16 @@
+Boverket climate database (Boverkets klimatdatabas)
+====================================================
+
+File: boverket.json (release 02.07.000)
+Provider: Boverket, the Swedish National Board of Housing, Building and Planning
+Source: https://api.boverket.se/klimatdatabas/
+Terms: https://www.boverket.se/sv/om-boverket/oppna-data/boverkets-klimatdatabas/
+
+Boverket publishes the climate database as open data that anyone may use freely.
+When Boverket's generic climate data is used, Boverket must be named as the source.
+
+Attribution: Källa: Boverket, Boverkets klimatdatabas, version 02.07.000.
+(Source: Boverket, Boverket's climate database, version 02.07.000.)
+
+The file is the complete, unchanged API response for that release. Its checksum is
+recorded in manifest.json.
