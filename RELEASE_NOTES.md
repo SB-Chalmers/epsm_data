@@ -13,6 +13,10 @@
   (`single_family_layers.md`, `multi_family_layers.md`, `office_layers.md`,
   `school_layers.md`); source locators in the catalogue point to the new paths.
   [evidence/README.md](evidence/README.md) lists every evidence file.
+- The self-draught template note and [profiles](docs/profiles.md#ventilation-templates)
+  explain that 0.5 ACH is the BBR flow of 0.35 L/(s m²) at a 2.5 m room height, so a
+  consumer that applies the flow on a building's own volume gets a lower ACH. The value
+  is unchanged.
 
 ## 0.9.0rc2 — release candidate (27 November 2026)
 

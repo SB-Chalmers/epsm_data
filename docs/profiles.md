@@ -167,6 +167,13 @@ The template covers airflow only. Airflow inputs are merged in the order
 operating profile → template → envelope, so the profile keeps its occupied
 ventilation rates and `EnvelopePerformance` keeps infiltration.
 
+**Self-draught exchange.** The quantity behind the S template is the BBR minimum
+outdoor-air flow, 0.35 L/(s m²) Atemp. The 0.5 ACH in the template is that flow at a
+2.5 m room height. A consumer that knows the building's own conditioned volume may
+apply the per-area flow on that volume, and it then gets a different ACH: a building
+with 4 m of conditioned volume per m² Atemp gets about 0.32 ACH, and an occupancy
+timetable lowers the annual mean further. Neither is a change to the catalogue value.
+
 **Observed system.** S, F and FT are used as observed. An observed FTX gets
 recovery 0.75 before 1976 (it must be a retrofit), 0.60 in 1976–2005, 0.75 in
 2006–2021 and an in-use 0.60 from 2022 (SE.07), for every building type. An exhaust-air heat pump counts as F; the heat
