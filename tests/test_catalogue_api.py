@@ -141,12 +141,11 @@ def test_invalid_record_version_and_role(archetype):
         archetype_from_dict(payload)
 
 
-def test_core_boundary_resistance_import_remains_available():
-    with pytest.warns(DeprecationWarning, match="removed in epsm_data 0.10.0"):
-        from epsm_data.thermal.boundary_conditions import get_boundary_resistances
+def test_surface_resistances_come_from_the_element_module():
+    from epsm_data.domain.element import surface_resistances
 
-    assert get_boundary_resistances(BuildingElement.EXT_WALL) == (0.13, 0.04)
-    assert get_boundary_resistances(BuildingElement.INTERMEDIATE_FLOOR) == (0.13, 0.13)
+    assert surface_resistances(BuildingElement.EXT_WALL) == (0.13, 0.04)
+    assert surface_resistances(BuildingElement.INTERMEDIATE_FLOOR) == (0.13, 0.13)
 
 
 def test_roles_can_be_looked_up_by_name_or_enum():
@@ -178,21 +177,15 @@ def test_handover_supplies_the_catalogue_metadata():
     assert repr(catalogue).startswith("Catalogue(id='epsm-lod2', archetypes=")
 
 
-@pytest.mark.parametrize("old, new", [
-    ("classification", "epsm_data.catalogue.keys"),
-    ("library", "epsm_data.catalogue.catalogue"),
-    ("nominal", "epsm_data.catalogue.handover"),
-    ("operations", "epsm_data.renovation.operations"),
-    ("serialization", "epsm_data.catalogue.serialization"),
+@pytest.mark.parametrize("old", [
+    "classification", "library", "nominal", "operations", "serialization",
+    "thermal", "thermal.boundary_conditions",
 ])
-def test_old_module_paths_warn_and_resolve_to_their_replacements(old, new, monkeypatch):
+def test_old_module_paths_are_gone(old):
     import importlib
-    import sys
 
-    monkeypatch.delitem(sys.modules, f"epsm_data.{old}", raising=False)
-    with pytest.warns(DeprecationWarning, match=f"epsm_data.{old} is deprecated"):
-        module = importlib.import_module(f"epsm_data.{old}")
-    assert module is importlib.import_module(new)
+    with pytest.raises(ModuleNotFoundError):
+        importlib.import_module(f"epsm_data.{old}")
 
 
 def test_current_paths_do_not_warn():

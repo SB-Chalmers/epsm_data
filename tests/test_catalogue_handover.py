@@ -109,9 +109,9 @@ def test_optional_physical_context_preserves_honeybee_and_boverket_links_without
     metadata = {
         "category": "multi_family", "era": "SE.02", "state": "existing",
         "material_references": {
-            "insulation": {"json_id": "insulation", "honeybee_id": "hb:insulation",
+            "insulation": {"json_id": "insulation", "thermal_id": "hb:insulation",
                            "boverket_id": "carbon:insulation"},
-            "window_current": {"kind": "simple_window", "honeybee_id": "hb:window",
+            "window_current": {"kind": "simple_window", "thermal_id": "hb:window",
                                "boverket_id": "6000000010"},
         },
         "boundary_details": {
@@ -125,12 +125,12 @@ def test_optional_physical_context_preserves_honeybee_and_boverket_links_without
     assert metadata == original
     first = bundle["honeybee"]["EXT_WALL"]["materials"][0]
     reference = first["user_data"]["constituents"][0]["source_reference"]
-    assert reference["honeybee_id"] == "hb:insulation"
+    assert reference["thermal_id"] == "hb:insulation"
     assert reference["boverket_id"] == "carbon:insulation"
     assert bundle["roles"]["EXT_WALL"]["boundary_details"] == metadata["boundary_details"]["EXT_WALL"]
     assert bundle["roof_topology"] == {"type": "cold_attic"}
     assert bundle["key"] == {"category": "multi_family", "era": "SE.02", "state": "existing"}
-    assert bundle["roles"]["WINDOW"]["window_reference"]["honeybee_id"] == "hb:window"
+    assert bundle["roles"]["WINDOW"]["window_reference"]["thermal_id"] == "hb:window"
     bundle["roof_topology"]["type"] = "changed"
     reference["honeybee_id"] = "changed"
     assert metadata == original
@@ -173,7 +173,7 @@ def test_absent_physical_construction_and_nonportable_metadata_are_rejected():
 ])
 def test_material_context_cannot_relabel_supplied_physics(property_name, value):
     reference = {
-        "json_id": "insulation", "honeybee_id": "hb:insulation",
+        "json_id": "insulation", "thermal_id": "hb:insulation",
         "boverket_id": "carbon:insulation",
     }
     reference[property_name] = value
@@ -189,7 +189,7 @@ def test_material_context_cannot_relabel_supplied_physics(property_name, value):
 ])
 def test_window_context_cannot_relabel_supplied_window(properties, boverket_id):
     metadata = {"material_references": {
-        "window:context": {"kind": "simple_window", "honeybee_id": "hb:window",
+        "window:context": {"kind": "simple_window", "thermal_id": "hb:window",
                            "boverket_id": boverket_id, "properties": properties},
     }}
     with pytest.raises(ValueError, match="Window.*matching"):
