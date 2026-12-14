@@ -923,6 +923,30 @@ class Catalogue:
             ),
         }
 
+    def weather_shell(self, archetype_id, *, state=None):
+        """Return the configuration's representative weather shell, if it has one.
+
+        The weather shell is the roof covering above a cold attic. ``nominal_metadata``
+        gives only its thermal reduction; this returns the layered element, so an
+        authoring model over a cold attic can carry the same roof.
+
+        Parameters
+        ----------
+        archetype_id : str
+            Archetype identifier, as for ``get``.
+        state : str, optional
+            Renovation state; follows the same rules as ``get``.
+
+        Returns
+        -------
+        Element or None
+            The ``ROOF`` element, or None when the configuration records no weather shell.
+        """
+        aid, _ = self._resolve_selection(archetype_id)
+        record = self._data["archetypes"][aid]
+        config = record["states"][_state(record, state)]
+        return self._elements.get(config.get("weather_shell_element_id"))
+
     def nominal_metadata(self, archetype_id, *, state=None):
         """Context the Core handover needs beside the constructions themselves.
 
