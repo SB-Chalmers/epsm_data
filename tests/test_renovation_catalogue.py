@@ -51,7 +51,8 @@ def test_every_measure_type_has_resolved_candidates(renovations):
 
 def test_catalogue_is_independent_of_archetype_renovation_states(renovations):
     """Standard and Advanced are past renovations of the stock, not catalogue outcomes."""
-    assert not hasattr(renovations, "packages")
+    # Ready-made packages exist, but none stands for an archetype state.
+    assert not {p.package_id for p in renovations.packages} & {"existing", "standard", "advanced"}
     readiness = renovations.readiness(Catalogue.load())
     assert readiness["ready"], readiness
     assert readiness["archetypes"] == 28

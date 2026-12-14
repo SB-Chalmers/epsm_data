@@ -9,6 +9,11 @@
   infiltration, the ventilation template and the room-side layers that store heat. It
   replaces hard-coded presets such as epsm_rc's `create_swedish_villa`; see
   [reduced-order models](docs/reduced-order.md).
+- Three ready-made renovation packages, `envelope`, `windows_ftx` and `deep`, built from
+  existing candidates: `RenovationCatalogue.packages`, `RenovationCatalogue.package(id)`
+  and `StandardPackage.select(...)`, which picks the candidates that fit one building
+  and lists the steps that don't apply. See
+  [ready-made packages](docs/renovation-catalogue.md#ready-made-packages).
 
 ### Documentation
 
