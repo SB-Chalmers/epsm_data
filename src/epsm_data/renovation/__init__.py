@@ -31,6 +31,7 @@ from .operations import (
     PVOperation,
     SystemOperation,
 )
+from .packages import PackageSelection, PackageStep, StandardPackage, load_packages
 
 __all__ = [
     "MEASURE_TYPES",
@@ -44,6 +45,8 @@ __all__ = [
     "DHWReduction",
     "LayerAddition",
     "MeasureType",
+    "PackageSelection",
+    "PackageStep",
     "ParameterDefinition",
     "Payload",
     "Product",
@@ -52,8 +55,10 @@ __all__ = [
     "RenovationCandidate",
     "RenovationCatalogue",
     "RenovationMeasure",
+    "StandardPackage",
     "SystemOperation",
     "SystemSwap",
     "VentilationLayout",
     "WindowSwap",
+    "load_packages",
 ]

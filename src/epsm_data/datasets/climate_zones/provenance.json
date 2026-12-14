@@ -45,6 +45,6 @@
     "24": "SE.Zone1",
     "25": "SE.Zone1"
   },
-  "original_requested_lantmateriet_url": "https://dl1-ver.lantmateriet.se/administrativ-indelning/kommun-lan-rike/kommun-lan-rike_aktuell.zip",
-  "lantmateriet_download_result": "Lantmäteriet's boundary download needs a login, so SCB's open boundaries are used instead."
+  "alternative_source_url": "https://dl1-ver.lantmateriet.se/administrativ-indelning/kommun-lan-rike/kommun-lan-rike_aktuell.zip",
+  "alternative_source_note": "Lantmäteriet's boundary download needs a login, so SCB's open boundaries are used instead."
 }

@@ -1,18 +1,17 @@
 # Contributing to EPSM Data
 
-Thank you for helping improve the catalogue. You do not need to write code to help:
-reporting a wrong value with a source is just as useful.
+This page holds the rules that are specific to the catalogue. How to report a
+problem, which package to open an issue in and how a pull request is reviewed are in
+the shared guide for all EPSM packages:
+[Contributing as an outside researcher](https://github.com/SB-Chalmers/epsm_development/blob/dev/docs/contributing-for-researchers.md).
 
 ## Report a problem
 
-Open an issue and choose a template:
+Open an issue here and choose a template:
 
-- **Wrong or missing value**: an archetype value that does not match a source, or a
-  building type or era that needs a value. Please give the archetype (type, era, state),
-  the element, the current value, the value you suggest, and the source (with page or
-  table).
-- **Bug in the library**: code that fails or gives a wrong result. Please give the
-  version, a short example and the error.
+- **Wrong or missing value**: give the archetype (type, era, state), the element, the
+  current value, the value you suggest, and the source (with page or table).
+- **Bug in the library**: give the version, a short example and the error.
 
 ## Propose a change
 
