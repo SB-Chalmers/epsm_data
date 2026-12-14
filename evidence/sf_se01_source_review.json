@@ -2,7 +2,7 @@
   "archetype_id": "sf_se01",
   "representative_year": 1950,
   "selection": "Use TABULA original AAC-wall and slab-on-ground families, with independently supported period attic construction. These form a representative model, not a documented individual house.",
-  "retained_alternative": "evidence/sfh_baseline_user_stacks.txt retains the former timber-wall/suspended-floor model as source material; it is a different representative family.",
+  "retained_alternative": "evidence/constructions/single_family_layers.md retains the former timber-wall/suspended-floor model as source material; it is a different representative family.",
   "wall": {
     "source_url": "https://episcope.eu/fileadmin/tabula/public/calc/TABULA-xlsm_Download.zip",
     "source_locators": [

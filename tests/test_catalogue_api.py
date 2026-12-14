@@ -175,3 +175,22 @@ def test_handover_supplies_the_catalogue_metadata():
     with pytest.raises(ValueError, match="SE.07 has no renovation states"):
         catalogue.handover("mf_se07", state="existing")
     assert repr(catalogue).startswith("Catalogue(id='epsm-lod2', archetypes=")
+
+
+def test_docs_era_table_matches_era_boundaries():
+    import re
+    from pathlib import Path
+
+    from epsm_data.catalogue.keys import ERAS
+
+    text = (Path(__file__).resolve().parents[1] / "docs" / "catalogue.md").read_text(encoding="utf-8")
+    rows = dict(re.findall(r"^\| (SE\.0\d) \| ([^|]+?) \|$", text, flags=re.MULTILINE))
+    expected = {}
+    for era, (start, end) in ERAS.items():
+        if start == 1:
+            expected[era] = f"up to {end}"
+        elif end is None:
+            expected[era] = f"{start} onwards"
+        else:
+            expected[era] = f"{start}–{end}"
+    assert rows == expected

@@ -4,7 +4,7 @@
   "purpose": "stock_operation",
   "source_uri": "https://www.boverket.se/globalassets/publikationer/dokument/2011/betsi-energi-i-bebyggelsen.pdf",
   "base_standard": "sveby",
-  "selection_note": "Observed Swedish stock operation, for simulating existing buildings against measured energy use. Housing values are measured stock surveys; office values are named operator examples. Each value replaces one Sveby normal-use input and passed the measured-heating cohort test in docs/validation.md on a calibration and a disjoint hold-out sample. Sveby normal use remains the default selection and the basis for compliance-style calculations.",
+  "selection_note": "Observed Swedish stock operation, for simulating existing buildings against measured energy use. Housing values are measured stock surveys; office values are named operator examples. Each value replaces one Sveby normal-use input; see docs/validation.md for how each was adopted. Sveby normal use remains the default selection and the basis for compliance-style calculations.",
   "types": {
     "multi_family": {
       "use": {
@@ -44,7 +44,7 @@
     }
   },
   "not_adopted": {
-    "single_family": "BETSI table 3.3 setpoints by era (20.8-21.9 C) and the 0.40 ACH self-draught total did not pass the hold-out acceptance rule; single-family overprediction follows the model conditioning more floor than the EPC Atemp, a geometry question rather than an operating one.",
+    "single_family": "BETSI table 3.3 setpoints by era (20.8-21.9 C) and the 0.40 ACH self-draught total are not adopted for single-family houses; see docs/validation.md. The gap there is mainly geometric (the model conditions more floor than the EPC Atemp), not an operating one.",
     "school": "No school operating input has a sourced measured-use range yet."
   }
 }

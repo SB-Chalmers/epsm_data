@@ -1,5 +1,7 @@
 # Measured-data validation
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 The catalogue does not try to explain every building. It succeeds when a building
 that matches a cohort (type and construction era) can be simulated with that
 cohort's three renovation states, and the plausible range they span contains the
@@ -89,6 +91,26 @@ Fabric (U-values, constructions, glazing) is not fitted to measured heating: ann
 heating cannot separate transmission from infiltration, recovery, setpoint and
 unmodelled losses, and a fitted U-value would overstate renovation savings.
 
+## What validation is not
+
+- **Not calibration.** No catalogue parameter is adjusted to fit individual
+  buildings. Renovation state, hidden retrofits, airtightness and ventilation
+  performance are unknown, which is why three states are compared.
+- **Not a ground model check.** Ground heat transfer is computed by `epsm_core` /
+  `epsm_rc` from the nominal floor assemblies.
+- **Not a gate on individual buildings.**
+
+Inside this package, the main fabric check is agreement with TABULA (walls,
+thermal top and windows within ±20 %); see [sanity checks](sanity.md).
+
+## Reference buildings
+
+Before cohorts are run, a single well-documented building (known geometry and a
+measured annual or heating-season space-heating value) should pass the same
+three-state test. No such building is available: the school in
+`evidence/fridhemsskolan_2017_school.md` has one district-heating meter for nine
+buildings, including hot water, and its geometry gives areas only.
+
 ## How the catalogue was calibrated
 
 The catalogue was compared with measured EPC heating on two disjoint, seeded samples of
@@ -96,95 +118,53 @@ buildings (calibration and hold-out). Only operating and accounting inputs that 
 sourced range were changed, each per building type, and each only when it passed the rule
 above on both samples:
 
-- multifamily: measured indoor temperature by era and the measured self-draught air change (BETSI);
+- multi-family: measured indoor temperature by era and the measured self-draught air
+  change (BETSI);
 - offices: ventilation flow and hours (Sveby kontor operator examples) and the TABULA
   thermal-bridge allowance;
-- heat pumps: the Swedish field-average seasonal COP of 2.75 (later split by pump type, see below);
-- EPC comparison terms: window airing and hot-water circulation for multifamily.
+- heat pumps: the Swedish field-average seasonal COP of 2.75;
+- EPC comparison terms: window airing and hot-water circulation for multi-family.
 
-Fabric was not fitted. Single-family houses and schools keep Sveby normal use, because no
-measured input passed for them. What remains between the catalogue and measured heating is
-mostly building-specific (use, renovation history, operation) and cannot be closed by
-archetype values. The `measured` operating standard selects these values; Sveby normal use
+Single-family houses and schools keep Sveby normal use, because no measured input passed
+for them. What remains between the catalogue and measured heating is mostly
+building-specific (use, renovation history, operation) and cannot be closed by archetype
+values. The `measured` operating standard selects the measured values; Sveby normal use
 stays the default.
 
 ### Status of each adopted value
 
-| Value | Applies to | Basis | Status |
+| Value | Applies to | Source | Status |
 | --- | --- | --- | --- |
-| Indoor temperature by era; self-draught air change | Multifamily, `measured` standard | BETSI | Passed the two-sample rule |
+| Indoor temperature by era; self-draught air change | Multi-family, `measured` standard | BETSI | Passed the two-sample rule |
 | Ventilation flow and hours; thermal-bridge allowance | Offices, `measured` standard | Sveby kontor operator examples; TABULA | Passed the two-sample rule |
 | Heat-pump seasonal COP 2.75 | Heat pumps of unknown type | Swedish field measurements | Passed the two-sample rule |
-| Window airing; hot-water circulation | Multifamily EPC comparison | Sveby; BEN | Passed the two-sample rule |
-| Seasonal COP by pump type | Heat pumps with a known EPC pump type | Energimyndigheten 2013; TemaNord 2019:502 and 2019:504 | Sourced values. Did not pass the rule; supported by a later test on unseen single-family houses |
-| Exhaust-air COP 3.0 | SE.07 only | Top of the Energimyndigheten 2013 floor-heating range | Sourced default for one era. Its check was not a clean confirmation |
-| FTX in-use recovery 0.60 | Single-family SE.07 only | Field studies of residential heat recovery | Sourced default for one cohort. Held-out confirmation is pending |
-| STIL2 "as found" wall and window U-values | School SE.01 and SE.02 existing | ER 2007:11 inspections | Measured survey values, not fitted. SE.01 was chosen on its own cohort; SE.02 was held out |
-| STIL2 school values as a proxy | Office SE.01 and SE.02 existing | ER 2007:11 inspections of schools | Sourced default, not a calibrated value. Scored on buildings used in earlier studies |
+| Window airing; hot-water circulation | Multi-family EPC comparison | Sveby; BEN | Passed the two-sample rule |
+| Seasonal COP by pump type | Heat pumps with a known EPC pump type | Energimyndigheten 2013; TemaNord 2019:502 and 2019:504 | Sourced values. Did not pass the two-sample rule; supported by a later test on unseen single-family houses |
+| Exhaust-air COP 3.0 | SE.07 only | Top of the Energimyndigheten 2013 floor-heating range | Sourced default for one era |
+| FTX in-use recovery 0.60 | SE.07, every building type | Field studies of heat recovery in use | Sourced default. Checked on the available SE.07 buildings only, with none held out |
+| STIL2 "as found" wall and window U-values | School SE.01 and SE.02, existing state | ER 2007:11 inspections | Measured survey values, not fitted |
+| STIL2 school values as a proxy | Office SE.01 and SE.02, existing state | ER 2007:11 inspections of schools | Sourced default; no office survey with U-values exists |
 
-The sections below give the detail for each row that did not pass the rule.
+The sections below explain each value that did not pass the two-sample rule.
 
 ### Heat-pump COP by pump type
 
-The heat-pump seasonal COP follows the EPC's pump type: ground 2.75, exhaust air 2.4
-before 2006 (radiators) and 2.75 from 2006 (floor heating), air–water 2.4, air–air 2.0.
-In the pre-registered test of 22 November 2026 it moved matches the expected way but did
-not pass the rule (calibration + hold-out 16 gained, 8 lost, p 0.15; third sample 12
-gained, 5 lost). A later test on unseen single-family houses supported it: heat-pump
-houses rose from 59.7 % to 64.6 % (p < 0.001), mostly exhaust-air pumps in SE.04–SE.05.
+The seasonal COP follows the EPC's pump type: ground 2.75, exhaust air 2.4 before 2006
+(radiators) and 2.75 from 2006 (floor heating), air–water 2.4, air–air 2.0. Exhaust-air
+pumps in SE.07 use 3.0, the top of the Energimyndigheten 2013 floor-heating range
+(2.4–3.0); current inverter units are rated well above that generation. Without a pump
+type, the field average of 2.75 applies. See [profiles](profiles.md#heat-pump-delivery).
 
-SE.07 FTX recovery 0.70 (in-use) instead of 0.80 was also tested twice and did not pass
-(the second test: 123 to 122 matches of 481), so multi-family, office and school SE.07 keep
-0.80. Single-family SE.07 was later set to an in-use recovery of 0.60, on field evidence for
-houses rather than on this test; the sources are in the `single_family_se07_note` of
-`ventilation_templates.json`, and held-out confirmation is pending.
+### SE.07 heat recovery in use
 
-## Office SE.01 existing state (STIL2, school proxy)
+SE.07 (2022 onwards) uses an in-use FTX heat recovery of 0.60 for every building type, as
+the era default and for an observed FTX. New units are rated at about 0.80, but field
+studies find lower recovery in use because of leakage, defrost and imbalance. The sources
+are in the `se07_note` of `ventilation_templates.json`. Advanced renovation still installs
+FTX 0.80. SE.07 is recent, so no buildings could be held out to confirm the value; it is a
+sourced default, not a validated one.
 
-Office SE.01 (to 1960) uses the same STIL2 "as found" wall and window U-values as school SE.01:
-the medians of the 43 inspected schools built before 1961 (ER 2007:11, Bilaga 4). No office
-survey with inspected U-values was found. STIL2's office report (ER 2007:34) and STIL3
-(ER 2025:25) give energy use and systems but no envelope values, so schools of the same era
-serve as the proxy.
-
-- External wall 0.70 W/(m² K) (was 0.95 as a catalogue element): the 510 mm brick layer gets an
-  equivalent conductivity of 0.417 (was 0.60), with mass and heat capacity unchanged.
-- Window 2.3 W/(m² K) (was 2.8). The office existing optics are kept (SHGC 0.486, VT 0.510).
-- Roof, ground, airtightness, standard and advanced are unchanged.
-- These are values from a measured stock survey. They were not fitted to measured heating.
-
-Tested against measured EPC heating on 25 November 2026 (office SE.01, 949 buildings, pre-registered,
-scored once):
-
-- With EPSM's rule that models an EPC ticking FTX among several ventilation systems as FTX, match rose
-  from 57.6 % to 65.9 % (107 gained, 29 lost, p 1e-11), and skill over within-cohort chance from +4.7 to
-  +9.9 points. Without that ventilation rule: 59.7 % → 66.0 % (82 gained, 23 lost).
-- Both pre-registered halves moved the same way. The test's own skill threshold (+10 points) was missed
-  narrowly, so this is a sourced default that improves match, not a calibrated value. No unused office
-  SE.01 buildings exist.
-
-## Office SE.02 existing state (STIL2, school proxy)
-
-Office SE.02 (1961–1975) uses the same STIL2 "as found" wall and window U-values as school SE.02:
-the medians of the 29 inspected schools built 1961–1975 (ER 2007:11, Bilaga 4). As for office SE.01,
-no office survey with inspected U-values exists, so schools of the same era serve as the proxy.
-
-- External wall 0.40 W/(m² K) (was 0.60): the 150 mm concrete layer gets an equivalent conductivity
-  of 0.167 (was 2.3), with mass and heat capacity unchanged. The other layers are unchanged.
-- Window 1.9 W/(m² K) (was 2.8). The office existing optics are kept (SHGC 0.486, VT 0.510).
-- Roof, ground, airtightness, standard and advanced are unchanged.
-- These are values from a measured stock survey. They were not fitted to measured heating.
-
-Tested against measured EPC heating on 25 November 2026 (office SE.01–SE.02 study path, final-campaign
-rows with EPSM's FTX ventilation rule, 418 office SE.02 buildings, pre-registered, scored once):
-
-- Match rose from 62.4 % to 72.7 % (58 gained, 15 lost, exact McNemar p 4e-7). Skill over within-cohort
-  chance rose from +10.6 to +18.7 points. The median existing-state ratio fell from 1.53 to 1.33.
-- Both md5 halves gained (24/9 and 34/6).
-- Office SE.02 played no part in choosing the values (a transfer from school SE.02). No unused office
-  SE.02 buildings exist, so it was scored on buildings used in earlier studies.
-
-## School existing state (STIL2)
+### School existing state (STIL2)
 
 School SE.01 (to 1960) and SE.02 (1961–1975) use a measured "as found" existing state for
 the external wall and the windows. The values are the medians of Energimyndigheten's STIL2
@@ -207,46 +187,25 @@ wall, roof and window U-values with the build year and the envelope measures car
   windows keep period two-pane optics. Standard and advanced are unchanged.
 - These are values from a measured stock survey. They were not fitted to measured heating.
 
-Tested against measured EPC heating on 25 November 2026. Each test was pre-registered and
-scored once.
+### Office SE.01 existing state (STIL2, school proxy)
 
-- **School SE.01** (287 buildings): match rose from 50.5 % to 61.3 % (42 gained, 11 lost,
-  p 2e-5), and skill over chance from +2.6 to +9.0 points. With EPSM reading EPCs that tick
-  FTX together with another system as FTX, match was 63.4 % and skill +10.2. There are no
-  unused school SE.01 buildings, and the change was chosen on this cohort.
-- **School SE.02** (198 buildings, held out; with the same ventilation reading): match rose
-  from 63.1 % to 70.7 % (27 gained, 12 lost, p 0.02), and skill from +6.0 to +11.1.
+Office SE.01 (to 1960) uses the same STIL2 "as found" wall and window U-values as school
+SE.01. No office survey with inspected U-values was found: STIL2's office report
+(ER 2007:34) and STIL3 (ER 2025:25) give energy use and systems but no envelope values, so
+schools of the same era serve as the proxy.
 
-## What validation is not
+- External wall 0.70 W/(m² K) (the original recipe gave 0.95): the 510 mm brick layer gets
+  an equivalent conductivity of 0.417, with mass and heat capacity unchanged.
+- Window 2.3 W/(m² K) (was 2.8). The office existing optics are kept (SHGC 0.486, VT 0.510).
+- Roof, ground, airtightness, standard and advanced are unchanged.
 
-- **Not calibration.** No catalogue parameter is adjusted to fit individual
-  buildings. Renovation state, hidden retrofits, airtightness and ventilation
-  performance are unknown, which is why three states are compared.
-- **Not a ground model check.** Ground heat transfer is computed by `epsm_core` /
-  `epsm_rc` from the nominal floor assemblies.
-- **Not a gate on individual buildings.**
+### Office SE.02 existing state (STIL2, school proxy)
 
-Inside this package, the main fabric check is agreement with TABULA (walls,
-thermal top and windows within ±20 %); see [sanity checks](sanity.md).
+Office SE.02 (1961–1975) uses the same STIL2 "as found" wall and window U-values as school
+SE.02, for the same reason as office SE.01.
 
-## Reference buildings
-
-Before cohorts are run, a single well-documented building (known geometry and a
-measured annual or heating-season space-heating value) should pass the same
-three-state test. No such building is available: the school in
-`evidence/fridhemsskolan_2017_school.md` has one district-heating meter for nine
-buildings, including hot water, and its geometry gives areas only.
-
-## SE.07 FTX in use for multi-family, office and school
-
-Multi-family, office and school SE.07 (2022 onwards) now use the in-use FTX recovery of 0.60 that single-family SE.07 already used (was 0.80). In the final all-cohort run these cohorts were modelled well below measured heating (median modelled/measured 0.84, 0.71 and 0.39).
-
-Tested on every stored building of these cohorts (27 November 2026). This is in-sample: no unused SE.07 buildings exist, so the value is **calibrated, not validated**.
-
-| Cohort | n | ±20 % match, 0.80 | 0.60 | 0.50 |
-|---|---:|---:|---:|---:|
-| Multi-family SE.07 | 104 | 32.7 % | 42.3 % | 36.5 % |
-| School SE.07 | 20 | 15.0 % | 40.0 % | 25.0 % |
-| Office SE.07 | 5 | 0 % | 20 % | 40 % |
-
-0.60 is kept for every type. It is the value the single-family field evidence supports, and 0.50 was worse for the two larger cohorts.
+- External wall 0.40 W/(m² K) (the original recipe gave 0.60): the 150 mm concrete layer
+  gets an equivalent conductivity of 0.167, with mass and heat capacity unchanged. The other
+  layers are unchanged.
+- Window 1.9 W/(m² K) (was 2.8). The office existing optics are kept (SHGC 0.486, VT 0.510).
+- Roof, ground, airtightness, standard and advanced are unchanged.

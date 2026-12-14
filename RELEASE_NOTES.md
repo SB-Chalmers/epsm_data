@@ -1,63 +1,83 @@
 # Release notes
 
+## Unreleased
+
+### Documentation
+
+- A [glossary](docs/glossary.md), a table of construction-era years in
+  [catalogue](docs/catalogue.md#construction-eras), a citation file
+  ([CITATION.cff](CITATION.cff)) and a [contributing guide](CONTRIBUTING.md).
+- The [validation](docs/validation.md) page is a reference page: one table of adopted
+  values with their sources and status.
+- The construction recipe notes moved to `evidence/constructions/`
+  (`single_family_layers.md`, `multi_family_layers.md`, `office_layers.md`,
+  `school_layers.md`); source locators in the catalogue point to the new paths.
+  [evidence/README.md](evidence/README.md) lists every evidence file.
+
 ## 0.9.0rc2 — release candidate (27 November 2026)
 
-A candidate for 0.9.0, for testing with EPSM 0.8.0rc2. It replaces 0.9.0rc1, which was
-never published. Since then, SE.07 FTX in use for multi-family, office and school changed
-(below), and the validation page, package metadata and CI checks were brought up to date. Match figures for each change are
-in `docs/validation.md`.
+A candidate for 0.9.0. It replaces 0.9.0rc1, which was never published. The reasoning and
+sources for each changed value are in [validation](docs/validation.md) and
+[profiles](docs/profiles.md).
 
-- Office SE.01 (to 1960) existing state uses the STIL2 "as found" wall U 0.70 and window
-  U 2.3 of pre-1961 schools (ER 2007:11), as a proxy for offices of the same era (were 0.95
-  and 2.8). Window optics, roof, ground, standard and advanced are unchanged.
-- Office SE.02 (1961–1975) existing state uses the STIL2 "as found" wall U 0.40 and window
-  U 1.9 of schools built 1961–75 (ER 2007:11), the same values as school SE.02, as a proxy for
-  offices of the same era (were 0.60 and 2.8). Window optics, roof, ground, standard and
-  advanced are unchanged. See `docs/validation.md#office-se02-existing-state-stil2-school-proxy`.
-- Exhaust-air heat pumps in SE.07 (2022 onwards) use a seasonal COP of 3.0, the top of the
-  Energimyndigheten 2013 floor-heating range (2.4–3.0). Current inverter units are rated
-  well above that generation (NIBE S735 SCOP 4.5 at 35 °C, EN 14825). Earlier eras are
-  unchanged. 3.0 is the sourced top of the range, not a fitted value.
-- SE.07 FTX, as the era default and as an observed system, uses `FTX_060` (in-use
-  recovery 0.60) for every building type (was 0.80, except single-family). Field evidence
-  for houses: the REHVA Journal's large-scale residential analysis (in situ about 60 % with
-  leakage, defrost and imbalance), retrofitted MVHR in use at 0.65 ± 0.24, and a Swedish
-  single-family house with a ground-source heat pump (Energy and Buildings 2025). For
-  multi-family, office and school the value is calibrated on every stored SE.07 building,
-  not validated on held-out ones; see `docs/validation.md`. The new optional table `observed_ftx_by_category_era` overrides
-  `observed_ftx_by_era` per building type.
-- School SE.01 and SE.02 existing states use the external-wall and window U-values found
-  in Energimyndigheten's STIL2 school inspections (ER 2007:11): SE.01 wall 0.70 and window
-  2.3 (were 1.19 and 2.8), SE.02 wall 0.40 and window 1.9 (were 0.48 and 2.7). Standard and
-  advanced are unchanged. See `docs/validation.md#school-existing-state-stil2`.
-- `heating_delivery_template("heat_pump", heat_pump_type=..., era=...)`: seasonal COP
-  by the EPC pump type (ground 2.75, exhaust air 2.4 before 2006 and 2.75 from 2006,
-  air–water 2.4, air–air 2.0). Without a pump type it is still 2.75.
-  Tested on unseen single-family houses; see `docs/validation.md`.
+### Changed values
+
+- **School SE.01 and SE.02, existing state**: external wall and window U-values from
+  Energimyndigheten's STIL2 school inspections (ER 2007:11). SE.01: wall 0.70, window 2.3
+  (were 1.19 and 2.8). SE.02: wall 0.40, window 1.9 (were 0.48 and 2.7).
+- **Office SE.01 and SE.02, existing state**: the same STIL2 school values, as a proxy
+  (no office survey with U-values exists). SE.01: wall 0.70, window 2.3 (were 0.95 and
+  2.8). SE.02: wall 0.40, window 1.9 (were 0.60 and 2.8).
+- **SE.07 heat recovery**: FTX in SE.07 uses an in-use recovery of 0.60 for every
+  building type (was 0.80), as the era default and for an observed FTX. Advanced
+  renovation still installs 0.80.
+- **Exhaust-air heat pumps in SE.07**: seasonal COP 3.0 (top of the Energimyndigheten
+  2013 range for floor heating).
+- In the changed states, roof, ground, airtightness, standard and advanced are
+  unchanged.
+
+### New features
+
+- `heating_delivery_template("heat_pump", heat_pump_type=..., era=...)`: seasonal COP by
+  the heat-pump type in the EPC: ground 2.75; exhaust air 2.4 before 2006, 2.75 from 2006
+  and 3.0 in SE.07; air–water 2.4; air–air 2.0. Without a pump type it is 2.75.
 - `epsm_data.honeybee.to_honeybee(catalogue, id, ...)` exports a configuration as a
-  honeybee-energy ConstructionSet, ProgramType and IdealAirSystem, with
-  `apply_to_rooms` for windows, airtightness, thermal bridges and an ISO 13370 ground
-  floor. Optional extra: `pip install "epsm_data[honeybee]"`.
-  Windows carry Sveby's occupant shading factor by default (0.71; schools 0.65;
-  none for multi-family, as in EPSM).
-  `to_honeybee(..., heat_pump_type=...)` sets `heating_cop` for the pump type and era.
-- Removed unused names: `ComponentState`, `RenovationMeasureType`,
-  `BuildingElement.from_name`, `ShearingLayer.sort_order` and `resolve_fractions`.
+  honeybee-energy ConstructionSet, ProgramType and IdealAirSystem. `apply_to_rooms` adds
+  windows, airtightness, thermal bridges and an ISO 13370 ground floor. Windows carry
+  Sveby's occupant shading factor (0.71; schools 0.65; none for multi-family). Install
+  with `pip install "epsm_data[honeybee]"`.
+- `ventilation_templates.json` has an optional table, `observed_ftx_by_category_era`,
+  that overrides the observed-FTX recovery per building type.
+
+### Removed
+
+- Unused names: `ComponentState`, `RenovationMeasureType`, `BuildingElement.from_name`,
+  `ShearingLayer.sort_order` and `resolve_fractions`.
+
+### How to upgrade
+
+Code that used the removed names should drop them; nothing replaces them. Results for
+SE.07 buildings and for school and office SE.01–SE.02 existing states will change.
 
 ## 0.8.0 — 21 November 2026
 
+### New features
+
 - `heating_delivery_template("heat_pump")`: a sourced delivery template with the
   Swedish field-average seasonal COP of 2.75.
-- `select_epc_comparison_terms(type, municipality_code=...)`: window airing with the
-  BFS 2026:9 Fgeo table, and BEN's hot-water circulation.
-- Measured-use office locators now name their evidence: operator examples in
-  Sveby kontor 1.0, p. 12, not a stock survey.
-- `docs/validation.md` says briefly how the catalogue was calibrated, and the
-  catalogue's source locators point there.
+- `select_epc_comparison_terms(type, municipality_code=...)`: the terms an EPC's measured
+  heating includes but a building model does not simulate (window airing with the BFS
+  2026:9 Fgeo table, and BEN's hot-water circulation).
+
+### Changed
+
+- Measured-use office source locators now name their evidence: operator examples in
+  Sveby kontor 1.0, p. 12.
+- `docs/validation.md` describes how the catalogue was calibrated.
 
 ## 0.7.0 — 29 October 2026
 
-Data 0.7.0 is consumed by Core 0.9.0, LCA 0.3.0 and RC 0.11.0 through `epsm_data.contract`.
+Works with EPSM Core 0.9.0, LCA 0.3.0 and RC 0.11.0, which read it through `epsm_data.contract`.
 
 ### Renovation catalogue
 
@@ -75,9 +95,9 @@ Data 0.7.0 is consumed by Core 0.9.0, LCA 0.3.0 and RC 0.11.0 through `epsm_data
 
 See [docs/renovation-catalogue.md](docs/renovation-catalogue.md).
 
-### Lean layout
+### New module layout
 
-The package is grouped by job. `from epsm_data import ...` is unchanged.
+The package is grouped by task. `from epsm_data import ...` is unchanged.
 
 | Old module | New module |
 | --- | --- |
@@ -126,7 +146,7 @@ API tidying:
 - The documentation is seven pages: catalogue, authoring, profiles, sources,
   sanity, climate zones and validation.
 
-### Frozen LoD2 catalogue
+### Catalogue
 
 - One normalized offline catalogue: four Swedish building types, seven eras,
   76 physical configurations and 228 climate-zone assignments.
@@ -154,7 +174,7 @@ API tidying:
   `Catalogue.facade_assumptions()` gives window-to-wall ratios per orientation.
 - Ground floors and basement walls are no longer compared with TABULA; ground heat
   transfer belongs to epsm_core / epsm_rc. See [validation](docs/validation.md)
-  for the cohort coverage/match definition used by epsm_studies.
+  for how the catalogue is compared with measured heating.
 - Removed unused modules (graph visualisation, logging configuration, airflow
   conversion, duplicate thermal engine) and per-archetype snapshot tests.
 

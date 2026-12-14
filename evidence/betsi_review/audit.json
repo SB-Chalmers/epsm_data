@@ -10117,7 +10117,7 @@
           "simulation": false
         },
         "remaining": [
-          "PUB-611 is a 2017 student thesis with no DOI; PUB-003 supplies separate opaque school LoD1 anchors and a user-supplied period profile supplies the window target.",
+          "PUB-611 is a 2017 student thesis with no DOI; PUB-003 supplies separate opaque school LoD1 anchors and the school window period profile (evidence/school_window_period_profile.md) supplies the window target.",
           "Hus 1/3 source depths are retained; added wall cladding, partition, intermediate floor and detailed glazing are provisional.",
           "The representative uses the Hus 1 window; Hus 3 has a different published window retained only in the evidence note.",
           "VT=.65, density, specific heat, EPS conductivity and surfaces are provisional; solar transmittance .6 is not VT.",

@@ -1,45 +1,44 @@
-# School whole-window period profile
+# School window U-values by era
 
-## Current catalogue interpretation, reviewed 2026-10-24
+## Source
 
-The original nine-period values and six-era averaging below are retained as
-authoring evidence. The current catalogue has SE.06 for **2006–2021** and a
-single SE.07 configuration beginning in **2022**. Its numerical values are:
+A period profile of whole-window U-values (Uw) from an earlier school energy model made
+in the EPSM project (September 2026). The model's own derivation and stock weighting are
+not available, so these are representative modelling inputs, not measured averages of
+Swedish schools. School SE.01 and SE.02 existing windows were later replaced by measured
+STIL2 values (Energimyndigheten ER 2007:11); see
+[validation](../docs/validation.md#school-existing-state-stil2).
 
-| Current EPSM era | Existing/default Uw | Standard Uw | Advanced Uw |
+## Values used in the catalogue
+
+| Era | Existing / default Uw | Standard Uw | Advanced Uw |
 | --- | ---: | ---: | ---: |
-| SE.01 | 2.80 | 1.22 | 0.90 |
-| SE.02 | 2.70 | 1.22 | 0.90 |
+| SE.01 | 2.30 (STIL2) | 1.22 | 0.90 |
+| SE.02 | 1.90 (STIL2) | 1.22 | 0.90 |
 | SE.03 | 2.25 | 1.22 | 0.90 |
 | SE.04 | 1.90 | 1.22 | 0.90 |
 | SE.05 | 1.60 | 1.22 | 0.90 |
-| SE.06 | 24/21 ≈ 1.142857 | 1.08 | 0.90 |
+| SE.06 | 24/21 ≈ 1.143 | 1.08 | 0.90 |
 | SE.07 | 0.90 | not applicable | not applicable |
 
-These are explicit retained representative whole-window choices. The SE.06
-existing value inherits the earlier 2006–2026 numerical snapshot; it is **not**
-recalculated or claimed as an equal-year mean for the new 2006–2021 bin. Current
-modern standard/advanced values and SE.07 are modelling assumptions, not
-observed stock averages or a building-code acceptance claim. The current
-standard replacement definition is 1.22 rather than a literal 1.20 request.
-No window value has been retuned to reduce an annual heating gap.
+Units are W/(m² K). SE.03 to SE.06 follow the profile below. The SE.06 value averages
+the profile over 2006–2026, before SE.07 was split off; it was not recalculated for
+2006–2021. Standard and advanced values, and SE.07, are modelling assumptions. No
+window U-value was tuned to measured heating.
 
-Revised 2026-10-25: the former generic whole-window SHGC 0.70 / VT 0.75
-(existing) and 0.50 / 0.65 (standard/advanced) exceeded what a framed window can
-transmit. Existing optics now use TABULA glazing g by pane count (Uw >= 2.2
-two-pane g 0.8; 1.6-2.2 three-pane g 0.7; below 1.6 low-e g 0.6), glass LT 0.75
-and frame fraction 0.30. Standard replacements follow the Elitfönster Uw
-1.10-1.22 options (LT 0.75, g 0.60). Advanced Uw 0.9 now reuses the TABULA
-Wood 3p replacement window. The U curve above is unchanged. These whole-window
-values must not receive another frame-area conversion. See the [current recipe contract](nonresidential_current_recipe_contract.md).
+## Window optics
 
-## Retained source profile and original interpretation
+- Existing windows use TABULA glazing g by pane count (Uw ≥ 2.2: two panes, g 0.8;
+  1.6–2.2: three panes, g 0.7; below 1.6: low-e, g 0.6), glass light transmittance 0.75
+  and a frame fraction of 0.30.
+- Standard replacements follow the Elitfönster options with Uw 1.10–1.22 (light
+  transmittance 0.75, g 0.60).
+- Advanced Uw 0.9 reuses the TABULA three-pane timber replacement window.
+- These are whole-window values: do not apply another frame-area conversion.
 
-The period values below were supplied by the user on 2026-09-22 from another
-EPSM school model. The original model export, derivation and stock weighting were
-not provided. They are representative modelling inputs, not measured Swedish
-school-stock averages or window values taken from PUB-003, PUB-010, PUB-277 or
-PUB-611. Construction is invariant across the model's BBR19 Zones I–III.
+See also [the non-residential recipe note](nonresidential_current_recipe_contract.md).
+
+## Source profile
 
 | Construction period | Existing whole-window Uw, W/(m²K) |
 | --- | ---: |
@@ -53,13 +52,13 @@ PUB-611. Construction is invariant across the model's BBR19 Zones I–III.
 | 2011–2020 | 1.10 |
 | 2021–2026 | 1.00 |
 
-The supplied scenario description gives Standard window Uw 1.2 and Advanced
-window Uw 0.9 for older buildings. We interpret *older* as construction through
+The source model gives Standard window Uw 1.2 and Advanced window Uw 0.9 for
+older buildings. We interpret *older* as construction through
 2010. The 2011–2026 window values remain unchanged in both scenarios. This
 cutoff is a modelling choice because the source description did not define
 "older" precisely.
 
-### Original mapping to six EPSM eras
+### How the periods map to eras
 
 When an EPSM era crosses source periods, each construction year receives equal
 weight. This is not a claim about numbers of schools constructed in each year.
@@ -74,18 +73,13 @@ The original six-era target interpretation was:
 | SE.05 (1996–2005) | 1.60 | 1.20 | 0.90 | `(5×1.8 + 5×1.4)/10` |
 | SE.06 (2006–present) | 24/21 ≈ 1.143 | 23/21 ≈ 1.095 | 21.5/21 ≈ 1.024 | Fixed 2006–2026 snapshot: 5 years at 2001–2010 values, 10 at 2011–2020 values and 6 at 2021–2026 values. |
 
-This original interpretation treated SE.06 as open ended. It is retained as
-history after the current era split and must not be used to claim that the
-current modern states reproduce this old averaging rule. It did not establish
-performance for construction outside the supplied 2006–2026 rows.
+This mapping treated SE.06 as open ended, before SE.07 (2022 onwards) was split off.
 
 The existing catalogue's optional generic window guardrail has a nominal
-1.0 W/(m²K) lower bound. Explicit Advanced overrides retain the supplied 0.9
+1.0 W/(m²K) lower bound. Advanced keeps the 0.9
 target for SE.01–SE.05, with the exception visible in property guardrail evidence.
 No other category's window curve or guardrail is changed.
 
-The separate PUB-003 Gävle case school reports Uw 2.7 for its observed 1960s
-condition. Its agreement with the SE.02 equal-year period value does not verify
-the nine-period profile. The PUB-611 Fridhemsskolan Hus 1 window reports Uw 1.9;
-its construction year and representativeness for SE.04 remain unverified, so it
-is not used to date the curve.
+Two case studies give single-building checks only. A 1960s school in Gävle (Steen
+Englund et al. 2020) reports Uw 2.7, and Fridhemsskolan Hus 1 (Ahmed 2017) reports Uw 1.9.
+Neither verifies the profile.

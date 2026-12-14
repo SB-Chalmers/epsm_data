@@ -400,7 +400,7 @@ def test_era_assessment_is_explicit_and_cannot_waive_anachronism(catalogue, refe
     cfg.setdefault("sanity_assessment", {}).pop("as_built", None)
     assert _matching(_run(data, catalogue, references), "era.as_built_assessment")
     cfg["sanity_assessment"] = {"as_built": {"rationale": "Representative original AAC baseline.",
-                                           "sources": ["evidence/sfh_baseline_user_stacks.txt"]}}
+                                           "sources": ["evidence/constructions/single_family_layers.md"]}}
     assert not _matching(_run(data, catalogue, references), "era.as_built_assessment")
     eid = data["construction_sets"][cfg["construction_set_id"]]["elements"]["EXT_WALL"]
     cid = data["elements"][eid]["components"][0]

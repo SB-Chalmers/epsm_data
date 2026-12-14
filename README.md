@@ -1,9 +1,8 @@
 # EPSM Data
 
-<!-- EPSM introduction: Pocket CAD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/welcome/epsm_data-dark.png">
-  <img src="docs/assets/welcome/epsm_data.png" width="160" height="160" alt="EPSM Data — Three material and assumption panels; the middle panel is the effective selection.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/epsm_data-dark.png">
+  <img src="docs/assets/logo/epsm_data.png" width="160" height="160" alt="EPSM Data logo">
 </picture>
 
 Meet the materials and constructions behind an EPSM building. EPSM Data helps
@@ -12,7 +11,6 @@ archetypes, operating profiles and renovation measures. Explore the catalogue
 offline, without Core, a database or a simulation engine.
 
 **[Explore the EPSM platform →](https://github.com/SB-Chalmers/epsm/blob/main/docs/platform.md)**
-<!-- /EPSM introduction -->
 
 EPSM Data is a Python library and the catalogue of representative Swedish
 buildings (LoD2 archetypes) for the EPSM platform. It serves researchers and
@@ -22,7 +20,8 @@ dependencies and works offline. It owns:
 
 - **Construction classes** shared with Core: Material → Layer → Component →
   Element / Window → ConstructionSet → Archetype.
-- **The catalogue**: four building types, eras SE.01–SE.07, three renovation
+- **The catalogue**: four building types, seven construction eras from SE.01 (up to
+  1960) to SE.07 (2022 onwards; [all eras](docs/catalogue.md#construction-eras)), three renovation
   states and three climate zones (228 assignments of 76 configurations).
 - **Operating profiles, system templates, renovation definitions**, pinned
   thermal and carbon **sources**, and **sanity checks** against TABULA.
@@ -75,6 +74,7 @@ print(climate_zone_for_point(674571.866, 6580743.008))  # SE.Zone3
 - [Sanity checks](docs/sanity.md): the screens, the report and the `epsm-catalogue` command
 - [Climate zones](docs/climate-zones.md): offline location-to-zone lookup
 - [Validation](docs/validation.md): the measured-data validation contract
+- [Glossary](docs/glossary.md): terms, abbreviations and Swedish sources
 
 Notebooks: [01 Select an archetype](examples/01_select_an_archetype.ipynb),
 [02 Operation and systems](examples/02_operation_and_systems.ipynb),
@@ -107,6 +107,8 @@ repository at the release tag.
 
 ## Development
 
+To report a wrong value or propose a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ```sh
 python -m pip install -e '.[dev]'
 python -m pytest -q
@@ -126,6 +128,11 @@ Pull requests run [ci.yml](.github/workflows/ci.yml) (Ruff, tests with the
 manual [tests.yml](.github/workflows/tests.yml), which covers every extra on
 Python 3.11 to 3.13. The library adds no logging handler.
 
+## How to cite
+
+If you use EPSM Data in research, please cite the version you used. GitHub's
+"Cite this repository" button gives the reference from [CITATION.cff](CITATION.cff).
+
 ## License and attribution
 
 EPSM-owned software and documentation use the [MIT license](LICENSE). Boverket,
@@ -137,4 +144,4 @@ Funded by the Swedish Energy Agency, project P2024-04053. Partners: Lindholmen
 Science Park AB, Sinom AB and Stiftelsen Chalmers Industriteknik.
 
 Lead developer: Sanjay Somanath. Principal investigator: Alexander Hollberg.
-Contributors: Yinan Yu and Dag Wästberg.
+Contributors: Djamila Mamedova and Johan Blomsterberg.

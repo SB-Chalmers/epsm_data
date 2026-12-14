@@ -1,5 +1,7 @@
 # Renovation catalogue
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 A deliberately limited catalogue of renovation **candidates**: what a measure
 installs, never where, how much or at what impact.
 
