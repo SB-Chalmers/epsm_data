@@ -133,7 +133,7 @@ class CarbonReference(Editable):
             valid_url = False
         if not valid_url or any(character.isspace() for character in self.url):
             raise ValueError("Carbon reference url must be an HTTP(S) source URL")
-        if not isinstance(self.unit, str) or self.unit not in {"kg", "m2", "m3", "item"}:
+        if not isinstance(self.unit, str) or self.unit not in {"kg", "m2", "m3", "item", "kW"}:
             raise ValueError("Carbon reference requires an explicit material quantity unit")
         if not isinstance(self.modules, Mapping) or not self.modules:
             raise ValueError("Carbon reference modules must be a non-empty mapping")
@@ -416,7 +416,7 @@ class EnvironmentalFactor(Editable):
     def __post_init__(self):
         if isinstance(self.value, bool) or not isinstance(self.value, (int, float)) or not math.isfinite(self.value):
             raise ValueError("Environmental factor value must be finite")
-        if self.unit not in {"kg", "m2", "m3", "item", "kWh"}:
+        if self.unit not in {"kg", "m2", "m3", "item", "kWh", "kW"}:
             raise ValueError("Environmental factor requires an explicit quantity unit")
         if not self.module.strip() or not self.source.strip():
             raise ValueError("Environmental factor module and source are required")
