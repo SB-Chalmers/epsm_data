@@ -1,6 +1,7 @@
 """Deterministic reference-linked LoD2 catalogue, independent of curation history."""
 
 import json
+import warnings
 from copy import deepcopy
 from dataclasses import replace
 from importlib.resources import files
@@ -631,7 +632,15 @@ class Catalogue:
     elements = property(lambda self: self._elements)
     construction_sets = property(lambda self: self._construction_sets)
     thermal_materials = property(lambda self: self._thermal)
-    honeybee_materials = thermal_materials  # deprecated alias
+
+    @property
+    def honeybee_materials(self):
+        """Deprecated alias of ``thermal_materials``; removed in epsm_data 0.10.0."""
+        warnings.warn("Catalogue.honeybee_materials is deprecated and will be removed in "
+                      "epsm_data 0.10.0; use Catalogue.thermal_materials instead.",
+                      DeprecationWarning, stacklevel=2)
+        return self._thermal
+
     boverket_resources = property(lambda self: self._boverket)
     carbon_references = property(lambda self: self._carbon_references)
     archetype_records = property(lambda self: freeze(self._data["archetypes"]))

@@ -27,6 +27,21 @@
   and lists the steps that don't apply. See
   [ready-made packages](docs/renovation-catalogue.md#ready-made-packages).
 
+### Deprecated
+
+These old names still work but now emit a `DeprecationWarning` that names the new import.
+They will be removed in **0.10.0**.
+
+| Old | Use instead |
+| --- | --- |
+| `epsm_data.classification` | `epsm_data.catalogue.keys` |
+| `epsm_data.library` | `epsm_data.catalogue.catalogue` |
+| `epsm_data.nominal` | `epsm_data.catalogue.handover`, or the package root |
+| `epsm_data.operations` | `epsm_data.renovation.operations` |
+| `epsm_data.serialization` | `epsm_data.catalogue.serialization`, or the package root |
+| `epsm_data.thermal.boundary_conditions.get_boundary_resistances` | `epsm_data.domain.element.surface_resistances` |
+| `Catalogue.honeybee_materials` | `Catalogue.thermal_materials` |
+
 ### Documentation
 
 - [Validation](docs/validation.md#area-basis-and-per-m-reporting) requires per-m²
