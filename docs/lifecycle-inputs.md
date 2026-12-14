@@ -36,7 +36,7 @@ A `constant` trajectory has one value for every year. A `yearly` trajectory has 
 | Electricity | `constant` | sourced | Boverket klimatdatabas, Swedish mix: 0.037 |
 | District heating | `constant` | sourced | Boverket klimatdatabas, Swedish average: 0.056 |
 | District heating | `historical` | sourced | Energiföretagen, national averages 2010–2024 |
-| Electricity, district heating | `decarbonising` | missing | Energimyndigheten, *Långsiktiga scenarier 2023* |
+| Electricity, district heating | `decarbonising` | missing | Energimyndigheten, *Långsiktiga scenarier 2025* |
 | Electricity | price `constant` | missing | SCB, *Elpriser och elavtal* |
 | District heating | price `constant` | missing | Nils Holgersson survey |
 

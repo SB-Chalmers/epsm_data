@@ -20,23 +20,14 @@
       "licence": "Published statistics; no licence stated. Cite Energiföretagen.",
       "note": "National average including combustion, transport and fuel production, g CO2e per kWh delivered heat, converted to kg. Energiföretagen advise network-specific values for a customer's own reporting."
     },
-    "energimyndigheten-ls-2023": {
-      "title": "Långsiktiga scenarier över Sveriges energisystem 2023",
-      "publisher": "Energimyndigheten",
-      "version": "ER 2023 and the updated higher-electrification scenario",
-      "year": 2023,
-      "url": "https://www.energimyndigheten.se/49428c/globalassets/statistik/prognoser-och-scenarier/langsiktiga-scenarier/langsiktiga-scenarier-over-sveriges-energisystem-2023.pdf",
-      "licence": "Public authority report; cite Energimyndigheten.",
-      "note": "Annex A electricity and district heating results, to be converted to kgCO2e/kWh. Not yet extracted: the host is blocked in cloud sessions."
-    },
     "scb-en0301": {
       "title": "Elpriser och elavtal (EN0301)",
       "publisher": "Statistiska centralbyrån (SCB)",
       "version": "latest annual",
       "year": 2026,
       "url": "https://www.scb.se/en0301",
-      "licence": "SCB open data, CC BY 4.0.",
-      "note": "Total household price including network fee, energy tax and VAT. Not yet extracted: the API host is blocked in cloud sessions."
+      "licence": "SCB open data, CC0 1.0; cite SCB.",
+      "note": "Total household price including network fee, energy tax and VAT, by consumption band. Raw extracts 2015-2025: evidence/lifecycle_sources/."
     },
     "nils-holgersson": {
       "title": "Nils Holgersson-undersökningen",
@@ -46,6 +37,15 @@
       "url": "https://nilsholgersson.nu/",
       "licence": "Published survey; cite the Nils Holgersson group.",
       "note": "National average district heating price for a reference multi-family building. Not yet extracted."
+    },
+    "energimyndigheten-ls-2025": {
+      "title": "Långsiktiga scenarier 2025",
+      "publisher": "Energimyndigheten",
+      "version": "Figurunderlag långsiktiga scenarier 2025 (replaces the 2023 edition)",
+      "year": 2025,
+      "url": "https://www.energimyndigheten.se/energisystem-och-analys/framtidens-energisystem/langsiktiga-scenarier/",
+      "licence": "Public authority report; cite Energimyndigheten.",
+      "note": "Publishes electricity generation and district heating supply mixes but no climate factor per kWh; a yearly factor needs per-technology factors (method open in data#92). Raw extracts: evidence/lifecycle_sources/."
     }
   },
   "trajectories": [
@@ -113,9 +113,9 @@
       "method": "yearly",
       "first_year": null,
       "values": [],
-      "source": "energimyndigheten-ls-2023",
+      "source": "energimyndigheten-ls-2025",
       "status": "missing",
-      "note": "Waiting for the Annex A values."
+      "note": "Waiting for the method that turns the 2025 scenario mixes into a factor (data#92)."
     },
     {
       "carrier": "district_heating",
@@ -125,9 +125,9 @@
       "method": "yearly",
       "first_year": null,
       "values": [],
-      "source": "energimyndigheten-ls-2023",
+      "source": "energimyndigheten-ls-2025",
       "status": "missing",
-      "note": "Waiting for the Annex A values."
+      "note": "Waiting for the method that turns the 2025 scenario mixes into a factor (data#92)."
     },
     {
       "carrier": "electricity",
