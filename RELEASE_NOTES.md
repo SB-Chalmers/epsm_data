@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### New
+
+- `Catalogue.reduced_order_inputs(archetype_id)` returns the values a reduced-order
+  (RC) model needs for one configuration: U-values, window properties and ratios,
+  infiltration, the ventilation template and the room-side layers that store heat. It
+  replaces hard-coded presets such as epsm_rc's `create_swedish_villa`; see
+  [reduced-order models](docs/reduced-order.md).
+
 ### Documentation
 
 - A [glossary](docs/glossary.md), a table of construction-era years in
