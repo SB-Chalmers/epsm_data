@@ -19,7 +19,8 @@ from epsm_data.contract import QuantityDriver  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1] / "src" / "epsm_data" / "datasets"
 SERVICE_LIFE = {"insulate_wall": 50, "insulate_roof": 50, "insulate_basement": 50,
                 "replace_window": 40, "upgrade_window": 25, "upgrade_ventilation": 25,
-                "seal_envelope": 40, "install_pv": 30, "reduce_dhw": 15}
+                "seal_envelope": 40, "install_pv": 30, "reduce_dhw": 15,
+                "install_heat_pump": 20}
 SERVICE_LIFE_BASIS = ("EPSM assumption: reference service lives for Swedish residential "
                       "building parts; replace with a sourced table before B4 assessment.")
 INSULANTS = ("wool", "eps", "insulation", "cellulose", "fibre")
@@ -312,21 +313,47 @@ DHW = {
         "SBUF 11488: 20-40 % hot-water saving"],
 }
 VENTILATION = [ftx(0.8, "epsm.ventilation.FTX_080"), ftx(0.75, "epsm.ventilation.FTX_075"), EXHAUST]
+AIR_WATER_SOURCE = ("TemaNord 2019:502 (Nordsyn, air-to-water): Nordic field SPFH3/H4 1.2-4.3; "
+                    "lab-derived SPFH3 2.0-3.2 in an average climate")
+HEAT_PUMP = {
+    "candidate_id": "install_heat_pump.air_water",
+    "measure_type": "install_heat_pump",
+    "name": "Air-to-water heat pump",
+    "description": ("Outdoor air-to-water heat pump connected to the existing hydronic "
+                    "distribution, replacing the current space-heat generator."),
+    "heat_pump_type": "air_water",
+    "from_heating": ["district_heat", "electric_direct", "fuel", "heat_pump"],
+    "heating_basis": ("Seasonal COP 2.4 from epsm_data's heating delivery profile "
+                      "(air_water): a Nordic field value, used for new units too because field "
+                      "performance sits below rated SCOP. Core sizes the unit from the design "
+                      "heat load and keeps the existing distribution. Space heating only; hot "
+                      "water keeps its current supply."),
+    "performance": {"seasonal_cop": 2.4},
+    "products": [
+        {"product_id": "heat_pump.air_water_unit",
+         "description": "Air-to-water heat pump, outdoor and indoor units, per kW rated capacity",
+         "driver": "heating_capacity_kw", "unit": "kW",
+         "basis": ("Carbon and mass incomplete: no Boverket generic record exists for heat "
+                   "pumps and no product EPD is selected yet.")}],
+    "source_references": [AIR_WATER_SOURCE, "epsm_data:heating_delivery_v1.json (air_water)"],
+}
 
 
 PAYLOAD_KIND = {"insulate_wall": "layer_addition", "insulate_roof": "layer_addition",
                 "insulate_basement": "layer_addition", "replace_window": "window_swap",
                 "upgrade_window": "window_swap", "upgrade_ventilation": "system_swap",
                 "install_pv": "pv_array", "reduce_dhw": "dhw_reduction",
-                "seal_envelope": "airtightness"}
+                "seal_envelope": "airtightness", "install_heat_pump": "heating_swap"}
 PAYLOAD_FIELDS = {
     "layer_addition": ("role", "component_ids", "side", "target_boundaries", "roof_topologies"),
     "window_swap": ("window_id", "typical_window_area_m2"),
     "system_swap": ("template_id", "layout", "airflow", "from_ventilation"),
+    "heating_swap": ("heat_pump_type", "from_heating", "basis"),
     "dhw_reduction": ("fraction",),
     "airtightness": ("nominal_reduction",),
 }
-RENAMED = {"dhw_reduction": "fraction", "infiltration_reduction": "nominal_reduction"}
+RENAMED = {"dhw_reduction": "fraction", "infiltration_reduction": "nominal_reduction",
+           "heating_basis": "basis"}
 
 
 def with_payload(record):
@@ -368,7 +395,7 @@ def main():
             "window_id": window_id, "typical_window_area_m2": TYPICAL_WINDOW_M2,
             "companions": [SEALING["candidate_id"]],
             "source_references": [f"epsm_data LoD2 window record {window_id}"]})
-    candidates.extend((UPGRADE_WINDOW, *VENTILATION, PV, DHW, SEALING))
+    candidates.extend((UPGRADE_WINDOW, *VENTILATION, HEAT_PUMP, PV, DHW, SEALING))
     for record in candidates:
         record["service_life_years"] = SERVICE_LIFE[record["measure_type"]]
         record["notes"] = [SERVICE_LIFE_BASIS]
@@ -379,7 +406,7 @@ def main():
         "lod2_dataset_id": lod2["dataset_id"],
         "measure_types": ["insulate_wall", "insulate_roof", "insulate_basement",
                           "replace_window", "upgrade_window", "upgrade_ventilation",
-                          "install_pv", "reduce_dhw", "seal_envelope"],
+                          "install_heat_pump", "install_pv", "reduce_dhw", "seal_envelope"],
         "quantity_drivers": [d.value for d in QuantityDriver],
         "candidates": candidates,
         "windows": {UPGRADE_WINDOW["window_id"]: UPGRADE_WINDOW_RECORD},

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Ready-made renovation packages for quick studies and the sample dataset. Each package lists steps; a step names a measure type and candidate alternatives in order of preference. For one building, the first alternative that applies to its construction, roof and ventilation is used; a step with no applicable alternative is reported as not applicable and the rest of the package still applies. Companion measures (sealing) are added by Core with their hosts.",
-  "basis": "EPSM assumption. The envelope and deep packages follow the two refurbishment levels of the Swedish TABULA typology (usual and advanced; see datasets/sanity/tabula_renovations.json): 200 mm or 500 mm loose wool on attic floors and new windows of U 0.9 or 0.76; the deep package adds TABULA's advanced 45 mm ground-floor insulation, while the envelope package leaves the ground floor alone because floor work means lifting finishes. Wall insulation uses the nearest candidates in this catalogue (100 mm and 200 mm facade boards) rather than TABULA's thinner panelled additions, because the catalogue has no 45 mm or 70 mm exterior candidate. The windows + FTX package pairs the usual window with heat-recovery ventilation, a common Swedish multi-family retrofit. Not measured renovation practice.",
+  "basis": "EPSM assumption. The envelope and deep packages follow the two refurbishment levels of the Swedish TABULA typology (usual and advanced; see datasets/sanity/tabula_renovations.json): 200 mm or 500 mm loose wool on attic floors and new windows of U 0.9 or 0.76; the deep package adds TABULA's advanced 45 mm ground-floor insulation, while the envelope package leaves the ground floor alone because floor work means lifting finishes. Wall insulation uses the nearest candidates in this catalogue (100 mm and 200 mm facade boards) rather than TABULA's thinner panelled additions, because the catalogue has no 45 mm or 70 mm exterior candidate. The windows + FTX package pairs the usual window with heat-recovery ventilation, a common Swedish multi-family retrofit. The heat pump package installs the catalogue's air-to-water heat pump on its own, for staging after an envelope package. Not measured renovation practice.",
   "packages": [
     {
       "package_id": "envelope",
@@ -32,6 +32,14 @@
         {"measure_type": "insulate_basement", "candidates": ["insulate_basement.floor_eps_45_screed_50"]},
         {"measure_type": "replace_window", "candidates": ["replace_window.u_0_76"]},
         {"measure_type": "upgrade_ventilation", "candidates": ["upgrade_ventilation.ftx_080"]}
+      ]
+    },
+    {
+      "package_id": "heat_pump",
+      "name": "Heat pump",
+      "description": "An air-to-water heat pump replacing the current space-heat generator.",
+      "steps": [
+        {"measure_type": "install_heat_pump", "candidates": ["install_heat_pump.air_water"]}
       ]
     }
   ]

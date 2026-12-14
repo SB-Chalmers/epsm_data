@@ -109,7 +109,8 @@ class StandardPackage:
         """Every candidate the package may use, in step order."""
         return tuple(c for step in self.steps for c in step.candidates)
 
-    def select(self, renovations, construction, *, roof_topology=None, ventilation=None):
+    def select(self, renovations, construction, *, roof_topology=None, ventilation=None,
+               heating=None):
         """Pick the candidates this package gives one building.
 
         Parameters
@@ -124,6 +125,9 @@ class StandardPackage:
             need it.
         ventilation : str, optional
             The building's current system (S, F, FT or FTX).
+        heating : str, optional
+            The building's current space-heating carrier (``district_heat``,
+            ``electric_direct``, ``fuel`` or ``heat_pump``).
 
         Returns
         -------
@@ -134,7 +138,7 @@ class StandardPackage:
             for candidate_id in step.candidates:
                 candidate = renovations.get(candidate_id)
                 if candidate.applies_to(construction, roof_topology=roof_topology,
-                                        ventilation=ventilation):
+                                        ventilation=ventilation, heating=heating):
                     chosen.append(candidate_id)
                     break
             else:

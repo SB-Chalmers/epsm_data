@@ -31,7 +31,8 @@ def _bases(catalogue):
 
 
 def test_bundled_packages_load(renovations):
-    assert [p.package_id for p in renovations.packages] == ["envelope", "windows_ftx", "deep"]
+    assert [p.package_id for p in renovations.packages] == [
+        "envelope", "windows_ftx", "deep", "heat_pump"]
     deep = renovations.package("deep")
     assert "upgrade_ventilation.ftx_080" in deep.candidate_ids
     assert "try .select" in repr(deep)

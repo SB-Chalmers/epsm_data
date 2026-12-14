@@ -4,6 +4,12 @@
 
 ### New
 
+- A heat-pump renovation measure, `install_heat_pump.air_water`: a new `install_heat_pump`
+  measure type with a `HeatingSwap` payload that replaces the heating delivery
+  (seasonal COP 2.4), a `heating_capacity_kw` quantity driver, products per `kW`, and a
+  `heat_pump` package. `applies_to` and `StandardPackage.select` take the current
+  heating carrier as `heating=`. Carbon and cost are marked incomplete. Core needs a
+  resolver for the new payload (SB-Chalmers/epsm_core#146).
 - `Catalogue.reduced_order_inputs(archetype_id)` returns the values a reduced-order
   (RC) model needs for one configuration: U-values, window properties and ratios,
   infiltration, the ventilation template and the room-side layers that store heat. It
