@@ -1,7 +1,6 @@
 """Deterministic reference-linked LoD2 catalogue, independent of curation history."""
 
 import json
-import warnings
 from copy import deepcopy
 from dataclasses import replace
 from importlib.resources import files
@@ -201,10 +200,7 @@ class Catalogue:
                 raise ValueError(f"{section} requires nonempty stable IDs")
         self._data = payload
         self._missing = {section: {} for section in SECTIONS}
-        # honeybee_id stays readable as a deprecated alias of thermal_id.
-        self._material_records = freeze({
-            mid: {**record, "honeybee_id": record.get("thermal_id")}
-            for mid, record in payload["materials"].items()})
+        self._material_records = freeze(dict(payload["materials"]))
         self._boverket = freeze(payload["boverket"])
         self._thermal = freeze(payload["thermal"])
         self._carbon_references = {}
@@ -633,14 +629,6 @@ class Catalogue:
     construction_sets = property(lambda self: self._construction_sets)
     thermal_materials = property(lambda self: self._thermal)
 
-    @property
-    def honeybee_materials(self):
-        """Deprecated alias of ``thermal_materials``; removed in epsm_data 0.10.0."""
-        warnings.warn("Catalogue.honeybee_materials is deprecated and will be removed in "
-                      "epsm_data 0.10.0; use Catalogue.thermal_materials instead.",
-                      DeprecationWarning, stacklevel=2)
-        return self._thermal
-
     boverket_resources = property(lambda self: self._boverket)
     carbon_references = property(lambda self: self._carbon_references)
     archetype_records = property(lambda self: freeze(self._data["archetypes"]))
@@ -971,7 +959,6 @@ class Catalogue:
                 if self._data["materials"][mid]["kind"] == "window"
                 else "opaque",
                 "thermal_id": self._data["materials"][mid].get("thermal_id"),
-                "honeybee_id": self._data["materials"][mid].get("thermal_id"),  # deprecated alias
                 "boverket_id": self._data["materials"][mid].get("boverket_id"),
                 **(
                     {

@@ -27,10 +27,9 @@
   and lists the steps that don't apply. See
   [ready-made packages](docs/renovation-catalogue.md#ready-made-packages).
 
-### Deprecated
+### Renamed or removed
 
-These old names still work but now emit a `DeprecationWarning` that names the new import.
-They will be removed in **0.10.0**.
+These old names are gone; importing or reading them now fails. Use the new name.
 
 | Old | Use instead |
 | --- | --- |
@@ -41,6 +40,10 @@ They will be removed in **0.10.0**.
 | `epsm_data.serialization` | `epsm_data.catalogue.serialization`, or the package root |
 | `epsm_data.thermal.boundary_conditions.get_boundary_resistances` | `epsm_data.domain.element.surface_resistances` |
 | `Catalogue.honeybee_materials` | `Catalogue.thermal_materials` |
+| `epsm_data.thermal.boundary_conditions.get_rsi`, `get_rse` | `surface_resistances(...)[0]`, `[1]` |
+| `honeybee_id` in `Catalogue.material_records` and handover material references | `thermal_id` |
+
+Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load as before.
 
 ### Documentation
 
