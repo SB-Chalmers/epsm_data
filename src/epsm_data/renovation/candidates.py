@@ -1,8 +1,8 @@
 """Limited renovation catalogue: what a measure installs, never where or how much.
 
 Each candidate carries one typed payload that says what it installs: layers added
-to an element, a window swap, a ventilation system, a PV array, a hot-water
-reduction or tighter joints. A measure type fixes which payload it takes and the
+to an element, a window swap, a ventilation system, a heat pump, a PV array, a
+hot-water reduction or tighter joints. A measure type fixes which payload it takes and the
 element roles it may touch. Core selects targets, resolves geometric quantities
 and records material flows; LCA prices and assesses them. No quantity, impact or
 cost total is calculated here.
@@ -40,6 +40,9 @@ from .operations import (
 
 COST_CATEGORIES = ("material", "labour", "subcontractor", "overhead")
 VENTILATION_SYSTEMS = ("S", "F", "FT", "FTX")
+#: Space-heating carriers as Core's delivery step names them.
+HEATING_CARRIERS = ("district_heat", "electric_direct", "fuel", "heat_pump")
+PRODUCT_UNITS = ("item", "m", "m2", "kW")
 
 
 def _positive(value, name, *, zero=False):
@@ -170,7 +173,7 @@ class Product:
     """A product installed outside the layered envelope, such as ductwork or glazing.
 
     Core installs ``quantity_per_driver`` units for every driver unit; ``unit`` is
-    "item", "m" or "m2". Mass per unit and either a Boverket resource or a
+    "item", "m", "m2" or "kW" (rated capacity). Mass per unit and either a Boverket resource or a
     ``CarbonReference`` stated per the same unit let LCA assess it.
     """
 
@@ -188,8 +191,8 @@ class Product:
         if not self.product_id.strip() or not self.description.strip():
             raise ValueError("Products require an identity and description")
         object.__setattr__(self, "driver", _driver(self.driver))
-        if self.unit not in {"item", "m", "m2"}:
-            raise ValueError("Product unit must be item, m or m2")
+        if self.unit not in PRODUCT_UNITS:
+            raise ValueError(f"Product unit must be one of {', '.join(PRODUCT_UNITS)}")
         reference = self.carbon_reference
         if isinstance(reference, Mapping):
             reference = CarbonReference.from_dict(reference)
@@ -291,7 +294,7 @@ class Payload:
         """Return a copy with referenced records attached; ``records`` holds lookups."""
         return self
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
         return True
 
     def operations_for(self, element):
@@ -352,7 +355,7 @@ class LayerAddition(Payload):
     def resolve(self, records):
         return replace(self, components=tuple(records.component(i) for i in self.component_ids))
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
         if self.role not in construction.elements:
             return False
         return not (self.roof_topologies and roof_topology not in self.roof_topologies)
@@ -391,7 +394,7 @@ class WindowSwap(Payload):
     def resolve(self, records):
         return replace(self, window=records.window(self.window_id))
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
         return self.role in construction.elements
 
     def operations_for(self, element):
@@ -420,7 +423,7 @@ class SystemSwap(Payload):
     def resolve(self, records):
         return replace(self, template=records.template(self.template_id))
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
         return ventilation is None or not self.from_ventilation or ventilation in self.from_ventilation
 
     def operation(self, template_id, source_references=()):
@@ -432,6 +435,62 @@ class SystemSwap(Payload):
         values["airflow"] = {**values.get("airflow", {}), **dict(self.airflow),
                              "mechanical_vent_l_s_m2": self.layout.mechanical_vent_l_s_m2}
         template = HVACTemplate(template_id, values,
+                                (*self.template.source_references, *source_references),
+                                self.template.notes)
+        return SystemOperation("replace_hvac", template)
+
+
+@dataclass(frozen=True)
+class HeatingSwap(Payload):
+    """A new heat pump: the delivery template it installs and the carriers it replaces.
+
+    ``heat_pump_type`` selects the seasonal COP from Data's heating delivery profile
+    (``heating_delivery_template``). Core sizes the unit from the building's design
+    heat load and replaces only the delivery section of its HVAC system.
+
+    Examples
+    --------
+    >>> from epsm_data import Catalogue
+    >>> from epsm_data.renovation import RenovationCatalogue
+    >>> renovations = RenovationCatalogue.load(Catalogue.load())
+    >>> heat_pump = renovations.get("install_heat_pump.air_water")
+    >>> heat_pump.payload.template.values["delivery"]["heating"]["carrier"]
+    'heat_pump'
+    >>> heat_pump.applies_to(None, heating="district_heat")
+    True
+    """
+
+    kind: ClassVar[str] = "heating_swap"
+    heat_pump_type: str
+    from_heating: tuple[str, ...] = ()
+    basis: str = ""
+    template: HVACTemplate | None = _resolved()
+
+    def __post_init__(self):
+        if self.heat_pump_type not in ("air_water", "ground"):
+            raise ValueError("heat_pump_type must be air_water or ground")
+        object.__setattr__(self, "from_heating", _texts(self.from_heating, "from_heating"))
+        if set(self.from_heating) - set(HEATING_CARRIERS):
+            raise ValueError(f"from_heating must name {', '.join(HEATING_CARRIERS)}")
+
+    def resolve(self, records):
+        from ..templates import heating_delivery_template
+
+        return replace(self, template=heating_delivery_template(
+            "heat_pump", heat_pump_type=self.heat_pump_type))
+
+    @property
+    def template_id(self):
+        return f"epsm.heating.heat_pump_{self.heat_pump_type}"
+
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
+        return heating is None or not self.from_heating or heating in self.from_heating
+
+    def operation(self, source_references=()):
+        """The HVAC delivery replacement; airflow and renewables stay as they are."""
+        if self.template is None:
+            raise ValueError("Heating swap is not resolved")
+        template = HVACTemplate(self.template.template_id, self.template.values,
                                 (*self.template.source_references, *source_references),
                                 self.template.notes)
         return SystemOperation("replace_hvac", template)
@@ -501,8 +560,8 @@ class Airtightness(Payload):
         return AirtightnessOperation("reduce_infiltration", self.nominal_reduction * envelope_share)
 
 
-PAYLOADS = {cls.kind: cls for cls in (LayerAddition, WindowSwap, SystemSwap, PVArray,
-                                       DHWReduction, Airtightness)}
+PAYLOADS = {cls.kind: cls for cls in (LayerAddition, WindowSwap, SystemSwap, HeatingSwap,
+                                       PVArray, DHWReduction, Airtightness)}
 
 
 @dataclass(frozen=True)
@@ -540,6 +599,9 @@ MEASURE_TYPES = {m.name: m for m in (
                 retains_existing=True, needs_products=True),
     MeasureType("upgrade_ventilation", SystemSwap,
                 description="Install a new ventilation system and the ductwork it needs."),
+    MeasureType("install_heat_pump", HeatingSwap,
+                description="Replace the space-heat generator with a heat pump.",
+                needs_products=True),
     MeasureType("install_pv", PVArray,
                 description="Install a roof PV array sized from the available roof area."),
     MeasureType("reduce_dhw", DHWReduction,
@@ -608,13 +670,18 @@ class RenovationCandidate:
     def role(self):
         return self.payload.target_role
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
-        """Whether the candidate can be installed on a construction set or system."""
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
+        """Whether the candidate can be installed on a construction set or system.
+
+        ``ventilation`` is the current ventilation system (S, F, FT or FTX) and
+        ``heating`` the current space-heating carrier (one of ``HEATING_CARRIERS``);
+        None means unknown, which does not exclude a candidate.
+        """
         if not self.kind.standalone:
             return any(set(MEASURE_TYPES[h].roles) & set(construction.elements)
                        for h in self.kind.hosts)
         return self.payload.applies_to(construction, roof_topology=roof_topology,
-                                       ventilation=ventilation)
+                                       ventilation=ventilation, heating=heating)
 
     def to_dict(self):
         return {"candidate_id": self.candidate_id, "measure_type": self.measure_type,

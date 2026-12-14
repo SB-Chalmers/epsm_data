@@ -34,6 +34,7 @@ companions) holding one typed **payload** that says what it installs:
 | `LayerAddition` | insulate wall / roof / basement | targets, element areas |
 | `WindowSwap` | replace / upgrade window | targets, window area and count |
 | `SystemSwap` | upgrade ventilation | airflow, units, risers, terminals, ducts |
+| `HeatingSwap` | install heat pump | design heat load (rated capacity) |
 | `PVArray` | install PV | roof area and peak power |
 | `DHWReduction` | reduce DHW | floor area |
 | `Airtightness` | seal envelope | renovated envelope share (an effect) |
@@ -63,6 +64,7 @@ Stage quantities keep priced `drivers` apart from descriptive `effects`.
 | `replace_window` | WINDOW | replace element; old unit removed | – |
 | `upgrade_window` | WINDOW | replace element; unit retained, glazing installed as a product | – |
 | `upgrade_ventilation` | – | replace HVAC template; ducts, units and terminals installed as products | – |
+| `install_heat_pump` | – | replace the heating delivery (generator and seasonal COP); the unit installed as a product per kW | – |
 | `install_pv` | – | add a roof PV array sized from roof area | – |
 | `reduce_dhw` | – | reduce hot-water use; fittings installed as products | – |
 | `seal_envelope` | – | reduce infiltration; dependent on a host, priced with it | – |
@@ -122,6 +124,24 @@ module at 209 W/m2) plus 460 kg CO2e/kWp for inverter and mounting derived from
 IEA PVPS Task 12 (2023). Cost: 12,100 SEK/kWp excl. VAT (IEA PVPS NSR Sweden
 2024, 10–100 kW), split by the published villa cost structure.
 
+## Heat pump
+
+`install_heat_pump.air_water` replaces the space-heat generator with an air-to-water heat
+pump on the existing hydronic distribution. Its `HeatingSwap` payload names the pump
+type, and the seasonal COP comes from the [heating delivery profile](profiles.md#heat-pump-delivery):
+2.4, a Nordic field value (TemaNord 2019:502). The field value is used for new units too,
+because installed performance sits below rated SCOP. The operation replaces only the
+delivery section of the building's HVAC system, so airflow and PV stay as they are.
+Hot water keeps its current supply.
+
+`from_heating` lists the current carriers it may replace (`district_heat`,
+`electric_direct`, `fuel`, `heat_pump`); pass the building's carrier as `heating=` to
+`applies_to` or `StandardPackage.select`. Core sizes the unit from the design heat load
+and reports it under the `heating_capacity_kw` driver. The product
+`heat_pump.air_water_unit` is per kW of rated capacity. It has no carbon or mass yet:
+there is no Boverket generic record for heat pumps, so LCA reports it as incomplete. It
+has no cost either, and its 20-year service life is a placeholder like the others.
+
 ## Low-flow DHW
 
 `reduce_dhw` lowers `dhw_kwh_m2_year` by 25 % (RISE/E2B2 measured 28 %) in the
@@ -173,7 +193,7 @@ F → FTX adds the supply network and supply terminals.
 
 ## Ready-made packages
 
-Three packages bundle existing candidates for quick studies and the sample dataset.
+Four packages bundle existing candidates for quick studies and the sample dataset.
 They are stored in `datasets/renovation/packages.json` and loaded with the bundled
 catalogue:
 
@@ -181,6 +201,7 @@ catalogue:
 |---|---|
 | `envelope` | wall: stone wool 100 mm; roof: attic loose glass wool 200 mm, or roof board 150 mm on a compact roof; windows: U 0.90 |
 | `windows_ftx` | windows: U 0.90; ventilation: FTX 0.80 |
+| `heat_pump` | heat pump: air-to-water |
 | `deep` | wall: stone wool 200 mm; roof: attic loose glass wool 500 mm, or roof board 250 mm; ground floor: EPS 45 mm + screed; windows: U 0.76; ventilation: FTX 0.80 |
 
 The envelope and deep packages follow the usual and advanced refurbishment levels of
@@ -225,3 +246,5 @@ installable candidate, and any operation that fails to apply.
   glass wool) need external-carbon support in `epsm_lca`.
 - Price books seen so far do not price air handling units, ductwork or window
   glazing retrofits.
+- The heat pump has no carbon, mass or cost yet, and no ground-source candidate (its
+  COP is known, but borehole quantities are not).
