@@ -602,9 +602,9 @@ def _check_external_carbon(identifier, record, path, emit):
     if proxy_for is not None and (not isinstance(proxy_for, str) or not proxy_for.strip()):
         emit("carbon.mapping", "error", path + ".proxy_for", "A proxy needs a clear material qualification.",
              actual=proxy_for)
-    if not _choice(record.get("unit"), {"kg", "m2", "m3", "item"}):
+    if not _choice(record.get("unit"), {"kg", "m2", "m3", "item", "kW"}):
         emit("carbon.units", "error", path + ".unit", "External factor needs an explicit material unit.",
-             actual=record.get("unit"), expected=["kg", "m2", "m3", "item"])
+             actual=record.get("unit"), expected=["kg", "m2", "m3", "item", "kW"])
     modules = _mapping(record.get("modules"))
     for module, value in modules.items():
         if not isinstance(module, str) or re.fullmatch(
