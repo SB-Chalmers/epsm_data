@@ -4,6 +4,9 @@
 
 ### New
 
+- A versioned catalogue export for tools that cannot import Python:
+  `epsm-catalogue --export FILE`, with a JSON Schema in the package. Each GitHub release
+  gets the file attached. See [catalogue export](docs/catalogue.md#catalogue-export-for-other-tools).
 - `Catalogue.reduced_order_inputs(archetype_id)` returns the values a reduced-order
   (RC) model needs for one configuration: U-values, window properties and ratios,
   infiltration, the ventilation template and the room-side layers that store heat. It

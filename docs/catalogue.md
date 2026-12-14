@@ -167,6 +167,39 @@ A material mapping holds `epsm_material_name` (the catalogue's display name),
 themselves live in the [source cache](sources.md). `material_mappings` returns
 the reference form and `material_records` the resolved one.
 
+## Catalogue export for other tools
+
+Tools that cannot import Python, such as EPSM Studio, read the catalogue from a
+versioned JSON file. Each GitHub release has one attached,
+`epsm_data-<version>-catalogue.json`, and you can write it yourself:
+
+```sh
+epsm-catalogue --export catalogue.json
+```
+
+From Python, `epsm_data.catalogue.export.write_catalogue_export(path, catalogue)` does
+the same. It refuses to replace an existing file unless you pass `overwrite=True`
+(`--overwrite` on the command line).
+
+The file has a header and the resolved catalogue:
+
+| Field | Meaning |
+| --- | --- |
+| `format`, `format_version` | `epsm-data-catalogue-export`, version 1 |
+| `epsm_data_version`, `source_revision` | The release and git revision that wrote the file (`--revision`) |
+| `dataset_id`, `catalogue_schema_version` | The catalogue's own identity and schema |
+| `content_sha256` | Hash of the `catalogue` object, to tell whether two files hold the same content |
+| `counts` | Records per section |
+| `catalogue` | `materials` (opaque materials and whole-window definitions, `kind` `opaque` or `window`), `layers`, `components`, `elements`, `construction_sets`, `archetypes`, `aliases` and the pinned `thermal` and `boverket` source records |
+
+Records keep their native IDs, so references resolve inside the file. The JSON
+Schema ships with the package at `epsm_data/datasets/schemas/catalogue-export-v1.schema.json`
+(`epsm_data.catalogue.export.export_schema()`). A new `format_version` comes only with a
+change that consumers must handle; new optional fields can appear within a version.
+
+EPD module values in `carbon_references` are left empty: EPD International's terms do not
+allow redistribution. The identifier tells you which EPD to read.
+
 ## Hand the archetype to Core
 
 `catalogue.handover` exports one configuration's constructions, with the nominal

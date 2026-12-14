@@ -1,0 +1,117 @@
+"""A versioned, self-describing catalogue file for tools that cannot import Python.
+
+EPSM Studio and other consumers read the catalogue from this file instead of from
+the library. The file holds the resolved catalogue (materials, windows, layers,
+components, elements, construction sets and archetype configurations, with their
+native IDs) under a header that states the format version, the EPSM Data version,
+the source revision and a content hash. Its schema ships with the package
+(``epsm_data/datasets/schemas/catalogue-export-v1.schema.json``).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+from importlib.resources import files
+from pathlib import Path
+
+from .._version import __version__
+from .keys import content_hash
+
+FORMAT = "epsm-data-catalogue-export"
+FORMAT_VERSION = 1
+
+#: EPD International's general terms do not allow its EPD data to be redistributed.
+EPD_WITHHELD = (
+    "EPD values are not redistributed: EPD International's general terms do not allow "
+    "it. Use the identifier to read the values in the EPD itself."
+)
+
+_SECTIONS = ("materials", "layers", "components", "elements", "construction_sets",
+             "archetypes", "aliases", "thermal", "boverket", "carbon_references")
+
+
+def export_schema():
+    """Return the JSON Schema of the export format, as a mapping."""
+    text = files("epsm_data.datasets.schemas").joinpath(
+        "catalogue-export-v1.schema.json").read_text(encoding="utf-8")
+    return json.loads(text)
+
+
+def _withhold_epd_values(references):
+    withheld = {}
+    for identifier, record in references.items():
+        withheld[identifier] = {
+            key: record[key] for key in ("identifier", "name", "declared_unit", "method")
+            if key in record
+        }
+        withheld[identifier]["modules"] = {module: None for module in record.get("modules", {})}
+        withheld[identifier]["values_withheld"] = EPD_WITHHELD
+    return withheld
+
+
+def catalogue_export(catalogue, *, source_revision=None):
+    """Return the export of a loaded catalogue as a portable mapping.
+
+    Parameters
+    ----------
+    catalogue : Catalogue
+        The catalogue to export, normally ``Catalogue.load()``.
+    source_revision : str, optional
+        The git revision the release was built from, for example ``GITHUB_SHA``.
+
+    Returns
+    -------
+    dict
+        ``format``, ``format_version``, ``epsm_data_version``, ``source_revision``,
+        ``dataset_id``, ``content_sha256`` (of ``catalogue``), ``counts`` and the
+        ``catalogue`` sections. EPD module values are withheld (set to None).
+    """
+    resolved = catalogue.resolved_dict()
+    sections = {name: resolved.get(name, {}) for name in _SECTIONS}
+    sections["carbon_references"] = _withhold_epd_values(sections["carbon_references"])
+    return {
+        "format": FORMAT,
+        "format_version": FORMAT_VERSION,
+        "epsm_data_version": __version__,
+        "source_revision": source_revision,
+        "dataset_id": resolved.get("dataset_id"),
+        "catalogue_schema_version": resolved.get("schema_version"),
+        "content_sha256": content_hash(sections),
+        "counts": {name: len(value) for name, value in sections.items()
+                   if isinstance(value, dict)},
+        "catalogue": sections,
+    }
+
+
+def write_catalogue_export(path, catalogue, *, source_revision=None, overwrite=False):
+    """Write the export to ``path`` as UTF-8 JSON and return the path.
+
+    The file is written to a temporary file in the same directory and then moved into
+    place, so a reader never sees a partial file. The parent directory must exist.
+
+    Raises
+    ------
+    FileExistsError
+        If ``path`` exists and ``overwrite`` is False.
+    """
+    path = Path(path)
+    if path.exists() and not overwrite:
+        raise FileExistsError(f"{path} exists; pass overwrite=True to replace it")
+    text = json.dumps(catalogue_export(catalogue, source_revision=source_revision),
+                      ensure_ascii=False, indent=1, sort_keys=True, allow_nan=False) + "\n"
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            stream.write(text)
+        if overwrite:
+            os.replace(temporary, path)
+        else:
+            os.link(temporary, path)
+            os.unlink(temporary)
+    except BaseException:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+        raise
+    return path
