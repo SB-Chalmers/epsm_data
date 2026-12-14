@@ -10,6 +10,10 @@
   `heat_pump` package. `applies_to` and `StandardPackage.select` take the current
   heating carrier as `heating=`. Carbon and cost are marked incomplete. Core needs a
   resolver for the new payload (SB-Chalmers/epsm_core#146).
+- A versioned catalogue export for tools that cannot import Python:
+  `epsm-catalogue --export FILE`, covering the LoD2 catalogue, the renovation candidates
+  and the ready-made packages, with a JSON Schema in the package. Each GitHub release
+  gets the file attached. See [catalogue export](docs/catalogue.md#catalogue-export-for-other-tools).
 - `Catalogue.reduced_order_inputs(archetype_id)` returns the values a reduced-order
   (RC) model needs for one configuration: U-values, window properties and ratios,
   infiltration, the ventilation template and the room-side layers that store heat. It
@@ -23,6 +27,9 @@
 
 ### Documentation
 
+- [Validation](docs/validation.md#area-basis-and-per-m-reporting) requires per-m²
+  heating and the Atemp-to-model area ratio for every building, and puts any oracle or
+  ceiling on the same area basis as the score.
 - A [glossary](docs/glossary.md), a table of construction-era years in
   [catalogue](docs/catalogue.md#construction-eras), a citation file
   ([CITATION.cff](CITATION.cff)) and a [contributing guide](CONTRIBUTING.md).

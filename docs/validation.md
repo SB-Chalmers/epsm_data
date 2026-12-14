@@ -45,6 +45,28 @@ The building is
   results (the catalogue range brackets reality), and
 - **matched** when at least one state has `|r − 1| ≤ 0.20`.
 
+### Area basis and per-m² reporting
+
+The measured side is normalised by the EPC's heated area (Atemp). The modelled side
+has its own area: the load reference area of the simulated geometry, which is often
+larger than Atemp when the geometry is built from footprint, height and storeys
+(SB-Chalmers/epsm#57). A ratio of totals then mixes a model error with an area error.
+So, for every building:
+
+- Report the **area ratio** `a = Atemp (EPC) / A_model`, where `A_model` is the model's
+  load reference area.
+- Report **heating per m²** on both sides: measured kWh / Atemp and modelled kWh /
+  A_model. It is a required diagnostic next to `r`.
+- Compute `r` on totals only when the model is reconciled to Atemp (its load reference
+  area is set to the EPC Atemp, so `a = 1`). Otherwise compute `r` from the two per-m²
+  values, and say which basis was used.
+- Flag a building whose `a` lies outside 0.75–1.25 (the screen used by epsm's building
+  receipt). Report it, but don't drop it from the cohort without saying so.
+
+Any reference the score is compared with, such as an oracle that picks the best state
+per building or a ceiling on the achievable match rate, must be computed on the same
+area basis as the model score.
+
 ## One cohort
 
 Report per type × era, with at least 10 buildings and preferably 20. Each end of the
@@ -58,6 +80,8 @@ range is tested on its own, so a failure names the state that needs work:
 | Coverage rate | Share of buildings covered | Reported (the two tolerances imply ≥ 70 %) |
 | Existing-state median `r` | Bias of the original-construction state | Reported |
 | Selected state | Which state matched, per building | Reported |
+| Area ratio `a` | Median and the share outside 0.75–1.25 | Reported |
+| Heating per m² | Median measured and modelled kWh/m², each on its own area | Reported |
 
 SE.07 has a single state, which spans no range. It is judged on match, on the share
 measured above that state, and on its stock placement; it has no bottom target.
