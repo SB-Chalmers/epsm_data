@@ -64,3 +64,12 @@ def test_heat_pump_package_selects_it(renovations):
     construction = Catalogue.load().get("sf_se02").construction_set
     selection = package.select(renovations, construction, heating="electric_direct")
     assert selection.candidate_ids == ("install_heat_pump.air_water",)
+
+
+def test_heating_swap_is_exported():
+    import epsm_data
+    from epsm_data import renovation
+    from epsm_data.renovation.candidates import HeatingSwap
+
+    assert renovation.HeatingSwap is HeatingSwap
+    assert epsm_data.HeatingSwap is HeatingSwap
