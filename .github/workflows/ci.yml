@@ -34,3 +34,7 @@ jobs:
       with:
         name: catalogue-sanity-report
         path: catalogue-sanity-report.json
+  artefacts:
+    uses: SB-Chalmers/epsm_development/.github/workflows/artefact-check.yml@dev
+    with:
+      handbook-ref: dev
