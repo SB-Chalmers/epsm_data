@@ -10,7 +10,7 @@
         "natural_exchange_ach": 0.5,
         "sensible_recovery_effectiveness": 0
       },
-      "note": "Self-draught. 0.5 ACH is the BBR minimum 0.35 L/(s m2) at a 2.5 m room height; actual self-draught flow varies with weather."
+      "note": "Self-draught. 0.5 ACH is the BBR minimum 0.35 L/(s m2) Atemp at a 2.5 m room height. A consumer that applies the per-area flow on a building's own conditioned volume gets a lower ACH for taller volumes; actual self-draught flow varies with weather."
     },
     "epsm.ventilation.F": {
       "airflow": {
