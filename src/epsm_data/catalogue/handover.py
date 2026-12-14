@@ -130,7 +130,7 @@ def _material_references(archetype, metadata):
                         continue
                     ref = {
                         "json_id": material.json_id,
-                        "thermal_id": None, "honeybee_id": None,
+                        "thermal_id": None,
                         "boverket_id": material.boverket_id,
                     }
                     _attach_carbon_reference(ref, material.carbon_reference)
@@ -163,7 +163,7 @@ def _window_reference(element, references):
         _attach_carbon_reference(reference, element.carbon_reference)
         return deepcopy(reference)
     reference = _attach_carbon_reference({
-        "kind": "simple_window", "boverket_id": element.boverket_id, "thermal_id": None, "honeybee_id": None,
+        "kind": "simple_window", "boverket_id": element.boverket_id, "thermal_id": None,
     }, element.carbon_reference)
     if element.carbon_reference is not None:
         references[f"window:{element.name}"] = deepcopy(reference)

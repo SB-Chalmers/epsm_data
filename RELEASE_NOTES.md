@@ -8,6 +8,10 @@
   (`load_carrier_scenarios`) and component service lives (`load_service_lives`), each
   value with its source. Missing values raise `IncompleteValueError`, never zero. See
   [lifecycle inputs](docs/lifecycle-inputs.md).
+- `Catalogue.weather_shell(archetype_id, state=None)` returns a configuration's
+  representative weather shell as a layered `ROOF` element, so an authoring model
+  over a cold attic can carry the same roof that the handover's thermal values
+  describe ([#115](https://github.com/SB-Chalmers/epsm_data/issues/115)).
 - Carbon references and environmental factors can be stated per `kW` of rated
   capacity, so a heat pump's carbon can follow its size.
 - A heat-pump renovation measure, `install_heat_pump.air_water`: a new `install_heat_pump`
@@ -30,6 +34,24 @@
   and `StandardPackage.select(...)`, which picks the candidates that fit one building
   and lists the steps that don't apply. See
   [ready-made packages](docs/renovation-catalogue.md#ready-made-packages).
+
+### Renamed or removed
+
+These old names are gone; importing or reading them now fails. Use the new name.
+
+| Old | Use instead |
+| --- | --- |
+| `epsm_data.classification` | `epsm_data.catalogue.keys` |
+| `epsm_data.library` | `epsm_data.catalogue.catalogue` |
+| `epsm_data.nominal` | `epsm_data.catalogue.handover`, or the package root |
+| `epsm_data.operations` | `epsm_data.renovation.operations` |
+| `epsm_data.serialization` | `epsm_data.catalogue.serialization`, or the package root |
+| `epsm_data.thermal.boundary_conditions.get_boundary_resistances` | `epsm_data.domain.element.surface_resistances` |
+| `Catalogue.honeybee_materials` | `Catalogue.thermal_materials` |
+| `epsm_data.thermal.boundary_conditions.get_rsi`, `get_rse` | `surface_resistances(...)[0]`, `[1]` |
+| `honeybee_id` in `Catalogue.material_records` and handover material references | `thermal_id` |
+
+Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load as before.
 
 ### Documentation
 

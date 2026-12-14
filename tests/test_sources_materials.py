@@ -132,16 +132,16 @@ def test_source_cli_checks_offline_and_reports_upstream_updates(monkeypatch, cap
     assert Catalogue.load().source_versions["boverket"] == "02.07.000"
 
 
-def test_legacy_honeybee_names_still_load_and_alias():
+def test_saved_payloads_with_honeybee_names_still_load():
     catalogue = Catalogue.load()
     payload = catalogue.resolved_dict()
     payload["honeybee"] = payload.pop("thermal")
     for material in payload["materials"].values():
         material["honeybee_id"] = material.pop("thermal_id")
     assert Catalogue(payload).resolved_dict() == catalogue.resolved_dict()
-    assert catalogue.honeybee_materials is catalogue.thermal_materials
+    assert not hasattr(catalogue, "honeybee_materials")
     record = next(iter(catalogue.material_records.values()))
-    assert record["honeybee_id"] == record["thermal_id"]
+    assert "honeybee_id" not in record and "thermal_id" in record
     reference = next(iter(catalogue.nominal_metadata("mf_se02", state="advanced")[
         "material_references"].values()))
-    assert reference["honeybee_id"] == reference["thermal_id"]
+    assert "honeybee_id" not in reference and "thermal_id" in reference

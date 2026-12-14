@@ -141,11 +141,11 @@ def test_invalid_record_version_and_role(archetype):
         archetype_from_dict(payload)
 
 
-def test_core_boundary_resistance_import_remains_available():
-    from epsm_data.thermal.boundary_conditions import get_boundary_resistances
+def test_surface_resistances_come_from_the_element_module():
+    from epsm_data.domain.element import surface_resistances
 
-    assert get_boundary_resistances(BuildingElement.EXT_WALL) == (0.13, 0.04)
-    assert get_boundary_resistances(BuildingElement.INTERMEDIATE_FLOOR) == (0.13, 0.13)
+    assert surface_resistances(BuildingElement.EXT_WALL) == (0.13, 0.04)
+    assert surface_resistances(BuildingElement.INTERMEDIATE_FLOOR) == (0.13, 0.13)
 
 
 def test_roles_can_be_looked_up_by_name_or_enum():
@@ -175,6 +175,26 @@ def test_handover_supplies_the_catalogue_metadata():
     with pytest.raises(ValueError, match="SE.07 has no renovation states"):
         catalogue.handover("mf_se07", state="existing")
     assert repr(catalogue).startswith("Catalogue(id='epsm-lod2', archetypes=")
+
+
+@pytest.mark.parametrize("old", [
+    "classification", "library", "nominal", "operations", "serialization",
+    "thermal", "thermal.boundary_conditions",
+])
+def test_old_module_paths_are_gone(old):
+    import importlib
+
+    with pytest.raises(ModuleNotFoundError):
+        importlib.import_module(f"epsm_data.{old}")
+
+
+def test_current_paths_do_not_warn():
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        import epsm_data.catalogue.keys  # noqa: F401
+        from epsm_data import Catalogue, validate_nominal_handover  # noqa: F401
 
 
 def test_docs_era_table_matches_era_boundaries():

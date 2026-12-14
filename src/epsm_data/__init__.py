@@ -15,9 +15,7 @@ Imports perform no dataset loading, network calls or database operations.
 """
 
 import logging as _stdlib_logging
-import sys as _sys
 
-from . import _compat
 from ._version import __version__
 from .catalogue import (
     ArchetypeKey,
@@ -193,8 +191,6 @@ __all__ = [
     "ventilation_template_id",
     "ventilation_templates",
 ]
-
-_compat.register(_sys.modules[__name__])
 
 # A library emits no output until its host selects handlers.
 _stdlib_logging.getLogger("epsm_data").addHandler(_stdlib_logging.NullHandler())
