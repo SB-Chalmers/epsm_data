@@ -16,6 +16,7 @@
     "ventilation_exhaust": 1.0,
     "heat_pump_install": 1.0,
     "pv_install": 1.0,
-    "fittings_swap": 1.0
+    "fittings_swap": 1.0,
+    "equipment_removal": 1.0
   }
 }

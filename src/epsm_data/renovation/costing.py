@@ -159,6 +159,59 @@ class WorkType:
 
 
 @dataclass(frozen=True)
+class ExistingEquipmentCost:
+    """Replacement price and removal labour of equipment a building already has.
+
+    Parameters
+    ----------
+    product_id : str
+        Product from ``RenovationCatalogue.existing_equipment()`` or the catalogue,
+        such as ``"heat_generator.boiler_oil"`` or ``"fan.exhaust_300"``.
+    unit : {"kW", "item"}
+        Unit of the product's quantity.
+    replacement_per_item, replacement_per_unit : float
+        All-in price of buying it again like for like, in the model's currency:
+        per piece of equipment and per unit of its quantity. For ``unit="item"``
+        the quantity is the number of pieces and only the per-unit price applies.
+    removal_hours_per_item, removal_hours_per_unit : float
+        Labour hours to take it out, per piece and per unit of its quantity.
+    replacement_status, removal_status : {"sourced", "derived", "assumed"}
+        How each value was obtained.
+    source : str
+        Key of the replacement price in the model's sources table.
+    replacement_note, removal_note : str
+        What each value covers and where it comes from.
+    """
+
+    product_id: str
+    unit: str
+    replacement_per_item: float
+    replacement_per_unit: float
+    removal_hours_per_item: float
+    removal_hours_per_unit: float
+    replacement_status: str
+    removal_status: str
+    source: str
+    replacement_note: str = ""
+    removal_note: str = ""
+
+    def __post_init__(self):
+        if self.unit not in ("kW", "item"):
+            raise ValueError(f"{self.product_id}: unit must be 'kW' or 'item'")
+        for name in ("replacement_per_item", "replacement_per_unit",
+                     "removal_hours_per_item", "removal_hours_per_unit"):
+            object.__setattr__(self, name, _number(
+                getattr(self, name), f"{self.product_id} {name}", zero=True))
+        for status in (self.replacement_status, self.removal_status):
+            if status not in STATUSES:
+                raise ValueError(f"{self.product_id}: status must be one of {STATUSES}")
+
+    def _pieces(self, quantity):
+        quantity = _number(quantity, f"{self.product_id} quantity")
+        return (quantity if self.unit == "item" else 1.0), quantity
+
+
+@dataclass(frozen=True)
 class CostModel:
     """Quantities, price factors and calibration for pricing renovation candidates.
 
@@ -181,6 +234,8 @@ class CostModel:
     sources: dict = field(default_factory=dict)
     calibration_basis: str = ""
     fitted_to: str | None = None
+    existing_equipment: dict = field(default_factory=dict)
+    removal_work_type: str | None = None
 
     def factor(self, key):
         try:
@@ -276,6 +331,76 @@ class CostModel:
                             source_references=("epsm_data cost_model.json",),
                             notes=tuple(notes))
 
+    def replacement_cost(self, product_id, quantity):
+        """Price of buying existing equipment again, like for like.
+
+        Parameters
+        ----------
+        product_id : str
+            Existing-equipment product, such as ``"heat_generator.boiler_oil"``.
+        quantity : float
+            Size in the product's unit: rated kW of one heat generator, or the
+            number of ventilation units.
+
+        Returns
+        -------
+        float
+            All-in price in the model's currency and price year, excluding VAT.
+            It is not scaled by a calibration factor.
+
+        Examples
+        --------
+        >>> model = load_cost_model()
+        >>> model.replacement_cost("heat_generator.district_heating_substation", 12.0)
+        41220.0
+        """
+        row = self._equipment(product_id)
+        pieces, quantity = row._pieces(quantity)
+        per_item = row.replacement_per_item if row.unit != "item" else 0.0
+        return round(pieces * per_item + quantity * row.replacement_per_unit, 2)
+
+    def removal_hours(self, product_id, quantity):
+        """Labour hours to take out existing equipment of this size."""
+        row = self._equipment(product_id)
+        pieces, quantity = row._pieces(quantity)
+        per_item = row.removal_hours_per_item if row.unit != "item" else 0.0
+        return pieces * per_item + quantity * row.removal_hours_per_unit
+
+    def removal_cost(self, product_id, quantity, *, k_work=None):
+        """Price of taking out existing equipment when a measure replaces it.
+
+        Labour hours at the labour rate plus the overhead share, times the
+        calibration factor of the removal work type. It is a labour cost.
+
+        Parameters
+        ----------
+        product_id : str
+            Existing-equipment product, such as ``"fan.exhaust_300"``.
+        quantity : float
+            Size in the product's unit: rated kW of one heat generator, or the
+            number of ventilation units.
+        k_work : float, optional
+            Overrides the calibration factor of the removal work type.
+
+        Examples
+        --------
+        >>> model = load_cost_model()
+        >>> model.removal_cost("fan.exhaust_300", 2.0)
+        1863.0
+        """
+        if k_work is None:
+            k_work = self.k_work.get(self.removal_work_type, 1.0)
+        rate = self._centre("labour.hour", "labour").value
+        overhead = self.shares["overhead"]["value"]
+        hours = self.removal_hours(product_id, quantity)
+        return round(_number(k_work, "k_work") * hours * rate * (1 + overhead), 2)
+
+    def _equipment(self, product_id):
+        try:
+            return self.existing_equipment[product_id]
+        except KeyError:
+            raise KeyError(f"The cost model has no existing equipment {product_id!r}") from None
+
     def priced(self):
         """Candidate ids the model prices."""
         return tuple(self.measures)
@@ -334,6 +459,20 @@ def load_cost_model(path=None, *, calibration=None):
         if row["work_type"] not in work_types:
             raise ValueError(f"{row['candidate_id']}: unknown work type {row['work_type']!r}")
         measures[row["candidate_id"]] = row
+    table = data.get("existing_equipment", {})
+    equipment = {}
+    for row in table.get("products", ()):
+        buy, remove = row["replacement"], row["removal"]
+        if buy["source"] not in data["sources"]:
+            raise ValueError(f"{row['product_id']}: source {buy['source']!r} is not in the "
+                             "sources table")
+        equipment[row["product_id"]] = ExistingEquipmentCost(
+            row["product_id"], row["unit"], buy["per_item"], buy["per_unit"],
+            remove["hours_per_item"], remove["hours_per_unit"], buy["status"],
+            remove["status"], buy["source"], buy.get("note", ""), remove.get("note", ""))
+    removal_work_type = table.get("removal_work_type")
+    if equipment and removal_work_type not in work_types:
+        raise ValueError(f"Unknown removal work type {removal_work_type!r}")
     unknown = set(cal["k_work"]) - set(work_types)
     if unknown:
         raise ValueError(f"Calibration names unknown work types: {sorted(unknown)}")
@@ -345,4 +484,5 @@ def load_cost_model(path=None, *, calibration=None):
         work_types=work_types, measures=measures, unpriced=dict(data["unpriced"]),
         k_work={k: _number(v, f"k_work {k}") for k, v in cal["k_work"].items()},
         sources=dict(data["sources"]), calibration_basis=cal.get("basis", ""),
-        fitted_to=cal.get("fitted_to"))
+        fitted_to=cal.get("fitted_to"), existing_equipment=equipment,
+        removal_work_type=removal_work_type)

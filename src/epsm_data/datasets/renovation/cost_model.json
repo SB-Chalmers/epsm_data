@@ -20,6 +20,14 @@
       "url": "https://www.scb.se/hitta-statistik/sverige-i-siffror/lonesok/",
       "licence": "SCB open data, CC0 1.0; Skatteverket public rates",
       "note": "Average monthly pay 39 700 SEK in 2024; statutory employer contributions 31.42 %."
+    },
+    "dea-technology-data-heating-0007": {
+      "title": "Technology Data – Heating installations (data sheets)",
+      "publisher": "Danish Energy Agency and Energinet",
+      "year": 2026,
+      "url": "https://ens.dk/media/8518/download",
+      "licence": "CC BY 4.0 (stated on the workbook's Index sheet); cite the Danish Energy Agency and Energinet.",
+      "note": "Version 0007, April 2026. 'Nominal investment (equipment)' and '(installation)', central estimate for 2025 in 2025 euros, from evidence/lifecycle_sources/dea_technology_data_heating_installations_0007.xlsx. Danish prices excluding VAT, converted at the European Central Bank's 2025 average reference rate of 11.0671 SEK per EUR. Installation in an existing building includes taking out the old installation."
     }
   },
   "shares": {
@@ -588,6 +596,14 @@
       "plant": [],
       "status": "assumed",
       "note": "EPSM assumption, about 1.4 hours for a 70 m² flat."
+    },
+    {
+      "id": "equipment_removal",
+      "description": "Disconnect and take out a heat generator or ventilation unit the building already has",
+      "labour": [],
+      "plant": [],
+      "status": "assumed",
+      "note": "Hours are in the existing_equipment table, per unit and per kW."
     }
   ],
   "measures": [
@@ -779,5 +795,147 @@
   ],
   "unpriced": {
     "seal_envelope.renovated_joints": "Sealing is done together with its host measure and is priced with it, so it has no cost of its own."
+  },
+  "existing_equipment": {
+    "basis": "Equipment a building already has: the price of buying it again like for like when its service life ends, and the labour to take it out when a measure replaces it. A replacement costs per_item for each unit plus per_unit for each unit of the product's quantity (kW, or item for ventilation units), all-in and excluding VAT. Removal is labour hours at labour.hour plus the overhead share, times k_work of the removal work type. Prices from 2025 are used as 2024 prices: Statistics Sweden's total construction cost index differs by 0.1 % between the two years.",
+    "removal_work_type": "equipment_removal",
+    "products": [
+      {
+        "product_id": "heat_generator.district_heating_substation",
+        "unit": "kW",
+        "replacement": {
+          "per_item": 32700.0,
+          "per_unit": 710.0,
+          "status": "derived",
+          "source": "dea-technology-data-heating-0007",
+          "note": "Equipment plus installation, 2025 central estimate, sheets '203 DH indirect', existing single-family (12 kW, 3728 EUR) and existing apartment block (320 kW, 23510 EUR): a straight line through the two, 2957 EUR per unit plus 64.2 EUR per kW, at 11.0671 SEK per EUR."
+        },
+        "removal": {
+          "hours_per_item": 12,
+          "hours_per_unit": 0.1,
+          "status": "derived",
+          "note": "12 h per unit reproduces the workbook's 490 EUR for dismantling and disposing of an old heat installation in a single-family house (sheet '209 Electric boiler, ex single', note H) at the model's labour rate with overhead. 0.1 h per kW for larger plant is an EPSM assumption."
+        }
+      },
+      {
+        "product_id": "heat_generator.boiler_oil",
+        "unit": "kW",
+        "replacement": {
+          "per_item": 26000.0,
+          "per_unit": 600.0,
+          "status": "derived",
+          "source": "dea-technology-data-heating-0007",
+          "note": "Equipment plus installation, 2025 central estimate, sheets '201 Oil boiler', existing single-family (20 kW, 3432 EUR) and existing apartment block (320 kW, 19689 EUR): a straight line through the two, 2348 EUR per unit plus 54.2 EUR per kW, at 11.0671 SEK per EUR."
+        },
+        "removal": {
+          "hours_per_item": 12,
+          "hours_per_unit": 0.1,
+          "status": "derived",
+          "note": "12 h per unit reproduces the workbook's 490 EUR for dismantling and disposing of an old heat installation in a single-family house (sheet '209 Electric boiler, ex single', note H) at the model's labour rate with overhead. 0.1 h per kW for larger plant is an EPSM assumption."
+        }
+      },
+      {
+        "product_id": "heat_generator.boiler_gas",
+        "unit": "kW",
+        "replacement": {
+          "per_item": 34800.0,
+          "per_unit": 960.0,
+          "status": "derived",
+          "source": "dea-technology-data-heating-0007",
+          "note": "Equipment plus installation, 2025 central estimate, sheets '202 Gas boiler', existing single-family (14 kW, 4351 EUR) and existing apartment block (320 kW, 30765 EUR): a straight line through the two, 3143 EUR per unit plus 86.3 EUR per kW, at 11.0671 SEK per EUR."
+        },
+        "removal": {
+          "hours_per_item": 12,
+          "hours_per_unit": 0.1,
+          "status": "derived",
+          "note": "12 h per unit reproduces the workbook's 490 EUR for dismantling and disposing of an old heat installation in a single-family house (sheet '209 Electric boiler, ex single', note H) at the model's labour rate with overhead. 0.1 h per kW for larger plant is an EPSM assumption."
+        }
+      },
+      {
+        "product_id": "heat_generator.boiler_biomass",
+        "unit": "kW",
+        "replacement": {
+          "per_item": 27000.0,
+          "per_unit": 3310.0,
+          "status": "derived",
+          "source": "dea-technology-data-heating-0007",
+          "note": "Equipment plus installation, 2025 central estimate, sheets '204 Biomass auto', existing single-family (10 kW, 5427 EUR) and existing apartment block (320 kW, 98181 EUR): a straight line through the two, 2435 EUR per unit plus 299.2 EUR per kW, at 11.0671 SEK per EUR."
+        },
+        "removal": {
+          "hours_per_item": 12,
+          "hours_per_unit": 0.1,
+          "status": "derived",
+          "note": "12 h per unit reproduces the workbook's 490 EUR for dismantling and disposing of an old heat installation in a single-family house (sheet '209 Electric boiler, ex single', note H) at the model's labour rate with overhead. 0.1 h per kW for larger plant is an EPSM assumption."
+        }
+      },
+      {
+        "product_id": "heat_generator.electric_boiler",
+        "unit": "kW",
+        "replacement": {
+          "per_item": 22600.0,
+          "per_unit": 950.0,
+          "status": "derived",
+          "source": "dea-technology-data-heating-0007",
+          "note": "Equipment plus installation, 2025 central estimate, sheets '209 Electric boiler', existing single-family (10 kW, 2896 EUR) and existing apartment block (320 kW, 29439 EUR): a straight line through the two, 2040 EUR per unit plus 85.6 EUR per kW, at 11.0671 SEK per EUR."
+        },
+        "removal": {
+          "hours_per_item": 12,
+          "hours_per_unit": 0.1,
+          "status": "derived",
+          "note": "12 h per unit reproduces the workbook's 490 EUR for dismantling and disposing of an old heat installation in a single-family house (sheet '209 Electric boiler, ex single', note H) at the model's labour rate with overhead. 0.1 h per kW for larger plant is an EPSM assumption."
+        }
+      },
+      {
+        "product_id": "heat_pump.air_water_unit",
+        "unit": "kW",
+        "replacement": {
+          "per_item": 55800.0,
+          "per_unit": 7790.0,
+          "status": "derived",
+          "source": "dea-technology-data-heating-0007",
+          "note": "Equipment plus installation, 2025 central estimate, sheets '207 HP air-water', existing single-family (7 kW, 9973 EUR) and existing apartment block (320 kW, 230359 EUR): a straight line through the two, 5044 EUR per unit plus 704.1 EUR per kW, at 11.0671 SEK per EUR. The installation part is a quarter of the sheet's value, the workbook's figure for a heat pump that replaces a heat pump (note V)."
+        },
+        "removal": {
+          "hours_per_item": 12,
+          "hours_per_unit": 0.1,
+          "status": "derived",
+          "note": "12 h per unit reproduces the workbook's 490 EUR for dismantling and disposing of an old heat installation in a single-family house (sheet '209 Electric boiler, ex single', note H) at the model's labour rate with overhead. 0.1 h per kW for larger plant is an EPSM assumption."
+        }
+      },
+      {
+        "product_id": "fan.exhaust_300",
+        "unit": "item",
+        "replacement": {
+          "per_item": 0,
+          "per_unit": 14900.0,
+          "status": "assumed",
+          "source": "epsm-cost-assumption",
+          "note": "The unit alone, ducts and terminals stay: material.exhaust_fan_300 with 5 % transport, 6 h of labour and 15 % overhead."
+        },
+        "removal": {
+          "hours_per_item": 0,
+          "hours_per_unit": 2,
+          "status": "assumed",
+          "note": "EPSM assumption: disconnect, lift out and take away one unit."
+        }
+      },
+      {
+        "product_id": "ahu.ftx_300",
+        "unit": "item",
+        "replacement": {
+          "per_item": 0,
+          "per_unit": 79900.0,
+          "status": "assumed",
+          "source": "epsm-cost-assumption",
+          "note": "The unit alone, ducts and terminals stay: material.ahu_ftx_300 with 5 % transport, 16 h of labour and 15 % overhead."
+        },
+        "removal": {
+          "hours_per_item": 0,
+          "hours_per_unit": 8,
+          "status": "assumed",
+          "note": "EPSM assumption: disconnect, lift out and take away one unit."
+        }
+      }
+    ]
   }
 }
