@@ -4,6 +4,11 @@
 
 ### New
 
+- A public cost-centre model prices every renovation candidate
+  (`epsm_data.renovation.load_cost_model()`): material quantities from the candidate's
+  own layers and products, labour hours and plant by work type, transport and
+  overhead, each with a unit, a price factor and a status. It returns the usual
+  `CostEstimate` per Core driver and has one calibration factor per work type
 - Price trends per cost centre: `epsm_data.lifecycle.load_cost_indices()` gives
   Statistics Sweden's construction cost index for materials, labour, plant, transport
   and overheads, 1990 to 2026. `CostEstimate.at_price_year(year, indices)` moves each

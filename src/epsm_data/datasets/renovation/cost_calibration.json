@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "basis": "One dimensionless calibration factor per work type, multiplied into the modelled cost. 1.0 means uncalibrated. Fitted values come from a private comparison with a licensed price book; only the rounded factors are stored here.",
+  "fitted_to": null,
+  "k_work": {
+    "facade_board_render": 1.0,
+    "facade_board_brick": 1.0,
+    "attic_blow_loose_fill": 1.0,
+    "roof_board_above_deck": 1.0,
+    "interior_lining": 1.0,
+    "ceiling_boards": 1.0,
+    "floor_insulation_screed": 1.0,
+    "window_replacement": 1.0,
+    "window_glazing_upgrade": 1.0,
+    "ventilation_ftx": 1.0,
+    "ventilation_exhaust": 1.0,
+    "heat_pump_install": 1.0,
+    "pv_install": 1.0,
+    "fittings_swap": 1.0
+  }
+}

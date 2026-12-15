@@ -24,6 +24,7 @@ from .candidates import (
     VentilationLayout,
     WindowSwap,
 )
+from .costing import CostModel, PriceFactor, Quantity, WorkType, load_cost_model
 from .measures import ParameterDefinition, RenovationMeasure
 from .operations import (
     AirtightnessOperation,
@@ -42,6 +43,7 @@ __all__ = [
     "ConstructionOperation",
     "CostEstimate",
     "CostItem",
+    "CostModel",
     "DHWOperation",
     "DHWReduction",
     "HeatingSwap",
@@ -54,6 +56,8 @@ __all__ = [
     "Product",
     "PVArray",
     "PVOperation",
+    "PriceFactor",
+    "Quantity",
     "RenovationCandidate",
     "RenovationCatalogue",
     "RenovationMeasure",
@@ -62,5 +66,7 @@ __all__ = [
     "SystemSwap",
     "VentilationLayout",
     "WindowSwap",
+    "WorkType",
+    "load_cost_model",
     "load_packages",
 ]
