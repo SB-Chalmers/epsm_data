@@ -61,9 +61,9 @@ def _epd(args, parser):
                 report.append({"identifier": record["identifier"], "saved": str(path)})
             except (OSError, ValueError) as exc:
                 report.append({"identifier": record["identifier"], "error": str(exc)})
-        return {"folder": str(epd_dir()), "fetched": report}
+        return {"directory": str(epd_dir()), "fetched": report}
     if not args.epd_set:
-        return {"folder": str(epd_dir()), "epds": rows}
+        return {"directory": str(epd_dir()), "epds": rows}
     identifier, *items = args.epd_set
     row = next((row for row in rows if row["identifier"] == identifier), None)
     if row is None:

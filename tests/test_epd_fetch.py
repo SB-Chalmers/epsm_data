@@ -39,7 +39,7 @@ def test_fetch_saves_the_reference_modules_per_material_unit(tmp_path, monkeypat
     monkeypatch.setattr(epd, "_get_json", fake_get)
     record = {"identifier": "EPD-IES-0000001:003", "modules": {"A1A3": None, "A4": None},
               "per_declared_unit": 2}
-    path = epd.fetch_resolved(record, folder=tmp_path)
+    path = epd.fetch_resolved(record, directory=tmp_path)
     saved = json.loads(path.read_text(encoding="utf-8"))
     assert saved["modules"] == {"A1A3": 0.75, "A4": 0.1}
     assert saved["fetched_from"].startswith(f"{epd.EPD_NODE}/resource/processes/abc")
@@ -50,7 +50,7 @@ def test_fetch_asks_for_a_dataset_when_the_epd_has_several(tmp_path, monkeypatch
     monkeypatch.setattr(epd, "_get_json", lambda url, timeout: {"data": [
         {"uuid": "a", "name": "One"}, {"uuid": "b", "name": "Two"}]})
     with pytest.raises(ValueError, match="--dataset"):
-        epd.fetch_resolved({"identifier": "EPD-IES-0000002"}, folder=tmp_path)
+        epd.fetch_resolved({"identifier": "EPD-IES-0000002"}, directory=tmp_path)
 
 
 def test_cli_fetches_every_listed_epd(tmp_path, monkeypatch, capsys):
