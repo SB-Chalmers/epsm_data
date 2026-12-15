@@ -4,6 +4,9 @@
 
 ### New
 
+- End-of-life factors for the renovation catalogue's own insulation materials:
+  cellulose loose fill, and wood fibre loose fill and batts by proxy, so a step that
+  replaces them gets a climate total (#163).
 - The cost model prices existing equipment: `CostModel.removal_cost(product_id,
   quantity)` for taking out a heat generator, exhaust fan or air handling unit that a
   measure replaces (labour hours, with their own `k_work`), and

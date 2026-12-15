@@ -156,6 +156,8 @@ def test_the_generator_reproduces_the_bundled_scenarios():
 
 
 def test_every_boverket_resource_in_use_has_end_of_life_factors():
+    from importlib.resources import files
+
     from epsm_data import Catalogue, RenovationCatalogue
     from epsm_data.lifecycle import load_end_of_life_factors
 
@@ -163,7 +165,15 @@ def test_every_boverket_resource_in_use_has_end_of_life_factors():
     library = Catalogue.load()
     used = set(library.boverket_resources) | set(
         RenovationCatalogue.load(library).boverket_resources)
-    assert used == set(factors.boverket_ids)
+    # The renovation catalogue's own insulation materials are removed and replaced too.
+    renovation = json.loads(files("epsm_data.datasets.renovation").joinpath(
+        "catalogue.json").read_text(encoding="utf-8"))
+    own = {record["boverket_id"] for record in renovation["materials"].values()
+           if record.get("boverket_id")}
+    assert own and used | own == set(factors.boverket_ids)
+    cellulose = factors.get("6000000137").modules["C3"]
+    assert (cellulose.value_kgco2e_per_kg, cellulose.status) == (0.02, "sourced")
+    assert factors.get("6000000136").modules["C3"].status == "assumed"  # proxy record
     window = factors.get("6000000103")
     assert set(window.modules) == {"C1", "C2", "C3", "C4"}
     assert window.modules["C3"].value_kgco2e_per_kg == 0.018
