@@ -75,8 +75,8 @@ def estimate(items, *, missing=(), notes=()):
             "includes_vat": False, "source_references": [DATABASE], "notes": list(notes)}
 
 
-def main(export, target):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+def build_overlay(export):
+    """Return the cost overlay for a Sektionsdata export, keyed as the catalogue expects."""
     from epsm_data import Catalogue, RenovationCatalogue
 
     posts, prices = measures(export)
@@ -89,7 +89,7 @@ def main(export, target):
             "individual candidates are not re-priced.", *([PROXY_NOTES[key]] if key in PROXY_NOTES else [])])
     renovations = RenovationCatalogue.load(Catalogue.load())
     for candidate in renovations.filter("replace_window"):
-        code = WINDOW_LOW_ENERGY if candidate.window.u_value <= LOW_ENERGY_U else WINDOW_STANDARD
+        code = WINDOW_LOW_ENERGY if candidate.payload.window.u_value <= LOW_ENERGY_U else WINDOW_STANDARD
         overlay[candidate.candidate_id] = estimate(
             post_items(posts[code], "window_count") + post_items(
                 posts[WINDOW_REMOVAL], "window_count", label="Existing window removed"),
@@ -110,6 +110,12 @@ def main(export, target):
                  "controls, commissioning and builder's work in shafts"),
         notes=["Wikells ROT prices ventilation installation as a zero subcontractor placeholder "
                "(20.004 LUFT); only builder-side terminals are priced."])
+    return overlay
+
+
+def main(export, target):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    overlay = build_overlay(export)
     Path(target).write_text(json.dumps({"source": DATABASE, "costs": overlay}, indent=2,
                                        ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(overlay)} cost estimates -> {target}")
