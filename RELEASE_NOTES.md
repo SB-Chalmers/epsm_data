@@ -4,6 +4,11 @@
 
 ### New
 
+- Existing heat generators as products, so a measure that replaces one can count
+  its removal: `RenovationCatalogue.existing_equipment()` and
+  `existing_heat_generator(carrier, fuel=None)` give a district-heating substation,
+  oil, gas or biomass boiler, or electric boiler per kW of rated capacity, assessed as
+  galvanised steel with assumed masses (#149).
 - `tools/calibrate_cost_model.py` fits the cost model's `k_work` factors to a licensed
   price book export on the licence holder's machine and stores only the rounded
   factors ([#143](https://github.com/SB-Chalmers/epsm_data/issues/143)).
