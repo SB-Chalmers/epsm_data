@@ -165,7 +165,7 @@ heating carrier to one:
 
 Boverket has no generic record for heat generators either, so each unit's mass is
 assessed as galvanised steel (6000000221), which gives production from Boverket and end
-of life from the [end-of-life factors](lifecycle-inputs.md). The masses are EPSM assumptions
+of life from the [end-of-life factors](lifecycle-inputs.md#end-of-life-factors). The masses are EPSM assumptions
 from typical single-family units and leave out oil and accumulator tanks. A building
 with direct electric heating usually has panel radiators and no central unit; the
 electric boiler stands in for it.
