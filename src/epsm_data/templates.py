@@ -157,7 +157,11 @@ def ventilation_fan_power(ventilation, *, year=None):
 
 
 def facade_assumptions(category):
-    """Default and N/E/S/W window-to-wall ratios with their basis for a building type."""
+    """Default and N/E/S/W window-to-wall ratios with their basis for a building type.
+
+    ``tier`` grades the default ratio; ``orientation_tier`` grades the split by
+    orientation (``"assumption"``, or ``"uniform"`` when every side has the default).
+    """
     table = _table("facade_assumptions")
     if category not in table["types"]:
         raise ValueError(f"No facade assumptions for category: {category}")
@@ -168,4 +172,5 @@ def facade_assumptions(category):
         "orientation_rule": table["orientation_rule"],
         "basis": record["basis"],
         "tier": record["tier"],
+        "orientation_tier": record["orientation_tier"],
     }

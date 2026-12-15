@@ -222,12 +222,17 @@ S 135–225°, W 225–315°.
 
 | Type | Default | N | E | S | W | Basis |
 | --- | --- | --- | --- | --- | --- | --- |
-| Single-family | 0.18 | 0.12 | 0.17 | 0.26 | 0.17 | TABULA SE reference house |
-| Multi-family | 0.24 | 0.22 | 0.23 | 0.28 | 0.23 | TABULA SE reference block |
+| Single-family | 0.18 | 0.12 | 0.17 | 0.26 | 0.17 | TABULA SE reference house; split assumed |
+| Multi-family | 0.24 | 0.22 | 0.23 | 0.28 | 0.23 | TABULA SE reference block; split assumed |
 | Office | 0.30 | 0.30 | 0.30 | 0.30 | 0.30 | EPSM assumption |
 | School | 0.25 | 0.25 | 0.25 | 0.25 | 0.25 | EPSM assumption |
 
 The four orientation values average to the default, so a model can use either.
+Only the single- and multi-family defaults have a source. No Swedish stock study of
+office or school window ratios was found, so those are EPSM assumptions, and the
+split by orientation is an assumption for every type (`orientation_tier`). Use
+measured openings, or the default on every side, where this matters
+([#83](https://github.com/SB-Chalmers/epsm_data/issues/83)).
 Ratios are the same for every era and state. The values are in
 `datasets/profiles/facade_assumptions.json`.
 
