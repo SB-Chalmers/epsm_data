@@ -145,6 +145,31 @@ and the unit is assumed to weigh 15 kg per kW. That is 255 kg CO2e per kW for
 production and 7 kg CO2e per kW at end of life. Check the mass against the product you
 choose. Its 20-year service life is a placeholder like the others.
 
+### Existing heat generators
+
+A heat pump replaces whatever generator the building has, so LCA also needs the
+removed unit: its end of life (C1 to C4) and the like-for-like replacements made before
+the swap. `existing_equipment.json` holds those units as products, per kW of rated
+capacity under the `heating_capacity_kw` driver. `RenovationCatalogue.existing_equipment()`
+returns them by ID, and `existing_heat_generator(carrier, fuel=None)` maps Core's
+heating carrier to one:
+
+| Carrier | Fuel | Product | Mass per kW |
+|---|---|---|---|
+| `district_heat` | | `heat_generator.district_heating_substation` | 1.5 kg |
+| `fuel` | `oil` (default) | `heat_generator.boiler_oil` | 10 kg |
+| `fuel` | `gas` | `heat_generator.boiler_gas` | 2 kg |
+| `fuel` | `biomass` | `heat_generator.boiler_biomass` | 15 kg |
+| `electric_direct` | | `heat_generator.electric_boiler` | 5 kg |
+| `heat_pump` | | `heat_pump.air_water_unit` (above) | 15 kg |
+
+Boverket has no generic record for heat generators either, so each unit's mass is
+assessed as galvanised steel (6000000221), which gives production from Boverket and end
+of life from the [end-of-life factors](lifecycle-inputs.md). The masses are EPSM assumptions
+from typical single-family units and leave out oil and accumulator tanks. A building
+with direct electric heating usually has panel radiators and no central unit; the
+electric boiler stands in for it.
+
 ## Low-flow DHW
 
 `reduce_dhw` lowers `dhw_kwh_m2_year` by 25 % (RISE/E2B2 measured 28 %) in the

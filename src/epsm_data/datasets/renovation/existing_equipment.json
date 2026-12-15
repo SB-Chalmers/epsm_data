@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "basis": "Heat generators already in a building, as products, so that a measure which replaces one (for example a heat pump replacing a district-heating substation) can count its removal (EN 15978 C1 to C4) and the like-for-like replacements made before it. Records follow the renovation catalogue's product shape: quantities are per kW of rated heating capacity. No Boverket generic record exists for heat generators, so each unit's mass is assessed as galvanised steel (Boverket 6000000221); end-of-life factors for that record come from lifecycle/end_of_life.json. Masses per kW are EPSM assumptions from typical Swedish single-family units; replace them with the installed product's data when known.",
+  "carriers": {
+    "district_heat": "heat_generator.district_heating_substation",
+    "electric_direct": "heat_generator.electric_boiler",
+    "fuel": {
+      "oil": "heat_generator.boiler_oil",
+      "gas": "heat_generator.boiler_gas",
+      "biomass": "heat_generator.boiler_biomass"
+    },
+    "heat_pump": "heat_pump.air_water_unit"
+  },
+  "default_fuel": "oil",
+  "products": [
+    {
+      "product_id": "heat_generator.district_heating_substation",
+      "description": "District-heating substation (heat exchangers, controls), per kW rated capacity",
+      "driver": "heating_capacity_kw",
+      "unit": "kW",
+      "mass_kg_per_unit": 1.5,
+      "boverket_id": "6000000221",
+      "basis": "Proxy: assessed as galvanised steel. EPSM assumption: 1.5 kg per kW, from a packaged villa substation of about 45 kg at 30 kW."
+    },
+    {
+      "product_id": "heat_generator.boiler_oil",
+      "description": "Oil-fired boiler with burner, per kW rated capacity",
+      "driver": "heating_capacity_kw",
+      "unit": "kW",
+      "mass_kg_per_unit": 10.0,
+      "boverket_id": "6000000221",
+      "basis": "Proxy: assessed as galvanised steel. EPSM assumption: 10 kg per kW, from a floor-standing steel boiler of about 250 kg at 25 kW. Any oil tank is not included."
+    },
+    {
+      "product_id": "heat_generator.boiler_gas",
+      "description": "Gas-fired boiler, per kW rated capacity",
+      "driver": "heating_capacity_kw",
+      "unit": "kW",
+      "mass_kg_per_unit": 2.0,
+      "boverket_id": "6000000221",
+      "basis": "Proxy: assessed as galvanised steel. EPSM assumption: 2 kg per kW, from a wall-hung condensing boiler of about 45 kg at 24 kW."
+    },
+    {
+      "product_id": "heat_generator.boiler_biomass",
+      "description": "Biomass boiler (pellets or wood), per kW rated capacity",
+      "driver": "heating_capacity_kw",
+      "unit": "kW",
+      "mass_kg_per_unit": 15.0,
+      "boverket_id": "6000000221",
+      "basis": "Proxy: assessed as galvanised steel. EPSM assumption: 15 kg per kW, from a pellet or wood boiler of about 375 kg at 25 kW. Storage and accumulator tanks are not included."
+    },
+    {
+      "product_id": "heat_generator.electric_boiler",
+      "description": "Electric boiler for a water-borne heating system, per kW rated capacity",
+      "driver": "heating_capacity_kw",
+      "unit": "kW",
+      "mass_kg_per_unit": 5.0,
+      "boverket_id": "6000000221",
+      "basis": "Proxy: assessed as galvanised steel. EPSM assumption: 5 kg per kW, from an electric boiler of about 45 kg at 9 kW. Direct electric heating with panel radiators has no central unit; this record is the carrier's stand-in."
+    }
+  ]
+}
