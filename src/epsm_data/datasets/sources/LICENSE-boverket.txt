@@ -1,0 +1,17 @@
+Boverket climate database (Boverkets klimatdatabas)
+
+File: boverket.json (release 02.07.000 of the generic climate data)
+Provider: Boverket, the Swedish National Board of Housing, Building and Planning
+Source: https://api.boverket.se/klimatdatabas/api/Klimat/v2/GetAllResources/02.07.000/en/json
+Terms: https://www.boverket.se/sv/om-boverket/oppna-data/boverkets-klimatdatabas/
+
+Boverket publishes the generic climate data as open data that anyone may use
+freely ("Genom öppna data kan alla som vill fritt använda innehållet i
+databasen"). When the data is used, Boverket must be named as the source ("Vid
+användandet av Boverkets generisk klimatdata ska Boverket anges som källa").
+
+Required attribution:
+    Source: Boverket, Boverkets klimatdatabas, version 02.07.000.
+
+The values are shipped unchanged. Boverket's data is not covered by the MIT
+licence of epsm_data.
