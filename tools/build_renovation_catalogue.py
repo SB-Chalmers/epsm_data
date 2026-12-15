@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from epsm_data.contract import QuantityDriver  # noqa: E402
+from epsm_data.templates import ventilation_fan_power  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "src" / "epsm_data" / "datasets"
 SERVICE_LIFE = {"insulate_wall": 50, "insulate_roof": 50, "insulate_basement": 50,
@@ -86,6 +87,69 @@ COMPONENTS = {
         "shearing_layer": "Space", "layers": ["renovation:layer:stone_wool_board_100"]},
 }
 
+# Public example prices. Licensed price books stay in a private overlay (docs/renovation-catalogue.md).
+BEBO_SOURCE = ("BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; "
+               "republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet")
+BEBO_URL = ("https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/"
+            "energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/")
+BEBO_NOTE = ("An example cost for multi-family buildings, not a price list: the source says real "
+             "prices depend on the building and the contractor. VAT treatment is not stated.")
+CIT_SOURCE = ("CIT Energy Management (2013), Utredning av kostnadsoptimal energieffektivisering i "
+              "befintliga flerbostadshus, table 2.4 (figures from the project's heat pump industry "
+              "working group)")
+CIT_URL = ("https://citrenergy.se/app/uploads/2023/03/"
+           "effsys_kostnadsoptimal_energieff_befintliga_flerbostadshus.pdf")
+
+
+def public_cost(rate, driver, description, *notes, source=BEBO_SOURCE, url=BEBO_URL, year=2023,
+                missing=()):
+    """One all-in example rate (material, labour and contractor's costs together)."""
+    return {"currency": "SEK", "price_year": year, "items": [
+        {"category": "subcontractor", "rate": rate, "driver": driver,
+         "description": description, "source": source}],
+        "coverage": "partial" if missing else "complete", "missing_scope": list(missing),
+        "source_references": [source, url], "notes": list(notes)}
+
+
+FACADE_COST = public_cost(
+    3900.0, "element_area_m2", "Facade renovation with 170 mm added insulation, render finish",
+    BEBO_NOTE,
+    "The whole facade job. The same source gives 3,200 SEK/m2 for the facade renovation without "
+    "insulation, so insulation adds 700 SEK/m2 where the facade is due for renovation anyway.",
+    "The source example is 170 mm on rendered lightweight concrete; the rate is used unchanged "
+    "for the 100 mm and 200 mm candidates.")
+ATTIC_COST = public_cost(
+    450.0, "element_area_m2", "Loose-fill insulation blown onto the attic floor, 300 mm",
+    BEBO_NOTE,
+    "The source example is 300 mm of loose wool; the rate is used unchanged for other "
+    "thicknesses and loose-fill materials.")
+WINDOW_COST = public_cost(
+    7000.0, "window_area_m2", "Window replacement, wooden windows", BEBO_NOTE,
+    "The source does not separate prices by U-value. Aluminium-clad wooden windows are 8,000 "
+    "SEK/m2 and renovating the existing windows without energy measures 3,700 SEK/m2.")
+GLASS_COST = public_cost(
+    6200.0, "window_area_m2", "Window renovation with a pane replaced by energy glass", BEBO_NOTE,
+    "Includes renovating the existing window, which the source prices at 3,700 SEK/m2 without "
+    "the energy glass.")
+FTX_COST = public_cost(
+    350000.0, "ahu_count", "Replacement of an old FTX air handling unit, including fans",
+    BEBO_NOTE, missing=("supply and exhaust ductwork", "room terminals",
+                        "builder's work where the building has no balanced system"))
+HEAT_PUMP_COST = public_cost(
+    7000.0, "heating_capacity_kw",
+    "Air-to-water heat pump with accumulator tank, installed, per kW peak output",
+    "Excluding VAT, at the 2013 price level; not escalated. Per kW of peak output including "
+    "the electric top-up.", source=CIT_SOURCE, url=CIT_URL, year=2013)
+LAYERED_COST = {
+    "insulate_wall.stone_wool_100": FACADE_COST,
+    "insulate_wall.stone_wool_200": FACADE_COST,
+    "insulate_roof.attic_loose_glass_wool_200": ATTIC_COST,
+    "insulate_roof.attic_loose_stone_wool_300": ATTIC_COST,
+    "insulate_roof.attic_loose_glass_wool_500": ATTIC_COST,
+    "insulate_roof.attic_cellulose_300": ATTIC_COST,
+    "insulate_roof.attic_wood_fibre_300": ATTIC_COST,
+}
+
 # (candidate_id, measure_type, role, component IDs outside-to-inside, roof topologies, options)
 LAYERED = [
     ("insulate_wall.stone_wool_100", "insulate_wall", "EXT_WALL",
@@ -145,6 +209,7 @@ UPGRADE_WINDOW = {
         "basis": ("Glazed share 0.75 of window area is an EPSM assumption; mass is the "
                   "Boverket resource's 20 kg/m2 area conversion."),
     }],
+    "cost": GLASS_COST,
     "source_references": ["EPSM assumption: retrofit U 1.3 W/(m2 K) for coupled windows "
                           "with an added low-e unit; verify against product data."],
 }
@@ -188,6 +253,10 @@ BALANCED_LAYOUT = {
 }
 
 
+# New fans meet the current general advice; 2021 selects the BBR 29 values.
+NEW_FANS = {system: ventilation_fan_power(system, year=2021) for system in ("F", "FTX")}
+
+
 def ftx(effectiveness, template):
     percent = round(effectiveness * 100)
     return {
@@ -199,6 +268,7 @@ def ftx(effectiveness, template):
         "template_id": template,
         "airflow": {"natural_exchange_ach": 0.0},
         "from_ventilation": ["S", "F", "FT", "FTX"],
+        "specific_fan_power_w_per_l_s": NEW_FANS["FTX"].w_per_l_s,
         "performance": {"sensible_recovery_effectiveness": effectiveness,
                         "mechanical_vent_l_s_m2": 0.35},
         "layout": BALANCED_LAYOUT,
@@ -209,7 +279,9 @@ def ftx(effectiveness, template):
                       "basis": ("Proxy: unit mass assessed as galvanised steel; no Boverket generic record "
                                 "exists for air handling units. Replace with an EPD.")},
                      *TERMINAL_PRODUCTS],
-        "source_references": [f"epsm_data:ventilation_templates.json ({template.rsplit('.', 1)[1]})"],
+        "cost": FTX_COST,
+        "source_references": [f"epsm_data:ventilation_templates.json ({template.rsplit('.', 1)[1]})",
+                              "Fan power: " + NEW_FANS["FTX"].source],
     }
 
 
@@ -222,6 +294,7 @@ EXHAUST = {
     "template_id": "epsm.ventilation.F",
     "airflow": {"natural_exchange_ach": 0.0},
     "from_ventilation": ["S"],
+    "specific_fan_power_w_per_l_s": NEW_FANS["F"].w_per_l_s,
     "performance": {"mechanical_vent_l_s_m2": 0.35},
     "layout": BALANCED_LAYOUT | {
         "new_duct_systems": {"S": 1, "F": 0, "FT": 0, "FTX": 0},
@@ -232,7 +305,8 @@ EXHAUST = {
                   "boverket_id": "6000000221",
                   "basis": "Proxy: fan mass assessed as galvanised steel. Replace with an EPD."},
                  TERMINAL_PRODUCTS[1]],
-    "source_references": ["epsm_data:ventilation_templates.json (F)"],
+    "source_references": ["epsm_data:ventilation_templates.json (F)",
+                          "Fan power: " + NEW_FANS["F"].source],
 }
 PV_SOURCE = "IEA PVPS National Survey Report Sweden 2024, turnkey price excl. VAT, 10-100 kW"
 PV = {
@@ -335,6 +409,7 @@ HEAT_PUMP = {
          "driver": "heating_capacity_kw", "unit": "kW",
          "basis": ("Carbon and mass incomplete: no Boverket generic record exists for heat "
                    "pumps and no product EPD is selected yet.")}],
+    "cost": HEAT_PUMP_COST,
     "source_references": [AIR_WATER_SOURCE, "epsm_data:heating_delivery_v1.json (air_water)"],
 }
 
@@ -347,7 +422,8 @@ PAYLOAD_KIND = {"insulate_wall": "layer_addition", "insulate_roof": "layer_addit
 PAYLOAD_FIELDS = {
     "layer_addition": ("role", "component_ids", "side", "target_boundaries", "roof_topologies"),
     "window_swap": ("window_id", "typical_window_area_m2"),
-    "system_swap": ("template_id", "layout", "airflow", "from_ventilation"),
+    "system_swap": ("template_id", "layout", "airflow", "from_ventilation",
+                    "specific_fan_power_w_per_l_s"),
     "heating_swap": ("heat_pump_type", "from_heating", "basis"),
     "dhw_reduction": ("fraction",),
     "airtightness": ("nominal_reduction",),
@@ -387,13 +463,14 @@ def main():
                 if any(term in layer["name"].casefold() for term in INSULANTS)), 4)},
             "source_references": ["Physical records: " + ", ".join(component_ids)],
             **({"companions": [SEALING["candidate_id"]]} if measure == "insulate_wall" else {}),
+            **({"cost": LAYERED_COST[candidate_id]} if candidate_id in LAYERED_COST else {}),
             **options})
     for candidate_id, window_id in WINDOWS:
         candidates.append({
             "candidate_id": candidate_id, "measure_type": "replace_window", "role": "WINDOW",
             "name": "New window: " + materials[window_id]["epsm_material_name"],
             "window_id": window_id, "typical_window_area_m2": TYPICAL_WINDOW_M2,
-            "companions": [SEALING["candidate_id"]],
+            "companions": [SEALING["candidate_id"]], "cost": WINDOW_COST,
             "source_references": [f"epsm_data LoD2 window record {window_id}"]})
     candidates.extend((UPGRADE_WINDOW, *VENTILATION, HEAT_PUMP, PV, DHW, SEALING))
     for record in candidates:

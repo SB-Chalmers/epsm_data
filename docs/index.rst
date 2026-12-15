@@ -159,6 +159,8 @@ Operation and systems
 
 .. autofunction:: epsm_data.ventilation_templates
 
+.. autofunction:: epsm_data.ventilation_fan_power
+
 Energy carriers and end uses
 ----------------------------
 

@@ -36,9 +36,25 @@ A `constant` trajectory has one value for every year. A `yearly` trajectory has 
 | Electricity | `constant` | sourced | Boverket klimatdatabas, Swedish mix: 0.037 |
 | District heating | `constant` | sourced | Boverket klimatdatabas, Swedish average: 0.056 |
 | District heating | `historical` | sourced | Energiföretagen, national averages 2010–2024 |
-| Electricity, district heating | `decarbonising` | missing | Energimyndigheten, *Långsiktiga scenarier 2025* |
+| Electricity, district heating | `lokal_miljohansyn`, `globalt_miljoperspektiv`, `regional_forsorjning`, `internationell_tillvaxt` | sourced, 2023–2060, held after 2060 | Energimyndigheten, *Långsiktiga scenarier 2025*, converted as below |
 | Electricity | price `constant` | sourced: 2.06 SEK/kWh (2025, households using 15 000 kWh or more) | SCB, *Elpriser och elavtal* |
-| District heating | price `constant` | missing | Nils Holgersson survey |
+| District heating | price `constant` | sourced: 1.225 SEK/kWh (2025, incl. VAT) | Nils Holgersson survey 2025 |
+
+### Scenario factors
+
+Energimyndigheten's four 2025 scenarios publish electricity generation and district heating supply mixes, not factors. `tools/build_carrier_scenarios.py` converts them from the extracts in `evidence/lifecycle_sources/`. It writes one yearly trajectory per scenario, starting in 2023 (statistics) and running to 2060. Years between the five-year points are interpolated, and the 2060 value is held after 2060 (`extend: "hold_last"`).
+
+- **Electricity:** domestic net generation, weighted by the IPCC AR5 WGIII Annex III lifecycle medians. These are hydro 24, wind 11–12, nuclear 12, PV 41–48, CHP 230 (as dedicated biomass) and other thermal 490 gCO2e/kWh. Net trade is left out. Applied to 2015–2017 statistics, the method gives 0.037 kgCO2e/kWh, the same as Boverket's Swedish mix for those years.
+- **District heating:** supply by fuel, weighted by Boverket klimatdatabas fuel factors: forest chips 21.6, fuel oil 292 and natural gas 267 g/kWh. Electric boilers and heat pumps use the same year's electricity factor, with heat pumps at a seasonal COP of 3. Waste heat counts as zero. Coal and other fuels (mainly waste) have no Boverket record. They share one factor, 0.139 kgCO2e/kWh, chosen so that 2023 matches Energiföretagen's national average of 0.0535. Emissions are divided by deliveries, so network losses are included and nothing is moved to CHP electricity.
+
+| Scenario | Electricity 2030 / 2045 / 2060 | District heating 2030 / 2045 / 2060 |
+|---|---|---|
+| Lokal miljöhänsyn | 0.032 / 0.022 / 0.022 | 0.043 / 0.030 / 0.019 |
+| Globalt miljöperspektiv | 0.031 / 0.020 / 0.020 | 0.043 / 0.028 / 0.018 |
+| Regional försörjning | 0.033 / 0.024 / 0.024 | 0.047 / 0.037 / 0.034 |
+| Internationell tillväxt | 0.031 / 0.020 / 0.020 | 0.044 / 0.033 / 0.028 |
+
+All values are kgCO2e/kWh. To change a factor or the method, edit the constants at the top of the script and run it again.
 
 To use a trajectory in epsm_lca, pass its values for the assessment period:
 
@@ -62,7 +78,18 @@ lives.remaining("window", installed=1995, assessment_year=2026)   # 9.0
 
 An entry can be limited to construction eras. An era entry takes precedence over the general entry for the same component. No public source we know of gives service life by era, so for now the era only sets the install year of an original part. `remaining` returns 0 for a part that is already past its service life.
 
-The values marked `assumed` are the ones the renovation candidates already use. The `missing` entries are the components where the proposed source, the BBSR table *Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB* (2017), still has to be transcribed and its reuse terms confirmed.
+| Component | Years | Status | Source |
+|---|---|---|---|
+| Window | 40 | sourced | BBSR 334.212 (softwood or plastic frame) |
+| Roof covering | 50 | sourced | BBSR 363.512/363.513 (clay or concrete tiles, ≥ 50) |
+| Facade render | 45 | sourced | BBSR 335.311 (mineral render on solid backing) |
+| External door | 35 | sourced | BBSR 334.115 (softwood) |
+| Roof insulation | 50 | sourced | BBSR 364.211 (≥ 50) |
+| External wall insulation | 50 | assumed | Renovation candidate value; BBSR gives 50 for cavity insulation, 40 for ETICS |
+| Ventilation unit, heat pump, PV array | 25, 20, 30 | assumed | Renovation candidate values |
+| District heating substation, boiler, radiators, hot-water heater | — | missing | No public source yet |
+
+BBSR's table, *Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB* (24 February 2017), covers construction elements only. Building services (heating, ventilation, hot water, PV) still need a public source, so those entries stay `assumed` or `missing`. BBSR lists alternatives for other materials, such as an aluminium window frame (≥ 50) or a steel roof (45). Use an era entry or a replacement file when a building differs from the default.
 
 ## Replacing a source
 
