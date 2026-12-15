@@ -114,6 +114,11 @@ source cache identity changes so results stay traceable.
 The low-flow mixer set in the renovation catalogue combines two EPDs
 (S-P-07034 and EPD-IES-0014428). Enter each one per kg of product and the set's
 factor per m² is worked out from the masses in the catalogue.
+Until both are saved, the set uses a public fallback so that results stay complete:
+0.26 kg CO₂e per m² for A1–A3, from CO2data's conservative values for a kitchen, a
+bathroom and a shower faucet at the same masses. Boverket's database has no faucet or
+brass record. The reference's name, method and first note say "fallback" while it is
+in use, and the EPD values replace it once fetched.
 
 Unchanged historic stock with no suitable factor can declare
 `carbon_assessment.status = "retained_existing_unmapped"` with a reason. This

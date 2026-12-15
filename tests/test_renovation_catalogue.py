@@ -165,8 +165,13 @@ def test_pv_and_dhw_candidates_and_carbon_references(renovations):
     assert 0 < dhw.payload.fraction < 1 and dhw.cost.items[0].driver == "floor_area_m2"
     fittings = dhw.products[0].carbon_reference
     assert isinstance(fittings, CarbonReference) and fittings.unit == "m2"
-    # EPD values are not shipped; until resolved on this machine they stay unknown.
-    assert fittings.modules["A1A3"] is None and fittings.modules["A4"] == 0.0087
+    # EPD values are not shipped; until they are fetched a public fallback stands in,
+    # and the reference says so.
+    assert fittings.modules["A1A3"] == pytest.approx(0.0121 * 6.6 + 0.0121 * 6.4 + 0.0178 * 5.8,
+                                                     abs=0.005)
+    assert fittings.modules["A4"] == 0.0087
+    assert "fallback" in fittings.name and "CO2data" in fittings.method
+    assert fittings.notes[0].startswith("Fallback value") and "co2data.fi" in fittings.url
     reference = fittings.to_dict()
     with pytest.raises(ValueError, match="per m2, the product per m"):
         Product("x", "x", "building", "m", carbon_reference=reference)
@@ -197,6 +202,9 @@ def test_mixer_reference_combines_locally_resolved_epds(resolved_epds):
     # Synthetic values: 0.0242 kg/m2 at 4.0 plus 0.0178 kg/m2 at 6.0 kg CO2e/kg.
     assert fittings.modules["A1A3"] == pytest.approx(0.0242 * 4.0 + 0.0178 * 6.0)
     assert fittings.modules["A4"] == 0.0087
+    # The fetched EPDs replace the fallback and its label.
+    assert "fallback" not in fittings.name and "EPD" in fittings.method
+    assert not any(note.startswith("Fallback value") for note in fittings.notes)
 
 
 def test_example_price_file_loads_as_an_overlay(library):

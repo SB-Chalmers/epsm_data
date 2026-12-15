@@ -340,6 +340,10 @@ STEEL_A4_NOTE = ("A4 is Boverket's transport value for galvanised steel products
 # kg CO2e per kg: 40 km x 2.5 MJ/tonne-km x 0.0899 kg CO2e/MJ, Boverket's last-mile lorry
 # transport, as in lifecycle/end_of_life.json.
 END_OF_LIFE_TRANSPORT = 0.00899
+# Public stand-in for the mixer EPDs' A1-A3, kg CO2e per m2 Atemp: CO2data's conservative
+# values for a kitchen, a bathroom and a shower faucet (kg CO2e/kg) at the catalogue's
+# masses per m2 (1.21, 1.21 and 1.78 kg per 100 m2).
+FITTINGS_FALLBACK_A1A3 = round(0.0121 * 6.6 + 0.0121 * 6.4 + 0.0178 * 5.8, 2)
 PV_SOURCE = "IEA PVPS National Survey Report Sweden 2024, turnkey price excl. VAT, 10-100 kW"
 PV = {
     "candidate_id": "install_pv.roof_south_15",
@@ -409,6 +413,19 @@ DHW = {
                                        "C1": 0.0, "C2": round(0.042 * END_OF_LIFE_TRANSPORT, 4),
                                        "C3": 0.029, "C4": 0.0},
              "resolve": "on_use",
+             "fallback": {
+                 "name": "Low-flow mixer set, per m2 Atemp (public fallback value)",
+                 "method": "GWP fossil A1-A3, conservative, of three generic faucets in "
+                           "CO2data, combined by EPSM",
+                 "url": "https://co2data.fi/rakentaminen/",
+                 "modules": {"A1A3": FITTINGS_FALLBACK_A1A3},
+                 "note": "Fallback value: A1-A3 is 0.26 kg CO2e/m2 from the Finnish emissions "
+                         "database CO2data (Syke, CC BY 4.0), version 1.01.011: the "
+                         "conservative values 6.6, 6.4 and 5.8 kg CO2e/kg for kitchen, bathroom "
+                         "and shower faucets (resources 7000000445, 7000000449, 7000000450), "
+                         "weighted by the three mixer masses. Boverket's database has no "
+                         "faucet or brass record. The two product EPDs replace this value "
+                         "once they are fetched on this machine."},
              "parts": [
                  {"identifier": "S-P-07034", "name": "Gustavsberg Atlantic basin mixer",
                   "url": "https://www.environdec.com/library/epd7034",
@@ -421,9 +438,9 @@ DHW = {
              "notes": ["Three mixers per 100 m2 apartment: two basin or kitchen mixers of "
                        "1.21 kg (EPD S-P-07034) and one shower mixer of 1.78 kg "
                        "(EPD-IES-0014428).",
-                       "A1-A3 is not shipped: EPD International's terms do not allow EPD "
-                       "data to be redistributed. Fetch it from the public EPD data on your "
-                       "machine with `epsm-catalogue --epd-fetch`, or enter it with "
+                       "The EPDs' A1-A3 is not shipped: EPD International's terms do not "
+                       "allow EPD data to be redistributed. Fetch it from the public EPD data "
+                       "on your machine with `epsm-catalogue --epd-fetch`, or enter it with "
                        "`epsm-catalogue --epd-set`.",
                        "End of life from the Finnish emissions database CO2data (Syke, CC BY "
                        "4.0), version 1.01.011: C3 0.29, 0.48 and 1.1 kg CO2e/kg for kitchen, "

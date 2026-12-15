@@ -4,6 +4,10 @@
 
 ### New
 
+- The low-flow fitting set has a climate value on a fresh install: a public fallback
+  for A1–A3 (0.26 kg CO2e per m2, CO2data's generic faucets) stands in until the two
+  mixer EPDs are fetched, and the reference is labelled as the fallback while it is in
+  use (#166).
 - End-of-life factors for the renovation catalogue's own insulation materials:
   cellulose loose fill, and wood fibre loose fill and batts by proxy, so a step that
   replaces them gets a climate total (#163).

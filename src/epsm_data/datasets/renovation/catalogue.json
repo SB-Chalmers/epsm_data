@@ -1318,6 +1318,15 @@
               "C4": 0.0
             },
             "resolve": "on_use",
+            "fallback": {
+              "name": "Low-flow mixer set, per m2 Atemp (public fallback value)",
+              "method": "GWP fossil A1-A3, conservative, of three generic faucets in CO2data, combined by EPSM",
+              "url": "https://co2data.fi/rakentaminen/",
+              "modules": {
+                "A1A3": 0.26
+              },
+              "note": "Fallback value: A1-A3 is 0.26 kg CO2e/m2 from the Finnish emissions database CO2data (Syke, CC BY 4.0), version 1.01.011: the conservative values 6.6, 6.4 and 5.8 kg CO2e/kg for kitchen, bathroom and shower faucets (resources 7000000445, 7000000449, 7000000450), weighted by the three mixer masses. Boverket's database has no faucet or brass record. The two product EPDs replace this value once they are fetched on this machine."
+            },
             "parts": [
               {
                 "identifier": "S-P-07034",
@@ -1336,7 +1345,7 @@
             ],
             "notes": [
               "Three mixers per 100 m2 apartment: two basin or kitchen mixers of 1.21 kg (EPD S-P-07034) and one shower mixer of 1.78 kg (EPD-IES-0014428).",
-              "A1-A3 is not shipped: EPD International's terms do not allow EPD data to be redistributed. Fetch it from the public EPD data on your machine with `epsm-catalogue --epd-fetch`, or enter it with `epsm-catalogue --epd-set`.",
+              "The EPDs' A1-A3 is not shipped: EPD International's terms do not allow EPD data to be redistributed. Fetch it from the public EPD data on your machine with `epsm-catalogue --epd-fetch`, or enter it with `epsm-catalogue --epd-set`.",
               "End of life from the Finnish emissions database CO2data (Syke, CC BY 4.0), version 1.01.011: C3 0.29, 0.48 and 1.1 kg CO2e/kg for kitchen, bathroom and shower faucets (resources 7000000445, 7000000449, 7000000450), weighted by the three mixer masses: 0.69 kg CO2e/kg x 0.042 kg/m2. C1 is zero (removed by hand) and C2 is Boverket's last-mile lorry transport (40 km).",
               "A4 is Boverket's transport value for galvanised steel products (6000000221, 0.207 kg CO2e/kg) applied to the product's mass, as a proxy. A5.1 is zero: the product is installed whole, as Boverket assumes for windows. The rest of A5 is unknown."
             ]
