@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "basis": "One dimensionless calibration factor per work type, multiplied into the modelled cost. 1.0 means uncalibrated. Fitted values come from a private comparison with a licensed price book; only the rounded factors are stored here.",
-  "fitted_to": null,
+  "fitted_to": "Wikells Sektionsdata ROT 2026-10-01",
   "k_work": {
-    "facade_board_render": 1.0,
-    "facade_board_brick": 1.0,
-    "attic_blow_loose_fill": 1.0,
-    "roof_board_above_deck": 1.0,
-    "interior_lining": 1.0,
-    "ceiling_boards": 1.0,
-    "floor_insulation_screed": 1.0,
-    "window_replacement": 1.0,
+    "facade_board_render": 1.1,
+    "facade_board_brick": 0.79,
+    "attic_blow_loose_fill": 1.3,
+    "roof_board_above_deck": 0.71,
+    "interior_lining": 1.3,
+    "ceiling_boards": 0.53,
+    "floor_insulation_screed": 2.0,
+    "window_replacement": 2.0,
     "window_glazing_upgrade": 1.0,
     "ventilation_ftx": 1.0,
     "ventilation_exhaust": 1.0,
@@ -18,5 +18,47 @@
     "pv_install": 1.0,
     "fittings_swap": 1.0,
     "equipment_removal": 1.0
+  },
+  "fit": {
+    "attic_blow_loose_fill": {
+      "candidates": 5,
+      "lowest_ratio": 0.97,
+      "highest_ratio": 2.0
+    },
+    "ceiling_boards": {
+      "candidates": 1,
+      "lowest_ratio": 0.53,
+      "highest_ratio": 0.53
+    },
+    "facade_board_brick": {
+      "candidates": 1,
+      "lowest_ratio": 0.79,
+      "highest_ratio": 0.79
+    },
+    "facade_board_render": {
+      "candidates": 2,
+      "lowest_ratio": 0.98,
+      "highest_ratio": 1.2
+    },
+    "floor_insulation_screed": {
+      "candidates": 1,
+      "lowest_ratio": 2.0,
+      "highest_ratio": 2.0
+    },
+    "interior_lining": {
+      "candidates": 3,
+      "lowest_ratio": 1.0,
+      "highest_ratio": 2.3
+    },
+    "roof_board_above_deck": {
+      "candidates": 2,
+      "lowest_ratio": 0.59,
+      "highest_ratio": 0.83
+    },
+    "window_replacement": {
+      "candidates": 3,
+      "lowest_ratio": 1.8,
+      "highest_ratio": 2.4
+    }
   }
 }

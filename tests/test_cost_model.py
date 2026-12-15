@@ -59,7 +59,7 @@ def test_cost_adds_up_from_centres(renovations, model):
     plant = model.factor("plant.blowing_machine").value
     transport = material * model.shares["transport"]["value"]
     total = (material + labour + plant + transport) * (1 + model.shares["overhead"]["value"])
-    estimate = model.estimate(candidate)
+    estimate = model.estimate(candidate, k_work=1.0)
     assert sum(item.rate for item in estimate.items) == pytest.approx(total, abs=0.05)
     doubled = model.estimate(candidate, k_work=2.0)
     assert sum(item.rate for item in doubled.items) == pytest.approx(2 * total, abs=0.1)
@@ -95,7 +95,7 @@ def test_a_replacement_file_and_calibration_load(tmp_path, renovations):
     path.write_text(json.dumps(cal))
     calibrated = load_cost_model(calibration=path)
     candidate = renovations.get("insulate_roof.attic_cellulose_300")
-    base = sum(item.rate for item in model.estimate(candidate).items)
+    base = sum(item.rate for item in model.estimate(candidate, k_work=1.0).items)
     assert sum(item.rate for item in calibrated.estimate(candidate).items) == pytest.approx(
         1.5 * base, abs=0.1)
     cal["k_work"]["no_such_work"] = 1.0

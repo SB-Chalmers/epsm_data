@@ -4,6 +4,12 @@
 
 ### New
 
+- The cost model is calibrated: `cost_calibration.json` now holds `k_work` factors for
+  eight work types, fitted with `tools/calibrate_cost_model.py` to Wikells Sektionsdata
+  ROT 2026-10-01 (0.53 to 2.0, two significant figures, with the fit spread per work type).
+  No price-book value is stored. Other work types stay at 1.0. Modelled costs for these
+  work types change accordingly; pass `k_work=1.0` to `estimate()` for the uncalibrated
+  model ([#143](https://github.com/SB-Chalmers/epsm_data/issues/143)).
 - The cost model prices existing equipment: `CostModel.removal_cost(product_id,
   quantity)` for taking out a heat generator, exhaust fan or air handling unit that a
   measure replaces (labour hours, with their own `k_work`), and
