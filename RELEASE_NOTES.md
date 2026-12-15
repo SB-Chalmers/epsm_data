@@ -4,6 +4,12 @@
 
 ### New
 
+- A public cost-centre model prices every renovation candidate
+  (`epsm_data.renovation.load_cost_model()`): material quantities from the candidate's
+  own layers and products, labour hours and plant by work type, transport and
+  overhead, each with a unit, a price factor and a status. It returns the usual
+  `CostEstimate` per Core driver and has one calibration factor per work type
+  ([#143](https://github.com/SB-Chalmers/epsm_data/issues/143)).
 - End-of-life climate factors (modules C1 to C4) for every Boverket resource the
   catalogues use: `epsm_data.lifecycle.load_end_of_life_factors()`. Waste processing
   and disposal come from the Finnish emissions database CO2data (Syke, CC BY 4.0);

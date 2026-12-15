@@ -198,6 +198,44 @@ maintenance anyway, the same table prices the work without the energy measure
 (3,200 SEK per m2 of facade, 3,700 SEK per m2 of window), and the difference is what
 the energy measure adds.
 
+### Cost-centre model
+
+`load_cost_model()` prices every candidate from public quantities and price factors,
+so a study is never left without a cost. Per unit of one of Core's drivers:
+
+```
+cost = k_work × (1 + overhead) × (material × (1 + transport) + labour + plant)
+```
+
+| Centre | Quantity per driver unit | Price factor |
+|---|---|---|
+| material, layers | m³ of material per m² of element: the layer thickness plus 5 % waste | SEK per m³ |
+| material, products and finishes | the product's unit per driver unit (m² of window, item, kW, kWp, m of duct) | SEK per that unit |
+| labour | hours per driver unit, by work type | SEK per hour |
+| plant | m² of scaffold or roof access per driver unit, by work type | SEK per m² |
+| transport, overhead | 5 % of material; 15 % of the direct cost | shares |
+
+```python
+from epsm_data.renovation import load_cost_model
+model = load_cost_model()
+estimate = model.estimate(renovations.get("insulate_roof.attic_cellulose_300"))
+model.quantities(renovations.get("insulate_wall.stone_wool_200"))   # what is priced
+```
+
+The result is a `CostEstimate` with one item per centre and driver, so Core, LCA and
+`evaluate()` read it like any other estimate. Every quantity and price factor states
+its unit, and the model raises when they do not match. Sealing is priced with its
+host measure and has no estimate of its own.
+
+The labour rate is derived from SCB's 2024 pay statistics for carpenters plus
+employer contributions. The material prices, hours and plant are rounded EPSM
+assumptions, marked `assumed` row by row in `datasets/renovation/cost_model.json`.
+Each work type has one calibration factor `k_work` in `cost_calibration.json`; all
+are 1.0 until they are fitted. They will be fitted privately against a licensed price
+book, and only the rounded factors are stored. The public example costs in the table
+above stay as a check on the model. To use your own figures, copy either file, change
+rows and pass the copies: `load_cost_model(path, calibration=...)`.
+
 ### Using your own prices
 
 Prices from licensed price books must stay outside the repository. Put them, or any
