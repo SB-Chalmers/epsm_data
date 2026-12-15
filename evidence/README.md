@@ -56,6 +56,7 @@ maps those to the copies in `historical_sources/`.
 | `sfh_tabula_measures.json` | TABULA single-family measures for Sweden | Sanity references (*sdist*) |
 | `mfh_tabula_measures.json` | TABULA multi-family measures for Sweden | Sanity references (*sdist*) |
 | `swedish_product_inventory.json` | Swedish product declarations reviewed for the custom thermal grades | `docs/sources.md` |
+| `lifecycle_sources/` | Energimyndigheten long-term scenarios 2025 and SCB electricity price extracts for carrier scenarios (see its README) | #94, pending the #92 source decision |
 
 ### Archived copies
 

@@ -1,0 +1,393 @@
+scenario,year,series,twh
+Statistik,2010,Fjärrvärmeleveranser,53.8628
+Statistik,2010,Biobränslen,38.3792
+Statistik,2010,Övriga bränslen,8.0039
+Statistik,2010,Petroleumprodukter,5.1892
+Statistik,2010,Kol inkl. koks- och masugnsgas,3.1439
+Statistik,2010,Naturgas,4.6881
+Statistik,2010,Elpannor,0.1444
+Statistik,2010,Värmepumpar,5.4239
+Statistik,2010,Spillvärme,4.505
+Statistik,2011,Fjärrvärmeleveranser,46.9975
+Statistik,2011,Biobränslen,33.7906
+Statistik,2011,Övriga bränslen,7.7289
+Statistik,2011,Petroleumprodukter,2.4869
+Statistik,2011,Kol inkl. koks- och masugnsgas,2.7139
+Statistik,2011,Naturgas,2.8372
+Statistik,2011,Elpannor,0.1086
+Statistik,2011,Värmepumpar,5.0567
+Statistik,2011,Spillvärme,3.5653
+Statistik,2012,Fjärrvärmeleveranser,49.9575
+Statistik,2012,Biobränslen,37.6458
+Statistik,2012,Övriga bränslen,7.5783
+Statistik,2012,Petroleumprodukter,2.2817
+Statistik,2012,Kol inkl. koks- och masugnsgas,2.6511
+Statistik,2012,Naturgas,2.3772
+Statistik,2012,Elpannor,0.2564
+Statistik,2012,Värmepumpar,5.7928
+Statistik,2012,Spillvärme,4.8861
+Statistik,2013,Fjärrvärmeleveranser,50.9956
+Statistik,2013,Biobränslen,37.9028
+Statistik,2013,Övriga bränslen,7.5308
+Statistik,2013,Petroleumprodukter,1.6689
+Statistik,2013,Kol inkl. koks- och masugnsgas,3.2211
+Statistik,2013,Naturgas,2.1931
+Statistik,2013,Elpannor,0.3119
+Statistik,2013,Värmepumpar,4.4608
+Statistik,2013,Spillvärme,4.8369
+Statistik,2014,Fjärrvärmeleveranser,48.5961
+Statistik,2014,Biobränslen,36.3967
+Statistik,2014,Övriga bränslen,7.4719
+Statistik,2014,Petroleumprodukter,1.0225
+Statistik,2014,Kol inkl. koks- och masugnsgas,2.4922
+Statistik,2014,Naturgas,1.2011
+Statistik,2014,Elpannor,0.3075
+Statistik,2014,Värmepumpar,5.0294
+Statistik,2014,Spillvärme,4.3683
+Statistik,2015,Fjärrvärmeleveranser,48.6131
+Statistik,2015,Biobränslen,36.9386
+Statistik,2015,Övriga bränslen,7.495
+Statistik,2015,Petroleumprodukter,0.8586
+Statistik,2015,Kol inkl. koks- och masugnsgas,2.3775
+Statistik,2015,Naturgas,1.1947
+Statistik,2015,Elpannor,0.3056
+Statistik,2015,Värmepumpar,4.9258
+Statistik,2015,Spillvärme,4.5272
+Statistik,2016,Fjärrvärmeleveranser,50.0294
+Statistik,2016,Biobränslen,38.2731
+Statistik,2016,Övriga bränslen,8.9431
+Statistik,2016,Petroleumprodukter,1.4489
+Statistik,2016,Kol inkl. koks- och masugnsgas,1.8536
+Statistik,2016,Naturgas,1.8328
+Statistik,2016,Elpannor,0.3122
+Statistik,2016,Värmepumpar,4.4917
+Statistik,2016,Spillvärme,4.8403
+Statistik,2017,Fjärrvärmeleveranser,49.9583
+Statistik,2017,Biobränslen,37.9903
+Statistik,2017,Övriga bränslen,9.2289
+Statistik,2017,Petroleumprodukter,0.8161
+Statistik,2017,Kol inkl. koks- och masugnsgas,2.1622
+Statistik,2017,Naturgas,0.9553
+Statistik,2017,Elpannor,0.3064
+Statistik,2017,Värmepumpar,4.3469
+Statistik,2017,Spillvärme,5.3544
+Statistik,2018,Fjärrvärmeleveranser,49.6789
+Statistik,2018,Biobränslen,37.6269
+Statistik,2018,Övriga bränslen,9.2189
+Statistik,2018,Petroleumprodukter,1.0594
+Statistik,2018,Kol inkl. koks- och masugnsgas,2.2278
+Statistik,2018,Naturgas,1.2869
+Statistik,2018,Elpannor,0.2131
+Statistik,2018,Värmepumpar,4.3553
+Statistik,2018,Spillvärme,4.7928
+Statistik,2019,Fjärrvärmeleveranser,48.8036
+Statistik,2019,Biobränslen,37.8286
+Statistik,2019,Övriga bränslen,9.1517
+Statistik,2019,Petroleumprodukter,0.805
+Statistik,2019,Kol inkl. koks- och masugnsgas,1.7283
+Statistik,2019,Naturgas,0.8419
+Statistik,2019,Elpannor,0.2208
+Statistik,2019,Värmepumpar,4.2953
+Statistik,2019,Spillvärme,4.9061
+Statistik,2020,Fjärrvärmeleveranser,46.7261
+Statistik,2020,Biobränslen,34.8478
+Statistik,2020,Övriga bränslen,9.6131
+Statistik,2020,Petroleumprodukter,0.4489
+Statistik,2020,Kol inkl. koks- och masugnsgas,1.0011
+Statistik,2020,Naturgas,0.1467
+Statistik,2020,Elpannor,0.3681
+Statistik,2020,Värmepumpar,4.705
+Statistik,2020,Spillvärme,4.6444
+Statistik,2021,Fjärrvärmeleveranser,50.8383
+Statistik,2021,Biobränslen,41.699
+Statistik,2021,Övriga bränslen,9.164
+Statistik,2021,Petroleumprodukter,1.03
+Statistik,2021,Kol inkl. koks- och masugnsgas,1.118
+Statistik,2021,Naturgas,0.592
+Statistik,2021,Elpannor,0.244
+Statistik,2021,Värmepumpar,4.534
+Statistik,2021,Spillvärme,5.919
+Statistik,2022,Fjärrvärmeleveranser,48.4973
+Statistik,2022,Biobränslen,39.755
+Statistik,2022,Övriga bränslen,8.885
+Statistik,2022,Petroleumprodukter,0.98
+Statistik,2022,Kol inkl. koks- och masugnsgas,1.019
+Statistik,2022,Naturgas,0.284
+Statistik,2022,Elpannor,0.202
+Statistik,2022,Värmepumpar,4.152
+Statistik,2022,Spillvärme,5.28
+Statistik,2023,Fjärrvärmeleveranser,50.625
+Statistik,2023,Biobränslen,40.979
+Statistik,2023,Övriga bränslen,8.479
+Statistik,2023,Petroleumprodukter,0.895
+Statistik,2023,Kol inkl. koks- och masugnsgas,1.159
+Statistik,2023,Naturgas,0.552
+Statistik,2023,Elpannor,0.382
+Statistik,2023,Värmepumpar,5.237
+Statistik,2023,Spillvärme,5.411
+Lokal miljöhänsyn,2030,Fjärrvärmeleveranser,43.4742
+Lokal miljöhänsyn,2030,Biobränslen,31.7803
+Lokal miljöhänsyn,2030,Övriga bränslen,7.4388
+Lokal miljöhänsyn,2030,Petroleumprodukter,0.2978
+Lokal miljöhänsyn,2030,Kol inkl. koks- och masugnsgas,0.0405
+Lokal miljöhänsyn,2030,Naturgas,0
+Lokal miljöhänsyn,2030,Elpannor,0
+Lokal miljöhänsyn,2030,Värmepumpar,5.2977
+Lokal miljöhänsyn,2030,Spillvärme,5.7893
+Lokal miljöhänsyn,2035,Fjärrvärmeleveranser,38.2412
+Lokal miljöhänsyn,2035,Biobränslen,23.6832
+Lokal miljöhänsyn,2035,Övriga bränslen,6.3854
+Lokal miljöhänsyn,2035,Petroleumprodukter,0.1353
+Lokal miljöhänsyn,2035,Kol inkl. koks- och masugnsgas,0
+Lokal miljöhänsyn,2035,Naturgas,0
+Lokal miljöhänsyn,2035,Elpannor,0
+Lokal miljöhänsyn,2035,Värmepumpar,7.8629
+Lokal miljöhänsyn,2035,Spillvärme,6.6303
+Lokal miljöhänsyn,2040,Fjärrvärmeleveranser,36.1551
+Lokal miljöhänsyn,2040,Biobränslen,19.5115
+Lokal miljöhänsyn,2040,Övriga bränslen,5.4659
+Lokal miljöhänsyn,2040,Petroleumprodukter,0.01
+Lokal miljöhänsyn,2040,Kol inkl. koks- och masugnsgas,0
+Lokal miljöhänsyn,2040,Naturgas,0
+Lokal miljöhänsyn,2040,Elpannor,0.1254
+Lokal miljöhänsyn,2040,Värmepumpar,8.4986
+Lokal miljöhänsyn,2040,Spillvärme,8.5142
+Lokal miljöhänsyn,2045,Fjärrvärmeleveranser,33.6205
+Lokal miljöhänsyn,2045,Biobränslen,14.052
+Lokal miljöhänsyn,2045,Övriga bränslen,4.3868
+Lokal miljöhänsyn,2045,Petroleumprodukter,0.01
+Lokal miljöhänsyn,2045,Kol inkl. koks- och masugnsgas,0
+Lokal miljöhänsyn,2045,Naturgas,0
+Lokal miljöhänsyn,2045,Elpannor,0
+Lokal miljöhänsyn,2045,Värmepumpar,11.3839
+Lokal miljöhänsyn,2045,Spillvärme,9.377
+Lokal miljöhänsyn,2050,Fjärrvärmeleveranser,30.8389
+Lokal miljöhänsyn,2050,Biobränslen,11.8083
+Lokal miljöhänsyn,2050,Övriga bränslen,3.7476
+Lokal miljöhänsyn,2050,Petroleumprodukter,0.01
+Lokal miljöhänsyn,2050,Kol inkl. koks- och masugnsgas,0
+Lokal miljöhänsyn,2050,Naturgas,0
+Lokal miljöhänsyn,2050,Elpannor,0
+Lokal miljöhänsyn,2050,Värmepumpar,10.7221
+Lokal miljöhänsyn,2050,Spillvärme,9.6553
+Lokal miljöhänsyn,2055,Fjärrvärmeleveranser,30.5143
+Lokal miljöhänsyn,2055,Biobränslen,10.7027
+Lokal miljöhänsyn,2055,Övriga bränslen,2.9306
+Lokal miljöhänsyn,2055,Petroleumprodukter,0.01
+Lokal miljöhänsyn,2055,Kol inkl. koks- och masugnsgas,0
+Lokal miljöhänsyn,2055,Naturgas,0
+Lokal miljöhänsyn,2055,Elpannor,0
+Lokal miljöhänsyn,2055,Värmepumpar,11.4974
+Lokal miljöhänsyn,2055,Spillvärme,10.4638
+Lokal miljöhänsyn,2060,Fjärrvärmeleveranser,29.0824
+Lokal miljöhänsyn,2060,Biobränslen,8.6018
+Lokal miljöhänsyn,2060,Övriga bränslen,2.0708
+Lokal miljöhänsyn,2060,Petroleumprodukter,0.01
+Lokal miljöhänsyn,2060,Kol inkl. koks- och masugnsgas,0
+Lokal miljöhänsyn,2060,Naturgas,0
+Lokal miljöhänsyn,2060,Elpannor,0
+Lokal miljöhänsyn,2060,Värmepumpar,11.2511
+Lokal miljöhänsyn,2060,Spillvärme,11.9701
+Globalt miljöperspektiv,2030,Fjärrvärmeleveranser,44.6419
+Globalt miljöperspektiv,2030,Biobränslen,32.7668
+Globalt miljöperspektiv,2030,Övriga bränslen,7.5321
+Globalt miljöperspektiv,2030,Petroleumprodukter,0.3053
+Globalt miljöperspektiv,2030,Kol inkl. koks- och masugnsgas,0.0461
+Globalt miljöperspektiv,2030,Naturgas,0
+Globalt miljöperspektiv,2030,Elpannor,0
+Globalt miljöperspektiv,2030,Värmepumpar,5.6216
+Globalt miljöperspektiv,2030,Spillvärme,5.8209
+Globalt miljöperspektiv,2035,Fjärrvärmeleveranser,39.2675
+Globalt miljöperspektiv,2035,Biobränslen,23.8432
+Globalt miljöperspektiv,2035,Övriga bränslen,6.3766
+Globalt miljöperspektiv,2035,Petroleumprodukter,0.1384
+Globalt miljöperspektiv,2035,Kol inkl. koks- och masugnsgas,0
+Globalt miljöperspektiv,2035,Naturgas,0
+Globalt miljöperspektiv,2035,Elpannor,0
+Globalt miljöperspektiv,2035,Värmepumpar,8.6934
+Globalt miljöperspektiv,2035,Spillvärme,6.7708
+Globalt miljöperspektiv,2040,Fjärrvärmeleveranser,37.2733
+Globalt miljöperspektiv,2040,Biobränslen,19.2528
+Globalt miljöperspektiv,2040,Övriga bränslen,5.4927
+Globalt miljöperspektiv,2040,Petroleumprodukter,0.01
+Globalt miljöperspektiv,2040,Kol inkl. koks- och masugnsgas,0
+Globalt miljöperspektiv,2040,Naturgas,0
+Globalt miljöperspektiv,2040,Elpannor,0
+Globalt miljöperspektiv,2040,Värmepumpar,9.9347
+Globalt miljöperspektiv,2040,Spillvärme,8.829
+Globalt miljöperspektiv,2045,Fjärrvärmeleveranser,35.5913
+Globalt miljöperspektiv,2045,Biobränslen,13.7234
+Globalt miljöperspektiv,2045,Övriga bränslen,4.353
+Globalt miljöperspektiv,2045,Petroleumprodukter,0.01
+Globalt miljöperspektiv,2045,Kol inkl. koks- och masugnsgas,0
+Globalt miljöperspektiv,2045,Naturgas,0
+Globalt miljöperspektiv,2045,Elpannor,0
+Globalt miljöperspektiv,2045,Värmepumpar,14.7616
+Globalt miljöperspektiv,2045,Spillvärme,8.6676
+Globalt miljöperspektiv,2050,Fjärrvärmeleveranser,32.436
+Globalt miljöperspektiv,2050,Biobränslen,10.4092
+Globalt miljöperspektiv,2050,Övriga bränslen,3.699
+Globalt miljöperspektiv,2050,Petroleumprodukter,0.01
+Globalt miljöperspektiv,2050,Kol inkl. koks- och masugnsgas,0
+Globalt miljöperspektiv,2050,Naturgas,0
+Globalt miljöperspektiv,2050,Elpannor,0
+Globalt miljöperspektiv,2050,Värmepumpar,14.4756
+Globalt miljöperspektiv,2050,Spillvärme,9.2583
+Globalt miljöperspektiv,2055,Fjärrvärmeleveranser,33.4525
+Globalt miljöperspektiv,2055,Biobränslen,9.8914
+Globalt miljöperspektiv,2055,Övriga bränslen,2.9827
+Globalt miljöperspektiv,2055,Petroleumprodukter,0.01
+Globalt miljöperspektiv,2055,Kol inkl. koks- och masugnsgas,0
+Globalt miljöperspektiv,2055,Naturgas,0
+Globalt miljöperspektiv,2055,Elpannor,0
+Globalt miljöperspektiv,2055,Värmepumpar,16.0008
+Globalt miljöperspektiv,2055,Spillvärme,10.113
+Globalt miljöperspektiv,2060,Fjärrvärmeleveranser,32.1622
+Globalt miljöperspektiv,2060,Biobränslen,8.3607
+Globalt miljöperspektiv,2060,Övriga bränslen,2.148
+Globalt miljöperspektiv,2060,Petroleumprodukter,0.01
+Globalt miljöperspektiv,2060,Kol inkl. koks- och masugnsgas,0
+Globalt miljöperspektiv,2060,Naturgas,0
+Globalt miljöperspektiv,2060,Elpannor,0
+Globalt miljöperspektiv,2060,Värmepumpar,15.5502
+Globalt miljöperspektiv,2060,Spillvärme,11.4032
+Regional försörjning,2030,Fjärrvärmeleveranser,44.9104
+Regional försörjning,2030,Biobränslen,32.0663
+Regional försörjning,2030,Övriga bränslen,8.0271
+Regional försörjning,2030,Petroleumprodukter,0.2967
+Regional försörjning,2030,Kol inkl. koks- och masugnsgas,1.2497
+Regional försörjning,2030,Kärnbränsle,0
+Regional försörjning,2030,Naturgas,0
+Regional försörjning,2030,Elpannor,0
+Regional försörjning,2030,Värmepumpar,4.9485
+Regional försörjning,2030,Spillvärme,5.869
+Regional försörjning,2035,Fjärrvärmeleveranser,41.6353
+Regional försörjning,2035,Biobränslen,25.594
+Regional försörjning,2035,Övriga bränslen,7.3793
+Regional försörjning,2035,Petroleumprodukter,0.1492
+Regional försörjning,2035,Kol inkl. koks- och masugnsgas,1.2385
+Regional försörjning,2035,Kärnbränsle,0
+Regional försörjning,2035,Naturgas,0
+Regional försörjning,2035,Elpannor,0
+Regional försörjning,2035,Värmepumpar,7.8674
+Regional försörjning,2035,Spillvärme,7.6133
+Regional försörjning,2040,Fjärrvärmeleveranser,42.1677
+Regional försörjning,2040,Biobränslen,22.5313
+Regional försörjning,2040,Övriga bränslen,7.3481
+Regional försörjning,2040,Petroleumprodukter,0.01
+Regional försörjning,2040,Kol inkl. koks- och masugnsgas,1.2488
+Regional försörjning,2040,Kärnbränsle,1.4686
+Regional försörjning,2040,Naturgas,0
+Regional försörjning,2040,Elpannor,0
+Regional försörjning,2040,Värmepumpar,7.2323
+Regional försörjning,2040,Spillvärme,10.5782
+Regional försörjning,2045,Fjärrvärmeleveranser,44.2284
+Regional försörjning,2045,Biobränslen,20.1799
+Regional försörjning,2045,Övriga bränslen,6.8784
+Regional försörjning,2045,Petroleumprodukter,0.01
+Regional försörjning,2045,Kol inkl. koks- och masugnsgas,1.1923
+Regional försörjning,2045,Kärnbränsle,4.7204
+Regional försörjning,2045,Naturgas,0
+Regional försörjning,2045,Elpannor,0
+Regional försörjning,2045,Värmepumpar,7.0687
+Regional försörjning,2045,Spillvärme,12.8132
+Regional försörjning,2050,Fjärrvärmeleveranser,43.6996
+Regional försörjning,2050,Biobränslen,18.123
+Regional försörjning,2050,Övriga bränslen,6.3804
+Regional försörjning,2050,Petroleumprodukter,0.01
+Regional försörjning,2050,Kol inkl. koks- och masugnsgas,1.1923
+Regional försörjning,2050,Kärnbränsle,6.2938
+Regional försörjning,2050,Naturgas,0
+Regional försörjning,2050,Elpannor,0
+Regional försörjning,2050,Värmepumpar,6.6207
+Regional försörjning,2050,Spillvärme,13.7069
+Regional försörjning,2055,Fjärrvärmeleveranser,39.7996
+Regional försörjning,2055,Biobränslen,16.5783
+Regional försörjning,2055,Övriga bränslen,5.9651
+Regional försörjning,2055,Petroleumprodukter,0.01
+Regional försörjning,2055,Kol inkl. koks- och masugnsgas,1.182
+Regional försörjning,2055,Kärnbränsle,6.2938
+Regional försörjning,2055,Naturgas,0
+Regional försörjning,2055,Elpannor,0
+Regional försörjning,2055,Värmepumpar,5.0998
+Regional försörjning,2055,Spillvärme,13.1216
+Regional försörjning,2060,Fjärrvärmeleveranser,38.5103
+Regional försörjning,2060,Biobränslen,15.3768
+Regional försörjning,2060,Övriga bränslen,5.3842
+Regional försörjning,2060,Petroleumprodukter,0.01
+Regional försörjning,2060,Kol inkl. koks- och masugnsgas,1.1923
+Regional försörjning,2060,Kärnbränsle,6.2938
+Regional försörjning,2060,Naturgas,0
+Regional försörjning,2060,Elpannor,0
+Regional försörjning,2060,Värmepumpar,5.896
+Regional försörjning,2060,Spillvärme,12.4784
+Internationell tillväxt,2030,Fjärrvärmeleveranser,45.4844
+Internationell tillväxt,2030,Biobränslen,33.9727
+Internationell tillväxt,2030,Övriga bränslen,8.1025
+Internationell tillväxt,2030,Petroleumprodukter,0.3111
+Internationell tillväxt,2030,Kol inkl. koks- och masugnsgas,0.0517
+Internationell tillväxt,2030,Kärnbränsle,0
+Internationell tillväxt,2030,Naturgas,0
+Internationell tillväxt,2030,Elpannor,0
+Internationell tillväxt,2030,Värmepumpar,4.7789
+Internationell tillväxt,2030,Spillvärme,5.7836
+Internationell tillväxt,2035,Fjärrvärmeleveranser,43.1182
+Internationell tillväxt,2035,Biobränslen,26.75
+Internationell tillväxt,2035,Övriga bränslen,7.2841
+Internationell tillväxt,2035,Petroleumprodukter,0.1516
+Internationell tillväxt,2035,Kol inkl. koks- och masugnsgas,0
+Internationell tillväxt,2035,Kärnbränsle,0
+Internationell tillväxt,2035,Naturgas,0
+Internationell tillväxt,2035,Elpannor,0
+Internationell tillväxt,2035,Värmepumpar,9.5671
+Internationell tillväxt,2035,Spillvärme,6.6543
+Internationell tillväxt,2040,Fjärrvärmeleveranser,43.8615
+Internationell tillväxt,2040,Biobränslen,23.6611
+Internationell tillväxt,2040,Övriga bränslen,7.3476
+Internationell tillväxt,2040,Petroleumprodukter,0.01
+Internationell tillväxt,2040,Kol inkl. koks- och masugnsgas,0
+Internationell tillväxt,2040,Kärnbränsle,1.4686
+Internationell tillväxt,2040,Naturgas,0
+Internationell tillväxt,2040,Elpannor,0
+Internationell tillväxt,2040,Värmepumpar,8.9758
+Internationell tillväxt,2040,Spillvärme,9.797
+Internationell tillväxt,2045,Fjärrvärmeleveranser,45.5405
+Internationell tillväxt,2045,Biobränslen,20.7291
+Internationell tillväxt,2045,Övriga bränslen,7.0687
+Internationell tillväxt,2045,Petroleumprodukter,0.01
+Internationell tillväxt,2045,Kol inkl. koks- och masugnsgas,0
+Internationell tillväxt,2045,Kärnbränsle,4.7204
+Internationell tillväxt,2045,Naturgas,0
+Internationell tillväxt,2045,Elpannor,0
+Internationell tillväxt,2045,Värmepumpar,9.2931
+Internationell tillväxt,2045,Spillvärme,11.8127
+Internationell tillväxt,2050,Fjärrvärmeleveranser,42.6153
+Internationell tillväxt,2050,Biobränslen,17.3969
+Internationell tillväxt,2050,Övriga bränslen,6.5153
+Internationell tillväxt,2050,Petroleumprodukter,0.01
+Internationell tillväxt,2050,Kol inkl. koks- och masugnsgas,0
+Internationell tillväxt,2050,Kärnbränsle,6.2938
+Internationell tillväxt,2050,Naturgas,0
+Internationell tillväxt,2050,Elpannor,0
+Internationell tillväxt,2050,Värmepumpar,8.0261
+Internationell tillväxt,2050,Spillvärme,12.1484
+Internationell tillväxt,2055,Fjärrvärmeleveranser,40.6891
+Internationell tillväxt,2055,Biobränslen,16.8087
+Internationell tillväxt,2055,Övriga bränslen,5.9661
+Internationell tillväxt,2055,Petroleumprodukter,0.01
+Internationell tillväxt,2055,Kol inkl. koks- och masugnsgas,0
+Internationell tillväxt,2055,Kärnbränsle,6.2938
+Internationell tillväxt,2055,Naturgas,0
+Internationell tillväxt,2055,Elpannor,0
+Internationell tillväxt,2055,Värmepumpar,6.8333
+Internationell tillväxt,2055,Spillvärme,12.3458
+Internationell tillväxt,2060,Fjärrvärmeleveranser,39.6074
+Internationell tillväxt,2060,Biobränslen,14.803
+Internationell tillväxt,2060,Övriga bränslen,5.4386
+Internationell tillväxt,2060,Petroleumprodukter,0.01
+Internationell tillväxt,2060,Kol inkl. koks- och masugnsgas,0
+Internationell tillväxt,2060,Kärnbränsle,6.2938
+Internationell tillväxt,2060,Naturgas,0
+Internationell tillväxt,2060,Elpannor,0
+Internationell tillväxt,2060,Värmepumpar,6.6199
+Internationell tillväxt,2060,Spillvärme,13.7646
