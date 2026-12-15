@@ -4,6 +4,14 @@
 
 ### New
 
+- End-of-life climate factors (modules C1 to C4) for every Boverket resource the
+  catalogues use: `epsm_data.lifecycle.load_end_of_life_factors()`. Waste processing
+  and disposal come from the Finnish emissions database CO2data (Syke, CC BY 4.0);
+  taking the part out and transport are stated assumptions. The heat pump unit now has
+  a proxy carbon value per kW, and the low-flow fittings and PV balance of system carry
+  end-of-life modules and a proxy transport value, so packages that remove or replace parts can get a climate total
+  ([#119](https://github.com/SB-Chalmers/epsm_data/issues/119)). See
+  [lifecycle inputs](docs/lifecycle-inputs.md#end-of-life-factors).
 - An API reference built from the docstrings with Sphinx (`docs/conf.py`, `docs/index.rst`,
   the new `docs` extra). Pull-request checks build it with `-W` and run the docstring
   examples ([#98](https://github.com/SB-Chalmers/epsm_data/issues/98)).

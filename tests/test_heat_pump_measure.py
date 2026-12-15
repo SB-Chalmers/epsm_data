@@ -30,11 +30,15 @@ def test_candidate_carries_sourced_delivery(renovations):
     assert set(operation.template.values) == {"delivery"}
 
 
-def test_capacity_product_is_marked_incomplete(renovations):
+def test_capacity_product_has_proxy_carbon_per_kw(renovations):
     (product,) = renovations.get("install_heat_pump.air_water").products
     assert product.driver == QuantityDriver.HEATING_CAPACITY_KW and product.unit == "kW"
-    assert product.boverket_id is None and product.carbon_reference is None
-    assert "incomplete" in product.basis.casefold()
+    reference = product.carbon_reference
+    assert product.boverket_id is None and reference.unit == "kW"
+    assert reference.modules["A1A3"] == 255.0 and reference.proxy_for
+    assert {"C1", "C2", "C3", "C4"} <= set(reference.modules)
+    assert reference.modules["A4"] == 3.1 and reference.modules["A5.1"] == 0.0
+    assert "proxy" in product.basis.casefold()
     cost = renovations.get("install_heat_pump.air_water").cost
     assert cost.drivers == ("heating_capacity_kw",) and cost.price_year == 2013
 

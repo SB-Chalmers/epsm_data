@@ -308,6 +308,14 @@ EXHAUST = {
     "source_references": ["epsm_data:ventilation_templates.json (F)",
                           "Fan power: " + NEW_FANS["F"].source],
 }
+CO2DATA_URL = "https://co2data.fi/rakentaminen/"
+HEAT_PUMP_KG_PER_KW = 15.0
+STEEL_PRODUCT_A4 = 0.207  # kg CO2e per kg, Boverket 6000000221 (galvanised steel products), A4
+STEEL_A4_NOTE = ("A4 is Boverket's transport value for galvanised steel products (6000000221, "
+                 "0.207 kg CO2e/kg) applied to the product's mass, as a proxy. A5.1 is zero: the "
+                 "product is installed whole, as Boverket assumes for windows. The rest of A5 "
+                 "is unknown.")
+END_OF_LIFE_TRANSPORT = 0.00545  # kg CO2e per kg: 50 km by lorry, as in lifecycle/end_of_life.json
 PV_SOURCE = "IEA PVPS National Survey Report Sweden 2024, turnkey price excl. VAT, 10-100 kW"
 PV = {
     "candidate_id": "install_pv.roof_south_15",
@@ -334,10 +342,14 @@ PV = {
              "url": ("https://iea-pvps.org/wp-content/uploads/2024/05/"
                      "Slides_IEA-PVPS-T12_Fact-Sheet-update-2023_v2.0.pdf"),
              "method": "Life-cycle GWP from IEA PVPS Task 12 harmonised LCA, reported as A1-A3",
-             "unit": "item", "modules": {"A1A3": 460.0, "A4": None, "A5": None},
+             "unit": "item", "modules": {"A1A3": 460.0, "A4": 0.0, "A5": None, "A5.1": 0.0,
+                                         "C1": 0.0, "C2": 0.0, "C3": 0.0, "C4": 0.0},
              "notes": ["Derived: 3 kWp rooftop, Europe; system 35.8 minus module 20.2 g CO2e/kWh "
                        "at 976 kWh/kWp over 30 years. A life-cycle value including one inverter "
-                       "replacement, used as A1-A3. One item is one kWp."]},
+                       "replacement, used as A1-A3. One item is one kWp.",
+                       "Transport and end of life are inside that life-cycle value, so A4 "
+                       "and C1 to C4 are zero here rather than counted twice. A5.1 is zero: "
+                       "the parts are installed whole."]},
          "basis": "No Boverket generic record exists for inverters or mounting."},
     ],
     "cost": {"currency": "SEK", "price_year": 2024, "items": [
@@ -369,11 +381,19 @@ DHW = {
              "url": ("https://api.environdec.com/api/v1/EPDLibrary/Files/"
                      "4b820f7d-0204-4462-f105-08daa04473b0/Data"),
              "method": "EN 15804+A2 GWP-GHG A1-A3 of two product EPDs, combined by EPSM",
-             "unit": "m2", "modules": {"A1A3": 0.2, "A4": None, "A5": None},
+             "unit": "m2", "modules": {"A1A3": 0.2, "A4": round(0.042 * STEEL_PRODUCT_A4, 4),
+                                       "A5": None, "A5.1": 0.0,
+                                       "C1": 0.0, "C2": 0.0002, "C3": 0.029, "C4": 0.0},
              "notes": ["Three mixers per 100 m2 apartment: Gustavsberg Atlantic basin mixer EPD "
                        "S-P-07034 (4.96 kg CO2e/kg x 1.21 kg) for basin and kitchen, FM Mattsson "
                        "MMIX II EPD-IES-0014428 (4.51 kg CO2e/kg x 1.78 kg) for shower: 20 kg "
-                       "CO2e per apartment."]},
+                       "CO2e per apartment.",
+                       "End of life from the Finnish emissions database CO2data (Syke, CC BY "
+                       "4.0), version 1.01.011: C3 0.29, 0.48 and 1.1 kg CO2e/kg for kitchen, "
+                       "bathroom and shower faucets (resources 7000000445, 7000000449, "
+                       "7000000450), weighted by the three mixer masses: 0.69 kg CO2e/kg x "
+                       "0.042 kg/m2. C1 is zero (removed by hand) and C2 is 50 km by lorry.",
+                       STEEL_A4_NOTE]},
          "basis": "Removed fittings are not inventoried."}],
     "cost": {"currency": "SEK", "price_year": 2026, "items": [
         {"category": "subcontractor", "rate": 90.0, "driver": "floor_area_m2",
@@ -407,8 +427,28 @@ HEAT_PUMP = {
         {"product_id": "heat_pump.air_water_unit",
          "description": "Air-to-water heat pump, outdoor and indoor units, per kW rated capacity",
          "driver": "heating_capacity_kw", "unit": "kW",
-         "basis": ("Carbon and mass incomplete: no Boverket generic record exists for heat "
-                   "pumps and no product EPD is selected yet.")}],
+         "carbon_reference": {
+             "identifier": "epsm-derived:heat_pump.air_water_unit",
+             "name": "Air-to-water heat pump, per kW rated capacity",
+             "url": CO2DATA_URL,
+             "method": ("GWP fossil per kg from the Finnish emissions database CO2data "
+                        "(Syke, CC BY 4.0), scaled by an assumed unit mass per kW"),
+             "unit": "kW",
+             "modules": {"A1A3": round(HEAT_PUMP_KG_PER_KW * 17.0, 2),
+                         "A4": round(HEAT_PUMP_KG_PER_KW * STEEL_PRODUCT_A4, 2),
+                         "A5": None, "A5.1": 0.0, "C1": 0.0, "C2": round(HEAT_PUMP_KG_PER_KW * END_OF_LIFE_TRANSPORT, 4),
+                         "C3": round(HEAT_PUMP_KG_PER_KW * 0.49, 2), "C4": 0.0},
+             "proxy_for": "Air-to-water heat pump",
+             "notes": ["CO2data resource 7000000442 (Heat pump, air-to-air, split), version "
+                       "1.01.011: A1-A3 conservative 17 (typical 14) and C3 0.49 kg CO2e/kg. The "
+                       "value includes the R410A charge (2 % of the mass), not leakage.",
+                       f"EPSM assumption: {HEAT_PUMP_KG_PER_KW:g} kg of outdoor and indoor unit "
+                       "per kW rated capacity. Check against the product chosen.",
+                       "C1 is zero (removed by hand) and C2 is 50 km by lorry, as in "
+                       "epsm_data's end-of-life dataset.",
+                       STEEL_A4_NOTE]},
+         "basis": ("Proxy: no Boverket generic record exists for heat pumps. The mass is not "
+                   "inventoried; carbon follows the rated capacity.")}],
     "cost": HEAT_PUMP_COST,
     "source_references": [AIR_WATER_SOURCE, "epsm_data:heating_delivery_v1.json (air_water)"],
 }
