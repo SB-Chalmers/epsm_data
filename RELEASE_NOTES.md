@@ -7,6 +7,10 @@
 - Opt-in measured internal gains: `select_operating_profile(..., internal_gains="measured")`
   sets office business electricity to 57.1 kWh/m² (STIL survey) instead of Sveby's 50.
   Not cohort-tested; other uses keep Sveby with a note (#34).
+- End-of-life transport (C2) now uses Boverket's own lorry, fuel and last-mile
+  distance (0.00899 kg CO2e/kg) in place of a CO2data lorry value and an assumed 50 km.
+  CO2data remains only where Boverket has no value: waste processing, disposal and the
+  heat pump unit ([#151](https://github.com/SB-Chalmers/epsm_data/issues/151)).
 - Existing heat generators as products, so a measure that replaces one can count
   its removal: `RenovationCatalogue.existing_equipment()` and
   `existing_heat_generator(carrier, fuel=None)` give a district-heating substation,

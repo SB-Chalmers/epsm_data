@@ -169,7 +169,11 @@ def test_every_boverket_resource_in_use_has_end_of_life_factors():
     assert window.modules["C3"].value_kgco2e_per_kg == 0.018
     assert window.modules["C3"].status == "sourced" and "7000000518" in window.modules["C3"].note
     assert window.modules["C1"].status == window.modules["C2"].status == "assumed"
-    assert window.total_kgco2e_per_kg == pytest.approx(0.02345)
+    # Transport is Boverket's last-mile lorry: 40 km x 2.5 MJ/tonne-km x 0.0899 kg CO2e/MJ.
+    transport = window.modules["C2"]
+    assert transport.value_kgco2e_per_kg == pytest.approx(40 * 2.5 * 0.0899 / 1000, abs=5e-6)
+    assert transport.source.publisher == "Boverket" and "6000000010" in transport.note
+    assert window.total_kgco2e_per_kg == pytest.approx(0.018 + 0.00899)
     assert factors.get("6000000104").modules["C3"].status == "assumed"  # proxy record
     wool = factors.get("6000000125")
     assert (wool.modules["C3"].value_kgco2e_per_kg, wool.modules["C4"].value_kgco2e_per_kg) == (0.0, 0.057)
