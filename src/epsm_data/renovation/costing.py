@@ -11,7 +11,8 @@ centres:
 - **transport**: a share of the material cost;
 - **overhead**: a share of the direct cost (material, labour, plant and transport).
 
-The sum is multiplied by the work type's calibration factor ``k_work``. Every
+The sum is multiplied by the work type's calibration factor ``k_work``. The
+factor calibrates price only, so labour hours are reported unscaled. Every
 quantity and every price factor states its unit, and the model raises when they do
 not match, so the result is always SEK per driver unit.
 
@@ -262,7 +263,7 @@ class CostModel:
                 items.append(CostItem(
                     category=category, rate=round(k * value, 2), driver=driver.value,
                     description=f"{work.description} ({category})",
-                    labour_hours=round(k * hours[driver], 4) if category == "labour" else None,
+                    labour_hours=round(hours[driver], 4) if category == "labour" else None,
                     source=f"epsm cost model, work type {work.work_type_id}"))
         notes = [f"Modelled from cost centres; work type {work.work_type_id}, k_work {k:g}"
                  + ("" if self.fitted_to else " (uncalibrated)") + "."]

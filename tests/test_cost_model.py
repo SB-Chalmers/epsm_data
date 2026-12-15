@@ -40,6 +40,9 @@ def test_estimates_are_cost_estimates_per_core_driver(renovations, model):
         assert all(item.rate > 0 for item in estimate.items)
         labour = [item for item in estimate.items if item.category == "labour"]
         assert all(item.labour_hours > 0 for item in labour)
+        doubled = model.estimate(renovations.get(candidate_id), k_work=2.0)
+        assert [i.labour_hours for i in doubled.items if i.category == "labour"] == [
+            i.labour_hours for i in labour]
 
 
 def test_layer_quantities_come_from_thickness_with_waste(renovations, model):
