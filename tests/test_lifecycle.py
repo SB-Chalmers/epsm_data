@@ -1,6 +1,7 @@
 """Carrier scenarios and service lives carry sources and never turn a gap into zero."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -168,7 +169,11 @@ def test_every_boverket_resource_in_use_has_end_of_life_factors():
     assert window.modules["C3"].value_kgco2e_per_kg == 0.018
     assert window.modules["C3"].status == "sourced" and "7000000518" in window.modules["C3"].note
     assert window.modules["C1"].status == window.modules["C2"].status == "assumed"
-    assert window.total_kgco2e_per_kg == pytest.approx(0.02345)
+    # Transport is Boverket's last-mile lorry: 40 km x 2.5 MJ/tonne-km x 0.0899 kg CO2e/MJ.
+    transport = window.modules["C2"]
+    assert transport.value_kgco2e_per_kg == pytest.approx(40 * 2.5 * 0.0899 / 1000, abs=5e-6)
+    assert transport.source.publisher == "Boverket" and "6000000010" in transport.note
+    assert window.total_kgco2e_per_kg == pytest.approx(0.018 + 0.00899)
     assert factors.get("6000000104").modules["C3"].status == "assumed"  # proxy record
     wool = factors.get("6000000125")
     assert (wool.modules["C3"].value_kgco2e_per_kg, wool.modules["C4"].value_kgco2e_per_kg) == (0.0, 0.057)
@@ -196,3 +201,52 @@ def test_end_of_life_files_are_checked_on_load(tmp_path):
     path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="More than one"):
         load_end_of_life_factors(path)
+
+
+def test_cost_indices_move_each_cost_centre_with_its_own_series():
+    from epsm_data.lifecycle import load_cost_indices
+    from epsm_data.renovation.candidates import COST_CATEGORIES, CostEstimate, CostItem
+
+    indices = load_cost_indices()
+    # Every category a cost item can have has a series, for both building types.
+    assert set(COST_CATEGORIES) <= set(indices.cost_centres)
+    labour = indices.get("labour")
+    assert labour.years == (1990, 2026) and labour.provisional_years == (2026,) and labour.source.publisher.startswith("Statistics Sweden")
+    assert labour.factor(2015, 2025) == pytest.approx(labour.values[2025] / labour.values[2015])
+    assert labour.factor(2020, 2020) == 1.0
+    assert indices.get("material", "single_family").factor(2015, 2025) > labour.factor(2015, 2025)
+    with pytest.raises(ValueError, match="pass growth"):
+        labour.factor(2026, 2030)
+    assert labour.factor(2026, 2028, growth=0.02) == pytest.approx(1.02 ** 2)
+    with pytest.raises(ValueError, match="1990 to 2026"):
+        labour.factor(1980, 2025)
+    with pytest.raises(KeyError, match="cost centres"):
+        indices.get("scaffolding")
+
+    estimate = CostEstimate("SEK", 2015, (
+        CostItem("material", 100.0, "element_area_m2"),
+        CostItem("labour", 200.0, "element_area_m2", labour_hours=0.5)))
+    later = estimate.at_price_year(2025, indices)
+    assert later.price_year == 2025 and later.items[1].labour_hours == 0.5
+    assert later.items[0].rate == pytest.approx(100 * indices.get("material").factor(2015, 2025))
+    assert later.items[1].rate == pytest.approx(200 * labour.factor(2015, 2025))
+    assert "2015 to 2025" in later.notes[-1] and estimate.at_price_year(2015, indices) is estimate
+    projected = estimate.at_price_year(2027, indices, growth={"material": 0.0, "labour": 0.03})
+    latest = estimate.at_price_year(2026, indices)
+    assert projected.items[0].rate == pytest.approx(latest.items[0].rate)
+    assert projected.items[1].rate == pytest.approx(latest.items[1].rate * 1.03)
+
+
+def test_cost_index_generator_reproduces_the_bundled_file(tmp_path, monkeypatch):
+    import importlib.util
+    from importlib.resources import files
+
+    path = Path(__file__).resolve().parents[1] / "tools" / "build_cost_indices.py"
+    spec = importlib.util.spec_from_file_location("build_cost_indices", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "DATASET", tmp_path / "cost_indices.json")
+    module.main()
+    bundled = files("epsm_data.datasets.lifecycle").joinpath("cost_indices.json")
+    assert (tmp_path / "cost_indices.json").read_text(encoding="utf-8") == bundled.read_text(
+        encoding="utf-8")

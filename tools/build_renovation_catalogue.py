@@ -315,7 +315,9 @@ STEEL_A4_NOTE = ("A4 is Boverket's transport value for galvanised steel products
                  "0.207 kg CO2e/kg) applied to the product's mass, as a proxy. A5.1 is zero: the "
                  "product is installed whole, as Boverket assumes for windows. The rest of A5 "
                  "is unknown.")
-END_OF_LIFE_TRANSPORT = 0.00545  # kg CO2e per kg: 50 km by lorry, as in lifecycle/end_of_life.json
+# kg CO2e per kg: 40 km x 2.5 MJ/tonne-km x 0.0899 kg CO2e/MJ, Boverket's last-mile lorry
+# transport, as in lifecycle/end_of_life.json.
+END_OF_LIFE_TRANSPORT = 0.00899
 PV_SOURCE = "IEA PVPS National Survey Report Sweden 2024, turnkey price excl. VAT, 10-100 kW"
 PV = {
     "candidate_id": "install_pv.roof_south_15",
@@ -383,7 +385,8 @@ DHW = {
              "method": "EN 15804+A2 GWP-GHG A1-A3 of two product EPDs, combined by EPSM",
              "unit": "m2", "modules": {"A1A3": 0.2, "A4": round(0.042 * STEEL_PRODUCT_A4, 4),
                                        "A5": None, "A5.1": 0.0,
-                                       "C1": 0.0, "C2": 0.0002, "C3": 0.029, "C4": 0.0},
+                                       "C1": 0.0, "C2": round(0.042 * END_OF_LIFE_TRANSPORT, 4),
+                                       "C3": 0.029, "C4": 0.0},
              "notes": ["Three mixers per 100 m2 apartment: Gustavsberg Atlantic basin mixer EPD "
                        "S-P-07034 (4.96 kg CO2e/kg x 1.21 kg) for basin and kitchen, FM Mattsson "
                        "MMIX II EPD-IES-0014428 (4.51 kg CO2e/kg x 1.78 kg) for shower: 20 kg "
@@ -392,7 +395,8 @@ DHW = {
                        "4.0), version 1.01.011: C3 0.29, 0.48 and 1.1 kg CO2e/kg for kitchen, "
                        "bathroom and shower faucets (resources 7000000445, 7000000449, "
                        "7000000450), weighted by the three mixer masses: 0.69 kg CO2e/kg x "
-                       "0.042 kg/m2. C1 is zero (removed by hand) and C2 is 50 km by lorry.",
+                       "0.042 kg/m2. C1 is zero (removed by hand) and C2 is Boverket's "
+                       "last-mile lorry transport (40 km).",
                        STEEL_A4_NOTE]},
          "basis": "Removed fittings are not inventoried."}],
     "cost": {"currency": "SEK", "price_year": 2026, "items": [
@@ -444,8 +448,8 @@ HEAT_PUMP = {
                        "value includes the R410A charge (2 % of the mass), not leakage.",
                        f"EPSM assumption: {HEAT_PUMP_KG_PER_KW:g} kg of outdoor and indoor unit "
                        "per kW rated capacity. Check against the product chosen.",
-                       "C1 is zero (removed by hand) and C2 is 50 km by lorry, as in "
-                       "epsm_data's end-of-life dataset.",
+                       "C1 is zero (removed by hand) and C2 is Boverket's last-mile lorry "
+                       "transport (40 km), as in epsm_data's end-of-life dataset.",
                        STEEL_A4_NOTE]},
          "basis": ("Proxy: no Boverket generic record exists for heat pumps. The mass is not "
                    "inventoried; carbon follows the rated capacity.")}],

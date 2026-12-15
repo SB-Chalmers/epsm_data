@@ -145,6 +145,31 @@ and the unit is assumed to weigh 15 kg per kW. That is 255 kg CO2e per kW for
 production and 7 kg CO2e per kW at end of life. Check the mass against the product you
 choose. Its 20-year service life is a placeholder like the others.
 
+### Existing heat generators
+
+A heat pump replaces whatever generator the building has, so LCA also needs the
+removed unit: its end of life (C1 to C4) and the like-for-like replacements made before
+the swap. `existing_equipment.json` holds those units as products, per kW of rated
+capacity under the `heating_capacity_kw` driver. `RenovationCatalogue.existing_equipment()`
+returns them by ID, and `existing_heat_generator(carrier, fuel=None)` maps Core's
+heating carrier to one:
+
+| Carrier | Fuel | Product | Mass per kW |
+|---|---|---|---|
+| `district_heat` | | `heat_generator.district_heating_substation` | 1.5 kg |
+| `fuel` | `oil` (default) | `heat_generator.boiler_oil` | 10 kg |
+| `fuel` | `gas` | `heat_generator.boiler_gas` | 2 kg |
+| `fuel` | `biomass` | `heat_generator.boiler_biomass` | 15 kg |
+| `electric_direct` | | `heat_generator.electric_boiler` | 5 kg |
+| `heat_pump` | | `heat_pump.air_water_unit` (above) | 15 kg |
+
+Boverket has no generic record for heat generators either, so each unit's mass is
+assessed as galvanised steel (6000000221), which gives production from Boverket and end
+of life from the [end-of-life factors](lifecycle-inputs.md#end-of-life-factors). The masses are EPSM assumptions
+from typical single-family units and leave out oil and accumulator tanks. A building
+with direct electric heating usually has panel radiators and no central unit; the
+electric boiler stands in for it.
+
 ## Low-flow DHW
 
 `reduce_dhw` lowers `dhw_kwh_m2_year` by 25 % (RISE/E2B2 measured 28 %) in the
@@ -197,6 +222,48 @@ are the price of the whole job. Where the facade or the windows are due for
 maintenance anyway, the same table prices the work without the energy measure
 (3,200 SEK per m2 of facade, 3,700 SEK per m2 of window), and the difference is what
 the energy measure adds.
+
+### Cost-centre model
+
+`load_cost_model()` prices every candidate from public quantities and price factors,
+so a study is never left without a cost. Per unit of one of Core's drivers:
+
+```
+cost = k_work × (1 + overhead) × (material × (1 + transport) + labour + plant)
+```
+
+| Centre | Quantity per driver unit | Price factor |
+|---|---|---|
+| material, layers | m³ of material per m² of element: the layer thickness plus 5 % waste | SEK per m³ |
+| material, products and finishes | the product's unit per driver unit (m² of window, item, kW, kWp, m of duct) | SEK per that unit |
+| labour | hours per driver unit, by work type | SEK per hour |
+| plant | m² of scaffold or roof access per driver unit, by work type | SEK per m² |
+| transport, overhead | 5 % of material; 15 % of the direct cost | shares |
+
+```python
+from epsm_data.renovation import load_cost_model
+model = load_cost_model()
+estimate = model.estimate(renovations.get("insulate_roof.attic_cellulose_300"))
+model.quantities(renovations.get("insulate_wall.stone_wool_200"))   # what is priced
+```
+
+The result is a `CostEstimate` with one item per centre and driver, so Core, LCA and
+`evaluate()` read it like any other estimate. Every quantity and price factor states
+its unit, and the model raises when they do not match. Sealing is priced with its
+host measure and has no estimate of its own.
+
+The labour rate is derived from SCB's 2024 pay statistics for carpenters plus
+employer contributions. The material prices, hours and plant are rounded EPSM
+assumptions, marked `assumed` row by row in `datasets/renovation/cost_model.json`.
+Each work type has one calibration factor `k_work` in `cost_calibration.json`; all
+are 1.0 until they are fitted. A licence holder fits them with
+`python tools/calibrate_cost_model.py EXPORT.xlsx`, which compares the uncalibrated
+model with a Wikells Sektionsdata export at the model's price year and takes the
+median ratio per work type. It prints, and with `--write` stores, only the factors
+rounded to two significant figures, the edition they were fitted to and the spread of
+ratios. No price, hour or item text from the price book is printed or stored. The public example costs in the table
+above stay as a check on the model. To use your own figures, copy either file, change
+rows and pass the copies: `load_cost_model(path, calibration=...)`.
 
 ### Using your own prices
 

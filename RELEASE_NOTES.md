@@ -4,6 +4,29 @@
 
 ### New
 
+- End-of-life transport (C2) now uses Boverket's own lorry, fuel and last-mile
+  distance (0.00899 kg CO2e/kg) in place of a CO2data lorry value and an assumed 50 km.
+  CO2data remains only where Boverket has no value: waste processing, disposal and the
+  heat pump unit ([#151](https://github.com/SB-Chalmers/epsm_data/issues/151)).
+- Existing heat generators as products, so a measure that replaces one can count
+  its removal: `RenovationCatalogue.existing_equipment()` and
+  `existing_heat_generator(carrier, fuel=None)` give a district-heating substation,
+  oil, gas or biomass boiler, or electric boiler per kW of rated capacity, assessed as
+  galvanised steel with assumed masses (#149).
+- `tools/calibrate_cost_model.py` fits the cost model's `k_work` factors to a licensed
+  price book export on the licence holder's machine and stores only the rounded
+  factors ([#143](https://github.com/SB-Chalmers/epsm_data/issues/143)).
+- A public cost-centre model prices every renovation candidate
+  (`epsm_data.renovation.load_cost_model()`): material quantities from the candidate's
+  own layers and products, labour hours and plant by work type, transport and
+  overhead, each with a unit, a price factor and a status. It returns the usual
+  `CostEstimate` per Core driver and has one calibration factor per work type
+- Price trends per cost centre: `epsm_data.lifecycle.load_cost_indices()` gives
+  Statistics Sweden's construction cost index for materials, labour, plant, transport
+  and overheads, 1990 to 2026. `CostEstimate.at_price_year(year, indices)` moves each
+  cost item with its own series, and `growth=` projects beyond the last published
+  year. Cost items may now use the categories `plant` and `transport`
+  ([#143](https://github.com/SB-Chalmers/epsm_data/issues/143)).
 - End-of-life climate factors (modules C1 to C4) for every Boverket resource the
   catalogues use: `epsm_data.lifecycle.load_end_of_life_factors()`. Waste processing
   and disposal come from the Finnish emissions database CO2data (Syke, CC BY 4.0);
@@ -102,6 +125,9 @@ import line changes, and there are no deprecated aliases
 
 ### Documentation
 
+- The ventilation templates say which heat-recovery values are assumptions (0.60 and
+  0.75 for older FTX, and the recovery of an observed FTX before 2022) and which have
+  sources ([#82](https://github.com/SB-Chalmers/epsm_data/issues/82)). No values change.
 - Window-to-wall ratios say plainly which parts have a source: the single- and
   multi-family defaults come from TABULA, while the office and school ratios and every
   orientation split are assumptions. `facade_assumptions()` returns a new

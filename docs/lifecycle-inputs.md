@@ -111,13 +111,35 @@ window.modules["C3"].describe()                    # source, edition, status and
 | Module | Value | Status | Source |
 |---|---|---|---|
 | C1, taking the part out | 0 | assumed | EPSM: removed by hand or with light tools |
-| C2, transport to waste handling | 0.00545 kg CO2e/kg | assumed | 50 km (EPSM) at 0.109 kg CO2e per tonne-km (CO2data, 15 t lorry) |
+| C2, transport to waste handling | 0.00899 kg CO2e/kg | assumed | Boverket's last-mile lorry transport: 40 km at 2.5 MJ per tonne-km on diesel MK1 (0.0899 kg CO2e/MJ, resource 6000000010) |
 | C3, waste processing | per material, for example window 0.018, EPS 3.0, steel 0.002 | sourced | CO2data, the matching product |
 | C4, disposal | per material, for example stone wool 0.057 | sourced | CO2data, the matching product |
 
-The C3 and C4 values come from CO2data, the Finnish national emissions database for construction (Finnish Environment Institute, Syke, version 1.01.011, CC BY 4.0). It sends each product either to waste processing or to disposal, so one of the two is zero. Values are fossil GWP: the biogenic carbon that wood releases at end of life is left out, as in Boverket's GWP-GHG. Three resources have no matching product and use a proxy, marked `assumed`: the all-wood window, EPDM rubber and cement-bonded wood wool. The values describe Finnish waste handling, the nearest public source to Swedish practice that we found.
+Transport uses the same lorry, fuel and distance that Boverket's own A4 values use for the last trip to the site; it is marked `assumed` only because it is applied to the trip away from the site. Boverket has no waste-processing or disposal values, so the C3 and C4 values come from CO2data, the Finnish national emissions database for construction (Finnish Environment Institute, Syke, version 1.01.011, CC BY 4.0). It sends each product either to waste processing or to disposal, so one of the two is zero. Values are fossil GWP: the biogenic carbon that wood releases at end of life is left out, as in Boverket's GWP-GHG. Three resources have no matching product and use a proxy, marked `assumed`: the all-wood window, EPDM rubber and cement-bonded wood wool. The values describe Finnish waste handling, the nearest public source to Swedish practice that we found.
 
 Products with their own carbon reference (heat pump, low-flow fittings, PV balance of system) carry their end-of-life modules in that reference. A material whose reference is a product declaration without end-of-life modules shares the entry of its material: `factors.get("EPD-IES-0013025:003")` returns the glass wool entry (`also_for` in the file).
+
+## Price trends per cost centre
+
+Materials, labour and overheads do not follow one inflation rate. `load_cost_indices()` gives a yearly price index for each cost centre, from Statistics Sweden's construction cost index for dwellings (BKI, table PR0502A, excluding wage drift and VAT), 1990 to 2026, for multi-family and single-family buildings:
+
+```python
+from epsm_data.lifecycle import load_cost_indices
+
+indices = load_cost_indices()
+indices.cost_centres                              # material, labour, plant, transport, overhead, ...
+indices.get("labour").factor(2015, 2025)          # 1.26: wages rose by 26 %
+indices.get("material").factor(2015, 2025)        # 1.66
+indices.get("labour").factor(2026, 2030, growth=0.02)   # your own trend after the series ends
+```
+
+A cost estimate moves to another price year one item at a time, each with the index of its own category:
+
+```python
+estimate_2025 = candidate.cost.at_price_year(2025, indices)
+```
+
+`subcontractor` is the series for the contractor's whole cost and is used for all-in rates. The index describes new construction; there is no public index for renovation work, so the same trend is assumed. The last year, 2026, is provisional: it is linked from the monthly index and lacks December. A year after it needs `growth=`, one number or one per category, so that a projection is always a stated choice.
 
 ## Replacing a source
 

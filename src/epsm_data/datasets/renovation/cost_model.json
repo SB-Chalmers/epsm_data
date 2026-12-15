@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "basis": "Cost-centre model for renovation candidates. Per unit of a Core quantity driver: materials from the candidate's own layers (m³ per m² of element from the layer thickness, plus waste) and products (their unit per driver unit), labour hours and plant by work type, transport as a share of materials and overhead as a share of the direct cost. Every quantity and price factor states its unit, and units must match. A per-work-type calibration factor k_work (cost_calibration.json) scales the result. All values are public; Wikells is used only privately to fit k_work.",
+  "currency": "SEK",
+  "price_year": 2024,
+  "includes_vat": false,
+  "sources": {
+    "epsm-cost-assumption": {
+      "title": "EPSM cost-model assumptions",
+      "publisher": "EPSM (epsm_data)",
+      "year": 2026,
+      "url": "https://github.com/SB-Chalmers/epsm_data",
+      "licence": "MIT (this package)",
+      "note": "Rounded assumptions, calibrated through k_work. Replace a row with a sourced value when one is available."
+    },
+    "scb-lonesok-2024": {
+      "title": "Lönestatistik, Träarbetare, snickare m.fl.; Arbetsgivaravgifter 2024",
+      "publisher": "Statistiska centralbyrån (SCB); Skatteverket",
+      "year": 2024,
+      "url": "https://www.scb.se/hitta-statistik/sverige-i-siffror/lonesok/",
+      "licence": "SCB open data, CC0 1.0; Skatteverket public rates",
+      "note": "Average monthly pay 39 700 SEK in 2024; statutory employer contributions 31.42 %."
+    }
+  },
+  "shares": {
+    "transport": {
+      "value": 0.05,
+      "of": "material",
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Delivery to site as a share of material cost."
+    },
+    "overhead": {
+      "value": 0.15,
+      "of": "direct",
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Contractor's site and central overhead and profit, as a share of material, labour, plant and transport."
+    }
+  },
+  "waste": {
+    "default": 0.05,
+    "status": "assumed",
+    "note": "Offcuts and losses added to material quantities taken from layers."
+  },
+  "price_factors": [
+    {
+      "key": "labour.hour",
+      "centre": "labour",
+      "unit": "SEK/h",
+      "value": 405,
+      "status": "derived",
+      "source": "scb-lonesok-2024",
+      "note": "39 700 SEK per month (SCB, Träarbetare, snickare m.fl., 2024) x 12 x (1 + 0.3142 statutory employer contributions, Skatteverket 2024) x (1 + 0.10 assumed agreed pension and insurance) / 1 700 assumed productive hours a year. Contractor overhead and profit are the separate overhead centre."
+    },
+    {
+      "key": "material.stone_wool_board_facade",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 2500,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Facade stone wool board, about 80 kg/m³."
+    },
+    {
+      "key": "material.stone_wool_board_roof",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 3500,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Rigid roof board, about 130 kg/m³."
+    },
+    {
+      "key": "material.stone_wool_batts",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 1000,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists."
+    },
+    {
+      "key": "material.loose_glass_wool",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 600,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Blown, settled volume."
+    },
+    {
+      "key": "material.loose_stone_wool",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 700,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Blown, settled volume."
+    },
+    {
+      "key": "material.cellulose_loose_fill",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 600,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Blown, settled volume."
+    },
+    {
+      "key": "material.wood_fibre_loose_fill",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 900,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Blown, settled volume."
+    },
+    {
+      "key": "material.wood_fibre_batts",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 2500,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists."
+    },
+    {
+      "key": "material.eps",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 1200,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists."
+    },
+    {
+      "key": "material.gypsum_board",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 3800,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. About 50 SEK per m² of 13 mm board."
+    },
+    {
+      "key": "material.concrete_screed",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 1800,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Ready-mixed, delivered."
+    },
+    {
+      "key": "material.facing_brick",
+      "centre": "material",
+      "unit": "SEK/m3",
+      "value": 5800,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Facing brick with mortar, about 700 SEK per m² of 120 mm wall."
+    },
+    {
+      "key": "material.render_system",
+      "centre": "material",
+      "unit": "SEK/m2",
+      "value": 300,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Thin render system with mesh, primer and finish coat, per m² of facade."
+    },
+    {
+      "key": "material.window_u_1_22",
+      "centre": "material",
+      "unit": "SEK/m2",
+      "value": 3500,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Whole window, per m² of window."
+    },
+    {
+      "key": "material.window_u_0_90",
+      "centre": "material",
+      "unit": "SEK/m2",
+      "value": 4500,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Whole window, per m² of window."
+    },
+    {
+      "key": "material.window_u_0_76",
+      "centre": "material",
+      "unit": "SEK/m2",
+      "value": 5500,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Whole window, per m² of window."
+    },
+    {
+      "key": "material.insulating_glass_unit",
+      "centre": "material",
+      "unit": "SEK/m2",
+      "value": 1200,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Double low-e unit, per m² of glass."
+    },
+    {
+      "key": "material.duct_d160",
+      "centre": "material",
+      "unit": "SEK/m",
+      "value": 150,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Spiral duct with fittings."
+    },
+    {
+      "key": "material.ahu_ftx_300",
+      "centre": "material",
+      "unit": "SEK/item",
+      "value": 60000,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Air handling unit with heat recovery, about 300 l/s."
+    },
+    {
+      "key": "material.exhaust_fan_300",
+      "centre": "material",
+      "unit": "SEK/item",
+      "value": 10000,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists."
+    },
+    {
+      "key": "material.air_terminal",
+      "centre": "material",
+      "unit": "SEK/item",
+      "value": 400,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists."
+    },
+    {
+      "key": "material.heat_pump_air_water",
+      "centre": "material",
+      "unit": "SEK/kW",
+      "value": 8000,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Outdoor and indoor unit, per kW rated capacity."
+    },
+    {
+      "key": "material.pv_module",
+      "centre": "material",
+      "unit": "SEK/m2",
+      "value": 1000,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Per m² of module."
+    },
+    {
+      "key": "material.pv_balance_of_system",
+      "centre": "material",
+      "unit": "SEK/item",
+      "value": 6000,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Inverter, mounting and cabling; one item is one kWp."
+    },
+    {
+      "key": "material.low_flow_fitting_set",
+      "centre": "material",
+      "unit": "SEK/m2",
+      "value": 30,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "Rounded trade price excluding VAT, an EPSM assumption to be calibrated (k_work) and replaced by a sourced price where one exists. Taps and shower heads, per m² of floor area (about 2 000 SEK for a 70 m² flat)."
+    },
+    {
+      "key": "plant.facade_scaffold",
+      "centre": "plant",
+      "unit": "SEK/m2",
+      "value": 150,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "EPSM assumption: scaffold hire and erection, per m² of facade."
+    },
+    {
+      "key": "plant.roof_access",
+      "centre": "plant",
+      "unit": "SEK/m2",
+      "value": 50,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "EPSM assumption: lift or roof safety, per m² of roof."
+    },
+    {
+      "key": "plant.blowing_machine",
+      "centre": "plant",
+      "unit": "SEK/m2",
+      "value": 15,
+      "status": "assumed",
+      "source": "epsm-cost-assumption",
+      "note": "EPSM assumption: blowing machine and hose, per m² of attic floor."
+    }
+  ],
+  "materials": {
+    "Facade stone wool board": "material.stone_wool_board_facade",
+    "Generic rigid stone-wool roof board": "material.stone_wool_board_roof",
+    "Stone wool batts": "material.stone_wool_batts",
+    "Loose glass wool, open attic, lambda 0.040 W/(m K), 20 kg/m³": "material.loose_glass_wool",
+    "Attic loose stone wool": "material.loose_stone_wool",
+    "Cellulose loose fill, open attic, lambda 0.040 W/(m K), 30 kg/m³": "material.cellulose_loose_fill",
+    "Wood-fibre loose fill, open attic, lambda 0.039 W/(m K), 35 kg/m³": "material.wood_fibre_loose_fill",
+    "Wood-fibre batts, lambda 0.038 W/(m K), 50 kg/m³": "material.wood_fibre_batts",
+    "EPS 100 floor insulation, TABULA conductivity 0.036 W/(m K)": "material.eps",
+    "Gypsum plasterboard, Gyproc GN, 720 kg/m³": "material.gypsum_board",
+    "Normal-weight concrete, unreinforced, 2300 kg/m³": "material.concrete_screed",
+    "Clay brick, lambda 0.60 W/(m K), 1650 kg/m³": "material.facing_brick"
+  },
+  "products": {
+    "insulating_glass_unit.double_low_e": "material.insulating_glass_unit",
+    "duct.galvanised_steel_d160": "material.duct_d160",
+    "ahu.ftx_300": "material.ahu_ftx_300",
+    "fan.exhaust_300": "material.exhaust_fan_300",
+    "terminal.supply": "material.air_terminal",
+    "terminal.exhaust": "material.air_terminal",
+    "heat_pump.air_water_unit": "material.heat_pump_air_water",
+    "pv.module_mono_si": "material.pv_module",
+    "pv.balance_of_system": "material.pv_balance_of_system",
+    "dhw.low_flow_fitting_set": "material.low_flow_fitting_set"
+  },
+  "work_types": [
+    {
+      "id": "facade_board_render",
+      "description": "Fix insulation boards to the outside of a wall and render them",
+      "labour": [
+        {
+          "driver": "element_area_m2",
+          "quantity": 2.0,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [
+        {
+          "driver": "element_area_m2",
+          "factor": "plant.facade_scaffold",
+          "quantity": 1,
+          "unit": "m2/m2"
+        }
+      ],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "facade_board_brick",
+      "description": "Fix insulation boards and build a new brick facing outside them",
+      "labour": [
+        {
+          "driver": "element_area_m2",
+          "quantity": 3.0,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [
+        {
+          "driver": "element_area_m2",
+          "factor": "plant.facade_scaffold",
+          "quantity": 1,
+          "unit": "m2/m2"
+        }
+      ],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "attic_blow_loose_fill",
+      "description": "Blow loose-fill insulation over an open attic floor",
+      "labour": [
+        {
+          "driver": "element_area_m2",
+          "quantity": 0.1,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [
+        {
+          "driver": "element_area_m2",
+          "factor": "plant.blowing_machine",
+          "quantity": 1,
+          "unit": "m2/m2"
+        }
+      ],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "roof_board_above_deck",
+      "description": "Lay rigid insulation boards on a flat or low-pitched roof deck",
+      "labour": [
+        {
+          "driver": "element_area_m2",
+          "quantity": 0.8,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [
+        {
+          "driver": "element_area_m2",
+          "factor": "plant.roof_access",
+          "quantity": 1,
+          "unit": "m2/m2"
+        }
+      ],
+      "status": "assumed",
+      "note": "EPSM assumption. The new roof membrane is not included."
+    },
+    {
+      "id": "interior_lining",
+      "description": "Line a wall or basement wall inside with studs, batts and plasterboard",
+      "labour": [
+        {
+          "driver": "element_area_m2",
+          "quantity": 0.8,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "ceiling_boards",
+      "description": "Fix insulation boards to the underside of a basement ceiling",
+      "labour": [
+        {
+          "driver": "element_area_m2",
+          "quantity": 0.6,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "floor_insulation_screed",
+      "description": "Lay floor insulation and cast a screed over it",
+      "labour": [
+        {
+          "driver": "element_area_m2",
+          "quantity": 1.0,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "window_replacement",
+      "description": "Remove an old window and fit a new one",
+      "labour": [
+        {
+          "driver": "window_area_m2",
+          "quantity": 2.5,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [],
+      "status": "assumed",
+      "note": "EPSM assumption, about 2.7 hours for a 1.08 m² window."
+    },
+    {
+      "id": "window_glazing_upgrade",
+      "description": "Fit an insulating glass unit to the inner sash of a coupled window",
+      "labour": [
+        {
+          "driver": "window_area_m2",
+          "quantity": 1.0,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "ventilation_ftx",
+      "description": "Install a heat-recovery air handling unit with ducts and terminals",
+      "labour": [
+        {
+          "driver": "ahu_count",
+          "quantity": 16,
+          "unit": "h/item"
+        },
+        {
+          "driver": "duct_length_m",
+          "quantity": 0.5,
+          "unit": "h/m"
+        },
+        {
+          "driver": "supply_terminal_count",
+          "quantity": 1.0,
+          "unit": "h/item"
+        },
+        {
+          "driver": "exhaust_terminal_count",
+          "quantity": 1.0,
+          "unit": "h/item"
+        }
+      ],
+      "plant": [],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "ventilation_exhaust",
+      "description": "Install an exhaust fan with ducts and valves",
+      "labour": [
+        {
+          "driver": "ahu_count",
+          "quantity": 6,
+          "unit": "h/item"
+        },
+        {
+          "driver": "duct_length_m",
+          "quantity": 0.5,
+          "unit": "h/m"
+        },
+        {
+          "driver": "exhaust_terminal_count",
+          "quantity": 1.0,
+          "unit": "h/item"
+        }
+      ],
+      "plant": [],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "heat_pump_install",
+      "description": "Install an air-to-water heat pump and connect it to the heating system",
+      "labour": [
+        {
+          "driver": "heating_capacity_kw",
+          "quantity": 2.0,
+          "unit": "h/kW"
+        }
+      ],
+      "plant": [],
+      "status": "assumed",
+      "note": "EPSM assumption, about 20 hours for a 10 kW unit."
+    },
+    {
+      "id": "pv_install",
+      "description": "Mount PV modules on a roof and connect the inverter",
+      "labour": [
+        {
+          "driver": "pv_capacity_kwp",
+          "quantity": 3.0,
+          "unit": "h/kWp"
+        }
+      ],
+      "plant": [
+        {
+          "driver": "pv_capacity_kwp",
+          "factor": "plant.roof_access",
+          "quantity": 4.785,
+          "unit": "m2/kWp"
+        }
+      ],
+      "status": "assumed",
+      "note": "EPSM assumption."
+    },
+    {
+      "id": "fittings_swap",
+      "description": "Replace taps and shower heads",
+      "labour": [
+        {
+          "driver": "floor_area_m2",
+          "quantity": 0.02,
+          "unit": "h/m2"
+        }
+      ],
+      "plant": [],
+      "status": "assumed",
+      "note": "EPSM assumption, about 1.4 hours for a 70 m² flat."
+    }
+  ],
+  "measures": [
+    {
+      "candidate_id": "insulate_wall.stone_wool_100",
+      "work_type": "facade_board_render",
+      "extra_materials": [
+        {
+          "driver": "element_area_m2",
+          "factor": "material.render_system",
+          "quantity": 1,
+          "unit": "m2/m2"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_wall.stone_wool_200",
+      "work_type": "facade_board_render",
+      "extra_materials": [
+        {
+          "driver": "element_area_m2",
+          "factor": "material.render_system",
+          "quantity": 1,
+          "unit": "m2/m2"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_wall.stone_wool_50_brick_facing",
+      "work_type": "facade_board_brick",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_roof.attic_loose_glass_wool_200",
+      "work_type": "attic_blow_loose_fill",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_roof.attic_loose_stone_wool_300",
+      "work_type": "attic_blow_loose_fill",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_roof.attic_loose_glass_wool_500",
+      "work_type": "attic_blow_loose_fill",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_roof.attic_cellulose_300",
+      "work_type": "attic_blow_loose_fill",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_roof.attic_wood_fibre_300",
+      "work_type": "attic_blow_loose_fill",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_roof.roof_stone_wool_board_150",
+      "work_type": "roof_board_above_deck",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_roof.roof_stone_wool_board_250",
+      "work_type": "roof_board_above_deck",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_basement.wall_stone_wool_40_gypsum",
+      "work_type": "interior_lining",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_basement.floor_eps_45_screed_50",
+      "work_type": "floor_insulation_screed",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_basement.ceiling_stone_wool_100",
+      "work_type": "ceiling_boards",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_wall.interior_wood_fibre_70",
+      "work_type": "interior_lining",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "insulate_wall.interior_stone_wool_70",
+      "work_type": "interior_lining",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "replace_window.u_1_22",
+      "work_type": "window_replacement",
+      "extra_materials": [
+        {
+          "driver": "window_area_m2",
+          "factor": "material.window_u_1_22",
+          "quantity": 1,
+          "unit": "m2/m2"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "candidate_id": "replace_window.u_0_90",
+      "work_type": "window_replacement",
+      "extra_materials": [
+        {
+          "driver": "window_area_m2",
+          "factor": "material.window_u_0_90",
+          "quantity": 1,
+          "unit": "m2/m2"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "candidate_id": "replace_window.u_0_76",
+      "work_type": "window_replacement",
+      "extra_materials": [
+        {
+          "driver": "window_area_m2",
+          "factor": "material.window_u_0_76",
+          "quantity": 1,
+          "unit": "m2/m2"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "candidate_id": "upgrade_window.insulating_glass_inner_sash",
+      "work_type": "window_glazing_upgrade",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "upgrade_ventilation.ftx_080",
+      "work_type": "ventilation_ftx",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "upgrade_ventilation.ftx_075",
+      "work_type": "ventilation_ftx",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "upgrade_ventilation.f",
+      "work_type": "ventilation_exhaust",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "install_heat_pump.air_water",
+      "work_type": "heat_pump_install",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "install_pv.roof_south_15",
+      "work_type": "pv_install",
+      "extra_materials": [],
+      "note": ""
+    },
+    {
+      "candidate_id": "reduce_dhw.low_flow_fittings",
+      "work_type": "fittings_swap",
+      "extra_materials": [],
+      "note": ""
+    }
+  ],
+  "unpriced": {
+    "seal_envelope.renovated_joints": "Sealing is done together with its host measure and is priced with it, so it has no cost of its own."
+  }
+}
