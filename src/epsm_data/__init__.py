@@ -103,6 +103,7 @@ from .sources import SourceCache
 from .templates import (
     facade_assumptions,
     heating_delivery_template,
+    ventilation_fan_power,
     ventilation_template_id,
     ventilation_templates,
 )
@@ -188,6 +189,7 @@ __all__ = [
     "validate_nominal_handover",
     "facade_assumptions",
     "heating_delivery_template",
+    "ventilation_fan_power",
     "ventilation_template_id",
     "ventilation_templates",
 ]

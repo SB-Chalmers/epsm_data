@@ -15,6 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from epsm_data.contract import QuantityDriver  # noqa: E402
+from epsm_data.templates import ventilation_fan_power  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "src" / "epsm_data" / "datasets"
 SERVICE_LIFE = {"insulate_wall": 50, "insulate_roof": 50, "insulate_basement": 50,
@@ -188,6 +189,10 @@ BALANCED_LAYOUT = {
 }
 
 
+# New fans meet the current general advice; 2021 selects the BBR 29 values.
+NEW_FANS = {system: ventilation_fan_power(system, year=2021) for system in ("F", "FTX")}
+
+
 def ftx(effectiveness, template):
     percent = round(effectiveness * 100)
     return {
@@ -199,6 +204,7 @@ def ftx(effectiveness, template):
         "template_id": template,
         "airflow": {"natural_exchange_ach": 0.0},
         "from_ventilation": ["S", "F", "FT", "FTX"],
+        "specific_fan_power_w_per_l_s": NEW_FANS["FTX"].w_per_l_s,
         "performance": {"sensible_recovery_effectiveness": effectiveness,
                         "mechanical_vent_l_s_m2": 0.35},
         "layout": BALANCED_LAYOUT,
@@ -209,7 +215,8 @@ def ftx(effectiveness, template):
                       "basis": ("Proxy: unit mass assessed as galvanised steel; no Boverket generic record "
                                 "exists for air handling units. Replace with an EPD.")},
                      *TERMINAL_PRODUCTS],
-        "source_references": [f"epsm_data:ventilation_templates.json ({template.rsplit('.', 1)[1]})"],
+        "source_references": [f"epsm_data:ventilation_templates.json ({template.rsplit('.', 1)[1]})",
+                              "Fan power: " + NEW_FANS["FTX"].source],
     }
 
 
@@ -222,6 +229,7 @@ EXHAUST = {
     "template_id": "epsm.ventilation.F",
     "airflow": {"natural_exchange_ach": 0.0},
     "from_ventilation": ["S"],
+    "specific_fan_power_w_per_l_s": NEW_FANS["F"].w_per_l_s,
     "performance": {"mechanical_vent_l_s_m2": 0.35},
     "layout": BALANCED_LAYOUT | {
         "new_duct_systems": {"S": 1, "F": 0, "FT": 0, "FTX": 0},
@@ -232,7 +240,8 @@ EXHAUST = {
                   "boverket_id": "6000000221",
                   "basis": "Proxy: fan mass assessed as galvanised steel. Replace with an EPD."},
                  TERMINAL_PRODUCTS[1]],
-    "source_references": ["epsm_data:ventilation_templates.json (F)"],
+    "source_references": ["epsm_data:ventilation_templates.json (F)",
+                          "Fan power: " + NEW_FANS["F"].source],
 }
 PV_SOURCE = "IEA PVPS National Survey Report Sweden 2024, turnkey price excl. VAT, 10-100 kW"
 PV = {
@@ -347,7 +356,8 @@ PAYLOAD_KIND = {"insulate_wall": "layer_addition", "insulate_roof": "layer_addit
 PAYLOAD_FIELDS = {
     "layer_addition": ("role", "component_ids", "side", "target_boundaries", "roof_topologies"),
     "window_swap": ("window_id", "typical_window_area_m2"),
-    "system_swap": ("template_id", "layout", "airflow", "from_ventilation"),
+    "system_swap": ("template_id", "layout", "airflow", "from_ventilation",
+                    "specific_fan_power_w_per_l_s"),
     "heating_swap": ("heat_pump_type", "from_heating", "basis"),
     "dhw_reduction": ("fraction",),
     "airtightness": ("nominal_reduction",),

@@ -403,16 +403,20 @@ class WindowSwap(Payload):
 
 @dataclass(frozen=True)
 class SystemSwap(Payload):
-    """A ventilation template with the candidate's airflow and duct layout."""
+    """A ventilation template with the candidate's airflow, duct layout and fan power."""
 
     kind: ClassVar[str] = "system_swap"
     template_id: str
     layout: VentilationLayout
     airflow: Mapping = field(default_factory=dict)
     from_ventilation: tuple[str, ...] = ()
+    specific_fan_power_w_per_l_s: float | None = None
     template: HVACTemplate | None = _resolved()
 
     def __post_init__(self):
+        fans = self.specific_fan_power_w_per_l_s
+        if fans is not None and not (isinstance(fans, (int, float)) and fans >= 0):
+            raise ValueError("specific_fan_power_w_per_l_s must be a non-negative number")
         if isinstance(self.layout, Mapping):
             object.__setattr__(self, "layout", VentilationLayout(**self.layout))
         object.__setattr__(self, "from_ventilation",
@@ -434,6 +438,10 @@ class SystemSwap(Payload):
                   for key, value in self.template.values.items()}
         values["airflow"] = {**values.get("airflow", {}), **dict(self.airflow),
                              "mechanical_vent_l_s_m2": self.layout.mechanical_vent_l_s_m2}
+        if self.specific_fan_power_w_per_l_s is not None:
+            # Merged by Core into the building's heating delivery, which accounts fans.
+            values["delivery"] = {"heating": {
+                "specific_fan_power_w_per_l_s": self.specific_fan_power_w_per_l_s}}
         template = HVACTemplate(template_id, values,
                                 (*self.template.source_references, *source_references),
                                 self.template.notes)
