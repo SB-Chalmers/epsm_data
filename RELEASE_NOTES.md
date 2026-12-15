@@ -6,7 +6,9 @@
 
 - `epsm_data.lifecycle`: yearly carrier climate factors and prices
   (`load_carrier_scenarios`) and component service lives (`load_service_lives`), each
-  value with its source. Missing values raise `IncompleteValueError`, never zero. See
+  value with its source. Missing values raise `IncompleteValueError`, never zero.
+  Four Energimyndigheten 2025 scenarios give yearly electricity and district heating
+  climate factors for 2023–2060, converted by `tools/build_carrier_scenarios.py`. See
   [lifecycle inputs](docs/lifecycle-inputs.md).
 - `Catalogue.weather_shell(archetype_id, state=None)` returns a configuration's
   representative weather shell as a layered `ROOF` element, so an authoring model
