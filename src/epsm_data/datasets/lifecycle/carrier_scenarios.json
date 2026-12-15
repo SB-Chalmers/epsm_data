@@ -30,13 +30,13 @@
       "note": "Total household price including network fee, energy tax and VAT, by consumption band. Raw extracts 2015-2025: evidence/lifecycle_sources/."
     },
     "nils-holgersson": {
-      "title": "Nils Holgersson-undersökningen",
+      "title": "Fastigheten Nils Holgerssons underbara resa genom Sverige 2025",
       "publisher": "Nils Holgersson-gruppen (Fastighetsägarna, HSB, Riksbyggen, Hyresgästföreningen, Sveriges Allmännytta)",
-      "version": "latest annual",
-      "year": 2026,
-      "url": "https://nilsholgersson.nu/",
+      "version": "NH2025 final report with appendices 1-4",
+      "year": 2025,
+      "url": "https://nilsholgersson.nu/wp-content/uploads/2025/11/NH2025_Slutrapport-med-Bilaga1-4.pdf",
       "licence": "Published survey; cite the Nils Holgersson group.",
-      "note": "National average district heating price for a reference multi-family building. Not yet extracted."
+      "note": "National average district heating price for the reference multi-family building (193 MWh/year), 1 225 kr/MWh including VAT (p. 16); 236.4 kr/m² per year. The 2026 report gives a 4.5 % rise; its level is not used here."
     },
     "energimyndigheten-ls-2025": {
       "title": "Långsiktiga scenarier 2025",
@@ -151,10 +151,13 @@
       "unit": "SEK/kWh",
       "method": "constant",
       "first_year": null,
-      "values": [],
+      "values": [
+        1.225
+      ],
       "source": "nils-holgersson",
-      "status": "missing",
-      "note": "Constant real price; use LCA's price_escalation for sensitivity."
+      "status": "sourced",
+      "note": "Nils Holgersson 2025 national average for a reference multi-family building, including VAT. Held constant in real 2025 prices; use LCA's price_escalation for sensitivity.",
+      "price_year": 2025
     }
   ]
 }

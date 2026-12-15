@@ -38,5 +38,12 @@ is a method choice still open in #92.
 | `scb_en0301_nonhousehold_electricity_prices_halfyear.csv` | Non-household prices by consumption band, öre/kWh, excluding VAT. |
 | `scb_en0301_grid_prices_annual.csv` | Grid prices as of 1 January by customer type, öre/kWh excluding taxes, 1996–2026. |
 
-District heating prices for households aren't in SCB. The Nils Holgersson survey (or
-Energiföretagen's price statistics) is still the candidate source and has not been fetched.
+District heating prices for households aren't in SCB.
+
+## Nils Holgersson survey, district heating price
+
+- Source: *Fastigheten Nils Holgerssons underbara resa genom Sverige 2025*, final report with
+  appendices 1–4, <https://nilsholgersson.nu/wp-content/uploads/2025/11/NH2025_Slutrapport-med-Bilaga1-4.pdf>.
+- Value used: national average 1 225 kr/MWh including VAT (p. 16) for the reference
+  multi-family building with 193 MWh/year heat demand; 236.4 kr/m² per year (216.4 in 2024).
+- Licence: published survey; cite the Nils Holgersson group.

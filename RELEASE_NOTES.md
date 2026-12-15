@@ -6,8 +6,9 @@
 
 - `epsm_data.lifecycle`: yearly carrier climate factors and prices
   (`load_carrier_scenarios`) and component service lives (`load_service_lives`), each
-  value with its source. Missing values raise `IncompleteValueError`, never zero. See
-  [lifecycle inputs](docs/lifecycle-inputs.md).
+  value with its source. Missing values raise `IncompleteValueError`, never zero.
+  Electricity (SCB, 2025) and district heating (Nils Holgersson, 2025) prices are
+  filled. See [lifecycle inputs](docs/lifecycle-inputs.md).
 - `Catalogue.weather_shell(archetype_id, state=None)` returns a configuration's
   representative weather shell as a layered `ROOF` element, so an authoring model
   over a cold attic can carry the same roof that the handover's thermal values
