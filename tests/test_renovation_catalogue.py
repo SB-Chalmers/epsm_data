@@ -216,3 +216,12 @@ def test_example_price_file_loads_as_an_overlay(library):
     assert all("EXAMPLE" in item.description
                for key in ("insulate_basement.ceiling_stone_wool_100", "upgrade_ventilation.f")
                for item in renovations.get(key).cost.items)
+
+
+def test_a_heat_pump_names_the_delivery_template_it_installs(renovations):
+    swaps = [c for c in renovations if c.payload.kind == "heating_swap"]
+    assert swaps
+    for candidate in swaps:
+        payload = candidate.payload
+        assert payload.template_id == f"epsm.heating.heat_pump_{payload.heat_pump_type}"
+        assert payload.template_id == payload.template.template_id

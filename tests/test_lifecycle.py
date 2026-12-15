@@ -107,6 +107,17 @@ def test_service_lives_prefer_an_era_entry_and_report_gaps(tmp_path):
         load_service_lives(path)
 
 
+def test_service_lives_list_the_components_that_have_no_value_yet():
+    lives = load_service_lives()
+    gaps = {entry.component for entry in lives.incomplete()}
+    for component in gaps:
+        with pytest.raises(IncompleteValueError):
+            lives.years(component)
+    for entry in lives.entries:
+        if entry.component not in gaps:
+            assert lives.years(entry.component, era=(entry.eras or (None,))[0]) > 0
+
+
 def test_electricity_price_is_the_scb_household_price():
     price = load_carrier_scenarios().get("electricity", "price", "constant")
     assert price.values_for(2026, 1) == (2.0632,) and price.price_year == 2025
