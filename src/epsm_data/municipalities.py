@@ -319,6 +319,9 @@ def build_municipality_boundaries(
             "metadata_url": SCB_METADATA_URL,
             "license": "CC0",
             "generalised": True,
+            "accuracy_note": "SCB generalises these boundaries for thematic statistics. "
+            "Points within the boundary guard of a neighbour, or snapped from outside the "
+            "coastline, are flagged near_boundary; treat every result as a default to confirm.",
         },
         "municipalities": [
             {"code": code, "name": row["_name"], "geometry": rounded(row.geometry)}

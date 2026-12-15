@@ -128,3 +128,32 @@ def test_builder_refuses_an_incomplete_layer(tmp_path):
     ).to_file(source)
     with pytest.raises(ValueError, match="290"):
         municipalities.build_municipality_boundaries(tmp_path / "o.json", source_path=source)
+
+
+@pytest.mark.parametrize(
+    "lonlat,code",
+    [
+        ((11.9746, 57.7089), "1480"),  # Göteborg
+        ((12.0137, 57.6555), "1481"),  # Mölndal
+        ((18.0686, 59.3293), "0180"),  # Stockholm
+        ((13.0038, 55.6050), "1280"),  # Malmö
+        ((20.2253, 67.8558), "2584"),  # Kiruna
+        ((18.29, 57.64), "0980"),  # Gotland
+    ],
+)
+def test_bundled_boundaries_find_known_towns(lonlat, code):
+    found = municipality_for_point(*lonlat)
+    assert found is not None and found.code == code and not found.near_boundary
+
+
+def test_bundled_boundaries_cover_every_fgeo_municipality():
+    from epsm_data.io import dataset_file, read_bytes
+    from epsm_data.profiles import load_standard_record
+
+    document = json.loads(
+        gzip.decompress(read_bytes(dataset_file("municipalities", "boundaries.json.gz")))
+    )
+    codes = {item["code"] for item in document["municipalities"]}
+    assert codes == set(load_standard_record("fgeo_bfs_2026_9")["fgeo_by_municipality"])
+    assert document["source"]["license"] == "CC0"
+    assert municipality_for_point(10.75, 59.91) is None  # Oslo

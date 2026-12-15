@@ -75,7 +75,7 @@ Gauss–Krüger formulas) and tests it against municipality polygons: no centroi
 no network and no optional packages.
 
 The polygons come from the municipality layer of the same SCB Digitala gränser
-archive (CC0). Because SCB generalises the boundaries, a point within 100 m of a
+archive (CC0, `Kommun_Sweref99TM`, generalised by SCB). Because SCB generalises the boundaries, a point within 100 m of a
 neighbour is flagged with `near_boundary=True`, and a point up to 1 km outside
 the generalised coastline gets the nearest municipality, also flagged. Use the
 result as a default that the user confirms or changes.
