@@ -75,6 +75,8 @@ def test_facade_assumptions_give_a_default_and_four_orientations(catalogue, aid,
     assert sum(ratios.values()) / 4 == pytest.approx(default)
     assert ratios["S"] >= ratios["N"]
     assert facade["basis"] and facade["tier"] in {"tabula", "assumption"}
+    uneven = len(set(ratios.values())) > 1
+    assert facade["orientation_tier"] == ("assumption" if uneven else "uniform")
 
 
 def test_unknown_archetype_has_no_facade_assumptions(catalogue):
