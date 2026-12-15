@@ -37,10 +37,12 @@ def test_historical_district_heating_covers_its_years_only():
 
 def test_missing_values_raise_instead_of_returning_zero():
     scenarios = load_carrier_scenarios()
-    price = scenarios.get("district_heating", "price", "constant")
+    price = scenarios.get("electricity", "climate_factor", "decarbonising")
     assert not price.complete and price in scenarios.incomplete()
     with pytest.raises(IncompleteValueError, match="not in the dataset yet"):
         price.values_for(2026, 1)
+    dh = scenarios.get("district_heating", "price", "constant")
+    assert dh.values_for(2030, 1) == (1.225,) and dh.price_year == 2025
 
 
 def test_unknown_scenario_lists_the_available_ones():
@@ -68,7 +70,7 @@ def test_a_replacement_file_swaps_one_source(tmp_path):
     data["sources"]["local"] = source().to_dict()
     for t in data["trajectories"]:
         if (t["carrier"], t["quantity"]) == ("district_heating", "price"):
-            t.update(values=[1.85], status="sourced", source="local", price_year=2025)
+            t.update(values=[1.85], status="sourced", source="local", price_year=2026)
     path = tmp_path / "scenarios.json"
     path.write_text(json.dumps(data), encoding="utf-8")
     price = load_carrier_scenarios(path).get("district_heating", "price", "constant")
@@ -81,7 +83,7 @@ def test_service_lives_prefer_an_era_entry_and_report_gaps(tmp_path):
     assert lives.years("heat_pump") == 20.0
     assert lives.remaining("window", installed=1970, assessment_year=2026) == 0.0
     with pytest.raises(IncompleteValueError):
-        lives.years("roof_covering")
+        lives.years("boiler")
     with pytest.raises(KeyError, match="available"):
         lives.years("chimney")
 

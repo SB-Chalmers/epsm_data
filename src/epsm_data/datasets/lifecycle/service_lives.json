@@ -14,11 +14,11 @@
     "bbsr-bnb-2017": {
       "title": "Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB",
       "publisher": "Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR)",
-      "version": "2017-02-24",
+      "version": "Stand 24.02.2017",
       "year": 2017,
-      "url": "https://www.nachhaltigesbauen.de/",
-      "licence": "Free download; reuse terms still to be confirmed.",
-      "note": "Proposed source for component service lives (data#92). Values not yet transcribed. Published on the BNB portal (nachhaltigesbauen.de); link to the table itself still to be added."
+      "url": "https://www.nachhaltigesbauen.de/fileadmin/pdf/Nutzungsdauer_Bauteile/BNB_Nutzungsdauern_von_Bauteilen_2017-02-24.pdf",
+      "licence": "No licence or reuse terms are stated in the document; values are cited with attribution to BBSR.",
+      "note": "Covers construction elements only (cost groups 320-370); building services (cost group 400) are not in it. '≥ 50 a' rows are entered as 50 years, the table's reference period."
     }
   },
   "service_lives": [
@@ -26,9 +26,9 @@
       "component": "window",
       "service_life_years": 40,
       "eras": null,
-      "source": "epsm-renovation-assumption",
-      "status": "assumed",
-      "note": "Same as the replace_window candidate."
+      "source": "bbsr-bnb-2017",
+      "status": "sourced",
+      "note": "BBSR 334.212, frame and sash of plastic or treated softwood: 40 a (the usual Swedish window). Aluminium or hardwood frames are ≥ 50 a (334.211); glazing alone is 30 a (334.316)."
     },
     {
       "component": "ventilation_unit",
@@ -60,39 +60,39 @@
       "eras": null,
       "source": "epsm-renovation-assumption",
       "status": "assumed",
-      "note": "Same as the insulate_wall candidate; normally lasts as long as the wall."
+      "note": "Same as the insulate_wall candidate. BBSR: cavity insulation ≥ 50 a (335.611), ETICS 40 a (335.641); not changed until the candidate's construction is fixed."
     },
     {
       "component": "roof_insulation",
       "service_life_years": 50,
       "eras": null,
-      "source": "epsm-renovation-assumption",
-      "status": "assumed",
-      "note": "Same as the insulate_roof candidate."
+      "source": "bbsr-bnb-2017",
+      "status": "sourced",
+      "note": "BBSR 364.211, insulation between, on or under rafters: ≥ 50 a."
     },
     {
       "component": "roof_covering",
-      "service_life_years": null,
+      "service_life_years": 50,
       "eras": null,
       "source": "bbsr-bnb-2017",
-      "status": "missing",
-      "note": ""
+      "status": "sourced",
+      "note": "BBSR 363.512/363.513, clay or concrete tiles: ≥ 50 a. Coated galvanised steel 45 a (363.516), bitumen shingles 25 a (363.519)."
     },
     {
       "component": "facade_render",
-      "service_life_years": null,
+      "service_life_years": 45,
       "eras": null,
       "source": "bbsr-bnb-2017",
-      "status": "missing",
-      "note": ""
+      "status": "sourced",
+      "note": "BBSR 335.311, mineral render on a solid backing: 45 a. Render on insulation is 30 a (335.314)."
     },
     {
       "component": "external_door",
-      "service_life_years": null,
+      "service_life_years": 35,
       "eras": null,
       "source": "bbsr-bnb-2017",
-      "status": "missing",
-      "note": ""
+      "status": "sourced",
+      "note": "BBSR 334.115, standard softwood door: 35 a. Hardwood or metal ≥ 50 a, wood-based board or plastic 40 a."
     },
     {
       "component": "district_heating_substation",
@@ -100,7 +100,7 @@
       "eras": null,
       "source": "bbsr-bnb-2017",
       "status": "missing",
-      "note": ""
+      "note": "BBSR's table has no building services; a public source is still needed."
     },
     {
       "component": "boiler",
@@ -108,7 +108,7 @@
       "eras": null,
       "source": "bbsr-bnb-2017",
       "status": "missing",
-      "note": ""
+      "note": "BBSR's table has no building services; a public source is still needed."
     },
     {
       "component": "radiators",
@@ -116,7 +116,7 @@
       "eras": null,
       "source": "bbsr-bnb-2017",
       "status": "missing",
-      "note": ""
+      "note": "BBSR's table has no building services; a public source is still needed."
     },
     {
       "component": "hot_water_heater",
@@ -124,7 +124,7 @@
       "eras": null,
       "source": "bbsr-bnb-2017",
       "status": "missing",
-      "note": ""
+      "note": "BBSR's table has no building services; a public source is still needed."
     }
   ]
 }

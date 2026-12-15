@@ -33,7 +33,7 @@ companions) holding one typed **payload** that says what it installs:
 |---|---|---|
 | `LayerAddition` | insulate wall / roof / basement | targets, element areas |
 | `WindowSwap` | replace / upgrade window | targets, window area and count |
-| `SystemSwap` | upgrade ventilation | airflow, units, risers, terminals, ducts |
+| `SystemSwap` | upgrade ventilation | airflow, fan power, units, risers, terminals, ducts |
 | `HeatingSwap` | install heat pump | design heat load (rated capacity) |
 | `PVArray` | install PV | roof area and peak power |
 | `DHWReduction` | reduce DHW | floor area |

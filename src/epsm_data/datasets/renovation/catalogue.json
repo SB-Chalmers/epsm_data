@@ -856,7 +856,8 @@
         ]
       },
       "source_references": [
-        "epsm_data:ventilation_templates.json (FTX_080)"
+        "epsm_data:ventilation_templates.json (FTX_080)",
+        "Fan power: Boverkets byggregler BFS 2011:6 as amended through BFS 2020:4 (BBR 29, in force 1 September 2020), section 9:6 Effektiv elanvändning, general advice"
       ],
       "service_life_years": 25,
       "notes": [
@@ -900,7 +901,8 @@
           "F",
           "FT",
           "FTX"
-        ]
+        ],
+        "specific_fan_power_w_per_l_s": 1.5
       }
     },
     {
@@ -977,7 +979,8 @@
         ]
       },
       "source_references": [
-        "epsm_data:ventilation_templates.json (FTX_075)"
+        "epsm_data:ventilation_templates.json (FTX_075)",
+        "Fan power: Boverkets byggregler BFS 2011:6 as amended through BFS 2020:4 (BBR 29, in force 1 September 2020), section 9:6 Effektiv elanvändning, general advice"
       ],
       "service_life_years": 25,
       "notes": [
@@ -1021,7 +1024,8 @@
           "F",
           "FT",
           "FTX"
-        ]
+        ],
+        "specific_fan_power_w_per_l_s": 1.5
       }
     },
     {
@@ -1062,7 +1066,8 @@
         }
       ],
       "source_references": [
-        "epsm_data:ventilation_templates.json (F)"
+        "epsm_data:ventilation_templates.json (F)",
+        "Fan power: Boverkets byggregler BFS 2011:6 as amended through BFS 2020:4 (BBR 29, in force 1 September 2020), section 9:6 Effektiv elanvändning, general advice"
       ],
       "service_life_years": 25,
       "notes": [
@@ -1100,7 +1105,8 @@
         },
         "from_ventilation": [
           "S"
-        ]
+        ],
+        "specific_fan_power_w_per_l_s": 0.5
       }
     },
     {
