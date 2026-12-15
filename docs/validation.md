@@ -45,6 +45,23 @@ The building is
   results (the catalogue range brackets reality), and
 - **matched** when at least one state has `|r − 1| ≤ 0.20`.
 
+**Why ±20 %.** The band is a working choice, not a value taken from a standard or
+another study. It is meant to be wide enough for the uncertainty of one year of
+measured EPC heating (occupant behaviour, a single year's weather, metering and
+allocation in the certificate) and narrow enough to tell the states apart. Two things
+follow:
+
+- The match rate depends strongly on the band. A narrower band gives a much lower match
+  rate, and most cohorts would fall below the target. Report the band with any match
+  rate, and compare match rates only at the same band.
+- Matching one of three states is a looser test than predicting a single state. A
+  building between two states can match either, so part of the match rate would
+  happen by chance. Judge a cohort's match rate against chance (measured values
+  shuffled within the cohort), not against zero.
+
+The figures behind these statements are on
+[#89](https://github.com/SB-Chalmers/epsm_data/issues/89), not on this page.
+
 ### Area basis and per-m² reporting
 
 The measured side is normalised by the EPC's heated area (Atemp). The modelled side
@@ -76,7 +93,7 @@ range is tested on its own, so a failure names the state that needs work:
 | --- | --- | --- |
 | Above Existing | Share measured above the Existing state | ≤ 15 % |
 | Below Advanced | Share measured below the Advanced state (SE.01–SE.06) | ≤ 15 % |
-| Match rate | Share of buildings matched | ≥ 50 % |
+| Match rate | Share of buildings matched, at ±20 % | ≥ 50 % (a working target, see above) |
 | Coverage rate | Share of buildings covered | Reported (the two tolerances imply ≥ 70 %) |
 | Existing-state median `r` | Bias of the original-construction state | Reported |
 | Selected state | Which state matched, per building | Reported |

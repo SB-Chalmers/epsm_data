@@ -75,6 +75,9 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
 
 ### Documentation
 
+- [Validation](docs/validation.md#one-building-one-year) says the ±20 % match band is
+  a working choice, that match rates depend strongly on it, and that matching one of
+  three states should be judged against chance.
 - [Validation](docs/validation.md#area-basis-and-per-m-reporting) requires per-m²
   heating and the Atemp-to-model area ratio for every building, and puts any oracle or
   ceiling on the same area basis as the score.
