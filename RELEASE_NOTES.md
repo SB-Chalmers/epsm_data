@@ -115,6 +115,11 @@ sources for each changed value are in [validation](docs/validation.md) and
 
 ### Changed values
 
+- **Service lives of heating equipment**: the heat pump (20 years, was assumed), district
+  heating substation (25) and boiler (20) now come from the Danish Energy Agency and
+  Energinet's *Technology Data – Heating installations* (CC BY 4.0). Radiators and
+  hot-water heaters still have no public source and stay missing
+  ([#125](https://github.com/SB-Chalmers/epsm_data/issues/125)).
 - **School SE.01 and SE.02, existing state**: external wall and window U-values from
   Energimyndigheten's STIL2 school inspections (ER 2007:11). SE.01: wall 0.70, window 2.3
   (were 1.19 and 2.8). SE.02: wall 0.40, window 1.9 (were 0.48 and 2.7).

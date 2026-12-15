@@ -84,8 +84,10 @@ def test_service_lives_prefer_an_era_entry_and_report_gaps(tmp_path):
     lives = load_service_lives()
     assert lives.years("heat_pump") == 20.0
     assert lives.remaining("window", installed=1970, assessment_year=2026) == 0.0
+    assert lives.years("district_heating_substation") == 25.0
+    assert lives.get("boiler").source.source_id == "dea-technology-data-heating-0007"
     with pytest.raises(IncompleteValueError):
-        lives.years("boiler")
+        lives.years("radiators")
     with pytest.raises(KeyError, match="available"):
         lives.years("chimney")
 

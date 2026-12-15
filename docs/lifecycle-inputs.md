@@ -86,10 +86,13 @@ An entry can be limited to construction eras. An era entry takes precedence over
 | External door | 35 | sourced | BBSR 334.115 (softwood) |
 | Roof insulation | 50 | sourced | BBSR 364.211 (≥ 50) |
 | External wall insulation | 50 | assumed | Renovation candidate value; BBSR gives 50 for cavity insulation, 40 for ETICS |
-| Ventilation unit, heat pump, PV array | 25, 20, 30 | assumed | Renovation candidate values |
-| District heating substation, boiler, radiators, hot-water heater | — | missing | No public source yet |
+| Heat pump | 20 | sourced | DEA 207, air-to-water (ground-to-water 22, air-to-air 14, exhaust-air 15) |
+| District heating substation | 25 | sourced | DEA 203, direct and indirect |
+| Boiler | 20 | sourced | DEA 201/202/204, single-family oil, gas and biomass (apartment buildings 25, electric 25) |
+| Ventilation unit, PV array | 25, 30 | assumed | Renovation candidate values |
+| Radiators, hot-water heater | — | missing | No public source yet |
 
-BBSR's table, *Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB* (24 February 2017), covers construction elements only. Building services (heating, ventilation, hot water, PV) still need a public source, so those entries stay `assumed` or `missing`. BBSR lists alternatives for other materials, such as an aluminium window frame (≥ 50) or a steel roof (45). Use an era entry or a replacement file when a building differs from the default.
+BBSR's table, *Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB* (24 February 2017), covers construction elements only. Heat generation and substations come from the Danish Energy Agency and Energinet's *Technology Data – Heating installations* (version 0007, April 2026, CC BY 4.0), using the central technical lifetime for 2025. Neither source covers radiators, hot-water heaters, ventilation units or PV, so those entries stay `assumed` or `missing`. The DEA values for a single-family house and an apartment building differ for boilers; the default is the single-family value. BBSR lists alternatives for other materials, such as an aluminium window frame (≥ 50) or a steel roof (45). Use an era entry or a replacement file when a building differs from the default.
 
 ## Replacing a source
 
