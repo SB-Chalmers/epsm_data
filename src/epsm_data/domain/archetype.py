@@ -13,7 +13,7 @@ from types import MappingProxyType
 from uuid import UUID, uuid4
 
 from ..profiles import HVACTemplate, OperatingProfile
-from .editing import Editable
+from .editing import Editable, short_repr
 from .element import Element, WindowElement
 from .enums import BuildingElement
 from .envelope import EnvelopePerformance, _text_tuple
@@ -60,6 +60,9 @@ class ConstructionSet(Editable):
     version_id: UUID = field(default_factory=uuid4)
     valid_from_year: int | None = None
     elements: Mapping[BuildingElement, Element | WindowElement] = field(default_factory=dict)
+
+    def __repr__(self):
+        return short_repr("ConstructionSet", ".elements or .with_element(...)", version=self.version_id, elements=len(self.elements))
 
     def __post_init__(self):
         elements = {BuildingElement(role): element for role, element in self.elements.items()}

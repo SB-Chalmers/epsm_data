@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from math import isfinite
 from typing import Tuple
 
-from .editing import Editable
+from .editing import Editable, short_repr
 from .material import OpaqueMaterial
 
 
@@ -68,6 +68,9 @@ class Layer(Editable):
     thickness: float
     materials: Tuple[LayerMaterial, ...]
     is_composite: bool = False
+
+    def __repr__(self):
+        return short_repr("Layer", ".materials or .to_dict()", name=self.name, thickness_m=float(self.thickness), materials=len(self.materials))
 
     def __post_init__(self) -> None:
         if isinstance(self.thickness, bool) or not isfinite(self.thickness) or self.thickness <= 0:

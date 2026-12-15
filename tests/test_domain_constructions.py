@@ -157,3 +157,9 @@ def test_measure_prerequisites_and_incompatibilities_are_validated():
     with pytest.raises(ValueError):
         RenovationMeasure("bad","fabric","Bad","Example","wall",
                           requires_measure_ids=("same",),incompatible_measure_ids=("same",))
+
+
+def test_renovation_measure_prints_one_short_line():
+    measure = RenovationMeasure("windows", "fabric", "Windows", "Example", "window")
+    text = repr(measure)
+    assert text.endswith("; try .operations or .to_dict())") and len(text) <= 160
