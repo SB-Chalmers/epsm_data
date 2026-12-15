@@ -9,6 +9,11 @@
   own layers and products, labour hours and plant by work type, transport and
   overhead, each with a unit, a price factor and a status. It returns the usual
   `CostEstimate` per Core driver and has one calibration factor per work type
+- Price trends per cost centre: `epsm_data.lifecycle.load_cost_indices()` gives
+  Statistics Sweden's construction cost index for materials, labour, plant, transport
+  and overheads, 1990 to 2026. `CostEstimate.at_price_year(year, indices)` moves each
+  cost item with its own series, and `growth=` projects beyond the last published
+  year. Cost items may now use the categories `plant` and `transport`
   ([#143](https://github.com/SB-Chalmers/epsm_data/issues/143)).
 - End-of-life climate factors (modules C1 to C4) for every Boverket resource the
   catalogues use: `epsm_data.lifecycle.load_end_of_life_factors()`. Waste processing

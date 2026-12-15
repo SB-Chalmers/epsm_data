@@ -119,6 +119,28 @@ The C3 and C4 values come from CO2data, the Finnish national emissions database 
 
 Products with their own carbon reference (heat pump, low-flow fittings, PV balance of system) carry their end-of-life modules in that reference. A material whose reference is a product declaration without end-of-life modules shares the entry of its material: `factors.get("EPD-IES-0013025:003")` returns the glass wool entry (`also_for` in the file).
 
+## Price trends per cost centre
+
+Materials, labour and overheads do not follow one inflation rate. `load_cost_indices()` gives a yearly price index for each cost centre, from Statistics Sweden's construction cost index for dwellings (BKI, table PR0502A, excluding wage drift and VAT), 1990 to 2026, for multi-family and single-family buildings:
+
+```python
+from epsm_data.lifecycle import load_cost_indices
+
+indices = load_cost_indices()
+indices.cost_centres                              # material, labour, plant, transport, overhead, ...
+indices.get("labour").factor(2015, 2025)          # 1.26: wages rose by 26 %
+indices.get("material").factor(2015, 2025)        # 1.66
+indices.get("labour").factor(2026, 2030, growth=0.02)   # your own trend after the series ends
+```
+
+A cost estimate moves to another price year one item at a time, each with the index of its own category:
+
+```python
+estimate_2025 = candidate.cost.at_price_year(2025, indices)
+```
+
+`subcontractor` is the series for the contractor's whole cost and is used for all-in rates. The index describes new construction; there is no public index for renovation work, so the same trend is assumed. The last year, 2026, is provisional: it is linked from the monthly index and lacks December. A year after it needs `growth=`, one number or one per category, so that a projection is always a stated choice.
+
 ## Replacing a source
 
 Every entry names a source in the file's `sources` table, so a source can be replaced without touching code:

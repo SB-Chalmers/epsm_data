@@ -40,6 +40,13 @@ is a method choice still open in #92.
 
 District heating prices for households aren't in SCB.
 
+`scb_pr0502_construction_cost_index_annual.csv` is SCB table PR0502A/FPIBOAr, fetched
+2026-12-15 from `api.scb.se`: the construction cost index for dwellings (BKI) excluding
+wage drift and VAT, 1968=100, by building type and cost type, 1975–2025.
+`scb_pr0502_construction_cost_index_monthly_2025_2026.csv` is the monthly table
+PR0502A/FPIBOM2015 (2015=100) for 2025M01–2026M11, used to add a provisional 2026.
+`tools/build_cost_indices.py` turns them into `cost_indices.json`.
+
 ## Nils Holgersson survey, district heating price
 
 - Source: *Fastigheten Nils Holgerssons underbara resa genom Sverige 2025*, final report with
