@@ -16,6 +16,7 @@ from ladybug_geometry.geometry3d import Point3D  # noqa: E402
 from epsm_data import Catalogue  # noqa: E402
 from epsm_data.honeybee import (  # noqa: E402
     CALENDAR_YEAR,
+    bridged_construction,
     iso13370_floor_u,
     orientation,
     swedish_active_dates,
@@ -169,6 +170,20 @@ def test_office_thermal_bridges_raise_wall_u(catalogue):
     export.apply_to_rooms(rooms)
     wall = next(f for f in rooms[0].faces if isinstance(f.type, Wall))
     assert wall.properties.energy.construction.u_factor > export.constructions["EXT_WALL"].u_factor
+
+
+def test_bridge_spreads_over_layers_when_one_cannot_carry_it():
+    from honeybee_energy.construction.opaque import OpaqueConstruction
+    from honeybee_energy.material.opaque import EnergyMaterial
+
+    wool = [EnergyMaterial(f"wool_{i}", 0.08, 0.04, 30, 1000) for i in range(2)]
+    base = OpaqueConstruction("two_layers", wool)
+    bridged = bridged_construction(base, 1.5)
+    assert math.isclose(bridged.u_factor, base.u_factor * 2.5)
+    assert math.isclose(bridged.materials[0].r_value, bridged.materials[1].r_value)
+    one = bridged_construction(base, 0.2)
+    assert math.isclose(one.u_factor, base.u_factor * 1.2)
+    assert one.materials[1].r_value == wool[1].r_value
 
 
 def test_orientation():

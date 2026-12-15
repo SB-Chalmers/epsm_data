@@ -103,6 +103,9 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
   chosen after seeing this cohort's EPC result. The standard and advanced attic floors add
   their insulation on top of the existing one (0.135 and 0.091, were 0.176 and 0.108)
   ([#132](https://github.com/SB-Chalmers/epsm_data/issues/132)).
+- **Honeybee thermal bridges**: when the surcharge is larger than the most resistive layer
+  can carry, as in an attic with two insulation layers, every layer now gives up the same
+  share of its resistance instead of the export failing. Other constructions are unchanged.
 
 ## 0.9.0rc2 — release candidate (27 November 2026)
 
