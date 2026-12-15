@@ -24,7 +24,14 @@ from .candidates import (
     VentilationLayout,
     WindowSwap,
 )
-from .costing import CostModel, PriceFactor, Quantity, WorkType, load_cost_model
+from .costing import (
+    CostModel,
+    ExistingEquipmentCost,
+    PriceFactor,
+    Quantity,
+    WorkType,
+    load_cost_model,
+)
 from .measures import ParameterDefinition, RenovationMeasure
 from .operations import (
     AirtightnessOperation,
@@ -67,6 +74,7 @@ __all__ = [
     "VentilationLayout",
     "WindowSwap",
     "WorkType",
+    "ExistingEquipmentCost",
     "load_cost_model",
     "load_packages",
 ]

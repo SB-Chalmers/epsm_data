@@ -102,3 +102,36 @@ def test_a_replacement_file_and_calibration_load(tmp_path, renovations):
     path.write_text(json.dumps(cal))
     with pytest.raises(ValueError, match="unknown work types"):
         load_cost_model(calibration=path)
+
+
+def test_existing_equipment_has_a_replacement_and_a_removal_price(renovations, model):
+    products = set(renovations.existing_equipment()) | {"fan.exhaust_300", "ahu.ftx_300"}
+    assert set(model.existing_equipment) == products
+    labour = model.factor("labour.hour").value
+    overhead = 1 + model.shares["overhead"]["value"]
+    for product_id, row in model.existing_equipment.items():
+        assert row.source in model.sources and row.replacement_note and row.removal_note
+        size = 20.0 if row.unit == "kW" else 3.0
+        pieces = 1.0 if row.unit == "kW" else size
+        per_item = (row.replacement_per_item, row.removal_hours_per_item)
+        if row.unit == "item":
+            per_item = (0.0, 0.0)
+        assert model.replacement_cost(product_id, size) == pytest.approx(
+            pieces * per_item[0] + size * row.replacement_per_unit)
+        hours = pieces * per_item[1] + size * row.removal_hours_per_unit
+        assert model.removal_hours(product_id, size) == pytest.approx(hours)
+        assert model.removal_cost(product_id, size) == pytest.approx(hours * labour * overhead)
+        assert model.removal_cost(product_id, size, k_work=2.0) == pytest.approx(
+            2 * hours * labour * overhead)
+
+
+def test_removal_reproduces_the_source_and_bad_requests_are_refused(model):
+    # The Danish workbook gives 490 EUR for a single-family heat installation.
+    assert model.removal_cost("heat_generator.electric_boiler", 10.0) == pytest.approx(
+        490 * 11.0671, rel=0.15)
+    assert model.removal_work_type in model.work_types
+    assert model.removal_work_type in model.k_work
+    with pytest.raises(KeyError, match="no existing equipment"):
+        model.removal_cost("heat_generator.unknown", 10.0)
+    with pytest.raises(ValueError, match="quantity"):
+        model.replacement_cost("fan.exhaust_300", 0.0)

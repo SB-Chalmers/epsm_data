@@ -4,6 +4,13 @@
 
 ### New
 
+- The cost model prices existing equipment: `CostModel.removal_cost(product_id,
+  quantity)` for taking out a heat generator, exhaust fan or air handling unit that a
+  measure replaces (labour hours, with their own `k_work`), and
+  `replacement_cost(product_id, quantity)` for buying it again when its service life
+  ends. Heat-generator prices are derived from the Danish Energy Agency's Technology
+  Data (CC BY 4.0), converted from 2025 euros; the rest are marked assumptions
+  ([#156](https://github.com/SB-Chalmers/epsm_data/issues/156)).
 - **PyPI packaging.** The version is written in `pyproject.toml`, so tools can read it
   without building, and the package metadata carries the README, authors, keywords,
   classifiers and project links. Publishing to PyPI: tagging `v<version>` now runs
