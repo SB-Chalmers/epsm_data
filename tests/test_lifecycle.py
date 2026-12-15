@@ -83,7 +83,7 @@ def test_service_lives_prefer_an_era_entry_and_report_gaps(tmp_path):
     assert lives.years("heat_pump") == 20.0
     assert lives.remaining("window", installed=1970, assessment_year=2026) == 0.0
     with pytest.raises(IncompleteValueError):
-        lives.years("roof_covering")
+        lives.years("boiler")
     with pytest.raises(KeyError, match="available"):
         lives.years("chimney")
 
