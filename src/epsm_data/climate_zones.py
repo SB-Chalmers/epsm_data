@@ -23,9 +23,10 @@ import urllib.request
 import zipfile
 from datetime import datetime, timezone
 from functools import lru_cache
-from importlib.resources import files
 from pathlib import Path
 from typing import Any, Mapping
+
+from .io import dataset_file, read_bytes, write_bytes
 
 LANTMATERIET_SOURCE_URL = (
     "https://dl1-ver.lantmateriet.se/administrativ-indelning/kommun-lan-rike/"
@@ -167,14 +168,8 @@ def _polygons(geometry: Mapping[str, Any]) -> Any:
 
 @lru_cache(maxsize=8)
 def _load_boundaries(path: str | None) -> tuple[Any, float]:
-    resource = (
-        Path(path)
-        if path
-        else files("epsm_data.datasets.climate_zones").joinpath("boundaries.json.gz")
-    )
     try:
-        with resource.open("rb") as stream:
-            raw = stream.read()
+        raw = read_bytes(path or dataset_file("climate_zones", "boundaries.json.gz"))
     except FileNotFoundError as exc:
         raise FileNotFoundError(
             "Climate-zone boundary data is unavailable. Build it from an official county "
@@ -553,11 +548,9 @@ def build_climate_zone_boundaries(
                 for zone, row in zones.sort_index().iterrows()
             ],
         }
-        output = Path(output_path)
         raw = json.dumps(
             document, ensure_ascii=False, separators=(",", ":"), allow_nan=False
         ).encode()
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_bytes(gzip.compress(raw, mtime=0) if output.name.endswith(".gz") else raw)
+        output = write_bytes(output_path, raw)
         _load_boundaries.cache_clear()
         return output

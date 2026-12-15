@@ -11,11 +11,11 @@ from collections import Counter, defaultdict
 from collections.abc import Mapping
 from copy import deepcopy
 from hashlib import sha256
-from importlib.resources import files
 from math import isfinite
 from pathlib import Path
 
 from ..catalogue.keys import CATEGORIES, ERAS, STATES, ZONES
+from ..io import dataset_file, read_json
 
 SECTIONS = (
     "materials", "thermal", "boverket", "carbon_references", "layers",
@@ -34,18 +34,18 @@ def load_sanity_fixture(path=None):
     """
     from ..catalogue.catalogue import _object
 
-    folder = files("epsm_data.datasets.sanity") if path is None else Path(path)
+    folder = None if path is None else Path(path)
     tables = {}
     for name in FIXTURE_FILES:
         try:
-            source = folder.joinpath(name).read_text(encoding="utf-8")
+            record = read_json(dataset_file("sanity", name) if folder is None
+                               else folder / name, object_pairs_hook=_object)
         except FileNotFoundError:
             # Explicit older four-file bundles remain valid. Do not import new
             # ranges from somewhere else; the report marks them not assessed.
             if path is not None and name == "nonresidential_construction.json":
                 continue
             raise
-        record = json.loads(source, object_pairs_hook=_object)
         if not isinstance(record, dict) or record.get("schema_version") != 1:
             raise ValueError(f"Unsupported sanity fixture schema: {name}")
         tables[name] = record

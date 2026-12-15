@@ -3,25 +3,23 @@ or enter EPD values on this machine (``--epd``)."""
 
 import argparse
 import json
-from importlib.resources import files
 from pathlib import Path
 
 from .catalogue.catalogue import Catalogue, _object
+from .io import dataset_file, read_dataset_json, read_json
 from .sanity.catalogue import check_catalogue
 from .sources.epd import epd_dir, fetch_resolved, pending, save_resolved
 
 
 def _on_use_records():
     """Packaged carbon references whose EPD values are resolved on this machine."""
-    sources = files("epsm_data.datasets.sources")
-    manifest = json.loads(sources.joinpath("manifest.json").read_text(encoding="utf-8"))
+    manifest = read_dataset_json("sources", "manifest.json")
     records = []
     for source in manifest["sources"].values():
         if source["kind"] == "carbon_reference":
-            payload = json.loads(sources.joinpath(source["records_path"]).read_text(encoding="utf-8"))
+            payload = read_dataset_json("sources", source["records_path"])
             records.extend(payload.values())
-    renovation = files("epsm_data.datasets.renovation").joinpath("catalogue.json")
-    for candidate in json.loads(renovation.read_text(encoding="utf-8"))["candidates"]:
+    for candidate in read_dataset_json("renovation", "catalogue.json")["candidates"]:
         records.extend(product["carbon_reference"] for product in candidate.get("products", ())
                        if product.get("carbon_reference"))
     return records
@@ -144,10 +142,10 @@ def main(argv=None):
                 online=args.online, timeout=args.timeout)
             failed = report["status"] not in {"local_verified", "same", "verified"}
         elif args.sanity:
-            target = Path(args.path) if args.path else files("epsm_data.datasets.lod2").joinpath("catalogue.json")
+            target = Path(args.path) if args.path else dataset_file("lod2", "catalogue.json")
             if args.path and target.is_dir():
                 target = target / "catalogue.json"
-            payload = json.loads(target.read_text(encoding="utf-8"), object_pairs_hook=_object)
+            payload = read_json(target, object_pairs_hook=_object)
             if payload.get("schema_version") == 2:
                 payload = Catalogue(payload, source_cache=args.source_cache)
             report = check_catalogue(payload, fixture=args.fixture)

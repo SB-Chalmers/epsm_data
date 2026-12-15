@@ -222,6 +222,10 @@ import line changes, and there are no deprecated aliases
 
 ### Changed
 
+- File reading and writing now live in one module, `epsm_data.io`; the catalogue,
+  renovation, lifecycle, profile and source modules call it. Results are unchanged.
+  `load_cost_model(path=..., calibration=...)` now reads your own files as UTF-8, as
+  every other loader already did ([#176](https://github.com/SB-Chalmers/epsm_data/issues/176)).
 - EPD values are no longer shipped. EPD International's terms do not allow EPD data to
   be redistributed, so the three EPD-based carbon references (the Tagene rock fines, the
   Knauf glass wool and the low-flow mixer set) now ship only the EPD identifier, link and

@@ -3,7 +3,6 @@
 import json
 from copy import deepcopy
 from dataclasses import replace
-from importlib.resources import files
 from pathlib import Path
 from types import MappingProxyType
 from uuid import NAMESPACE_URL, uuid5
@@ -24,6 +23,7 @@ from ..domain import (
     Material,
     WindowElement,
 )
+from ..io import dataset_file, read_json
 from ..sources.epd import is_on_use, strip_on_use
 from ..sources.records import OPAQUE_FIELDS, WINDOW_FIELDS, boverket_carbon_modules, carbon_record
 from .keys import (
@@ -231,15 +231,11 @@ class Catalogue:
     @logged_operation("catalogue.load")
     def load(cls, path=None, *, renovations=None, source_cache=None):
         """Read the packaged catalogue or an explicit JSON file/directory."""
-        target = (
-            files("epsm_data.datasets.lod2").joinpath("catalogue.json")
-            if path is None
-            else Path(path)
-        )
+        target = dataset_file("lod2", "catalogue.json") if path is None else Path(path)
         if path is not None and target.is_dir():
             target = target / "catalogue.json"
-        payload = json.loads(
-            target.read_text(encoding="utf-8"),
+        payload = read_json(
+            target,
             object_pairs_hook=_object,
             parse_constant=lambda value: (_ for _ in ()).throw(
                 ValueError(f"Nonfinite value: {value}")

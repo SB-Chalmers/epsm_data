@@ -21,6 +21,8 @@ from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
 
+from ..io import read_bytes, read_json, write_json
+
 _MODULE = re.compile(r"(?:A1A3|A[1-5]|B[1-7]|C[1-4]|D)(?:\.[1-9]\d*)?")
 ENV_VAR = "EPSM_DATA_EPD_DIR"
 
@@ -61,7 +63,7 @@ def load_resolved(identifier, folder=None):
     path = _file_for(identifier, folder)
     if not path.is_file():
         return None
-    raw = path.read_bytes()
+    raw = read_bytes(path)
     try:
         payload = json.loads(raw)
     except ValueError as exc:
@@ -92,8 +94,7 @@ def save_resolved(identifier, modules, *, per_declared_unit=1, folder=None):
         "entered": {"modules": entered, "per_declared_unit": per_declared_unit},
         "saved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
-    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    return path
+    return write_json(path, payload)
 
 
 def is_on_use(record):
@@ -325,7 +326,6 @@ def fetch_resolved(record, *, dataset=None, node=EPD_NODE, timeout=30, folder=No
         raise ValueError(f"{identifier}: the dataset has none of {sorted(wanted)}")
     path = save_resolved(identifier, wanted, per_declared_unit=record.get("per_declared_unit", 1),
                          folder=folder)
-    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload = read_json(path)
     payload["fetched_from"] = url
-    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    return path
+    return write_json(path, payload)

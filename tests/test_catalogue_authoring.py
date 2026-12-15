@@ -222,9 +222,9 @@ def test_invalid_supplied_sections_fail_at_authoring(kwargs):
 
 
 def test_summary_and_representation_are_safe_for_partial_objects(monkeypatch):
-    import epsm_data.profiles as profiles
+    import epsm_data.io as data_io
 
-    monkeypatch.setattr(profiles, "files", lambda *args: pytest.fail("Unexpected resource lookup"))
+    monkeypatch.setattr(data_io, "files", lambda *args: pytest.fail("Unexpected resource lookup"))
     archetype = Archetype("\n😀" * 1000, "Custom")
     for text in (repr(archetype), str(archetype)):
         assert len(text) <= 160

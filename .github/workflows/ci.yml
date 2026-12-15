@@ -38,7 +38,7 @@ jobs:
     - name: Build the API reference and run docstring examples
       run: |
         python -m sphinx -b html -W --keep-going docs build/docs
-        python -m pytest -q -p no:cacheprovider --doctest-modules --pyargs epsm_data.profiles epsm_data.renovation.measures epsm_data.renovation.candidates epsm_data.catalogue.authoring epsm_data.catalogue.serialization epsm_data.catalogue.catalogue epsm_data.lifecycle.carriers epsm_data.lifecycle.service_lives
+        python -m pytest -q -p no:cacheprovider --doctest-modules --pyargs epsm_data.io epsm_data.profiles epsm_data.renovation.measures epsm_data.renovation.candidates epsm_data.catalogue.authoring epsm_data.catalogue.serialization epsm_data.catalogue.catalogue epsm_data.lifecycle.carriers epsm_data.lifecycle.service_lives
     - name: Report current catalogue findings
       run: python -m epsm_data.cli --sanity > catalogue-sanity-report.json
     - uses: actions/upload-artifact@v4

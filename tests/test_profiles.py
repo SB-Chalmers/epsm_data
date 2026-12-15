@@ -175,11 +175,11 @@ def test_profile_index_and_inputs_are_independent_and_immutable():
 
 
 def test_profile_inspection_is_bounded_and_has_no_io(monkeypatch):
-    import epsm_data.profiles as profiles
+    import epsm_data.io as data_io
 
     profile = OperatingProfile("\\n😀" * 1000, {"large": list(range(1000))})
     monkeypatch.setattr(
-        profiles, "files", lambda *args: pytest.fail("representation read resources")
+        data_io, "files", lambda *args: pytest.fail("representation read resources")
     )
     for text in (repr(profile), str(profile)):
         assert len(text) <= 160
@@ -206,8 +206,9 @@ def denied(*args, **kwargs):
 importlib.resources.files = denied
 import epsm_data
 importlib.resources.files = original
+import epsm_data.io
 import epsm_data.profiles
-epsm_data.profiles.files = original
+epsm_data.io.files = original
 assert epsm_data.profiles.select_operating_profile('school').values['reference_active_days'] == 220
 assert epsm_data.profiles.select_dhw_profile('single_family', purpose='epc_normal_use').values['dhw_kwh_m2_year'] == 20
 """
@@ -219,6 +220,7 @@ assert epsm_data.profiles.select_dhw_profile('single_family', purpose='epc_norma
 
 
 def test_source_loader_rejects_wrong_identity(monkeypatch):
+    import epsm_data.io as data_io
     import epsm_data.profiles as profiles
 
     class Resource:
@@ -228,7 +230,7 @@ def test_source_loader_rejects_wrong_identity(monkeypatch):
         def read_text(self, **kwargs):
             return json.dumps({"profile_id": "wrong", "source_uri": "test:source"})
 
-    monkeypatch.setattr(profiles, "files", lambda *args: Resource())
+    monkeypatch.setattr(data_io, "files", lambda *args: Resource())
     with pytest.raises(ValueError, match="source identity"):
         profiles.load_standard_record("sveby_office_v1")
 

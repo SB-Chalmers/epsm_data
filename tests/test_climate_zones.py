@@ -15,6 +15,7 @@ from pathlib import Path
 import pytest
 
 import epsm_data.climate_zones as climate
+from epsm_data.io import dataset_file, read_bytes
 
 FIXTURES = Path(__file__).parent / "fixtures" / "climate_zones"
 SYNTHETIC = FIXTURES / "synthetic_boundaries.json"
@@ -303,11 +304,7 @@ def test_footprint_edge_boundary_guard_includes_non_overlapping_boxes(tmp_path):
 
 def test_bundled_snapshot_has_declared_source_and_no_added_simplification():
     expected = json.loads((FIXTURES / "scb_source.json").read_text())
-    raw = (
-        climate.files("epsm_data.datasets.climate_zones")
-        .joinpath("boundaries.json.gz")
-        .read_bytes()
-    )
+    raw = read_bytes(dataset_file("climate_zones", "boundaries.json.gz"))
     actual = json.loads(gzip.decompress(raw))
     assert actual["source"]["url"] == expected["source_url"]
     assert actual["source"]["sha256"] == expected["source_archive_sha256"]

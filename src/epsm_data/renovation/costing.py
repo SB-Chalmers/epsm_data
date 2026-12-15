@@ -31,14 +31,12 @@ Examples
 
 from __future__ import annotations
 
-import json
 from collections import defaultdict
 from dataclasses import dataclass, field
-from importlib.resources import files
 from math import isfinite
-from pathlib import Path
 
 from ..contract import QuantityDriver
+from ..io import read_dataset_json
 from .candidates import CostEstimate, CostItem
 
 #: Unit of one of each Core quantity driver.
@@ -446,11 +444,8 @@ def load_cost_model(path=None, *, calibration=None):
     -------
     CostModel
     """
-    root = files("epsm_data.datasets.renovation")
-    data = json.loads(Path(path).read_text() if path else
-                      root.joinpath("cost_model.json").read_text(encoding="utf-8"))
-    cal = json.loads(Path(calibration).read_text() if calibration else
-                     root.joinpath("cost_calibration.json").read_text(encoding="utf-8"))
+    data = read_dataset_json("renovation", "cost_model.json", path or None)
+    cal = read_dataset_json("renovation", "cost_calibration.json", calibration or None)
     factors = {row["key"]: PriceFactor(**row) for row in data["price_factors"]}
     for row in factors.values():
         if row.source not in data["sources"]:

@@ -8,10 +8,10 @@ import json
 import logging
 from collections.abc import Mapping
 from dataclasses import dataclass
-from importlib.resources import files
 from types import MappingProxyType
 
 from .domain.editing import Editable
+from .io import read_dataset_json
 
 logger = logging.getLogger(__name__)
 
@@ -188,8 +188,7 @@ def load_standard_record(name):
     """
     if name not in STANDARD_PROFILES:
         raise ValueError(f"Unknown named profile: {name}")
-    resource = files("epsm_data.datasets.profiles").joinpath(f"{name}.json")
-    record = json.loads(resource.read_text(encoding="utf-8"))
+    record = read_dataset_json("profiles", f"{name}.json")
     if (
         not isinstance(record, dict)
         or record.get("profile_id") != _IDENTITIES[name]
