@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "profile_id": "boverket.energy_class.bfs_2026_10",
+  "source_uri": "https://rinfo.boverket.se/BFS2007-4/pdf/BFS2026-10.pdf",
+  "standard_name": "Boverkets föreskrifter om ändring i föreskrifterna och allmänna råden (BFS 2007:4) om energideklaration för byggnader (BFS 2026:10)",
+  "in_force_from": "2026-10-01",
+  "area_basis": "Atemp",
+  "energy_performance_number": {
+    "name": "energiprestandatal (Etal), kWh/m² Atemp per year",
+    "source_uri": "https://rinfo.boverket.se/BFS2026-9/pdf/BFS2026-9.pdf",
+    "source_locator": "BFS 2026:9, 1 kap. 7–9 §§ and bilaga 1, tabell 1",
+    "definition": "Energy delivered in a normal year for heating, comfort cooling, hot tap water, ventilation and fixed lighting in common and service areas, multiplied per carrier by its weighting factor and divided by Atemp. Energy from sun, wind, ground, air or water produced on the building or its plot is not counted. Fgeo does not enter Etal.",
+    "weighting_factors": {
+      "electricity": 1.8,
+      "district_heating": 0.7,
+      "district_cooling": 0.6,
+      "renewable_fuel": 0.6,
+      "fossil_fuel": 1.8
+    }
+  },
+  "classes": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "class_limits": {
+    "source_locator": "BFS 2026:10, 7 § and bilaga 1: highest Etal per class is a + b·Fgeo; G is above the F limit",
+    "fgeo_profile": "fgeo_bfs_2026_9",
+    "by_category": {
+      "small_house_under_90": {
+        "label_sv": "Småhus, Atemp < 90 m²",
+        "a_b": [
+          [
+            18,
+            72
+          ],
+          [
+            23,
+            96
+          ],
+          [
+            27,
+            121
+          ],
+          [
+            31,
+            145
+          ],
+          [
+            36,
+            169
+          ],
+          [
+            41,
+            198
+          ]
+        ]
+      },
+      "small_house_90_to_130": {
+        "label_sv": "Småhus, 90 m² ≤ Atemp < 130 m²",
+        "a_b": [
+          [
+            18,
+            68
+          ],
+          [
+            21,
+            89
+          ],
+          [
+            25,
+            109
+          ],
+          [
+            29,
+            129
+          ],
+          [
+            32,
+            150
+          ],
+          [
+            37,
+            176
+          ]
+        ]
+      },
+      "small_house_from_130": {
+        "label_sv": "Småhus, 130 m² ≤ Atemp",
+        "a_b": [
+          [
+            17,
+            64
+          ],
+          [
+            20,
+            80
+          ],
+          [
+            23,
+            96
+          ],
+          [
+            26,
+            112
+          ],
+          [
+            28,
+            129
+          ],
+          [
+            33,
+            151
+          ]
+        ]
+      },
+      "multi_family": {
+        "label_sv": "Flerbostadshus",
+        "a_b": [
+          [
+            39,
+            29
+          ],
+          [
+            41,
+            42
+          ],
+          [
+            44,
+            54
+          ],
+          [
+            46,
+            66
+          ],
+          [
+            48,
+            79
+          ],
+          [
+            51,
+            93
+          ]
+        ]
+      },
+      "office": {
+        "label_sv": "Kontor",
+        "a_b": [
+          [
+            27,
+            41
+          ],
+          [
+            34,
+            59
+          ],
+          [
+            40,
+            78
+          ],
+          [
+            47,
+            95
+          ],
+          [
+            53,
+            114
+          ],
+          [
+            62,
+            142
+          ]
+        ]
+      },
+      "education": {
+        "label_sv": "Utbildning",
+        "a_b": [
+          [
+            36,
+            38
+          ],
+          [
+            42,
+            59
+          ],
+          [
+            47,
+            82
+          ],
+          [
+            53,
+            103
+          ],
+          [
+            59,
+            124
+          ],
+          [
+            68,
+            161
+          ]
+        ]
+      },
+      "hospital": {
+        "label_sv": "Sjukhus",
+        "a_b": [
+          [
+            74,
+            37
+          ],
+          [
+            81,
+            50
+          ],
+          [
+            88,
+            63
+          ],
+          [
+            95,
+            76
+          ],
+          [
+            102,
+            89
+          ],
+          [
+            118,
+            120
+          ]
+        ]
+      },
+      "hotel_and_restaurant": {
+        "label_sv": "Logi- och restaurang",
+        "a_b": [
+          [
+            70,
+            22
+          ],
+          [
+            78,
+            53
+          ],
+          [
+            87,
+            83
+          ],
+          [
+            95,
+            114
+          ],
+          [
+            104,
+            144
+          ],
+          [
+            116,
+            185
+          ]
+        ]
+      },
+      "sports": {
+        "label_sv": "Idrott",
+        "a_b": [
+          [
+            40,
+            41
+          ],
+          [
+            46,
+            68
+          ],
+          [
+            53,
+            93
+          ],
+          [
+            59,
+            120
+          ],
+          [
+            66,
+            145
+          ],
+          [
+            75,
+            185
+          ]
+        ]
+      },
+      "retail_and_culture": {
+        "label_sv": "Handel och kultur",
+        "a_b": [
+          [
+            55,
+            34
+          ],
+          [
+            62,
+            49
+          ],
+          [
+            69,
+            64
+          ],
+          [
+            76,
+            78
+          ],
+          [
+            82,
+            94
+          ],
+          [
+            95,
+            122
+          ]
+        ]
+      },
+      "other": {
+        "label_sv": "Annan typ av energianvändande byggnad",
+        "a_b": [
+          [
+            15,
+            25
+          ],
+          [
+            22,
+            55
+          ],
+          [
+            29,
+            85
+          ],
+          [
+            37,
+            113
+          ],
+          [
+            44,
+            143
+          ],
+          [
+            54,
+            185
+          ]
+        ]
+      }
+    },
+    "small_house_atemp_bands_m2": [
+      90,
+      130
+    ]
+  },
+  "not_covered": "Class A0 (zero-emission building, BFS 2026:10 7 a §) depends on criteria in BFS 2026:9 that are not an Etal limit."
+}

@@ -4,6 +4,11 @@
 
 ### New
 
+- Boverket's energy performance number and A to G energy class, as in force from
+  1 October 2026: `energy_performance_number` weights delivered energy per carrier
+  (BFS 2026:9) and `energy_class` reads the class from the limits in BFS 2026:10 for
+  every building category, with the municipality's Fgeo
+  ([#182](https://github.com/SB-Chalmers/epsm_data/issues/182)).
 - Printing a `ConstructionSet`, `Element`, `Component`, `Layer`, `Material`,
   `EnvironmentalFactor` or `RenovationMeasure` now gives one short line with its key
   values and a suggested next step, instead of the full nested record

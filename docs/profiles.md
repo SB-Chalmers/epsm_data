@@ -129,6 +129,43 @@ kWh/m² Atemp per year of heat, before the heating system's efficiency or COP:
 Housing needs `municipality_code`. These are definitions: which types a
 comparison applies them to is its own decision, see [validation](validation.md).
 
+## Energy performance number and energy class
+
+```python
+from epsm_data.profiles import energy_class, energy_performance_number
+
+etal = energy_performance_number({"district_heating": 12000, "electricity": 2000}, 120)
+assert etal == 100.0
+result = energy_class(etal, "multi_family", municipality_code="1480")
+assert result.letter == "D" and result.fgeo == 0.9
+```
+
+The rules in force from 1 October 2026. The energy performance number
+(energiprestandatal, Etal) weights a normal year's delivered energy per carrier
+and divides by Atemp (BFS 2026:9, 1 kap. 7–9 §§, bilaga 1 tabell 1):
+
+| Carrier | Weighting factor |
+| --- | --- |
+| `electricity` | 1.8 |
+| `district_heating` | 0.7 |
+| `district_cooling` | 0.6 |
+| `renewable_fuel` | 0.6 |
+| `fossil_fuel` | 1.8 |
+
+Etal covers heating, comfort cooling, hot tap water, ventilation and fixed
+lighting in common areas. Energy from sun, wind or ambient heat produced on site
+is not counted. The function only weights the figures it is given: say which
+uses they cover where you report the result.
+
+`energy_class` reads the class from the limits in BFS 2026:10, bilaga 1. The
+highest Etal for each class A to F is a + b·Fgeo, with a and b per building
+category, and G is above F. Categories are `small_house` (which needs `atemp_m2`
+for its band: under 90, 90 to 130, from 130 m²), `multi_family`, `office`,
+`education`, `hospital`, `hotel_and_restaurant`, `sports`,
+`retail_and_culture` and `other`. Fgeo is the municipality's value in BFS
+2026:9. The result keeps the limits it used and the source. Class A0 is for
+zero-emission buildings and is not decided by Etal, so it is never returned.
+
 ## Heat-pump delivery
 
 ```python
