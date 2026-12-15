@@ -75,6 +75,8 @@ def test_facade_assumptions_give_a_default_and_four_orientations(catalogue, aid,
     assert sum(ratios.values()) / 4 == pytest.approx(default)
     assert ratios["S"] >= ratios["N"]
     assert facade["basis"] and facade["tier"] in {"tabula", "assumption"}
+    uneven = len(set(ratios.values())) > 1
+    assert facade["orientation_tier"] == ("assumption" if uneven else "uniform")
 
 
 def test_unknown_archetype_has_no_facade_assumptions(catalogue):
@@ -126,7 +128,7 @@ def test_heat_pump_delivery_template_carries_the_field_average_seasonal_cop():
     assert template.template_id == "epsm.heating.heat_pump_field_average"
     assert heating["carrier"] == "heat_pump"
     assert set(heating["heat_pump_cop"]["values"]) == {2.75} and len(heating["heat_pump_cop"]["values"]) == 24
-    assert template.source_references and any("rejected" in note for note in template.notes)
+    assert template.source_references and any("field-average" in note for note in template.notes)
     with pytest.raises(ValueError, match="No heating delivery template"):
         heating_delivery_template("district_heating")
 
@@ -161,3 +163,28 @@ def test_se07_ftx_uses_in_use_recovery_for_every_type(catalogue):
             assert template.template_id == "epsm.ventilation.FTX_060"
             assert template.values["airflow"]["sensible_recovery_effectiveness"] == 0.6
     assert catalogue.get("sf_se06", ventilation="FTX").hvac_template.template_id == "epsm.ventilation.FTX_075"
+
+
+def test_fan_power_follows_boverkets_general_advice_by_installation_year():
+    from epsm_data import RenovationCatalogue, ventilation_fan_power
+
+    assert ventilation_fan_power("S") is None
+    assert [ventilation_fan_power(s).w_per_l_s for s in ("F", "FT", "FTX")] == [0.6, 1.5, 2.0]
+    assert ventilation_fan_power("FTX", year=2020).w_per_l_s == 2.0
+    current = [ventilation_fan_power(s, year=2021) for s in ("F", "FT", "FTX")]
+    assert [value.w_per_l_s for value in current] == [0.5, 1.1, 1.5]
+    assert "BFS 2020:4" in current[0].source and "9:6" in current[0].source
+    assert "BBR 2008" in ventilation_fan_power("F", year=1970).source
+    assert "assumption" in current[0].basis
+    with pytest.raises(ValueError, match="Unknown ventilation system"):
+        ventilation_fan_power("FX")
+
+    renovations = RenovationCatalogue.load(Catalogue.load())
+    ftx = renovations.get("upgrade_ventilation.ftx_080")
+    assert ftx.payload.specific_fan_power_w_per_l_s == 1.5
+    assert any("BFS 2020:4" in reference for reference in ftx.source_references)
+    operation = ftx.payload.operation(ftx.candidate_id, ftx.source_references)
+    assert operation.template.values["delivery"] == {
+        "heating": {"specific_fan_power_w_per_l_s": 1.5}}
+    exhaust = renovations.get("upgrade_ventilation.f")
+    assert exhaust.payload.specific_fan_power_w_per_l_s == 0.5

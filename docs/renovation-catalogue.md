@@ -1,5 +1,7 @@
 # Renovation catalogue
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 A deliberately limited catalogue of renovation **candidates**: what a measure
 installs, never where, how much or at what impact.
 
@@ -17,7 +19,8 @@ installs, never where, how much or at what impact.
 
 `standard` and `advanced` archetype states describe buildings that were
 renovated **before** they entered the stock. They are baselines, not outcomes of
-this catalogue. The catalogue holds no packages per state, and its readiness check
+this catalogue. The catalogue holds no packages per state (the ready-made packages
+below apply to any state), and its readiness check
 never compares against them. Candidates only reuse the shared LoD2 physical
 library (components and window records).
 
@@ -30,7 +33,8 @@ companions) holding one typed **payload** that says what it installs:
 |---|---|---|
 | `LayerAddition` | insulate wall / roof / basement | targets, element areas |
 | `WindowSwap` | replace / upgrade window | targets, window area and count |
-| `SystemSwap` | upgrade ventilation | airflow, units, risers, terminals, ducts |
+| `SystemSwap` | upgrade ventilation | airflow, fan power, units, risers, terminals, ducts |
+| `HeatingSwap` | install heat pump | design heat load (rated capacity) |
 | `PVArray` | install PV | roof area and peak power |
 | `DHWReduction` | reduce DHW | floor area |
 | `Airtightness` | seal envelope | renovated envelope share (an effect) |
@@ -60,6 +64,7 @@ Stage quantities keep priced `drivers` apart from descriptive `effects`.
 | `replace_window` | WINDOW | replace element; old unit removed | – |
 | `upgrade_window` | WINDOW | replace element; unit retained, glazing installed as a product | – |
 | `upgrade_ventilation` | – | replace HVAC template; ducts, units and terminals installed as products | – |
+| `install_heat_pump` | – | replace the heating delivery (generator and seasonal COP); the unit installed as a product per kW | – |
 | `install_pv` | – | add a roof PV array sized from roof area | – |
 | `reduce_dhw` | – | reduce hot-water use; fittings installed as products | – |
 | `seal_envelope` | – | reduce infiltration; dependent on a host, priced with it | – |
@@ -107,7 +112,7 @@ candidate, effect, stage entry and log record, but:
 - `layout` (ventilation only): design airflow, terminal densities, branch and
   main duct lengths, riser spacing, unit size, and the duct networks and terminals
   that are new for each existing system (S, F, FT, FTX)
-- `cost`: a `CostEstimate`, normally supplied by an overlay (see below)
+- `cost`: a `CostEstimate`, bundled where a public price exists or supplied by an overlay (see below)
 
 ## PV
 
@@ -119,14 +124,62 @@ module at 209 W/m2) plus 460 kg CO2e/kWp for inverter and mounting derived from
 IEA PVPS Task 12 (2023). Cost: 12,100 SEK/kWp excl. VAT (IEA PVPS NSR Sweden
 2024, 10–100 kW), split by the published villa cost structure.
 
+## Heat pump
+
+`install_heat_pump.air_water` replaces the space-heat generator with an air-to-water heat
+pump on the existing hydronic distribution. Its `HeatingSwap` payload names the pump
+type, and the seasonal COP comes from the [heating delivery profile](profiles.md#heat-pump-delivery):
+2.4, a Nordic field value (TemaNord 2019:502). The field value is used for new units too,
+because installed performance sits below rated SCOP. The operation replaces only the
+delivery section of the building's HVAC system, so airflow and PV stay as they are.
+Hot water keeps its current supply.
+
+`from_heating` lists the current carriers it may replace (`district_heat`,
+`electric_direct`, `fuel`, `heat_pump`); pass the building's carrier as `heating=` to
+`applies_to` or `StandardPackage.select`. Core sizes the unit from the design heat load
+and reports it under the `heating_capacity_kw` driver. The product
+`heat_pump.air_water_unit` is per kW of rated capacity. Boverket has no generic record
+for heat pumps, so its carbon is a proxy: the Finnish emissions database CO2data gives
+17 kg CO2e per kg for a split air-to-air heat pump, including the refrigerant charge,
+and the unit is assumed to weigh 15 kg per kW. That is 255 kg CO2e per kW for
+production and 7 kg CO2e per kW at end of life. Check the mass against the product you
+choose. Its 20-year service life is a placeholder like the others.
+
+### Existing heat generators
+
+A heat pump replaces whatever generator the building has, so LCA also needs the
+removed unit: its end of life (C1 to C4) and the like-for-like replacements made before
+the swap. `existing_equipment.json` holds those units as products, per kW of rated
+capacity under the `heating_capacity_kw` driver. `RenovationCatalogue.existing_equipment()`
+returns them by ID, and `existing_heat_generator(carrier, fuel=None)` maps Core's
+heating carrier to one:
+
+| Carrier | Fuel | Product | Mass per kW |
+|---|---|---|---|
+| `district_heat` | | `heat_generator.district_heating_substation` | 1.5 kg |
+| `fuel` | `oil` (default) | `heat_generator.boiler_oil` | 10 kg |
+| `fuel` | `gas` | `heat_generator.boiler_gas` | 2 kg |
+| `fuel` | `biomass` | `heat_generator.boiler_biomass` | 15 kg |
+| `electric_direct` | | `heat_generator.electric_boiler` | 5 kg |
+| `heat_pump` | | `heat_pump.air_water_unit` (above) | 15 kg |
+
+Boverket has no generic record for heat generators either, so each unit's mass is
+assessed as galvanised steel (6000000221), which gives production from Boverket and end
+of life from the [end-of-life factors](lifecycle-inputs.md#end-of-life-factors). The masses are EPSM assumptions
+from typical single-family units and leave out oil and accumulator tanks. A building
+with direct electric heating usually has panel radiators and no central unit; the
+electric boiler stands in for it.
+
 ## Low-flow DHW
 
 `reduce_dhw` lowers `dhw_kwh_m2_year` by 25 % (RISE/E2B2 measured 28 %) in the
 operation profile and in zone use overrides. Cost 90 SEK/m2 Atemp (SBUF 11488,
 2009, escalated by an assumed 45 %); carbon 0.2 kg CO2e/m2 A1–A3 from mixer EPDs.
 Products without a Boverket record carry a `CarbonReference` stated per the
-product's unit, with its source URL and method; undeclared modules (here A4 and
-A5) are explicit unknowns. Core passes the reference with each installation and
+product's unit, with its source URL and method. Transport (A4) is a proxy from
+Boverket's value for galvanised steel products and site waste (A5.1) is zero,
+since the product is installed whole; the rest of A5 is an explicit unknown.
+Core passes the reference with each installation and
 LCA reads it like any other external declaration.
 
 ## Cost attribute
@@ -144,8 +197,80 @@ Drivers are the quantities Core resolves: `element_area_m2`, `window_area_m2`,
 `building`. An estimate marked partial must name what it does not price. LCA then
 reports the priced subtotal but leaves the total open.
 
-The bundled dataset carries only publicly sourced prices (PV, DHW). Licensed price books belong in an overlay
-outside the repository. Overlay keys are a candidate ID, `<measure_type>/<role>`
+### Which measures come with a price
+
+The bundled prices are public example costs, good for comparing packages and for a
+first estimate. They are not quotes: use your own prices when a study depends on them.
+
+| Measure | Bundled price | Source |
+|---|---|---|
+| Exterior wall insulation, 100 and 200 mm | 3,900 SEK per m2 of facade, the whole facade job (2023) | BeBo 2024, republished by Boverket |
+| Attic loose fill, all thicknesses and materials | 450 SEK per m2 of attic floor (2023) | BeBo 2024, republished by Boverket |
+| Window replacement, all three windows | 7,000 SEK per m2 of window (2023) | BeBo 2024, republished by Boverket |
+| Insulating glass in the inner sash | 6,200 SEK per m2 of window, with the window renovation (2023) | BeBo 2024, republished by Boverket |
+| FTX ventilation | 350,000 SEK per air handling unit (2023). Partial: ducts, terminals and builder's work are not priced | BeBo 2024, republished by Boverket |
+| Air-to-water heat pump | 7,000 SEK per kW of peak output, installed, excl. VAT (2013, not escalated) | CIT Energy Management 2013 |
+| Roof PV | 12,100 SEK per kWp, excl. VAT (2024) | IEA PVPS NSR Sweden 2024 |
+| Low-flow fittings | 90 SEK per m2 Atemp (2026) | SBUF 11488 |
+| Brick-faced and interior wall insulation, roof boards, basement insulation, exhaust ventilation (F) | none: supply your own | |
+
+Sealing is priced with its host measure. The BeBo table gives one example cost per
+measure for multi-family buildings and does not say whether VAT is included. It has
+one insulation thickness per measure, so the same rate is used for every thickness;
+each estimate's `notes` say what the source example was. The facade and window rates
+are the price of the whole job. Where the facade or the windows are due for
+maintenance anyway, the same table prices the work without the energy measure
+(3,200 SEK per m2 of facade, 3,700 SEK per m2 of window), and the difference is what
+the energy measure adds.
+
+### Cost-centre model
+
+`load_cost_model()` prices every candidate from public quantities and price factors,
+so a study is never left without a cost. Per unit of one of Core's drivers:
+
+```
+cost = k_work × (1 + overhead) × (material × (1 + transport) + labour + plant)
+```
+
+| Centre | Quantity per driver unit | Price factor |
+|---|---|---|
+| material, layers | m³ of material per m² of element: the layer thickness plus 5 % waste | SEK per m³ |
+| material, products and finishes | the product's unit per driver unit (m² of window, item, kW, kWp, m of duct) | SEK per that unit |
+| labour | hours per driver unit, by work type | SEK per hour |
+| plant | m² of scaffold or roof access per driver unit, by work type | SEK per m² |
+| transport, overhead | 5 % of material; 15 % of the direct cost | shares |
+
+```python
+from epsm_data.renovation import load_cost_model
+model = load_cost_model()
+estimate = model.estimate(renovations.get("insulate_roof.attic_cellulose_300"))
+model.quantities(renovations.get("insulate_wall.stone_wool_200"))   # what is priced
+```
+
+The result is a `CostEstimate` with one item per centre and driver, so Core, LCA and
+`evaluate()` read it like any other estimate. Every quantity and price factor states
+its unit, and the model raises when they do not match. Sealing is priced with its
+host measure and has no estimate of its own.
+
+The labour rate is derived from SCB's 2024 pay statistics for carpenters plus
+employer contributions. The material prices, hours and plant are rounded EPSM
+assumptions, marked `assumed` row by row in `datasets/renovation/cost_model.json`.
+Each work type has one calibration factor `k_work` in `cost_calibration.json`; all
+are 1.0 until they are fitted. A licence holder fits them with
+`python tools/calibrate_cost_model.py EXPORT.xlsx`, which compares the uncalibrated
+model with a Wikells Sektionsdata export at the model's price year and takes the
+median ratio per work type. It prints, and with `--write` stores, only the factors
+rounded to two significant figures, the edition they were fitted to and the spread of
+ratios. No price, hour or item text from the price book is printed or stored. The public example costs in the table
+above stay as a check on the model. To use your own figures, copy either file, change
+rows and pass the copies: `load_cost_model(path, calibration=...)`.
+
+### Using your own prices
+
+Prices from licensed price books must stay outside the repository. Put them, or any
+other prices of your own, in an overlay file. An overlay replaces the bundled
+estimate for the measures it names. [`examples/renovation_costs_example.json`](../examples/renovation_costs_example.json)
+shows the format with made-up values. Overlay keys are a candidate ID, `<measure_type>/<role>`
 or `<measure_type>`, and the most specific key wins:
 
 ```python
@@ -168,6 +293,45 @@ For each conditioned part, with a conditioned basement counted as a storey:
 Existing networks are retained. S → FTX adds two networks and both terminal kinds;
 F → FTX adds the supply network and supply terminals.
 
+## Ready-made packages
+
+Four packages bundle existing candidates for quick studies and the sample dataset.
+They are stored in `datasets/renovation/packages.json` and loaded with the bundled
+catalogue:
+
+| Package | Steps (candidates, preferred first) |
+|---|---|
+| `envelope` | wall: stone wool 100 mm; roof: attic loose glass wool 200 mm, or roof board 150 mm on a compact roof; windows: U 0.90 |
+| `windows_ftx` | windows: U 0.90; ventilation: FTX 0.80 |
+| `heat_pump` | heat pump: air-to-water |
+| `deep` | wall: stone wool 200 mm; roof: attic loose glass wool 500 mm, or roof board 250 mm; ground floor: EPS 45 mm + screed; windows: U 0.76; ventilation: FTX 0.80 |
+
+The envelope and deep packages follow the usual and advanced refurbishment levels of
+the Swedish TABULA typology for roofs, floors and windows. The walls use the nearest
+candidates here (TABULA adds 45 mm or 70 mm with panelling, which this catalogue does
+not have). They are EPSM assumptions, not measured renovation practice. Sealing is
+added by Core with its hosts, as for single candidates.
+
+A package is data: it chooses no targets and computes nothing. `select` picks, for one
+building, the first candidate of each step that applies to its construction, roof and
+ventilation. A step with no applicable candidate is listed in `not_applicable`, and the
+rest of the package still applies.
+
+```python
+from epsm_data import Catalogue
+from epsm_data.renovation import RenovationCatalogue
+
+catalogue = Catalogue.load()
+renovations = RenovationCatalogue.load(catalogue)
+deep = renovations.package("deep")
+selection = deep.select(renovations, catalogue.get("sf_se02").construction_set,
+                        roof_topology="cold_attic", ventilation="S")
+selection.candidate_ids   # pass these to Core's Building.renovate, in this order
+```
+
+`RenovationCatalogue.load(..., packages=path)` reads your own package file in the same
+format.
+
 ## Readiness
 
 `RenovationCatalogue.readiness(library)` checks every measure type against every
@@ -182,5 +346,8 @@ installable candidate, and any operation that fails to apply.
 - Service lives are placeholders; B4 replacement is not assessed yet.
 - Materials whose carbon comes from an EPD reference (for example the loose
   glass wool) need external-carbon support in `epsm_lca`.
-- Price books seen so far do not price air handling units, ductwork or window
-  glazing retrofits.
+- No public price was found for ventilation ductwork and terminals, exhaust
+  ventilation, roof boards, basement insulation, or brick-faced and interior wall
+  insulation.
+- The heat pump's carbon is a proxy from an air-to-air unit and an assumed mass per kW.
+  There is no ground-source candidate (its COP is known, but borehole quantities are not).

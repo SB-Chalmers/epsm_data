@@ -10,7 +10,7 @@
         "natural_exchange_ach": 0.5,
         "sensible_recovery_effectiveness": 0
       },
-      "note": "Self-draught. 0.5 ACH is the BBR minimum 0.35 L/(s m2) at a 2.5 m room height; actual self-draught flow varies with weather."
+      "note": "Self-draught. 0.5 ACH is the BBR minimum 0.35 L/(s m2) Atemp at a 2.5 m room height. A consumer that applies the per-area flow on a building's own conditioned volume gets a lower ACH for taller volumes; actual self-draught flow varies with weather."
     },
     "epsm.ventilation.F": {
       "airflow": {
@@ -31,21 +31,21 @@
         "topology": "FTX",
         "sensible_recovery_effectiveness": 0.6
       },
-      "note": "Early heat recovery (cross-flow plate or run-around coil), effectiveness 0.6."
+      "note": "Early heat recovery (cross-flow plate or run-around coil), effectiveness 0.6: an EPSM period assumption, not from a cited source. The same value is the in-use recovery for SE.07, which is sourced (see se07_note)."
     },
     "epsm.ventilation.FTX_075": {
       "airflow": {
         "topology": "FTX",
         "sensible_recovery_effectiveness": 0.75
       },
-      "note": "Typical rotary or counter-flow recovery 2006-2021, effectiveness 0.75."
+      "note": "Rotary or counter-flow recovery 2006-2021, effectiveness 0.75: an EPSM period assumption, not from a cited source. It lies within the field range in se07_note (BeBo 2016 median about 0.70)."
     },
     "epsm.ventilation.FTX_080": {
       "airflow": {
         "topology": "FTX",
         "sensible_recovery_effectiveness": 0.8
       },
-      "note": "Current recovery for new construction and advanced renovation, effectiveness 0.8."
+      "note": "Current rated recovery for new units and advanced renovation, effectiveness 0.8: the rated value of new units noted in se07_note; in-use recovery is lower."
     }
   },
   "renovation": {
@@ -113,7 +113,28 @@
       "SE.07": "FTX_060"
     }
   },
-  "single_family_se07_note": "Single-family SE.07 FTX in use 0.60: field evidence for houses is below the 0.80 kept for other types. In-situ overall efficiency about 60 % with leakage, defrost and imbalance (REHVA Journal large-scale residential analysis, citing Merzkirch et al., Faes et al., Knoll et al.); retrofitted residential MVHR 0.65 +/- 0.24 in use; a modern Swedish single-family house with a ground-source heat pump showed no clear heat-demand difference between exhaust and heat recovery outside sub-zero weather (Energy and Buildings 2025, S0378778825000593); BeBo 2016 multi-family flow-corrected 0.49-0.92, median about 0.70. Proposed 25 November 2026; held-out confirmation pending.",
-  "observed_rule": "An observed S, F or FT system is used as-is in Existing and Standard. An observed FTX is assumed retrofitted (0.75) in buildings before 1976, original early recovery (0.60) in 1976-2005, and period recovery from 2006. Advanced always installs FTX 0.80. SE.07 uses in-use 0.60 for every type (observed_ftx_by_category_era).",
-  "se07_other_types_note": "Multi-family, office and school SE.07 FTX in use 0.60, as for single-family. On every stored building of these cohorts (in-sample, no held-out buildings exist), 0.60 instead of 0.80 raised the +-20 % match from 32.7 to 42.3 % (multi-family, 104), 15 to 40 % (school, 20) and 0 to 20 % (office, 5); 0.50 was worse for multi-family and school. Calibrated, not validated (27 November 2026)."
+  "se07_note": "SE.07 (2022 onwards) uses an in-use FTX heat recovery of 0.60 for every building type, both as the era default and for an observed FTX. Rated recovery of new units is about 0.80, but field studies find lower values in use because of leakage, defrost and imbalance: about 60 % in situ (REHVA Journal large-scale residential analysis, citing Merzkirch et al., Faes et al. and Knoll et al.), 0.65 +/- 0.24 for retrofitted residential MVHR, no clear heat-demand difference between exhaust and heat recovery outside sub-zero weather in a modern Swedish single-family house with a ground-source heat pump (Energy and Buildings 2025, S0378778825000593), and BeBo 2016 multi-family flow-corrected 0.49-0.92 (median about 0.70). Advanced renovation still installs FTX 0.80. See docs/validation.md.",
+  "observed_rule": "An observed S, F or FT system is used as-is in Existing and Standard. An observed FTX is assumed retrofitted (0.75) in buildings before 1976, original early recovery (0.60) in 1976-2005, and period recovery from 2006. These assignments are EPSM assumptions with no cited source. Advanced always installs FTX 0.80. SE.07 uses in-use 0.60 for every type (observed_ftx_by_category_era).",
+  "fan_power": {
+    "unit": "W per l/s, equal to kW per m3/s (SFP)",
+    "basis": "Boverket's general advice on the specific fan power a ventilation system should not exceed at its design airflow. EPSM uses the ceiling as the system's fan power where no measured value is known. Fans installed before the advice existed (2006) get the older values as an assumption; measured SFP can be higher or lower. Self-draught (S) has no fans.",
+    "installed_from": {
+      "2021": {
+        "source": "Boverkets byggregler BFS 2011:6 as amended through BFS 2020:4 (BBR 29, in force 1 September 2020), section 9:6 Effektiv elanvändning, general advice",
+        "values": {
+          "FTX": 1.5,
+          "FT": 1.1,
+          "F": 0.5
+        }
+      },
+      "0": {
+        "source": "Regelsamling för byggande, BBR 2008 (Boverket), section 9:6 Effektiv elanvändning, general advice",
+        "values": {
+          "FTX": 2.0,
+          "FT": 1.5,
+          "F": 0.6
+        }
+      }
+    }
+  }
 }

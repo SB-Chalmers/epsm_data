@@ -1,0 +1,302 @@
+{
+ "schema_version": 1,
+ "basis": "End-of-life climate factors (EN 15978 modules C1 to C4) per kg of removed material, GWP fossil, keyed by the Boverket climate database resource that gives the material's production factors. Boverket's database has no end-of-life modules. Transport (C2) uses Boverket's own lorry and fuel values. C3 and C4 are the values the Finnish national emissions database (CO2data) gives for the matching product; it sends each product either to waste processing (C3) or to disposal (C4), and the other module is zero. Biogenic carbon released at end of life is left out, as in Boverket's GWP-GHG. C1 and C2 are the same for every material; see 'common'.",
+ "sources": {
+  "boverket-klimatdatabas-2.07": {
+   "title": "Boverkets klimatdatabas",
+   "publisher": "Boverket",
+   "version": "02.07.000",
+   "year": 2026,
+   "url": "https://www.boverket.se/sv/klimatdeklaration/klimatdatabas/",
+   "licence": "Public authority data; cite Boverket. Already bundled in datasets/sources/boverket.json.",
+   "note": "Transport basis: lorry energy use per tonne-km, generic last-mile distance and the diesel climate factor (resource 6000000010)."
+  },
+  "co2data-1.01.011": {
+   "title": "CO2data: Emissions database for construction",
+   "publisher": "Finnish Environment Institute (Syke)",
+   "version": "1.01.011 (published 2026-11-24)",
+   "year": 2026,
+   "url": "https://co2data.fi/rakentaminen/",
+   "licence": "Creative Commons Attribution 4.0 (Syke open data licence, https://www.syke.fi/en/environmental-data/use-license-and-responsibilities). Source: Finnish Environment Institute (Syke), CO2data.",
+   "note": "Generic values for products used in Finland. C3 is 'C3' (fossil) of the named resource and C4 its 'C4'. Read from the machine-readable file on 2026-12-15."
+  },
+  "epsm-end-of-life-assumption": {
+   "title": "EPSM end-of-life assumptions",
+   "publisher": "EPSM (epsm_data)",
+   "version": "1",
+   "year": 2026,
+   "url": "https://github.com/SB-Chalmers/epsm_data",
+   "licence": "MIT (this package)",
+   "note": "Assumptions for removal by hand and for the transport distance to waste handling. Replace with project values when known."
+  }
+ },
+ "common": {
+  "C1": {
+   "value_kgco2e_per_kg": 0.0,
+   "source": "epsm-end-of-life-assumption",
+   "status": "assumed",
+   "note": "Parts replaced in a renovation are taken out by hand or with light tools; no machine energy is counted. The source gives demolition (C1) only per m2 of a whole demolished building."
+  },
+  "C2": {
+   "value_kgco2e_per_kg": 0.00899,
+   "source": "boverket-klimatdatabas-2.07",
+   "status": "assumed",
+   "note": "40 km by lorry at 2.5 MJ per tonne-km on diesel MK1 with reduction obligation, 0.0899 kg CO2e/MJ (Boverket resource 6000000010): Boverket's generic last-mile transport, which its own A4 values use for the trip to the site, applied here to the trip from the site to waste handling."
+  }
+ },
+ "factors": [
+  {
+   "boverket_id": "6000000006",
+   "record_id": "7000000214",
+   "record_name": "Glass wool insulation, density 20 kg/m3",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": "",
+   "also_for": [
+    "EPD-IES-0013025:003"
+   ]
+  },
+  {
+   "boverket_id": "6000000007",
+   "record_id": "7000000390",
+   "record_name": "Sawn timber",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000015",
+   "record_id": "7000000263",
+   "record_name": "Gypsum plasterboard, wind shield",
+   "c3_kgco2e_per_kg": 0.0046,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000020",
+   "record_id": "7000000258",
+   "record_name": "Gypsum plasterboard, interiors",
+   "c3_kgco2e_per_kg": 0.0046,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000023",
+   "record_id": "7000000382",
+   "record_name": "Plywood, spruce, uncoated",
+   "c3_kgco2e_per_kg": 0.018,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000029",
+   "record_id": "7000001105",
+   "record_name": "Ready-mix concrete, C25/30",
+   "c3_kgco2e_per_kg": 0.006,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000082",
+   "record_id": "7000000213",
+   "record_name": "Brick, red",
+   "c3_kgco2e_per_kg": 0.005,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000089",
+   "record_id": "7000000236",
+   "record_name": "Expanded clay crushed aggregate",
+   "c3_kgco2e_per_kg": 0.005,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000091",
+   "record_id": "7000000459",
+   "record_name": "Masonry mortar",
+   "c3_kgco2e_per_kg": 0.005,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000092",
+   "record_id": "7000000456",
+   "record_name": "Plastering mortar",
+   "c3_kgco2e_per_kg": 0.005,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000096",
+   "record_id": "7000000995",
+   "record_name": "Autoclaved aerated concrete block, exterior walls",
+   "c3_kgco2e_per_kg": 0.006,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000103",
+   "record_id": "7000000518",
+   "record_name": "Window, triple-glazed, wood-aluminium",
+   "c3_kgco2e_per_kg": 0.018,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000104",
+   "record_id": "7000000518",
+   "record_name": "Window, triple-glazed, wood-aluminium",
+   "c3_kgco2e_per_kg": 0.018,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "assumed",
+   "note": "Proxy: the source has no all-wood window; the wood-aluminium window is used."
+  },
+  {
+   "boverket_id": "6000000106",
+   "record_id": "7000000518",
+   "record_name": "Window, triple-glazed, wood-aluminium",
+   "c3_kgco2e_per_kg": 0.018,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000123",
+   "record_id": "7000000244",
+   "record_name": "Stone wool, low-density for general building insulation",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000125",
+   "record_id": "7000000245",
+   "record_name": "Stone wool insulation for facades",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000127",
+   "record_id": "7000000246",
+   "record_name": "Stone wool insulation for roofs",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000128",
+   "record_id": "7000000247",
+   "record_name": "Stone wool insulation, blowing",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000131",
+   "record_id": "7000000205",
+   "record_name": "EPS insulation",
+   "c3_kgco2e_per_kg": 3.0,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000140",
+   "record_id": "7000000270",
+   "record_name": "Bitumen waterproofing membrane, bottom layer",
+   "c3_kgco2e_per_kg": 0.7,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000175",
+   "record_id": "7000000446",
+   "record_name": "Insulating glass unit",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000203",
+   "record_id": "7000000483",
+   "record_name": "Solar panel, monocrystalline",
+   "c3_kgco2e_per_kg": 0.4,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000211",
+   "record_id": "7000001004",
+   "record_name": "Waste processing, plastics",
+   "c3_kgco2e_per_kg": 3.0,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "assumed",
+   "note": "Proxy: the source has no rubber record; its plastics waste processing is used."
+  },
+  {
+   "boverket_id": "6000000221",
+   "record_id": "7000000654",
+   "record_name": "Waste processing, metal materials",
+   "c3_kgco2e_per_kg": 0.002,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000222",
+   "record_id": "7000000655",
+   "record_name": "Waste disposal",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.011",
+   "status": "assumed",
+   "note": "Proxy: the source has no cement-bonded wood wool record; its general disposal value is used."
+  }
+ ]
+}

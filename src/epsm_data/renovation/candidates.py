@@ -1,8 +1,8 @@
 """Limited renovation catalogue: what a measure installs, never where or how much.
 
 Each candidate carries one typed payload that says what it installs: layers added
-to an element, a window swap, a ventilation system, a PV array, a hot-water
-reduction or tighter joints. A measure type fixes which payload it takes and the
+to an element, a window swap, a ventilation system, a heat pump, a PV array, a
+hot-water reduction or tighter joints. A measure type fixes which payload it takes and the
 element roles it may touch. Core selects targets, resolves geometric quantities
 and records material flows; LCA prices and assesses them. No quantity, impact or
 cost total is calculated here.
@@ -39,8 +39,11 @@ from .operations import (
     SystemOperation,
 )
 
-COST_CATEGORIES = ("material", "labour", "subcontractor", "overhead")
+COST_CATEGORIES = ("material", "labour", "plant", "transport", "subcontractor", "overhead")
 VENTILATION_SYSTEMS = ("S", "F", "FT", "FTX")
+#: Space-heating carriers as Core's delivery step names them.
+HEATING_CARRIERS = ("district_heat", "electric_direct", "fuel", "heat_pump")
+PRODUCT_UNITS = ("item", "m", "m2", "kW")
 
 
 def _positive(value, name, *, zero=False):
@@ -76,8 +79,9 @@ class CostItem:
 
     Parameters
     ----------
-    category : {"material", "labour", "subcontractor", "overhead"}
-        Cost share, kept separate so that labour and material can be reported apart.
+    category : {"material", "labour", "plant", "transport", "subcontractor", "overhead"}
+        Cost centre, kept separate so that each can be reported and re-priced apart.
+        ``"subcontractor"`` is an all-in rate that is not split further.
     rate : float
         Nonnegative amount per driver unit in the estimate's currency.
     driver : str
@@ -151,6 +155,54 @@ class CostEstimate:
     def drivers(self):
         return tuple(dict.fromkeys(item.driver for item in self.items))
 
+    def at_price_year(self, year, indices, *, building="multi_family", growth=None):
+        """Return this estimate in another year's prices, one cost centre at a time.
+
+        Each item is moved with the index of its own category, so labour and
+        material follow their own price trends.
+
+        Parameters
+        ----------
+        year : int
+            The price year wanted.
+        indices : epsm_data.lifecycle.CostIndices
+            Index series per cost centre, such as ``load_cost_indices()``.
+        building : str, optional
+            ``"multi_family"`` or ``"single_family"`` series.
+        growth : float or mapping of str to float, optional
+            Yearly price change after the last published year, as a fraction. One
+            number for every cost centre, or one per category. Without it a year
+            beyond the series raises.
+
+        Returns
+        -------
+        CostEstimate
+            With ``price_year`` set to ``year`` and a note naming the indices used.
+
+        Examples
+        --------
+        >>> from epsm_data.lifecycle import load_cost_indices
+        >>> estimate = CostEstimate("SEK", 2015, (
+        ...     CostItem("material", 100.0, "element_area_m2"),
+        ...     CostItem("labour", 100.0, "element_area_m2")))
+        >>> later = estimate.at_price_year(2025, load_cost_indices())
+        >>> [round(item.rate) for item in later.items]
+        [166, 126]
+        """
+        if year == self.price_year:
+            return self
+        items = []
+        for item in self.items:
+            series = indices.get(item.category, building)
+            rate = growth.get(item.category) if isinstance(growth, Mapping) else growth
+            factor = series.factor(self.price_year, year, growth=rate)
+            items.append(replace(item, rate=item.rate * factor))
+        source = next(iter(indices.sources.values()), None)
+        named = f"{source.publisher}, {source.version}" if source is not None else "the given indices"
+        note = (f"Moved from {self.price_year} to {year} prices per cost centre with {named}"
+                + ("" if growth is None else "; years after the series use the given growth") + ".")
+        return replace(self, price_year=year, items=tuple(items), notes=(*self.notes, note))
+
     def to_dict(self):
         return {"currency": self.currency, "price_year": self.price_year,
                 "items": [item.to_dict() for item in self.items], "coverage": self.coverage,
@@ -171,7 +223,7 @@ class Product:
     """A product installed outside the layered envelope, such as ductwork or glazing.
 
     Core installs ``quantity_per_driver`` units for every driver unit; ``unit`` is
-    "item", "m" or "m2". Mass per unit and either a Boverket resource or a
+    "item", "m", "m2" or "kW" (rated capacity). Mass per unit and either a Boverket resource or a
     ``CarbonReference`` stated per the same unit let LCA assess it.
     """
 
@@ -189,8 +241,8 @@ class Product:
         if not self.product_id.strip() or not self.description.strip():
             raise ValueError("Products require an identity and description")
         object.__setattr__(self, "driver", _driver(self.driver))
-        if self.unit not in {"item", "m", "m2"}:
-            raise ValueError("Product unit must be item, m or m2")
+        if self.unit not in PRODUCT_UNITS:
+            raise ValueError(f"Product unit must be one of {', '.join(PRODUCT_UNITS)}")
         reference = self.carbon_reference
         if isinstance(reference, Mapping):
             reference = CarbonReference.from_dict(reference)
@@ -303,7 +355,7 @@ class Payload:
         """Return a copy with referenced records attached; ``records`` holds lookups."""
         return self
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
         return True
 
     def operations_for(self, element):
@@ -364,7 +416,7 @@ class LayerAddition(Payload):
     def resolve(self, records):
         return replace(self, components=tuple(records.component(i) for i in self.component_ids))
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
         if self.role not in construction.elements:
             return False
         return not (self.roof_topologies and roof_topology not in self.roof_topologies)
@@ -403,7 +455,7 @@ class WindowSwap(Payload):
     def resolve(self, records):
         return replace(self, window=records.window(self.window_id))
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
         return self.role in construction.elements
 
     def operations_for(self, element):
@@ -412,16 +464,20 @@ class WindowSwap(Payload):
 
 @dataclass(frozen=True)
 class SystemSwap(Payload):
-    """A ventilation template with the candidate's airflow and duct layout."""
+    """A ventilation template with the candidate's airflow, duct layout and fan power."""
 
     kind: ClassVar[str] = "system_swap"
     template_id: str
     layout: VentilationLayout
     airflow: Mapping = field(default_factory=dict)
     from_ventilation: tuple[str, ...] = ()
+    specific_fan_power_w_per_l_s: float | None = None
     template: HVACTemplate | None = _resolved()
 
     def __post_init__(self):
+        fans = self.specific_fan_power_w_per_l_s
+        if fans is not None and not (isinstance(fans, (int, float)) and fans >= 0):
+            raise ValueError("specific_fan_power_w_per_l_s must be a non-negative number")
         if isinstance(self.layout, Mapping):
             object.__setattr__(self, "layout", VentilationLayout(**self.layout))
         object.__setattr__(self, "from_ventilation",
@@ -432,7 +488,7 @@ class SystemSwap(Payload):
     def resolve(self, records):
         return replace(self, template=records.template(self.template_id))
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
         return ventilation is None or not self.from_ventilation or ventilation in self.from_ventilation
 
     def operation(self, template_id, source_references=()):
@@ -443,7 +499,67 @@ class SystemSwap(Payload):
                   for key, value in self.template.values.items()}
         values["airflow"] = {**values.get("airflow", {}), **dict(self.airflow),
                              "mechanical_vent_l_s_m2": self.layout.mechanical_vent_l_s_m2}
+        if self.specific_fan_power_w_per_l_s is not None:
+            # Merged by Core into the building's heating delivery, which accounts fans.
+            values["delivery"] = {"heating": {
+                "specific_fan_power_w_per_l_s": self.specific_fan_power_w_per_l_s}}
         template = HVACTemplate(template_id, values,
+                                (*self.template.source_references, *source_references),
+                                self.template.notes)
+        return SystemOperation("replace_hvac", template)
+
+
+@dataclass(frozen=True)
+class HeatingSwap(Payload):
+    """A new heat pump: the delivery template it installs and the carriers it replaces.
+
+    ``heat_pump_type`` selects the seasonal COP from Data's heating delivery profile
+    (``heating_delivery_template``). Core sizes the unit from the building's design
+    heat load and replaces only the delivery section of its HVAC system.
+
+    Examples
+    --------
+    >>> from epsm_data import Catalogue
+    >>> from epsm_data.renovation import RenovationCatalogue
+    >>> renovations = RenovationCatalogue.load(Catalogue.load())
+    >>> heat_pump = renovations.get("install_heat_pump.air_water")
+    >>> heat_pump.payload.template.values["delivery"]["heating"]["carrier"]
+    'heat_pump'
+    >>> heat_pump.applies_to(None, heating="district_heat")
+    True
+    """
+
+    kind: ClassVar[str] = "heating_swap"
+    heat_pump_type: str
+    from_heating: tuple[str, ...] = ()
+    basis: str = ""
+    template: HVACTemplate | None = _resolved()
+
+    def __post_init__(self):
+        if self.heat_pump_type not in ("air_water", "ground"):
+            raise ValueError("heat_pump_type must be air_water or ground")
+        object.__setattr__(self, "from_heating", _texts(self.from_heating, "from_heating"))
+        if set(self.from_heating) - set(HEATING_CARRIERS):
+            raise ValueError(f"from_heating must name {', '.join(HEATING_CARRIERS)}")
+
+    def resolve(self, records):
+        from ..templates import heating_delivery_template
+
+        return replace(self, template=heating_delivery_template(
+            "heat_pump", heat_pump_type=self.heat_pump_type))
+
+    @property
+    def template_id(self):
+        return f"epsm.heating.heat_pump_{self.heat_pump_type}"
+
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
+        return heating is None or not self.from_heating or heating in self.from_heating
+
+    def operation(self, source_references=()):
+        """The HVAC delivery replacement; airflow and renewables stay as they are."""
+        if self.template is None:
+            raise ValueError("Heating swap is not resolved")
+        template = HVACTemplate(self.template.template_id, self.template.values,
                                 (*self.template.source_references, *source_references),
                                 self.template.notes)
         return SystemOperation("replace_hvac", template)
@@ -513,8 +629,8 @@ class Airtightness(Payload):
         return AirtightnessOperation("reduce_infiltration", self.nominal_reduction * envelope_share)
 
 
-PAYLOADS = {cls.kind: cls for cls in (LayerAddition, WindowSwap, SystemSwap, PVArray,
-                                       DHWReduction, Airtightness)}
+PAYLOADS = {cls.kind: cls for cls in (LayerAddition, WindowSwap, SystemSwap, HeatingSwap,
+                                       PVArray, DHWReduction, Airtightness)}
 
 
 @dataclass(frozen=True)
@@ -552,6 +668,9 @@ MEASURE_TYPES = {m.name: m for m in (
                 retains_existing=True, needs_products=True),
     MeasureType("upgrade_ventilation", SystemSwap,
                 description="Install a new ventilation system and the ductwork it needs."),
+    MeasureType("install_heat_pump", HeatingSwap,
+                description="Replace the space-heat generator with a heat pump.",
+                needs_products=True),
     MeasureType("install_pv", PVArray,
                 description="Install a roof PV array sized from the available roof area."),
     MeasureType("reduce_dhw", DHWReduction,
@@ -620,13 +739,18 @@ class RenovationCandidate:
     def role(self):
         return self.payload.target_role
 
-    def applies_to(self, construction, *, roof_topology=None, ventilation=None):
-        """Whether the candidate can be installed on a construction set or system."""
+    def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
+        """Whether the candidate can be installed on a construction set or system.
+
+        ``ventilation`` is the current ventilation system (S, F, FT or FTX) and
+        ``heating`` the current space-heating carrier (one of ``HEATING_CARRIERS``);
+        None means unknown, which does not exclude a candidate.
+        """
         if not self.kind.standalone:
             return any(set(MEASURE_TYPES[h].roles) & set(construction.elements)
                        for h in self.kind.hosts)
         return self.payload.applies_to(construction, roof_topology=roof_topology,
-                                       ventilation=ventilation)
+                                       ventilation=ventilation, heating=heating)
 
     def to_dict(self):
         return {"candidate_id": self.candidate_id, "measure_type": self.measure_type,
@@ -666,10 +790,12 @@ class RenovationCatalogue:
         Definitions with unique identities.
     boverket_resources : mapping, optional
         Source records for products' Boverket references.
+    packages : iterable of StandardPackage, optional
+        Ready-made packages; every candidate they name must be in this catalogue.
     """
 
     def __init__(self, candidates: Iterable[RenovationCandidate] = (), *,
-                 boverket_resources=None, dataset_id=None):
+                 boverket_resources=None, dataset_id=None, packages=()):
         self._candidates = {}
         for candidate in candidates:
             if candidate.candidate_id in self._candidates:
@@ -685,6 +811,108 @@ class RenovationCatalogue:
                                tuple(self._candidates[i] for i in candidate.companions))
         self.boverket_resources = dict(boverket_resources or {})
         self.dataset_id = dataset_id
+        self._packages = {}
+        for package in packages:
+            if package.package_id in self._packages:
+                raise ValueError(f"Duplicate package: {package.package_id}")
+            for step in package.steps:
+                for candidate_id in step.candidates:
+                    candidate = self._candidates.get(candidate_id)
+                    if candidate is None or candidate.measure_type != step.measure_type:
+                        raise ValueError(f"Package {package.package_id} names {candidate_id}, "
+                                         f"which is not a {step.measure_type} candidate here")
+            self._packages[package.package_id] = package
+
+    @property
+    def packages(self):
+        """Ready-made packages, as ``StandardPackage`` records (see ``docs/renovation-catalogue.md``)."""
+        return tuple(self._packages.values())
+
+    def package(self, package_id):
+        """Return one ready-made package by ID, for example ``"envelope"``."""
+        try:
+            return self._packages[package_id]
+        except KeyError:
+            raise KeyError(f"Unknown package {package_id!r}; available: "
+                           f"{', '.join(self._packages)}") from None
+
+    def existing_equipment(self):
+        """Return equipment a building may already have, as products keyed by ID.
+
+        The records come from the bundled ``existing_equipment.json``: heat
+        generators such as a district-heating substation or a boiler, per kW of
+        rated heating capacity, so that a measure which replaces one can count
+        its removal and its earlier replacements. The air-to-water heat pump of
+        this catalogue's heat-pump candidates is included for buildings that
+        already have one. Their Boverket records are added to
+        ``boverket_resources``.
+
+        Returns
+        -------
+        dict of str to Product
+
+        Examples
+        --------
+        >>> from epsm_data import Catalogue
+        >>> renovations = RenovationCatalogue.load(Catalogue.load())
+        >>> renovations.existing_equipment()["heat_generator.boiler_oil"].unit
+        'kW'
+        """
+        data = _existing_equipment_data()
+        products = {r["product_id"]: Product(**r) for r in data["products"]}
+        heat_pump = data["carriers"]["heat_pump"]
+        for candidate in self:
+            for product in candidate.products:
+                if product.product_id == heat_pump:
+                    products.setdefault(heat_pump, product)
+        missing = {p.boverket_id for p in products.values() if p.boverket_id} - set(
+            self.boverket_resources)
+        self.boverket_resources.update(_boverket_resources(missing))
+        return products
+
+    def existing_heat_generator(self, carrier, fuel=None):
+        """Return the ID of the existing heat generator for a heating carrier.
+
+        Parameters
+        ----------
+        carrier : {"district_heat", "electric_direct", "fuel", "heat_pump"}
+            The building's heating carrier, as Core names it.
+        fuel : {"oil", "gas", "biomass"}, optional
+            The fuel, for ``carrier="fuel"`` only; oil when omitted.
+
+        Returns
+        -------
+        str
+            A key of :meth:`existing_equipment`.
+
+        Raises
+        ------
+        ValueError
+            The carrier or fuel is unknown, or a fuel is given for another carrier.
+
+        Examples
+        --------
+        >>> from epsm_data import Catalogue
+        >>> renovations = RenovationCatalogue.load(Catalogue.load())
+        >>> renovations.existing_heat_generator("district_heat")
+        'heat_generator.district_heating_substation'
+        >>> renovations.existing_heat_generator("fuel", "biomass")
+        'heat_generator.boiler_biomass'
+        """
+        data = _existing_equipment_data()
+        carriers = data["carriers"]
+        if carrier not in carriers:
+            raise ValueError(f"Unknown heating carrier {carrier!r}; expected one of "
+                             f"{', '.join(carriers)}")
+        target = carriers[carrier]
+        if not isinstance(target, Mapping):
+            if fuel is not None:
+                raise ValueError(f"A fuel applies only to carrier 'fuel', not {carrier!r}")
+            return target
+        fuel = data["default_fuel"] if fuel is None else fuel
+        if fuel not in target:
+            raise ValueError(f"Unknown fuel {fuel!r}; expected one of {', '.join(target)}")
+        return target[fuel]
 
     def __iter__(self):
         return iter(self._candidates.values())
@@ -704,7 +932,7 @@ class RenovationCatalogue:
                      and (role is None or c.role == role))
 
     @classmethod
-    def load(cls, library, path=None, *, costs=None):
+    def load(cls, library, path=None, *, costs=None, packages=None):
         """Load candidates and resolve their references against a loaded LoD2 catalogue.
 
         Parameters
@@ -717,6 +945,9 @@ class RenovationCatalogue:
             Cost overlay keyed by candidate ID, ``"<measure_type>/<role>"`` or
             ``"<measure_type>"``; the most specific key wins. Licensed price data
             belongs in such an overlay, outside the repository.
+        packages : path-like, optional
+            Package definitions. The bundled ``packages.json`` is read when both
+            ``path`` and ``packages`` are omitted; a custom ``path`` alone has none.
         """
         if path is None:
             source = files("epsm_data.datasets.renovation").joinpath("catalogue.json")
@@ -747,8 +978,13 @@ class RenovationCatalogue:
                     break
             candidates.append(RenovationCandidate(**values))
         referenced = {p.boverket_id for c in candidates for p in c.products if p.boverket_id}
+        from .packages import load_packages
+
+        bundled = path is None and packages is None
         return cls(candidates, boverket_resources=_boverket_resources(referenced),
-                   dataset_id=data.get("dataset_id"))
+                   dataset_id=data.get("dataset_id"),
+                   packages=load_packages() if bundled else
+                   load_packages(packages) if packages is not None else ())
 
     def readiness(self, library):
         """Check that every measure type can be installed on every archetype as it stands.
@@ -852,6 +1088,14 @@ def _cost_overlay(costs):
     data = costs if isinstance(costs, Mapping) else json.loads(Path(costs).read_text(encoding="utf-8"))
     data = data.get("costs", data)
     return {key: CostEstimate.from_dict(value) for key, value in data.items()}
+
+
+def _existing_equipment_data():
+    source = files("epsm_data.datasets.renovation").joinpath("existing_equipment.json")
+    data = json.loads(source.read_text(encoding="utf-8"))
+    if data.get("schema_version") != 1:
+        raise ValueError("Unsupported existing equipment schema")
+    return data
 
 
 def _boverket_resources(identifiers):

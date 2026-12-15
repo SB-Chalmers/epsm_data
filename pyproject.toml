@@ -18,6 +18,7 @@ geography = ["geopandas>=1.0,<2"]
 visualization = ["matplotlib>=3.9,<4"]
 honeybee = ["honeybee-energy>=1.100,<2"]
 dev = ["pytest>=8", "ruff>=0.11", "build>=1", "nbformat>=5", "nbclient>=0.10", "ipykernel>=6"]
+docs = ["sphinx>=7"]
 
 [project.urls]
 Repository = "https://github.com/SB-Chalmers/epsm_data"
@@ -38,6 +39,8 @@ epsm-catalogue = "epsm_data.cli:main"
 "epsm_data.datasets.climate_zones" = ["*.json", "*.json.gz"]
 "epsm_data.datasets.sources" = ["*.json", "LICENSE-*.txt"]
 "epsm_data.datasets.renovation" = ["*.json"]
+"epsm_data.datasets.schemas" = ["*.json"]
+"epsm_data.datasets.lifecycle" = ["*.json"]
 
 [tool.setuptools.dynamic]
 version = {attr = "epsm_data._version.__version__"}

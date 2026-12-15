@@ -1,40 +1,49 @@
-# Fridhemsskolan: published and provisional school layers
+# Fridhemsskolan (2017) school case study
 
-PUB-611 is Fayad Abdalla Mohamed Ahmed (2017), *Energy Audit in Educational
-Buildings: Case Study of Fridhemsskolan in Gävle*, a University of Gävle student
-thesis, Master degree (one year), 15 HE, Energy Systems. **No DOI is assigned.**
-[Public DiVA PDF](https://www.diva-portal.org/smash/get/diva2%3A1139939/FULLTEXT01.pdf).
-The user's Linux PUB-611 PDF and catalogue-markdown paths were unavailable on
-this Mac. The public PDF was inspected instead: Table 3-1 (printed p.19 / PDF
-p.28), p.20 / PDF p.29, and Appendix Figures 8-11 to 8-14 (pp.56-57).
+## Source
 
-PUB-003 is a separate peer-reviewed paper, Steen Englund et al. (2020),
-*Measured and Simulated Energy Use in a Secondary School Building in Sweden -
-A Case Study of Validation, Airing, and Occupancy Behaviour*, DOI
-[10.3390/en13092325](https://doi.org/10.3390/en13092325). Its existing school
-opaque LoD1 anchors are not overwritten or attributed to PUB-611. The 2.7
-window target now comes from the separately documented school period profile;
-it numerically agrees with the PUB-003 window input.
+Fayad Abdalla Mohamed Ahmed (2017), *Energy Audit in Educational Buildings: Case Study of
+Fridhemsskolan in Gävle*, master's thesis (one year, 15 HE, Energy Systems), University of
+Gävle. No DOI. [PDF on DiVA](https://www.diva-portal.org/smash/get/diva2%3A1139939/FULLTEXT01.pdf).
+Pages used: Table 3-1 (printed p. 19), p. 20, and Appendix Figures 8-11 to 8-14
+(pp. 56–57).
 
-## One representative and source corrections
+A separate paper on another Swedish school, Steen Englund et al. (2020), *Measured and
+Simulated Energy Use in a Secondary School Building in Sweden*, Energies, DOI
+[10.3390/en13092325](https://doi.org/10.3390/en13092325), supplied earlier school
+U-value targets. It is not the same building.
 
-The user selected **Hus 1/3**. The alternative `school_fridhem` Existing state has one
-external wall, roof, ground floor, partition, intermediate floor and window.
-The window uses the dominant Hus 1 source system; there is no Hus 3 window
-variant in the JSON contract. Year 1960 and the SE.02 assignment are provisional
-catalogue conventions, not a verified construction date for Fridhemsskolan.
+## What this note records
 
-Visual inspection resolves a merged-row transcription issue: the **23 mm wood
-row belongs to the roof**, not the Hus 1/3 external wall. Table 3-1 lists four
-wall layers. Figure 8-11 explicitly labels their list inside to outside. Its
-IDA ICE screenshot reports U=0.1568, different from Table 3-1's 0.17. Any added
-wood wall cladding is a modelling hypothesis, not a published fifth layer.
+The published wall, roof, ground and window data of buildings Hus 1 and Hus 3, plus the
+layers that had to be assumed to make a full construction set.
 
-Roof Table 3-1 ends with gypsum followed by the 28 mm framing zone; Figure 8-12
-shows framing followed by gypsum and U=0.1365 rather than the table's 0.15.
-The JSON retains table order, records the disagreement and marks the assumed
-wood-outside physical orientation provisional. The printed conductivity typo
-`0..22` for roof gypsum is interpreted as 0.22 and documented here.
+## Where it is used
+
+Nowhere in the current catalogue. This was drafted as an alternative school SE.02
+representative and was **not adopted**: too many of its properties are assumptions. The
+current school recipes are described in
+[the non-residential recipe note](nonresidential_current_recipe_contract.md). The building
+is also mentioned in [validation](../docs/validation.md#reference-buildings) as a possible
+reference building, which it cannot be: one district-heating meter covers nine buildings.
+
+## Limits
+
+- 1960 and the SE.02 assignment are a convention, not a verified construction date.
+- The source gives conductivity but not density, specific heat or absorptance. Those
+  values are proxies.
+- Several layers (wall cladding, partition, intermediate floor, window panes) are
+  assumptions and are marked as such below.
+
+## Source corrections
+
+- The 23 mm wood row in Table 3-1 belongs to the roof, not the Hus 1/3 external wall. The
+  wall has four published layers, listed inside to outside (Figure 8-11). The IDA ICE
+  screenshot reports U 0.1568, against 0.17 in Table 3-1.
+- For the roof, Table 3-1 ends with gypsum then the 28 mm framing zone; Figure 8-12 shows
+  framing then gypsum, and U 0.1365 against the table's 0.15. The draft keeps the table
+  order and treats the wood-outside orientation as an assumption.
+- The printed roof gypsum conductivity `0..22` is read as 0.22.
 
 ## Published opaque layers
 
@@ -60,10 +69,10 @@ Macadam remains numerical layer evidence, not a validated ground boundary.
 - Wall: add 23 mm exterior wood cladding as **provisional** weather-side finish.
   Reverse only the four published wall rows for EPSM outside-to-inside order.
 - Partition: 13 mm gypsum + 95 mm homogenized stud/wool zone + 13 mm gypsum.
-  The supplied range was 70-95 mm; 95 mm is a selected hypothesis, not evidence.
+  The typical range is 70-95 mm; 95 mm is an assumption, not evidence.
 - Intermediate floor: 2.5 mm assumed linoleum finish + 60 mm screed/topping +
   225 mm concrete slab + 150 mm equivalent ceiling cavity + 13 mm gypsum.
-  The user supplied topping/slab ranges of 50-70 / 200-250 mm. The exact finish
+  Typical topping and slab ranges are 50-70 and 200-250 mm. The exact finish
   and 150 mm cavity depth are additional assumptions; cavity physics is unvalidated.
 - Detailed window: low-E 4 + argon 16 + clear glass 4 + argon 16 + low-E 4 mm,
   with wood or wood/aluminium frame. **Every detailed glazing layer and frame
@@ -93,27 +102,3 @@ is reported as 0.7; its material identity remains unknown. The roof includes
 both 28 and 45 mm framing zones and wool 270 mm, with U=0.102. The ground stack
 is the same. Figure 8-14 differs in roof air-gap/order details; it reports
 U=0.1023. The thesis identifies a basement classroom but not its wall build-up.
-
-## Coverage, acceptance and exports
-
-This is an earlier unassigned alternative to the canonical School SE.02 recipe;
-it contributes no current portable catalogue slots. The historical authoring
-workflow reported coverage **864/1080** after its MF, SF, Office and canonical
-School completions. Those historical counters are not the current portable
-catalogue's 28 archetypes/76 configurations/228 climate assignments. The Fridhem
-draft has open provisional-property, mapping and source-selection review items
-and is **not accepted as a canonical period representative**.
-
-The earlier school LoD1 targets used PUB-003 for wall 0.32, roof 0.15 and ground 0.22;
-the period profile supplies window 2.7. Internal wall 1.271 and intermediate floor
-2.190288 are office proxies. PUB-003's ground
-value has an effective-ground interpretation. Fridhem source and layer-only
-values are stored separately; no thickness is tuned to this different reference.
-
-Honeybee and core nominal handovers preserve depth, resistance, mass/capacity
-and reciprocal order. They carry draft/provisional labels. Native parser success
-means a payload can be read; it does not establish that inferred assemblies,
-optics, ground heat transfer or carbon are source-validated. The portable JSON
-retains detailed assembly annotations. No renovated Fridhem states are inferred;
-canonical current period choices and their limits are documented in
-[the current recipe contract](nonresidential_current_recipe_contract.md).

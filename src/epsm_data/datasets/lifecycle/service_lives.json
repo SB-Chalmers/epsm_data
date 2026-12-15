@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "basis": "Service lives of building components, for scheduling the replacement of existing parts. An entry may be limited to construction eras (SE.01-SE.07); an entry without eras applies to every era. The construction era otherwise gives a component's install year. Values with status 'missing' are reported as incomplete, never as zero.",
+  "sources": {
+    "epsm-renovation-assumption": {
+      "title": "EPSM renovation catalogue service lives",
+      "publisher": "EPSM (epsm_data)",
+      "version": "tools/build_renovation_catalogue.py SERVICE_LIFE",
+      "year": 2026,
+      "url": "https://github.com/SB-Chalmers/epsm_data",
+      "licence": "MIT (this package)",
+      "note": "Reference service lives already used for renovation candidates. Assumptions, to be replaced by a sourced table."
+    },
+    "bbsr-bnb-2017": {
+      "title": "Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB",
+      "publisher": "Bundesinstitut für Bau-, Stadt- und Raumforschung (BBSR)",
+      "version": "Stand 24.02.2017",
+      "year": 2017,
+      "url": "https://www.nachhaltigesbauen.de/fileadmin/pdf/Nutzungsdauer_Bauteile/BNB_Nutzungsdauern_von_Bauteilen_2017-02-24.pdf",
+      "licence": "No licence or reuse terms are stated in the document; values are cited with attribution to BBSR.",
+      "note": "Covers construction elements only (cost groups 320-370); building services (cost group 400) are not in it. '≥ 50 a' rows are entered as 50 years, the table's reference period."
+    },
+    "dea-technology-data-heating-0007": {
+      "title": "Technology Data – Heating installations (data sheets)",
+      "publisher": "Danish Energy Agency and Energinet",
+      "version": "0007, April 2026",
+      "year": 2026,
+      "url": "https://ens.dk/media/8518/download",
+      "licence": "CC BY 4.0 (stated on the workbook's Index sheet); cite the Danish Energy Agency and Energinet.",
+      "note": "'Technical economic lifetime [years]', central estimate for 2025, from sheet alldata_flat of evidence/lifecycle_sources/dea_technology_data_heating_installations_0007.xlsx. Covers heat generation and substations; not radiators, hot-water heaters, ventilation units or PV."
+    }
+  },
+  "service_lives": [
+    {
+      "component": "window",
+      "service_life_years": 40,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "sourced",
+      "note": "BBSR 334.212, frame and sash of plastic or treated softwood: 40 a (the usual Swedish window). Aluminium or hardwood frames are ≥ 50 a (334.211); glazing alone is 30 a (334.316)."
+    },
+    {
+      "component": "ventilation_unit",
+      "service_life_years": 25,
+      "eras": null,
+      "source": "epsm-renovation-assumption",
+      "status": "assumed",
+      "note": "Same as the upgrade_ventilation candidate."
+    },
+    {
+      "component": "heat_pump",
+      "service_life_years": 20,
+      "eras": null,
+      "source": "dea-technology-data-heating-0007",
+      "status": "sourced",
+      "note": "DEA 207 air-to-water heat pump, single-family and apartment, existing and new: 20 a (range 14–25). Ground-to-water 22 a (18–40), air-to-air 14 a (10–20), exhaust-air 15 a (10–20)."
+    },
+    {
+      "component": "pv_array",
+      "service_life_years": 30,
+      "eras": null,
+      "source": "epsm-renovation-assumption",
+      "status": "assumed",
+      "note": "Same as the install_pv candidate."
+    },
+    {
+      "component": "external_wall_insulation",
+      "service_life_years": 50,
+      "eras": null,
+      "source": "epsm-renovation-assumption",
+      "status": "assumed",
+      "note": "Same as the insulate_wall candidate. BBSR: cavity insulation ≥ 50 a (335.611), ETICS 40 a (335.641); not changed until the candidate's construction is fixed."
+    },
+    {
+      "component": "roof_insulation",
+      "service_life_years": 50,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "sourced",
+      "note": "BBSR 364.211, insulation between, on or under rafters: ≥ 50 a."
+    },
+    {
+      "component": "roof_covering",
+      "service_life_years": 50,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "sourced",
+      "note": "BBSR 363.512/363.513, clay or concrete tiles: ≥ 50 a. Coated galvanised steel 45 a (363.516), bitumen shingles 25 a (363.519)."
+    },
+    {
+      "component": "facade_render",
+      "service_life_years": 45,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "sourced",
+      "note": "BBSR 335.311, mineral render on a solid backing: 45 a. Render on insulation is 30 a (335.314)."
+    },
+    {
+      "component": "external_door",
+      "service_life_years": 35,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "sourced",
+      "note": "BBSR 334.115, standard softwood door: 35 a. Hardwood or metal ≥ 50 a, wood-based board or plastic 40 a."
+    },
+    {
+      "component": "district_heating_substation",
+      "service_life_years": 25,
+      "eras": null,
+      "source": "dea-technology-data-heating-0007",
+      "status": "sourced",
+      "note": "DEA 203 district heating substation, direct and indirect, every variant: 25 a (range 20–30)."
+    },
+    {
+      "component": "boiler",
+      "service_life_years": 20,
+      "eras": null,
+      "source": "dea-technology-data-heating-0007",
+      "status": "sourced",
+      "note": "DEA 201/202/204 oil, gas and automatic biomass boilers, single-family: 20 a (range 15–25); apartment buildings 25 a (20–30). Electric boilers (209) 25 a (15–30). Use an override for apartment buildings or electric boilers."
+    },
+    {
+      "component": "radiators",
+      "service_life_years": null,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "missing",
+      "note": "Neither BBSR nor the DEA heating data cover this; a public source is still needed."
+    },
+    {
+      "component": "hot_water_heater",
+      "service_life_years": null,
+      "eras": null,
+      "source": "bbsr-bnb-2017",
+      "status": "missing",
+      "note": "Neither BBSR nor the DEA heating data cover this; a public source is still needed."
+    }
+  ]
+}

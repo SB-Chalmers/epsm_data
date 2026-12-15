@@ -419,7 +419,8 @@ def bridged_construction(construction, uplift_fraction):
     """``construction`` with its U-factor raised by ``uplift_fraction``.
 
     The layer with the largest resistance loses the extra conductance, keeping its
-    thickness and mass.
+    thickness and mass. When that layer alone cannot carry it, as in a construction
+    with several insulation layers, every layer loses the same share of its resistance.
     """
     from honeybee_energy.construction.opaque import OpaqueConstruction
 
@@ -427,11 +428,17 @@ def bridged_construction(construction, uplift_fraction):
     target_r = 1 / (construction.u_factor * (1 + uplift_fraction))
     delta = 1 / construction.u_factor - target_r
     layer = max(range(len(materials)), key=lambda i: materials[i].r_value)
-    material = materials[layer]
-    if delta >= material.r_value:
+    total = sum(m.r_value for m in materials)
+    if delta >= total:
         raise ValueError(f"Thermal bridge uplift too large for {construction.identifier}")
-    material.identifier = f"{material.identifier}_bridged_{uplift_fraction:.4f}"[:100]
-    material.conductivity = material.thickness / (material.r_value - delta)
+    if delta < materials[layer].r_value:
+        shares = {layer: delta}
+    else:
+        shares = {i: m.r_value * delta / total for i, m in enumerate(materials)}
+    for i, cut in shares.items():
+        material = materials[i]
+        material.identifier = f"{material.identifier}_bridged_{uplift_fraction:.4f}"[:100]
+        material.conductivity = material.thickness / (material.r_value - cut)
     bridged = OpaqueConstruction(f"{construction.identifier}_bridged_{uplift_fraction:.4f}"[:100],
                                  materials)
     bridged.user_data = {"thermal_bridge_uplift_fraction": uplift_fraction}

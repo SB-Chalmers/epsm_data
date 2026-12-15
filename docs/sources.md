@@ -1,5 +1,7 @@
 # Material and carbon sources
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 Every catalogue material points to a thermal record and, where one exists, an
 embodied-carbon record. These records are kept in a pinned local copy, the
 **source cache**, in `src/epsm_data/datasets/sources/`. Loading and checking it
@@ -79,7 +81,22 @@ List them, with links and where to read:
 epsm-catalogue --epd
 ```
 
-Enter a value exactly as printed in the EPD, per its declared unit. The command
+Fetch them from EPD International's public EPD data. Each EPD is published as an
+ILCD+EPD dataset on EPD International's data node (`data.environdec.com`, also listed
+on the ECO Platform portal). The command finds the dataset by registration number,
+reads the GWP-GHG result per module, converts it to the reference's unit and saves it
+on your machine; nothing is uploaded:
+
+```bash
+epsm-catalogue --epd-fetch all
+epsm-catalogue --epd-fetch EPD-IES-0013025:003 --dataset <UUID>
+```
+
+When an EPD has more than one public dataset, the command lists them and you pick the
+one for the product with `--dataset`. Check the saved value against the EPD's PDF,
+whose page and row the `--epd` listing names.
+
+Or enter a value yourself, exactly as printed in the EPD, per its declared unit. The command
 divides by the listed `per_declared_unit` (for example 1000 for a declared unit of
 1000 kg) and saves the result:
 

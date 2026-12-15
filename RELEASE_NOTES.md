@@ -2,73 +2,244 @@
 
 ## Unreleased
 
+### New
+
+- Opt-in measured internal gains: `select_operating_profile(..., internal_gains="measured")`
+  sets office business electricity to 57.1 kWh/m² (STIL survey) instead of Sveby's 50.
+  Not cohort-tested; other uses keep Sveby with a note (#34).
+- End-of-life transport (C2) now uses Boverket's own lorry, fuel and last-mile
+  distance (0.00899 kg CO2e/kg) in place of a CO2data lorry value and an assumed 50 km.
+  CO2data remains only where Boverket has no value: waste processing, disposal and the
+  heat pump unit ([#151](https://github.com/SB-Chalmers/epsm_data/issues/151)).
+- Existing heat generators as products, so a measure that replaces one can count
+  its removal: `RenovationCatalogue.existing_equipment()` and
+  `existing_heat_generator(carrier, fuel=None)` give a district-heating substation,
+  oil, gas or biomass boiler, or electric boiler per kW of rated capacity, assessed as
+  galvanised steel with assumed masses (#149).
+- `tools/calibrate_cost_model.py` fits the cost model's `k_work` factors to a licensed
+  price book export on the licence holder's machine and stores only the rounded
+  factors ([#143](https://github.com/SB-Chalmers/epsm_data/issues/143)).
+- A public cost-centre model prices every renovation candidate
+  (`epsm_data.renovation.load_cost_model()`): material quantities from the candidate's
+  own layers and products, labour hours and plant by work type, transport and
+  overhead, each with a unit, a price factor and a status. It returns the usual
+  `CostEstimate` per Core driver and has one calibration factor per work type
+- Price trends per cost centre: `epsm_data.lifecycle.load_cost_indices()` gives
+  Statistics Sweden's construction cost index for materials, labour, plant, transport
+  and overheads, 1990 to 2026. `CostEstimate.at_price_year(year, indices)` moves each
+  cost item with its own series, and `growth=` projects beyond the last published
+  year. Cost items may now use the categories `plant` and `transport`
+  ([#143](https://github.com/SB-Chalmers/epsm_data/issues/143)).
+- End-of-life climate factors (modules C1 to C4) for every Boverket resource the
+  catalogues use: `epsm_data.lifecycle.load_end_of_life_factors()`. Waste processing
+  and disposal come from the Finnish emissions database CO2data (Syke, CC BY 4.0);
+  taking the part out and transport are stated assumptions. The heat pump unit now has
+  a proxy carbon value per kW, and the low-flow fittings and PV balance of system carry
+  end-of-life modules and a proxy transport value, so packages that remove or replace parts can get a climate total
+  ([#119](https://github.com/SB-Chalmers/epsm_data/issues/119)). See
+  [lifecycle inputs](docs/lifecycle-inputs.md#end-of-life-factors).
+- An API reference built from the docstrings with Sphinx (`docs/conf.py`, `docs/index.rst`,
+  the new `docs` extra). Pull-request checks build it with `-W` and run the docstring
+  examples ([#98](https://github.com/SB-Chalmers/epsm_data/issues/98)).
+- Public example prices for more renovation measures: exterior wall insulation, attic
+  loose fill, window replacement, insulating glass, FTX air handling units (partial)
+  and the air-to-water heat pump. Sources are BeBo's 2024 cost guide as republished by
+  Boverket, and CIT Energy Management (2013) for the heat pump. 16 of 26 candidates
+  now carry a price; `examples/renovation_costs_example.json` shows how to supply your
+  own ([#86](https://github.com/SB-Chalmers/epsm_data/issues/86)).
+- `ventilation_fan_power(system, year=None)` gives the specific fan power of F, FT and
+  FTX systems from Boverket's general advice to BBR section 9:6, with its source. The
+  ventilation renovation measures now carry the current values (FTX 1.5, F 0.5 W per
+  l/s) as `SystemSwap.specific_fan_power_w_per_l_s`, so a building that gets fans also
+  gets their electricity. See [profiles](docs/profiles.md#fan-power)
+  ([#120](https://github.com/SB-Chalmers/epsm_data/issues/120)).
+- `epsm_data.lifecycle`: yearly carrier climate factors and prices
+  (`load_carrier_scenarios`) and component service lives (`load_service_lives`), each
+  value with its source. Missing values raise `IncompleteValueError`, never zero.
+  Four Energimyndigheten 2025 scenarios give yearly electricity and district heating
+  climate factors for 2023–2060, converted by `tools/build_carrier_scenarios.py`.
+  Electricity (SCB, 2025) and district heating (Nils Holgersson, 2025) prices are
+  filled, and service lives of windows, doors, roof coverings, render and roof
+  insulation come from BBSR's 2017 table. See
+  [lifecycle inputs](docs/lifecycle-inputs.md).
+- `Catalogue.weather_shell(archetype_id, state=None)` returns a configuration's
+  representative weather shell as a layered `ROOF` element, so an authoring model
+  over a cold attic can carry the same roof that the handover's thermal values
+  describe ([#115](https://github.com/SB-Chalmers/epsm_data/issues/115)).
+- Carbon references and environmental factors can be stated per `kW` of rated
+  capacity, so a heat pump's carbon can follow its size.
+- A heat-pump renovation measure, `install_heat_pump.air_water`: a new `install_heat_pump`
+  measure type with a `HeatingSwap` payload that replaces the heating delivery
+  (seasonal COP 2.4), a `heating_capacity_kw` quantity driver, products per `kW`, and a
+  `heat_pump` package. `applies_to` and `StandardPackage.select` take the current
+  heating carrier as `heating=`. Carbon and cost are marked incomplete. Core needs a
+  resolver for the new payload (SB-Chalmers/epsm_core#146).
+- A versioned catalogue export for tools that cannot import Python:
+  `epsm-catalogue --export FILE`, covering the LoD2 catalogue, the renovation candidates
+  and the ready-made packages, with a JSON Schema in the package. Each GitHub release
+  gets the file attached. See [catalogue export](docs/catalogue.md#catalogue-export-for-other-tools).
+- `Catalogue.reduced_order_inputs(archetype_id)` returns the values a reduced-order
+  (RC) model needs for one configuration: U-values, window properties and ratios,
+  infiltration, the ventilation template and the room-side layers that store heat. It
+  replaces hard-coded presets such as epsm_rc's `create_swedish_villa`; see
+  [reduced-order models](docs/reduced-order.md).
+- Three ready-made renovation packages, `envelope`, `windows_ftx` and `deep`, built from
+  existing candidates: `RenovationCatalogue.packages`, `RenovationCatalogue.package(id)`
+  and `StandardPackage.select(...)`, which picks the candidates that fit one building
+  and lists the steps that don't apply. See
+  [ready-made packages](docs/renovation-catalogue.md#ready-made-packages).
+
+### Renamed or removed
+
+These old names are gone; importing or reading them now fails. Use the new name.
+
+| Old | Use instead |
+| --- | --- |
+| `epsm_data.classification` | `epsm_data.catalogue.keys` |
+| `epsm_data.library` | `epsm_data.catalogue.catalogue` |
+| `epsm_data.nominal` | `epsm_data.catalogue.handover`, or the package root |
+| `epsm_data.operations` | `epsm_data.renovation.operations` |
+| `epsm_data.serialization` | `epsm_data.catalogue.serialization`, or the package root |
+| `epsm_data.thermal.boundary_conditions.get_boundary_resistances` | `epsm_data.domain.element.surface_resistances` |
+| `Catalogue.honeybee_materials` | `Catalogue.thermal_materials` |
+| `epsm_data.thermal.boundary_conditions.get_rsi`, `get_rse` | `surface_resistances(...)[0]`, `[1]` |
+| `honeybee_id` in `Catalogue.material_records` and handover material references | `thermal_id` |
+
+Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load as before.
+
+### Documentation
+
+- The ventilation templates say which heat-recovery values are assumptions (0.60 and
+  0.75 for older FTX, and the recovery of an observed FTX before 2022) and which have
+  sources ([#82](https://github.com/SB-Chalmers/epsm_data/issues/82)). No values change.
+- Window-to-wall ratios say plainly which parts have a source: the single- and
+  multi-family defaults come from TABULA, while the office and school ratios and every
+  orientation split are assumptions. `facade_assumptions()` returns a new
+  `orientation_tier` ([#83](https://github.com/SB-Chalmers/epsm_data/issues/83)). No
+  values change.
+- Infiltration now names its source in every archetype: the single-family, office and
+  school rates are the TABULA air-tightness classes, assigned per era by EPSM; the
+  multi-family per-area rates are marked as assumptions. The catalogue guide explains
+  the two units ([#81](https://github.com/SB-Chalmers/epsm_data/issues/81)). No values
+  change.
+- The existing window U-values of office SE.03–SE.06 and school SE.03–SE.06 are now
+  marked as assumptions in their provenance (they come from internal period tables), and
+  the catalogue guide lists where every existing window value comes from
+  ([#84](https://github.com/SB-Chalmers/epsm_data/issues/84)). No values change.
+- Licence notices for third-party data: `LICENSE-boverket.txt` and
+  `LICENSE-epd-international.txt` ship next to the source files, and the README lists
+  each provider's terms ([#67](https://github.com/SB-Chalmers/epsm_data/issues/67)).
+- [Validation](docs/validation.md#one-building-one-year) says the ±20 % match band is
+  a working choice, that match rates depend strongly on it, and that matching one of
+  three states should be judged against chance.
+- [Validation](docs/validation.md#area-basis-and-per-m-reporting) requires per-m²
+  heating and the Atemp-to-model area ratio for every building, and puts any oracle or
+  ceiling on the same area basis as the score.
+- A [glossary](docs/glossary.md), a table of construction-era years in
+  [catalogue](docs/catalogue.md#construction-eras), a citation file
+  ([CITATION.cff](CITATION.cff)) and a [contributing guide](CONTRIBUTING.md).
+- The [validation](docs/validation.md) page is a reference page: one table of adopted
+  values with their sources and status.
+- The construction recipe notes moved to `evidence/constructions/`
+  (`single_family_layers.md`, `multi_family_layers.md`, `office_layers.md`,
+  `school_layers.md`); source locators in the catalogue point to the new paths.
+  [evidence/README.md](evidence/README.md) lists every evidence file.
+- The self-draught template note and [profiles](docs/profiles.md#ventilation-templates)
+  explain that 0.5 ACH is the BBR flow of 0.35 L/(s m²) at a 2.5 m room height, so a
+  consumer that applies the flow on a building's own volume gets a lower ACH. The value
+  is unchanged.
+
+### Changed values
+
+- **Office SE.01, existing state**: wall 0.52, window 2.2 and attic floor 0.26 W/(m² K)
+  from Boverket's BETSI office inspections (were wall 0.70 and window 2.3 from the STIL2
+  school proxy, and attic 0.48). Recorded as calibrated, not validated: the values were
+  chosen after seeing this cohort's EPC result. The standard and advanced attic floors add
+  their insulation on top of the existing one (0.135 and 0.091, were 0.176 and 0.108)
+  ([#132](https://github.com/SB-Chalmers/epsm_data/issues/132)).
+- **Honeybee thermal bridges**: when the surcharge is larger than the most resistive layer
+  can carry, as in an attic with two insulation layers, every layer now gives up the same
+  share of its resistance instead of the export failing. Other constructions are unchanged.
+
 ### Changed
 
 - EPD values are no longer shipped. EPD International's terms do not allow EPD data to
   be redistributed, so the three EPD-based carbon references (the Tagene rock fines, the
   Knauf glass wool and the low-flow mixer set) now ship only the EPD identifier, link and
-  where to read the value. Enter the values once with `epsm-catalogue --epd-set`; until
+  where to read the value. Fetch them from EPD International's public EPD data with
+  `epsm-catalogue --epd-fetch all`, or enter them with `epsm-catalogue --epd-set`; until
   then they are unknown and listed in `Catalogue.unresolved_epds`. They do not make
   archetypes incomplete. See `docs/sources.md`.
 
 ## 0.9.0rc2 — release candidate (27 November 2026)
 
-A candidate for 0.9.0, for testing with EPSM 0.8.0rc2. It replaces 0.9.0rc1, which was
-never published. Since then, SE.07 FTX in use for multi-family, office and school changed
-(below), and the validation page, package metadata and CI checks were brought up to date. Match figures for each change are
-in `docs/validation.md`.
+A candidate for 0.9.0. It replaces 0.9.0rc1, which was never published. The reasoning and
+sources for each changed value are in [validation](docs/validation.md) and
+[profiles](docs/profiles.md).
 
-- Office SE.01 (to 1960) existing state uses the STIL2 "as found" wall U 0.70 and window
-  U 2.3 of pre-1961 schools (ER 2007:11), as a proxy for offices of the same era (were 0.95
-  and 2.8). Window optics, roof, ground, standard and advanced are unchanged.
-- Office SE.02 (1961–1975) existing state uses the STIL2 "as found" wall U 0.40 and window
-  U 1.9 of schools built 1961–75 (ER 2007:11), the same values as school SE.02, as a proxy for
-  offices of the same era (were 0.60 and 2.8). Window optics, roof, ground, standard and
-  advanced are unchanged. See `docs/validation.md#office-se02-existing-state-stil2-school-proxy`.
-- Exhaust-air heat pumps in SE.07 (2022 onwards) use a seasonal COP of 3.0, the top of the
-  Energimyndigheten 2013 floor-heating range (2.4–3.0). Current inverter units are rated
-  well above that generation (NIBE S735 SCOP 4.5 at 35 °C, EN 14825). Earlier eras are
-  unchanged. 3.0 is the sourced top of the range, not a fitted value.
-- SE.07 FTX, as the era default and as an observed system, uses `FTX_060` (in-use
-  recovery 0.60) for every building type (was 0.80, except single-family). Field evidence
-  for houses: the REHVA Journal's large-scale residential analysis (in situ about 60 % with
-  leakage, defrost and imbalance), retrofitted MVHR in use at 0.65 ± 0.24, and a Swedish
-  single-family house with a ground-source heat pump (Energy and Buildings 2025). For
-  multi-family, office and school the value is calibrated on every stored SE.07 building,
-  not validated on held-out ones; see `docs/validation.md`. The new optional table `observed_ftx_by_category_era` overrides
-  `observed_ftx_by_era` per building type.
-- School SE.01 and SE.02 existing states use the external-wall and window U-values found
-  in Energimyndigheten's STIL2 school inspections (ER 2007:11): SE.01 wall 0.70 and window
-  2.3 (were 1.19 and 2.8), SE.02 wall 0.40 and window 1.9 (were 0.48 and 2.7). Standard and
-  advanced are unchanged. See `docs/validation.md#school-existing-state-stil2`.
-- `heating_delivery_template("heat_pump", heat_pump_type=..., era=...)`: seasonal COP
-  by the EPC pump type (ground 2.75, exhaust air 2.4 before 2006 and 2.75 from 2006,
-  air–water 2.4, air–air 2.0). Without a pump type it is still 2.75.
-  Tested on unseen single-family houses; see `docs/validation.md`.
+### Changed values
+
+- **Service lives of heating equipment**: the heat pump (20 years, was assumed), district
+  heating substation (25) and boiler (20) now come from the Danish Energy Agency and
+  Energinet's *Technology Data – Heating installations* (CC BY 4.0). Radiators and
+  hot-water heaters still have no public source and stay missing
+  ([#125](https://github.com/SB-Chalmers/epsm_data/issues/125)).
+- **School SE.01 and SE.02, existing state**: external wall and window U-values from
+  Energimyndigheten's STIL2 school inspections (ER 2007:11). SE.01: wall 0.70, window 2.3
+  (were 1.19 and 2.8). SE.02: wall 0.40, window 1.9 (were 0.48 and 2.7).
+- **Office SE.01 and SE.02, existing state**: the same STIL2 school values, as a proxy
+  (no office survey with U-values exists). SE.01: wall 0.70, window 2.3 (were 0.95 and
+  2.8). SE.02: wall 0.40, window 1.9 (were 0.60 and 2.8).
+- **SE.07 heat recovery**: FTX in SE.07 uses an in-use recovery of 0.60 for every
+  building type (was 0.80), as the era default and for an observed FTX. Advanced
+  renovation still installs 0.80.
+- **Exhaust-air heat pumps in SE.07**: seasonal COP 3.0 (top of the Energimyndigheten
+  2013 range for floor heating).
+- In the changed states, roof, ground, airtightness, standard and advanced are
+  unchanged.
+
+### New features
+
+- `heating_delivery_template("heat_pump", heat_pump_type=..., era=...)`: seasonal COP by
+  the heat-pump type in the EPC: ground 2.75; exhaust air 2.4 before 2006, 2.75 from 2006
+  and 3.0 in SE.07; air–water 2.4; air–air 2.0. Without a pump type it is 2.75.
 - `epsm_data.honeybee.to_honeybee(catalogue, id, ...)` exports a configuration as a
-  honeybee-energy ConstructionSet, ProgramType and IdealAirSystem, with
-  `apply_to_rooms` for windows, airtightness, thermal bridges and an ISO 13370 ground
-  floor. Optional extra: `pip install "epsm_data[honeybee]"`.
-  Windows carry Sveby's occupant shading factor by default (0.71; schools 0.65;
-  none for multi-family, as in EPSM).
-  `to_honeybee(..., heat_pump_type=...)` sets `heating_cop` for the pump type and era.
-- Removed unused names: `ComponentState`, `RenovationMeasureType`,
-  `BuildingElement.from_name`, `ShearingLayer.sort_order` and `resolve_fractions`.
+  honeybee-energy ConstructionSet, ProgramType and IdealAirSystem. `apply_to_rooms` adds
+  windows, airtightness, thermal bridges and an ISO 13370 ground floor. Windows carry
+  Sveby's occupant shading factor (0.71; schools 0.65; none for multi-family). Install
+  with `pip install "epsm_data[honeybee]"`.
+- `ventilation_templates.json` has an optional table, `observed_ftx_by_category_era`,
+  that overrides the observed-FTX recovery per building type.
+
+### Removed
+
+- Unused names: `ComponentState`, `RenovationMeasureType`, `BuildingElement.from_name`,
+  `ShearingLayer.sort_order` and `resolve_fractions`.
+
+### How to upgrade
+
+Code that used the removed names should drop them; nothing replaces them. Results for
+SE.07 buildings and for school and office SE.01–SE.02 existing states will change.
 
 ## 0.8.0 — 21 November 2026
 
+### New features
+
 - `heating_delivery_template("heat_pump")`: a sourced delivery template with the
   Swedish field-average seasonal COP of 2.75.
-- `select_epc_comparison_terms(type, municipality_code=...)`: window airing with the
-  BFS 2026:9 Fgeo table, and BEN's hot-water circulation.
-- Measured-use office locators now name their evidence: operator examples in
-  Sveby kontor 1.0, p. 12, not a stock survey.
-- `docs/validation.md` says briefly how the catalogue was calibrated, and the
-  catalogue's source locators point there.
+- `select_epc_comparison_terms(type, municipality_code=...)`: the terms an EPC's measured
+  heating includes but a building model does not simulate (window airing with the BFS
+  2026:9 Fgeo table, and BEN's hot-water circulation).
+
+### Changed
+
+- Measured-use office source locators now name their evidence: operator examples in
+  Sveby kontor 1.0, p. 12.
+- `docs/validation.md` describes how the catalogue was calibrated.
 
 ## 0.7.0 — 29 October 2026
 
-Data 0.7.0 is consumed by Core 0.9.0, LCA 0.3.0 and RC 0.11.0 through `epsm_data.contract`.
+Works with EPSM Core 0.9.0, LCA 0.3.0 and RC 0.11.0, which read it through `epsm_data.contract`.
 
 ### Renovation catalogue
 
@@ -86,9 +257,9 @@ Data 0.7.0 is consumed by Core 0.9.0, LCA 0.3.0 and RC 0.11.0 through `epsm_data
 
 See [docs/renovation-catalogue.md](docs/renovation-catalogue.md).
 
-### Lean layout
+### New module layout
 
-The package is grouped by job. `from epsm_data import ...` is unchanged.
+The package is grouped by task. `from epsm_data import ...` is unchanged.
 
 | Old module | New module |
 | --- | --- |
@@ -137,7 +308,7 @@ API tidying:
 - The documentation is seven pages: catalogue, authoring, profiles, sources,
   sanity, climate zones and validation.
 
-### Frozen LoD2 catalogue
+### Catalogue
 
 - One normalized offline catalogue: four Swedish building types, seven eras,
   76 physical configurations and 228 climate-zone assignments.
@@ -165,7 +336,7 @@ API tidying:
   `Catalogue.facade_assumptions()` gives window-to-wall ratios per orientation.
 - Ground floors and basement walls are no longer compared with TABULA; ground heat
   transfer belongs to epsm_core / epsm_rc. See [validation](docs/validation.md)
-  for the cohort coverage/match definition used by epsm_studies.
+  for how the catalogue is compared with measured heating.
 - Removed unused modules (graph visualisation, logging configuration, airflow
   conversion, duplicate thermal engine) and per-archetype snapshot tests.
 

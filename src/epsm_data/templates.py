@@ -3,6 +3,7 @@
 import json
 from functools import cache
 from importlib.resources import files
+from typing import NamedTuple
 
 from .profiles import HVACTemplate
 
@@ -78,7 +79,8 @@ def ventilation_template_id(category, era, state, ventilation=None):
     ``"standard"`` or None for SE.07) keeps the existing system: the observed
     ``ventilation`` (S, F, FT or FTX) when given, otherwise the era default for the
     category. An observed FTX takes the recovery typical of its era: 0.75 before 1976
-    (assumed retrofitted), 0.60 for 1976–2005, and the period value from 2006 (single-family SE.07: in-use 0.60).
+    (assumed retrofitted), 0.60 for 1976–2005, 0.75 for 2006–2021 and an in-use 0.60 in
+    SE.07 (2022 onwards) for every category.
     """
     table = _table("ventilation_templates")
     if category not in table["default_by_era"]:
@@ -97,8 +99,69 @@ def ventilation_template_id(category, era, state, ventilation=None):
     return f"epsm.ventilation.{key}"
 
 
+class FanPower(NamedTuple):
+    """Specific fan power of a ventilation system, with where the value comes from."""
+
+    w_per_l_s: float
+    source: str
+    basis: str
+
+
+def ventilation_fan_power(ventilation, *, year=None):
+    """Specific fan power for a ventilation system, from Boverket's general advice.
+
+    Parameters
+    ----------
+    ventilation : {'S', 'F', 'FT', 'FTX'}
+        The ventilation system.
+    year : int, optional
+        Year the fans were installed. From 2021 the values of BBR 29 apply
+        (FTX 1.5, FT 1.1, F 0.5). Earlier years, and an unknown year, get the
+        values of BBR 2008 (FTX 2.0, FT 1.5, F 0.6).
+
+    Returns
+    -------
+    FanPower or None
+        ``w_per_l_s`` (equal to kW per m³/s), ``source`` and ``basis``. None for
+        self-draught, which has no fans.
+
+    Raises
+    ------
+    ValueError
+        Unknown ventilation system.
+
+    Notes
+    -----
+    The advice gives the fan power a new system should not exceed at its design
+    airflow. It is used here as the system's fan power when no measured value is
+    known, which is an assumption.
+
+    Examples
+    --------
+    >>> ventilation_fan_power("FTX", year=2027).w_per_l_s
+    1.5
+    >>> ventilation_fan_power("F").w_per_l_s
+    0.6
+    >>> ventilation_fan_power("S") is None
+    True
+    """
+    if ventilation not in VENTILATION_SYSTEMS:
+        raise ValueError(f"Unknown ventilation system {ventilation!r}; use one of {VENTILATION_SYSTEMS}")
+    if ventilation == "S":
+        return None
+    table = _table("ventilation_templates")["fan_power"]
+    starts = sorted(int(first) for first in table["installed_from"])
+    start = max(first for first in starts if first <= (year or 0))
+    record = table["installed_from"][str(start)]
+    return FanPower(record["values"][ventilation], record["source"], table["basis"])
+
+
 def facade_assumptions(category):
-    """Default and N/E/S/W window-to-wall ratios with their basis for a building type."""
+    """Default and N/E/S/W window-to-wall ratios with their basis for a building type.
+
+    ``tier`` grades the default ratio; ``orientation_tier`` grades the split by
+    orientation (``"assumption"``, or ``"uniform"`` when every side has the default).
+    """
     table = _table("facade_assumptions")
     if category not in table["types"]:
         raise ValueError(f"No facade assumptions for category: {category}")
@@ -109,4 +172,5 @@ def facade_assumptions(category):
         "orientation_rule": table["orientation_rule"],
         "basis": record["basis"],
         "tier": record["tier"],
+        "orientation_tier": record["orientation_tier"],
     }

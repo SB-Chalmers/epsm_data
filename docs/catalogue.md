@@ -1,5 +1,7 @@
 # The archetype catalogue
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 The catalogue holds representative Swedish buildings, called archetypes. Each
 archetype gives the constructions (walls, roofs, floors, windows) that were
 typical for one building type and construction era. It is a stock
@@ -14,7 +16,7 @@ The code is in `epsm_data/catalogue/catalogue.py`; the data is in
 | Dimension | Values |
 | --- | --- |
 | Building type (`category`) | `single_family`, `multi_family`, `office`, `school` |
-| Construction era | SE.01 to SE.07. SE.06 covers 2006–2021; SE.07 starts in 2022. |
+| Construction era | SE.01 to SE.07, by construction year ([table below](#construction-eras)) |
 | Renovation state | `existing`, `standard`, `advanced` for SE.01–SE.06. SE.07 has one state, selected with `state=None`. |
 | Climate zone | `SE.Zone1`, `SE.Zone2`, `SE.Zone3` |
 
@@ -25,6 +27,54 @@ for a location.
 
 *Existing* is the original construction. *Standard* and *Advanced* are
 renovated fabric states. An omitted state selects `existing`.
+
+### Construction eras
+
+| Era | Built |
+| --- | --- |
+| SE.01 | up to 1960 |
+| SE.02 | 1961–1975 |
+| SE.03 | 1976–1985 |
+| SE.04 | 1986–1995 |
+| SE.05 | 1996–2005 |
+| SE.06 | 2006–2021 |
+| SE.07 | 2022 onwards |
+
+`catalogue.for_year(category, year)` picks the era from the construction year. The
+boundaries are in `epsm_data/catalogue/keys.py` (`ERAS`).
+
+### Infiltration
+
+Single-family, office and school archetypes give infiltration in air changes per hour
+on the TABULA reference volume (Atemp × 2.5 m). The values are the four air-tightness
+classes of the TABULA calculation method (Loga and Diefenbach, IWU 2013, Table 4):
+0.4 (high leakage, n50 above 3), 0.2 (medium), 0.1 (low) and 0.05 1/h (minimal, n50 up
+to 0.6). Which class an era and state gets is an EPSM assumption: existing SE.01–SE.02
+are high and SE.03–SE.06 medium, standard renovation is medium, advanced is medium,
+low or minimal by era, and SE.07 is minimal.
+
+Multi-family archetypes give infiltration in L/(s m²) Atemp (0.2, 0.1, 0.05, 0.025).
+These have no published source and are marked as assumptions. The two units come from
+different authoring routes and have not been aligned
+([#81](https://github.com/SB-Chalmers/epsm_data/issues/81)). Each archetype's
+`envelope_performance` carries these references and notes.
+### Where the existing window U-values come from
+
+Every window value names its source and a `provenance.tier` in
+`datasets/sources/custom_thermal.json`. For the existing (or default) state:
+
+| Archetypes | Kind of value | Source |
+| --- | --- | --- |
+| Single- and multi-family SE.01–SE.05 | Published typology | TABULA original windows |
+| School SE.01 | Published typology, matches the survey | TABULA original timber window (2.30), equal to the STIL2 school median |
+| School SE.02, office SE.02 | Survey | STIL2 school inspections, ER 2007:11 (office uses schools as a proxy) |
+| Office SE.01 | Survey, calibrated | BETSI office inspections (see [validation](validation.md#office-se01-existing-state-betsi-calibrated)) |
+| Office SE.03–SE.06, school SE.03–SE.06 | Assumption (`tier: assumption`) | EPSM period tables; no published survey for these eras ([#84](https://github.com/SB-Chalmers/epsm_data/issues/84)) |
+| Single- and multi-family SE.06 and SE.07 | Period profile (`tier: derived`), not yet checked against a published source | EPSM period profile, optics from current product sheets |
+| Office and school SE.07 | Published typology | TABULA renovation window (0.9) |
+
+Window optics (SHGC, VT) are derived from TABULA pane counts, Poirazis (2008) or product
+sheets, whatever the source of the U-value.
 
 ## Select an archetype
 
@@ -122,7 +172,9 @@ The shared definitions are read-only mappings from ID to object:
 - An intermediate floor lists layers bottom to top, seen from the room above. Its
   matching ceiling lists them in reverse.
 - A cold attic has two roles: `TOP_FLOOR`, the insulated ceiling, and `ROOF`, the
-  weather shell.
+  weather shell. Construction sets with a `TOP_FLOOR` record the weather shell
+  per configuration instead: `catalogue.weather_shell(archetype_id, state=...)`
+  returns it as a `ROOF` element.
 - Early school and office sets have both a suspended `GROUND_FLOOR` above an
   unheated basement and a concrete `BASEMENT_FLOOR` against soil.
 
@@ -149,6 +201,41 @@ A material mapping holds `epsm_material_name` (the catalogue's display name),
 `kind`, `thermal_ref`, `carbon_ref` and interpretation notes. The values
 themselves live in the [source cache](sources.md). `material_mappings` returns
 the reference form and `material_records` the resolved one.
+
+## Catalogue export for other tools
+
+Tools that cannot import Python, such as EPSM Studio, read the catalogue from a
+versioned JSON file. Each GitHub release has one attached,
+`epsm_data-<version>-catalogue.json`, and you can write it yourself:
+
+```sh
+epsm-catalogue --export catalogue.json
+```
+
+From Python, `epsm_data.catalogue.export.write_catalogue_export(path, catalogue)` does
+the same. It refuses to replace an existing file unless you pass `overwrite=True`
+(`--overwrite` on the command line).
+
+The file has a header and the resolved catalogue:
+
+| Field | Meaning |
+| --- | --- |
+| `format`, `format_version` | `epsm-data-catalogue-export`, version 1 |
+| `epsm_data_version`, `source_revision` | The release and git revision that wrote the file (`--revision`) |
+| `dataset_id`, `catalogue_schema_version` | The catalogue's own identity and schema |
+| `content_sha256` | Hash of the `catalogue` object, to tell whether two files hold the same content |
+| `counts` | Records per section |
+| `catalogue` | `materials` (opaque materials and whole-window definitions, `kind` `opaque` or `window`), `layers`, `components`, `elements`, `construction_sets`, `archetypes`, `aliases` and the pinned `thermal` and `boverket` source records |
+| `renovation`, `renovation_sha256` | The [renovation catalogue](renovation-catalogue.md): measure types, quantity drivers, candidates by ID with their payloads, products and costs, renovation-only records, and the ready-made `packages` |
+
+Records keep their native IDs, so references resolve inside the file. The JSON
+Schema ships with the package at `epsm_data/datasets/schemas/catalogue-export-v1.schema.json`
+(`epsm_data.catalogue.export.export_schema()`). A new `format_version` comes only with a
+change that consumers must handle; new optional fields can appear within a version.
+
+EPD module values in `carbon_references`, and in renovation products derived from EPD
+International data, are left empty: EPD International's terms do not
+allow redistribution. The identifier tells you which EPD to read.
 
 ## Hand the archetype to Core
 

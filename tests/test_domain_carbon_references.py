@@ -198,3 +198,12 @@ def test_window_export_preserves_reference_and_rejects_conflicting_source():
             "window:source": {"kind": "window", "boverket_id": None,
                               "carbon_reference_id": "wrong"},
         }})
+
+
+def test_factors_can_be_stated_per_kw_of_rated_capacity():
+    source = reference(unit="kW", modules={"A1A3": 120.0})
+    factor = source.factors()["A1A3"]
+    assert factor.unit == "kW" and factor.value == 120.0
+    assert EnvironmentalFactor.from_dict(factor.to_dict()) == factor
+    with pytest.raises(ValueError, match="explicit quantity unit"):
+        EnvironmentalFactor(1.0, "MW", "A1A3", "example")

@@ -1,29 +1,36 @@
-# Poirazis office reference: building-element evidence
+# Poirazis (2008) office reference building
 
-Recorded 2026-09-17 from the user's pasted transcription. The source PDF's
-Tables 5.1–5.4, Figures 5.10–5.11 and Appendix E were then checked visually.
+## Source
 
-Source: Harris Poirazis (2008), *Single and Double Skin Glazed Office Buildings –
-Analyses of Energy Use and Indoor Climate*, doctoral thesis (monograph),
-Lund University, Report EBD-T--08/8,
-ISBN 978-91-85147-23-6. Existing catalogue source ID: `poirazis_2008`.
-[Lund University publication record](https://portal.research.lu.se/en/publications/single-and-double-skin-glazed-office-buildings-analyses-of-energy/)
-and [full thesis PDF](https://www.lth.se/fileadmin/energi_byggnadsdesign/images/Publikationer/Bok_Dokt_avhandling_HP_G5.pdf).
-The university record was checked on 2026-09-17 and confirms the thesis type,
-author, year, report number and ISBN.
+Harris Poirazis (2008), *Single and Double Skin Glazed Office Buildings – Analyses of
+Energy Use and Indoor Climate*, doctoral thesis, Lund University, Report EBD-T--08/8,
+ISBN 978-91-85147-23-6. Catalogue source ID: `poirazis_2008`.
+[Publication record](https://portal.research.lu.se/en/publications/single-and-double-skin-glazed-office-buildings-analyses-of-energy/),
+[full thesis PDF](https://www.lth.se/fileadmin/energi_byggnadsdesign/images/Publikationer/Bok_Dokt_avhandling_HP_G5.pdf).
 
-The user identifies **PUB-013** as the related journal article on ScienceDirect,
-DOI [10.1016/j.enbuild.2007.10.011](https://doi.org/10.1016/j.enbuild.2007.10.011).
-Keep that article as a separate bibliographic item: the Table 5.1, Table 5.2 and
-Figure 5.10 page references below belong to the doctoral thesis. The DOI page
-could not be retrieved during this update; the PUB-013 association is user-supplied.
+A related journal article (Energy and Buildings, DOI
+[10.1016/j.enbuild.2007.10.011](https://doi.org/10.1016/j.enbuild.2007.10.011)) describes
+the same work. It is a separate item: all page and table references below are to the
+thesis.
 
-This is the designed office reference already assigned to **Office / SE.05 /
-Existing** in the LoD1 catalogue. It is distinct from MF SE.02. These details
-are now stored as office source evidence alongside calibrated layers in the shared JSON registries. Table 5.2
-**applied U-values govern the thermal reference**, as selected by the user.
-Table 5.1 layers remain source evidence and layer-only calculation inputs;
-the representative office set now passes catalogue LoD2 with bounded thickness adjustments.
+## What the catalogue takes from it
+
+- The layer recipes of Table 5.1 and the U-values of Table 5.2.
+- The two window types of Figures 5.10–5.11 and Tables 5.3–5.4.
+
+## Where it is used
+
+Office SE.05, existing state: one external wall, roof, ground floor, intermediate floor,
+internal wall and one representative window. The **applied** U-values of Table 5.2
+(which include thermal bridges) are the thermal reference; the Table 5.1 layers give the
+layer build-up.
+
+## Limits
+
+- The thesis models one designed office building, not a stock survey.
+- Some layer thicknesses were adjusted within bounds to reach the applied U-values (see
+  "How the catalogue uses it" below).
+- Window optics (SHGC, VT) are derived, not given in the source.
 
 ## Table 5.1 — PDF page 137 / printed page 135
 
@@ -87,14 +94,7 @@ historical statements, not a present-day compliance assessment.
 
 ## Window evidence — Figure 5.10, PDF page 138 / printed page 136
 
-Long-façade window: **type A**. Pasted figure labels are `sash`, `frame`,
-`100 mm`, `1.3 m` and `1 m`; caption: typical window in the long façade.
-The transcription does not establish which dimension belongs to which feature
-or whether dimensions refer to the opening, frame or glazing. Retain these
-labels without inferring pane construction, frame depth, glazing area or
-thermal/optical properties. Check the figure image before building geometry.
-
-Subsequent visual verification resolves the elevation dimensions: type A is
+Type A is
 1.0 m wide by 1.3 m high, type B is 1.6 m wide by 2.7 m high. The 100 mm label
 is the combined frame/sash sightline, not frame depth. Tables 5.3–5.4 give
 glazing/frame areas of 0.88/0.42 m² for A and 3.5/0.82 m² for B; whole-window
@@ -106,31 +106,19 @@ Appendix E's text on printed p.379 says insulation was reduced from 137 mm to
 112.5 mm. Figure E.5 on p.380 displays 87 mm and U=0.317 W/(m² K).
 Both were visually confirmed; neither overwrites the Table 5.1 recipe.
 
-## Review items before office LoD2 implementation
+## Open questions
 
-- Keep long/short source stacks distinct in evidence. EPSM exports one wall:
-  the dominant long-façade recipe calibrated to the weighted LoD1 target.
-- Preserve theoretical and applied U-values separately. Do not force bridge-free
-  layer calculations to equal applied values without an explicit adjustment model.
-- Resolve the short-wall discrepancy: Table 5.1 says 0.21, Table 5.2 says 0.22.
-- Check the long-wall wool/stud representation. Listed thicknesses alone do not
-  establish parallel composite fractions or justify treating studs as a literal
-  continuous serial layer.
-- Verify the expanded-plastic density of **1000 kg/m³** against the PDF and
-  source context. This value is retained exactly as supplied, not corrected.
-- Review air-gap treatment separately from solid-material conductivity and
-  carbon mappings; the tabulated values do not establish cavity ventilation.
-- Check Appendix E and the insulation-adjustment context before claiming the
-  listed recipes are the final simulated assemblies.
-- Material links, property evidence, nominal exports and acceptance checks
-  remain to be completed for this office LoD2 set.
+- Table 5.1 gives the short wall as 0.21 W/(m² K); Table 5.2 gives 0.22.
+- The expanded-plastic density in Table 5.1 (1000 kg/m³) looks too high; the catalogue
+  uses 20 kg/m³ as an authoring assumption.
+- The thesis does not say whether the air gaps are ventilated.
+- The ground floor has not been checked against a ground model.
 
-## Implemented representative and accepted assumptions
+## How the catalogue uses it
 
-The active JSON uses one EXT_WALL and one WINDOW. Original six opaque stacks,
-material properties (including printed EPS density), source U-values remain in the archetype evidence. Original window geometry
-is retained in this note; JSON exposes one representative window. No façade-specific domain
-enums or active construction roles are needed.
+The catalogue uses one external wall (the dominant long-façade recipe) and one window.
+The six source stacks, the printed material properties and the source U-values are kept
+in this note; the two window types are combined into one representative window.
 
 Bounded thickness calibration fixes conductivities and selects the passing
 candidate with least total change: 90 mm wall wool, 165 mm roof wool, two
@@ -153,12 +141,10 @@ tiles assume a cement-bonded wood-wool family because chemistry is unspecified.
 Those surrogate identities are not validated carbon factors. Absorptances
 0.9/0.7/0.7 and MediumRough surfaces are reviewed authoring assumptions.
 
-Catalogue LoD2 acceptance covers all 12 Existing office slots. Native Honeybee
-and core handovers preserve nominal resistance, depth, mass and heat capacity.
-Ground validation, complete carbon and full simulation readiness remain false;
-the source plenum omission and other physical boundaries still need study.
+The Honeybee and Core exports keep the nominal resistance, depth, mass and heat capacity
+of each layer. The ceiling plenum of the source building is not modelled.
 
-## Original window records retained outside the archetype JSON
+## Source window records
 
 These are source observations used to derive one representative window, not
 window variants in the EPSM archetype contract.

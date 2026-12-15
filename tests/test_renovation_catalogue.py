@@ -2,6 +2,7 @@
 
 import json
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -51,7 +52,8 @@ def test_every_measure_type_has_resolved_candidates(renovations):
 
 def test_catalogue_is_independent_of_archetype_renovation_states(renovations):
     """Standard and Advanced are past renovations of the stock, not catalogue outcomes."""
-    assert not hasattr(renovations, "packages")
+    # Ready-made packages exist, but none stands for an archetype state.
+    assert not {p.package_id for p in renovations.packages} & {"existing", "standard", "advanced"}
     readiness = renovations.readiness(Catalogue.load())
     assert readiness["ready"], readiness
     assert readiness["archetypes"] == 28
@@ -105,8 +107,19 @@ def test_cost_estimates_are_explicit_about_scope_and_round_trip():
 
 
 def test_bundled_dataset_carries_only_public_prices_and_products_resolve(renovations):
-    priced = {c.candidate_id for c in renovations if c.cost is not None}
-    assert priced == {"install_pv.roof_south_15", "reduce_dhw.low_flow_fittings"}
+    unpriced = {c.candidate_id for c in renovations if c.cost is None}
+    assert unpriced == {
+        "insulate_wall.stone_wool_50_brick_facing", "insulate_wall.interior_wood_fibre_70",
+        "insulate_wall.interior_stone_wool_70", "insulate_roof.roof_stone_wool_board_150",
+        "insulate_roof.roof_stone_wool_board_250", "insulate_basement.wall_stone_wool_40_gypsum",
+        "insulate_basement.floor_eps_45_screed_50", "insulate_basement.ceiling_stone_wool_100",
+        "upgrade_ventilation.f", "seal_envelope.renovated_joints"}
+    for candidate in renovations:
+        if candidate.cost is not None:
+            assert candidate.cost.source_references and all(i.source for i in candidate.cost.items)
+    ftx = renovations.get("upgrade_ventilation.ftx_080").cost
+    assert ftx.coverage == "partial" and "room terminals" in ftx.missing_scope
+    assert renovations.get("replace_window.u_0_90").cost.drivers == ("window_area_m2",)
     assert not any("Wikells" in ref for c in renovations if c.cost
                    for ref in c.cost.source_references)
     referenced = {p.boverket_id for c in renovations for p in c.products if p.boverket_id}
@@ -153,7 +166,7 @@ def test_pv_and_dhw_candidates_and_carbon_references(renovations):
     fittings = dhw.products[0].carbon_reference
     assert isinstance(fittings, CarbonReference) and fittings.unit == "m2"
     # EPD values are not shipped; until resolved on this machine they stay unknown.
-    assert fittings.modules["A1A3"] is None and fittings.modules["A4"] is None
+    assert fittings.modules["A1A3"] is None and fittings.modules["A4"] == 0.0087
     reference = fittings.to_dict()
     with pytest.raises(ValueError, match="per m2, the product per m"):
         Product("x", "x", "building", "m", carbon_reference=reference)
@@ -183,4 +196,14 @@ def test_mixer_reference_combines_locally_resolved_epds(resolved_epds):
     fittings = renovations.get("reduce_dhw.low_flow_fittings").products[0].carbon_reference
     # Synthetic values: 0.0242 kg/m2 at 4.0 plus 0.0178 kg/m2 at 6.0 kg CO2e/kg.
     assert fittings.modules["A1A3"] == pytest.approx(0.0242 * 4.0 + 0.0178 * 6.0)
-    assert fittings.modules["A4"] is None
+    assert fittings.modules["A4"] == 0.0087
+
+
+def test_example_price_file_loads_as_an_overlay(library):
+    example = Path(__file__).parents[1] / "examples" / "renovation_costs_example.json"
+    renovations = RenovationCatalogue.load(library, costs=example)
+    assert renovations.get("upgrade_ventilation.f").cost.coverage == "complete"
+    assert renovations.get("insulate_roof.roof_stone_wool_board_150").cost.missing_scope
+    assert all("EXAMPLE" in item.description
+               for key in ("insulate_basement.ceiling_stone_wool_100", "upgrade_ventilation.f")
+               for item in renovations.get(key).cost.items)

@@ -1,5 +1,7 @@
 # Operating profiles and system templates
 
+*Abbreviations are explained in the [glossary](glossary.md).*
+
 An archetype describes the building fabric. How the building is used and
 ventilated comes from two further inputs:
 
@@ -69,6 +71,26 @@ The self-draught value already includes envelope infiltration. It is stored in
 ventilation to this total minus the building's infiltration, with a floor of
 0.05 ACH. Single-family houses and schools have no measured value and return the
 Sveby profile with a note.
+
+### Measured internal gains (opt-in)
+
+`internal_gains="measured"` replaces the business electricity, which sets the
+equipment gains, with a measured stock value. It is separate from `standard`, so it
+works with Sveby or measured use:
+
+```python
+office = select_operating_profile("office", internal_gains="measured")
+assert office.values["use"]["business_electricity_kwh_m2_year"] == 57.1
+```
+
+| Use | Input | Sveby | Measured | Source |
+| --- | --- | --- | --- | --- |
+| Office | Business electricity | 50 kWh/m² | 57.1 kWh/m² | STIL office survey (Persson 2006), as given in Boverket (2007) table 8 |
+
+Unlike the values above, this one has **not** passed the cohort test; the profile
+records `status: "not_cohort_tested"` under `values["measured_internal_gains"]`. The
+share available as heat stays Sveby's 70 %. Housing and schools keep their Sveby value
+with a note: the apartment metering study's tables disagree, so no value is adopted.
 
 ## Hot water for energy declarations (BEN)
 
@@ -165,9 +187,16 @@ The template covers airflow only. Airflow inputs are merged in the order
 operating profile → template → envelope, so the profile keeps its occupied
 ventilation rates and `EnvelopePerformance` keeps infiltration.
 
+**Self-draught exchange.** The quantity behind the S template is the BBR minimum
+outdoor-air flow, 0.35 L/(s m²) Atemp. The 0.5 ACH in the template is that flow at a
+2.5 m room height. A consumer that knows the building's own conditioned volume may
+apply the per-area flow on that volume, and it then gets a different ACH: a building
+with 4 m of conditioned volume per m² Atemp gets about 0.32 ACH, and an occupancy
+timetable lowers the annual mean further. Neither is a change to the catalogue value.
+
 **Observed system.** S, F and FT are used as observed. An observed FTX gets
 recovery 0.75 before 1976 (it must be a retrofit), 0.60 in 1976–2005, 0.75 in
-2006–2021 and 0.80 from 2022. An exhaust-air heat pump counts as F; the heat
+2006–2021 and an in-use 0.60 from 2022 (SE.07), for every building type. An exhaust-air heat pump counts as F; the heat
 pump is a heating-system input.
 
 **Era default**, used only when the system is unknown:
@@ -180,11 +209,34 @@ pump is a heating-system input.
 | SE.04 | F | F | FTX 0.60 | FTX 0.60 |
 | SE.05 | F | F | FTX 0.60 | FTX 0.60 |
 | SE.06 | FTX 0.75 | FTX 0.75 | FTX 0.75 | FTX 0.75 |
-| SE.07 | FTX 0.60 | FTX 0.80 | FTX 0.80 | FTX 0.80 |
+| SE.07 | FTX 0.60 | FTX 0.60 | FTX 0.60 | FTX 0.60 |
 
+SE.07 uses 0.60, the recovery measured in use, rather than the rated 0.80 of new
+units; the sources are in the `se07_note` of `ventilation_templates.json`.
 The Standard renovation keeps the existing system. Advanced installs FTX 0.80.
 These are period assumptions from typical Swedish practice, not measured stock
-shares. The rules are in `datasets/profiles/ventilation_templates.json`.
+shares. The recovery values 0.60 and 0.75 for older FTX, and the recovery given to an
+observed FTX before 2022, are assumptions too; only the SE.07 in-use 0.60 and the rated
+0.80 of new units have cited sources. Checking the era defaults against the ventilation
+types in the energy-declaration register is open
+([#82](https://github.com/SB-Chalmers/epsm_data/issues/82)). The rules are in
+`datasets/profiles/ventilation_templates.json`.
+
+### Fan power
+
+`ventilation_fan_power(system, year=None)` gives the specific fan power (SFP) of a
+mechanical system in W per l/s, which equals kW per m³/s, with its source.
+
+| Fans installed | F | FT | FTX | Source |
+| --- | --- | --- | --- | --- |
+| Before 2021, or unknown | 0.6 | 1.5 | 2.0 | BBR 2008, section 9:6, general advice |
+| From 2021 | 0.5 | 1.1 | 1.5 | BBR 29 (BFS 2011:6 as amended through BFS 2020:4), section 9:6, general advice |
+
+Boverket's advice gives the fan power a new system should not exceed at its design
+airflow. EPSM uses that ceiling as the system's fan power when no measured value is
+known. This is an assumption: measured SFP can be higher or lower, and fans installed
+before 2006 predate the advice. Self-draught has no fans. The ventilation renovation
+measures carry the current values (FTX 1.5, F 0.5) in their payload.
 
 ## Window-to-wall ratios
 
@@ -195,12 +247,17 @@ S 135–225°, W 225–315°.
 
 | Type | Default | N | E | S | W | Basis |
 | --- | --- | --- | --- | --- | --- | --- |
-| Single-family | 0.18 | 0.12 | 0.17 | 0.26 | 0.17 | TABULA SE reference house |
-| Multi-family | 0.24 | 0.22 | 0.23 | 0.28 | 0.23 | TABULA SE reference block |
+| Single-family | 0.18 | 0.12 | 0.17 | 0.26 | 0.17 | TABULA SE reference house; split assumed |
+| Multi-family | 0.24 | 0.22 | 0.23 | 0.28 | 0.23 | TABULA SE reference block; split assumed |
 | Office | 0.30 | 0.30 | 0.30 | 0.30 | 0.30 | EPSM assumption |
 | School | 0.25 | 0.25 | 0.25 | 0.25 | 0.25 | EPSM assumption |
 
 The four orientation values average to the default, so a model can use either.
+Only the single- and multi-family defaults have a source. No Swedish stock study of
+office or school window ratios was found, so those are EPSM assumptions, and the
+split by orientation is an assumption for every type (`orientation_tier`). Use
+measured openings, or the default on every side, where this matters
+([#83](https://github.com/SB-Chalmers/epsm_data/issues/83)).
 Ratios are the same for every era and state. The values are in
 `datasets/profiles/facade_assumptions.json`.
 

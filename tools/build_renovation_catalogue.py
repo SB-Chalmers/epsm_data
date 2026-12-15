@@ -15,11 +15,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from epsm_data.contract import QuantityDriver  # noqa: E402
+from epsm_data.templates import ventilation_fan_power  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "src" / "epsm_data" / "datasets"
 SERVICE_LIFE = {"insulate_wall": 50, "insulate_roof": 50, "insulate_basement": 50,
                 "replace_window": 40, "upgrade_window": 25, "upgrade_ventilation": 25,
-                "seal_envelope": 40, "install_pv": 30, "reduce_dhw": 15}
+                "seal_envelope": 40, "install_pv": 30, "reduce_dhw": 15,
+                "install_heat_pump": 20}
 SERVICE_LIFE_BASIS = ("EPSM assumption: reference service lives for Swedish residential "
                       "building parts; replace with a sourced table before B4 assessment.")
 INSULANTS = ("wool", "eps", "insulation", "cellulose", "fibre")
@@ -85,6 +87,69 @@ COMPONENTS = {
         "shearing_layer": "Space", "layers": ["renovation:layer:stone_wool_board_100"]},
 }
 
+# Public example prices. Licensed price books stay in a private overlay (docs/renovation-catalogue.md).
+BEBO_SOURCE = ("BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; "
+               "republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet")
+BEBO_URL = ("https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/"
+            "energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/")
+BEBO_NOTE = ("An example cost for multi-family buildings, not a price list: the source says real "
+             "prices depend on the building and the contractor. VAT treatment is not stated.")
+CIT_SOURCE = ("CIT Energy Management (2013), Utredning av kostnadsoptimal energieffektivisering i "
+              "befintliga flerbostadshus, table 2.4 (figures from the project's heat pump industry "
+              "working group)")
+CIT_URL = ("https://citrenergy.se/app/uploads/2023/03/"
+           "effsys_kostnadsoptimal_energieff_befintliga_flerbostadshus.pdf")
+
+
+def public_cost(rate, driver, description, *notes, source=BEBO_SOURCE, url=BEBO_URL, year=2023,
+                missing=()):
+    """One all-in example rate (material, labour and contractor's costs together)."""
+    return {"currency": "SEK", "price_year": year, "items": [
+        {"category": "subcontractor", "rate": rate, "driver": driver,
+         "description": description, "source": source}],
+        "coverage": "partial" if missing else "complete", "missing_scope": list(missing),
+        "source_references": [source, url], "notes": list(notes)}
+
+
+FACADE_COST = public_cost(
+    3900.0, "element_area_m2", "Facade renovation with 170 mm added insulation, render finish",
+    BEBO_NOTE,
+    "The whole facade job. The same source gives 3,200 SEK/m2 for the facade renovation without "
+    "insulation, so insulation adds 700 SEK/m2 where the facade is due for renovation anyway.",
+    "The source example is 170 mm on rendered lightweight concrete; the rate is used unchanged "
+    "for the 100 mm and 200 mm candidates.")
+ATTIC_COST = public_cost(
+    450.0, "element_area_m2", "Loose-fill insulation blown onto the attic floor, 300 mm",
+    BEBO_NOTE,
+    "The source example is 300 mm of loose wool; the rate is used unchanged for other "
+    "thicknesses and loose-fill materials.")
+WINDOW_COST = public_cost(
+    7000.0, "window_area_m2", "Window replacement, wooden windows", BEBO_NOTE,
+    "The source does not separate prices by U-value. Aluminium-clad wooden windows are 8,000 "
+    "SEK/m2 and renovating the existing windows without energy measures 3,700 SEK/m2.")
+GLASS_COST = public_cost(
+    6200.0, "window_area_m2", "Window renovation with a pane replaced by energy glass", BEBO_NOTE,
+    "Includes renovating the existing window, which the source prices at 3,700 SEK/m2 without "
+    "the energy glass.")
+FTX_COST = public_cost(
+    350000.0, "ahu_count", "Replacement of an old FTX air handling unit, including fans",
+    BEBO_NOTE, missing=("supply and exhaust ductwork", "room terminals",
+                        "builder's work where the building has no balanced system"))
+HEAT_PUMP_COST = public_cost(
+    7000.0, "heating_capacity_kw",
+    "Air-to-water heat pump with accumulator tank, installed, per kW peak output",
+    "Excluding VAT, at the 2013 price level; not escalated. Per kW of peak output including "
+    "the electric top-up.", source=CIT_SOURCE, url=CIT_URL, year=2013)
+LAYERED_COST = {
+    "insulate_wall.stone_wool_100": FACADE_COST,
+    "insulate_wall.stone_wool_200": FACADE_COST,
+    "insulate_roof.attic_loose_glass_wool_200": ATTIC_COST,
+    "insulate_roof.attic_loose_stone_wool_300": ATTIC_COST,
+    "insulate_roof.attic_loose_glass_wool_500": ATTIC_COST,
+    "insulate_roof.attic_cellulose_300": ATTIC_COST,
+    "insulate_roof.attic_wood_fibre_300": ATTIC_COST,
+}
+
 # (candidate_id, measure_type, role, component IDs outside-to-inside, roof topologies, options)
 LAYERED = [
     ("insulate_wall.stone_wool_100", "insulate_wall", "EXT_WALL",
@@ -144,6 +209,7 @@ UPGRADE_WINDOW = {
         "basis": ("Glazed share 0.75 of window area is an EPSM assumption; mass is the "
                   "Boverket resource's 20 kg/m2 area conversion."),
     }],
+    "cost": GLASS_COST,
     "source_references": ["EPSM assumption: retrofit U 1.3 W/(m2 K) for coupled windows "
                           "with an added low-e unit; verify against product data."],
 }
@@ -187,6 +253,10 @@ BALANCED_LAYOUT = {
 }
 
 
+# New fans meet the current general advice; 2021 selects the BBR 29 values.
+NEW_FANS = {system: ventilation_fan_power(system, year=2021) for system in ("F", "FTX")}
+
+
 def ftx(effectiveness, template):
     percent = round(effectiveness * 100)
     return {
@@ -198,6 +268,7 @@ def ftx(effectiveness, template):
         "template_id": template,
         "airflow": {"natural_exchange_ach": 0.0},
         "from_ventilation": ["S", "F", "FT", "FTX"],
+        "specific_fan_power_w_per_l_s": NEW_FANS["FTX"].w_per_l_s,
         "performance": {"sensible_recovery_effectiveness": effectiveness,
                         "mechanical_vent_l_s_m2": 0.35},
         "layout": BALANCED_LAYOUT,
@@ -208,7 +279,9 @@ def ftx(effectiveness, template):
                       "basis": ("Proxy: unit mass assessed as galvanised steel; no Boverket generic record "
                                 "exists for air handling units. Replace with an EPD.")},
                      *TERMINAL_PRODUCTS],
-        "source_references": [f"epsm_data:ventilation_templates.json ({template.rsplit('.', 1)[1]})"],
+        "cost": FTX_COST,
+        "source_references": [f"epsm_data:ventilation_templates.json ({template.rsplit('.', 1)[1]})",
+                              "Fan power: " + NEW_FANS["FTX"].source],
     }
 
 
@@ -221,6 +294,7 @@ EXHAUST = {
     "template_id": "epsm.ventilation.F",
     "airflow": {"natural_exchange_ach": 0.0},
     "from_ventilation": ["S"],
+    "specific_fan_power_w_per_l_s": NEW_FANS["F"].w_per_l_s,
     "performance": {"mechanical_vent_l_s_m2": 0.35},
     "layout": BALANCED_LAYOUT | {
         "new_duct_systems": {"S": 1, "F": 0, "FT": 0, "FTX": 0},
@@ -231,8 +305,19 @@ EXHAUST = {
                   "boverket_id": "6000000221",
                   "basis": "Proxy: fan mass assessed as galvanised steel. Replace with an EPD."},
                  TERMINAL_PRODUCTS[1]],
-    "source_references": ["epsm_data:ventilation_templates.json (F)"],
+    "source_references": ["epsm_data:ventilation_templates.json (F)",
+                          "Fan power: " + NEW_FANS["F"].source],
 }
+CO2DATA_URL = "https://co2data.fi/rakentaminen/"
+HEAT_PUMP_KG_PER_KW = 15.0
+STEEL_PRODUCT_A4 = 0.207  # kg CO2e per kg, Boverket 6000000221 (galvanised steel products), A4
+STEEL_A4_NOTE = ("A4 is Boverket's transport value for galvanised steel products (6000000221, "
+                 "0.207 kg CO2e/kg) applied to the product's mass, as a proxy. A5.1 is zero: the "
+                 "product is installed whole, as Boverket assumes for windows. The rest of A5 "
+                 "is unknown.")
+# kg CO2e per kg: 40 km x 2.5 MJ/tonne-km x 0.0899 kg CO2e/MJ, Boverket's last-mile lorry
+# transport, as in lifecycle/end_of_life.json.
+END_OF_LIFE_TRANSPORT = 0.00899
 PV_SOURCE = "IEA PVPS National Survey Report Sweden 2024, turnkey price excl. VAT, 10-100 kW"
 PV = {
     "candidate_id": "install_pv.roof_south_15",
@@ -259,10 +344,14 @@ PV = {
              "url": ("https://iea-pvps.org/wp-content/uploads/2024/05/"
                      "Slides_IEA-PVPS-T12_Fact-Sheet-update-2023_v2.0.pdf"),
              "method": "Life-cycle GWP from IEA PVPS Task 12 harmonised LCA, reported as A1-A3",
-             "unit": "item", "modules": {"A1A3": 460.0, "A4": None, "A5": None},
+             "unit": "item", "modules": {"A1A3": 460.0, "A4": 0.0, "A5": None, "A5.1": 0.0,
+                                         "C1": 0.0, "C2": 0.0, "C3": 0.0, "C4": 0.0},
              "notes": ["Derived: 3 kWp rooftop, Europe; system 35.8 minus module 20.2 g CO2e/kWh "
                        "at 976 kWh/kWp over 30 years. A life-cycle value including one inverter "
-                       "replacement, used as A1-A3. One item is one kWp."]},
+                       "replacement, used as A1-A3. One item is one kWp.",
+                       "Transport and end of life are inside that life-cycle value, so A4 "
+                       "and C1 to C4 are zero here rather than counted twice. A5.1 is zero: "
+                       "the parts are installed whole."]},
          "basis": "No Boverket generic record exists for inverters or mounting."},
     ],
     "cost": {"currency": "SEK", "price_year": 2024, "items": [
@@ -293,7 +382,10 @@ DHW = {
              "name": "Low-flow mixer set, per m2 Atemp",
              "url": "https://www.environdec.com/library/epd7034",
              "method": "EN 15804+A2 GWP-GHG A1-A3 of two product EPDs, combined by EPSM",
-             "unit": "m2", "modules": {"A1A3": None, "A4": None, "A5": None},
+             "unit": "m2", "modules": {"A1A3": None, "A4": round(0.042 * STEEL_PRODUCT_A4, 4),
+                                       "A5": None, "A5.1": 0.0,
+                                       "C1": 0.0, "C2": round(0.042 * END_OF_LIFE_TRANSPORT, 4),
+                                       "C3": 0.029, "C4": 0.0},
              "resolve": "on_use",
              "parts": [
                  {"identifier": "S-P-07034", "name": "Gustavsberg Atlantic basin mixer",
@@ -307,9 +399,17 @@ DHW = {
              "notes": ["Three mixers per 100 m2 apartment: two basin or kitchen mixers of "
                        "1.21 kg (EPD S-P-07034) and one shower mixer of 1.78 kg "
                        "(EPD-IES-0014428).",
-                       "Values are not shipped: EPD International's terms do not allow EPD "
-                       "data to be redistributed. Resolve them on your machine with "
-                       "`epsm-catalogue --epd`."]},
+                       "A1-A3 is not shipped: EPD International's terms do not allow EPD "
+                       "data to be redistributed. Fetch it from the public EPD data on your "
+                       "machine with `epsm-catalogue --epd-fetch`, or enter it with "
+                       "`epsm-catalogue --epd-set`.",
+                       "End of life from the Finnish emissions database CO2data (Syke, CC BY "
+                       "4.0), version 1.01.011: C3 0.29, 0.48 and 1.1 kg CO2e/kg for kitchen, "
+                       "bathroom and shower faucets (resources 7000000445, 7000000449, "
+                       "7000000450), weighted by the three mixer masses: 0.69 kg CO2e/kg x "
+                       "0.042 kg/m2. C1 is zero (removed by hand) and C2 is Boverket's "
+                       "last-mile lorry transport (40 km).",
+                       STEEL_A4_NOTE]},
          "basis": "Removed fittings are not inventoried."}],
     "cost": {"currency": "SEK", "price_year": 2026, "items": [
         {"category": "subcontractor", "rate": 90.0, "driver": "floor_area_m2",
@@ -323,21 +423,69 @@ DHW = {
         "SBUF 11488: 20-40 % hot-water saving"],
 }
 VENTILATION = [ftx(0.8, "epsm.ventilation.FTX_080"), ftx(0.75, "epsm.ventilation.FTX_075"), EXHAUST]
+AIR_WATER_SOURCE = ("TemaNord 2019:502 (Nordsyn, air-to-water): Nordic field SPFH3/H4 1.2-4.3; "
+                    "lab-derived SPFH3 2.0-3.2 in an average climate")
+HEAT_PUMP = {
+    "candidate_id": "install_heat_pump.air_water",
+    "measure_type": "install_heat_pump",
+    "name": "Air-to-water heat pump",
+    "description": ("Outdoor air-to-water heat pump connected to the existing hydronic "
+                    "distribution, replacing the current space-heat generator."),
+    "heat_pump_type": "air_water",
+    "from_heating": ["district_heat", "electric_direct", "fuel", "heat_pump"],
+    "heating_basis": ("Seasonal COP 2.4 from epsm_data's heating delivery profile "
+                      "(air_water): a Nordic field value, used for new units too because field "
+                      "performance sits below rated SCOP. Core sizes the unit from the design "
+                      "heat load and keeps the existing distribution. Space heating only; hot "
+                      "water keeps its current supply."),
+    "performance": {"seasonal_cop": 2.4},
+    "products": [
+        {"product_id": "heat_pump.air_water_unit",
+         "description": "Air-to-water heat pump, outdoor and indoor units, per kW rated capacity",
+         "driver": "heating_capacity_kw", "unit": "kW",
+         "carbon_reference": {
+             "identifier": "epsm-derived:heat_pump.air_water_unit",
+             "name": "Air-to-water heat pump, per kW rated capacity",
+             "url": CO2DATA_URL,
+             "method": ("GWP fossil per kg from the Finnish emissions database CO2data "
+                        "(Syke, CC BY 4.0), scaled by an assumed unit mass per kW"),
+             "unit": "kW",
+             "modules": {"A1A3": round(HEAT_PUMP_KG_PER_KW * 17.0, 2),
+                         "A4": round(HEAT_PUMP_KG_PER_KW * STEEL_PRODUCT_A4, 2),
+                         "A5": None, "A5.1": 0.0, "C1": 0.0, "C2": round(HEAT_PUMP_KG_PER_KW * END_OF_LIFE_TRANSPORT, 4),
+                         "C3": round(HEAT_PUMP_KG_PER_KW * 0.49, 2), "C4": 0.0},
+             "proxy_for": "Air-to-water heat pump",
+             "notes": ["CO2data resource 7000000442 (Heat pump, air-to-air, split), version "
+                       "1.01.011: A1-A3 conservative 17 (typical 14) and C3 0.49 kg CO2e/kg. The "
+                       "value includes the R410A charge (2 % of the mass), not leakage.",
+                       f"EPSM assumption: {HEAT_PUMP_KG_PER_KW:g} kg of outdoor and indoor unit "
+                       "per kW rated capacity. Check against the product chosen.",
+                       "C1 is zero (removed by hand) and C2 is Boverket's last-mile lorry "
+                       "transport (40 km), as in epsm_data's end-of-life dataset.",
+                       STEEL_A4_NOTE]},
+         "basis": ("Proxy: no Boverket generic record exists for heat pumps. The mass is not "
+                   "inventoried; carbon follows the rated capacity.")}],
+    "cost": HEAT_PUMP_COST,
+    "source_references": [AIR_WATER_SOURCE, "epsm_data:heating_delivery_v1.json (air_water)"],
+}
 
 
 PAYLOAD_KIND = {"insulate_wall": "layer_addition", "insulate_roof": "layer_addition",
                 "insulate_basement": "layer_addition", "replace_window": "window_swap",
                 "upgrade_window": "window_swap", "upgrade_ventilation": "system_swap",
                 "install_pv": "pv_array", "reduce_dhw": "dhw_reduction",
-                "seal_envelope": "airtightness"}
+                "seal_envelope": "airtightness", "install_heat_pump": "heating_swap"}
 PAYLOAD_FIELDS = {
     "layer_addition": ("role", "component_ids", "side", "target_boundaries", "roof_topologies"),
     "window_swap": ("window_id", "typical_window_area_m2"),
-    "system_swap": ("template_id", "layout", "airflow", "from_ventilation"),
+    "system_swap": ("template_id", "layout", "airflow", "from_ventilation",
+                    "specific_fan_power_w_per_l_s"),
+    "heating_swap": ("heat_pump_type", "from_heating", "basis"),
     "dhw_reduction": ("fraction",),
     "airtightness": ("nominal_reduction",),
 }
-RENAMED = {"dhw_reduction": "fraction", "infiltration_reduction": "nominal_reduction"}
+RENAMED = {"dhw_reduction": "fraction", "infiltration_reduction": "nominal_reduction",
+           "heating_basis": "basis"}
 
 
 def with_payload(record):
@@ -371,15 +519,16 @@ def main():
                 if any(term in layer["name"].casefold() for term in INSULANTS)), 4)},
             "source_references": ["Physical records: " + ", ".join(component_ids)],
             **({"companions": [SEALING["candidate_id"]]} if measure == "insulate_wall" else {}),
+            **({"cost": LAYERED_COST[candidate_id]} if candidate_id in LAYERED_COST else {}),
             **options})
     for candidate_id, window_id in WINDOWS:
         candidates.append({
             "candidate_id": candidate_id, "measure_type": "replace_window", "role": "WINDOW",
             "name": "New window: " + materials[window_id]["epsm_material_name"],
             "window_id": window_id, "typical_window_area_m2": TYPICAL_WINDOW_M2,
-            "companions": [SEALING["candidate_id"]],
+            "companions": [SEALING["candidate_id"]], "cost": WINDOW_COST,
             "source_references": [f"epsm_data LoD2 window record {window_id}"]})
-    candidates.extend((UPGRADE_WINDOW, *VENTILATION, PV, DHW, SEALING))
+    candidates.extend((UPGRADE_WINDOW, *VENTILATION, HEAT_PUMP, PV, DHW, SEALING))
     for record in candidates:
         record["service_life_years"] = SERVICE_LIFE[record["measure_type"]]
         record["notes"] = [SERVICE_LIFE_BASIS]
@@ -390,7 +539,7 @@ def main():
         "lod2_dataset_id": lod2["dataset_id"],
         "measure_types": ["insulate_wall", "insulate_roof", "insulate_basement",
                           "replace_window", "upgrade_window", "upgrade_ventilation",
-                          "install_pv", "reduce_dhw", "seal_envelope"],
+                          "install_heat_pump", "install_pv", "reduce_dhw", "seal_envelope"],
         "quantity_drivers": [d.value for d in QuantityDriver],
         "candidates": candidates,
         "windows": {UPGRADE_WINDOW["window_id"]: UPGRADE_WINDOW_RECORD},

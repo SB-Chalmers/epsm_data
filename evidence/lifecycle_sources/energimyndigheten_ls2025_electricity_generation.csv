@@ -1,0 +1,519 @@
+scenario,year,series,twh
+Statistik,2015,Vattenkraft,74.805
+Statistik,2015,"Vindkraft, land",16.6228
+Statistik,2015,"Vindkraft, hav",0.3
+Statistik,2015,"Kärnkraft, befintlig",54.3458
+Statistik,2015,"Solkraft, tak",0.0969
+Statistik,2015,Industriell kraftvärme,5.6128
+Statistik,2015,Kraftvärme,7.8241
+Statistik,2015,Övrig värmekraft,0.0231
+Statistik,2015,Totalt,159.0305
+Statistik,2015,Import minus export,-22.6006
+Statistik,2015,Elanvändning,140.53
+Statistik,2020,Vattenkraft,71.7875
+Statistik,2020,"Vindkraft, land",27.8261
+Statistik,2020,"Vindkraft, hav",0.3
+Statistik,2020,"Kärnkraft, befintlig",47.2625
+Statistik,2020,"Solkraft, tak",0.8047
+Statistik,2020,Industriell kraftvärme,6.3778
+Statistik,2020,Kraftvärme,6.6908
+Statistik,2020,Övrig värmekraft,0.0225
+Statistik,2020,Totalt,160.472
+Statistik,2020,Import minus export,-24.9969
+Statistik,2020,Elanvändning,138.19
+Statistik,2023,Vattenkraft,65.838
+Statistik,2023,"Vindkraft, land",34.375
+Statistik,2023,"Vindkraft, hav",0.3
+Statistik,2023,"Kärnkraft, befintlig",46.679
+Statistik,2023,"Solkraft, tak",3.102
+Statistik,2023,Industriell kraftvärme,6.273
+Statistik,2023,Kraftvärme,7.215
+Statistik,2023,Övrig värmekraft,0.024
+Statistik,2023,Totalt,163.206
+Statistik,2023,Import minus export,-28.514
+Statistik,2023,Elanvändning,134.302
+Lokal miljöhänsyn,2030,Vattenkraft,67.2611
+Lokal miljöhänsyn,2030,"Vindkraft, land",64.4406
+Lokal miljöhänsyn,2030,"Vindkraft, hav",0.3065
+Lokal miljöhänsyn,2030,"Kärnkraft, befintlig",51.755
+Lokal miljöhänsyn,2030,"Kärnkraft, ny",0
+Lokal miljöhänsyn,2030,"Solkraft, tak",5.1875
+Lokal miljöhänsyn,2030,"Solkraft, mark",2.212
+Lokal miljöhänsyn,2030,Industriell kraftvärme,5.7163
+Lokal miljöhänsyn,2030,Kraftvärme,8.5841
+Lokal miljöhänsyn,2030,Övrig värmekraft,0
+Lokal miljöhänsyn,2030,Totalt,205.4629
+Lokal miljöhänsyn,2030,Import minus export,-44.691
+Lokal miljöhänsyn,2030,Elanvändning,160.7719
+Lokal miljöhänsyn,2035,Vattenkraft,67.4862
+Lokal miljöhänsyn,2035,"Vindkraft, land",73.3534
+Lokal miljöhänsyn,2035,"Vindkraft, hav",0.4867
+Lokal miljöhänsyn,2035,"Kärnkraft, befintlig",51.755
+Lokal miljöhänsyn,2035,"Kärnkraft, ny",0
+Lokal miljöhänsyn,2035,"Solkraft, tak",6.4978
+Lokal miljöhänsyn,2035,"Solkraft, mark",2.212
+Lokal miljöhänsyn,2035,Industriell kraftvärme,4.7586
+Lokal miljöhänsyn,2035,Kraftvärme,4.6639
+Lokal miljöhänsyn,2035,Övrig värmekraft,0
+Lokal miljöhänsyn,2035,Totalt,211.2134
+Lokal miljöhänsyn,2035,Import minus export,-25.9519
+Lokal miljöhänsyn,2035,Elanvändning,185.2615
+Lokal miljöhänsyn,2040,Vattenkraft,67.6237
+Lokal miljöhänsyn,2040,"Vindkraft, land",77.92
+Lokal miljöhänsyn,2040,"Vindkraft, hav",4.0974
+Lokal miljöhänsyn,2040,"Kärnkraft, befintlig",51.755
+Lokal miljöhänsyn,2040,"Kärnkraft, ny",0
+Lokal miljöhänsyn,2040,"Solkraft, tak",7.5363
+Lokal miljöhänsyn,2040,"Solkraft, mark",2.212
+Lokal miljöhänsyn,2040,Industriell kraftvärme,4.0349
+Lokal miljöhänsyn,2040,Kraftvärme,3.4628
+Lokal miljöhänsyn,2040,Övrig värmekraft,0
+Lokal miljöhänsyn,2040,Totalt,218.6421
+Lokal miljöhänsyn,2040,Import minus export,-13.8446
+Lokal miljöhänsyn,2040,Elanvändning,204.7974
+Lokal miljöhänsyn,2045,Vattenkraft,67.7349
+Lokal miljöhänsyn,2045,"Vindkraft, land",80.5458
+Lokal miljöhänsyn,2045,"Vindkraft, hav",15.5533
+Lokal miljöhänsyn,2045,"Kärnkraft, befintlig",51.755
+Lokal miljöhänsyn,2045,"Kärnkraft, ny",0
+Lokal miljöhänsyn,2045,"Solkraft, tak",9.6031
+Lokal miljöhänsyn,2045,"Solkraft, mark",2.2331
+Lokal miljöhänsyn,2045,Industriell kraftvärme,3.5216
+Lokal miljöhänsyn,2045,Kraftvärme,2.5911
+Lokal miljöhänsyn,2045,Övrig värmekraft,0
+Lokal miljöhänsyn,2045,Totalt,233.5378
+Lokal miljöhänsyn,2045,Import minus export,-4.6088
+Lokal miljöhänsyn,2045,Elanvändning,228.929
+Lokal miljöhänsyn,2050,Vattenkraft,67.954
+Lokal miljöhänsyn,2050,"Vindkraft, land",80.3894
+Lokal miljöhänsyn,2050,"Vindkraft, hav",25.5329
+Lokal miljöhänsyn,2050,"Kärnkraft, befintlig",51.755
+Lokal miljöhänsyn,2050,"Kärnkraft, ny",0
+Lokal miljöhänsyn,2050,"Solkraft, tak",14.4122
+Lokal miljöhänsyn,2050,"Solkraft, mark",3.283
+Lokal miljöhänsyn,2050,Industriell kraftvärme,3.6779
+Lokal miljöhänsyn,2050,Kraftvärme,2.0825
+Lokal miljöhänsyn,2050,Övrig värmekraft,0
+Lokal miljöhänsyn,2050,Totalt,249.0869
+Lokal miljöhänsyn,2050,Import minus export,-5.4712
+Lokal miljöhänsyn,2050,Elanvändning,243.6157
+Lokal miljöhänsyn,2055,Vattenkraft,68.1732
+Lokal miljöhänsyn,2055,"Vindkraft, land",80.6708
+Lokal miljöhänsyn,2055,"Vindkraft, hav",25.5329
+Lokal miljöhänsyn,2055,"Kärnkraft, befintlig",51.755
+Lokal miljöhänsyn,2055,"Kärnkraft, ny",0
+Lokal miljöhänsyn,2055,"Solkraft, tak",14.4122
+Lokal miljöhänsyn,2055,"Solkraft, mark",3.283
+Lokal miljöhänsyn,2055,Industriell kraftvärme,4.0212
+Lokal miljöhänsyn,2055,Kraftvärme,1.9725
+Lokal miljöhänsyn,2055,Övrig värmekraft,0
+Lokal miljöhänsyn,2055,Totalt,249.8208
+Lokal miljöhänsyn,2055,Import minus export,-3.0772
+Lokal miljöhänsyn,2055,Elanvändning,246.7436
+Lokal miljöhänsyn,2060,Vattenkraft,68.3923
+Lokal miljöhänsyn,2060,"Vindkraft, land",80.7337
+Lokal miljöhänsyn,2060,"Vindkraft, hav",28.8669
+Lokal miljöhänsyn,2060,"Kärnkraft, befintlig",51.755
+Lokal miljöhänsyn,2060,"Kärnkraft, ny",0
+Lokal miljöhänsyn,2060,"Solkraft, tak",14.4122
+Lokal miljöhänsyn,2060,"Solkraft, mark",4.0102
+Lokal miljöhänsyn,2060,Industriell kraftvärme,4.0426
+Lokal miljöhänsyn,2060,Kraftvärme,1.3187
+Lokal miljöhänsyn,2060,Övrig värmekraft,0
+Lokal miljöhänsyn,2060,Totalt,253.5316
+Lokal miljöhänsyn,2060,Import minus export,-4.0253
+Lokal miljöhänsyn,2060,Elanvändning,249.5063
+Globalt miljöperspektiv,2030,Vattenkraft,67.2611
+Globalt miljöperspektiv,2030,"Vindkraft, land",78.7761
+Globalt miljöperspektiv,2030,"Vindkraft, hav",0.3065
+Globalt miljöperspektiv,2030,"Kärnkraft, befintlig",51.755
+Globalt miljöperspektiv,2030,"Kärnkraft, ny",0
+Globalt miljöperspektiv,2030,"Solkraft, tak",4.873
+Globalt miljöperspektiv,2030,"Solkraft, mark",2.212
+Globalt miljöperspektiv,2030,Industriell kraftvärme,6.0373
+Globalt miljöperspektiv,2030,Kraftvärme,8.4134
+Globalt miljöperspektiv,2030,Övrig värmekraft,0
+Globalt miljöperspektiv,2030,Totalt,219.6343
+Globalt miljöperspektiv,2030,Import minus export,-44.5691
+Globalt miljöperspektiv,2030,Elanvändning,175.0652
+Globalt miljöperspektiv,2035,Vattenkraft,67.4862
+Globalt miljöperspektiv,2035,"Vindkraft, land",99.3816
+Globalt miljöperspektiv,2035,"Vindkraft, hav",5.5541
+Globalt miljöperspektiv,2035,"Kärnkraft, befintlig",51.755
+Globalt miljöperspektiv,2035,"Kärnkraft, ny",0
+Globalt miljöperspektiv,2035,"Solkraft, tak",6.4334
+Globalt miljöperspektiv,2035,"Solkraft, mark",3.283
+Globalt miljöperspektiv,2035,Industriell kraftvärme,5.2367
+Globalt miljöperspektiv,2035,Kraftvärme,4.2751
+Globalt miljöperspektiv,2035,Övrig värmekraft,0
+Globalt miljöperspektiv,2035,Totalt,243.4049
+Globalt miljöperspektiv,2035,Import minus export,-28.2951
+Globalt miljöperspektiv,2035,Elanvändning,215.1098
+Globalt miljöperspektiv,2040,Vattenkraft,67.6237
+Globalt miljöperspektiv,2040,"Vindkraft, land",107.5053
+Globalt miljöperspektiv,2040,"Vindkraft, hav",21.8098
+Globalt miljöperspektiv,2040,"Kärnkraft, befintlig",51.755
+Globalt miljöperspektiv,2040,"Kärnkraft, ny",9.9398
+Globalt miljöperspektiv,2040,"Solkraft, tak",7.3588
+Globalt miljöperspektiv,2040,"Solkraft, mark",3.283
+Globalt miljöperspektiv,2040,Industriell kraftvärme,4.9399
+Globalt miljöperspektiv,2040,Kraftvärme,2.8843
+Globalt miljöperspektiv,2040,Övrig värmekraft,0
+Globalt miljöperspektiv,2040,Totalt,277.0996
+Globalt miljöperspektiv,2040,Import minus export,-3.7127
+Globalt miljöperspektiv,2040,Elanvändning,273.3869
+Globalt miljöperspektiv,2045,Vattenkraft,67.7349
+Globalt miljöperspektiv,2045,"Vindkraft, land",114.9725
+Globalt miljöperspektiv,2045,"Vindkraft, hav",45.9375
+Globalt miljöperspektiv,2045,"Kärnkraft, befintlig",47.7744
+Globalt miljöperspektiv,2045,"Kärnkraft, ny",9.537
+Globalt miljöperspektiv,2045,"Solkraft, tak",8.2251
+Globalt miljöperspektiv,2045,"Solkraft, mark",4.8252
+Globalt miljöperspektiv,2045,Industriell kraftvärme,4.1028
+Globalt miljöperspektiv,2045,Kraftvärme,2.2993
+Globalt miljöperspektiv,2045,Övrig värmekraft,0
+Globalt miljöperspektiv,2045,Totalt,305.4088
+Globalt miljöperspektiv,2045,Import minus export,17.0557
+Globalt miljöperspektiv,2045,Elanvändning,322.4645
+Globalt miljöperspektiv,2050,Vattenkraft,67.954
+Globalt miljöperspektiv,2050,"Vindkraft, land",114.3405
+Globalt miljöperspektiv,2050,"Vindkraft, hav",62.7934
+Globalt miljöperspektiv,2050,"Kärnkraft, befintlig",47.7744
+Globalt miljöperspektiv,2050,"Kärnkraft, ny",9.537
+Globalt miljöperspektiv,2050,"Solkraft, tak",10.2465
+Globalt miljöperspektiv,2050,"Solkraft, mark",7.6867
+Globalt miljöperspektiv,2050,Industriell kraftvärme,3.8689
+Globalt miljöperspektiv,2050,Kraftvärme,1.7269
+Globalt miljöperspektiv,2050,Övrig värmekraft,0
+Globalt miljöperspektiv,2050,Totalt,325.9284
+Globalt miljöperspektiv,2050,Import minus export,25.6487
+Globalt miljöperspektiv,2050,Elanvändning,351.5771
+Globalt miljöperspektiv,2055,Vattenkraft,68.1732
+Globalt miljöperspektiv,2055,"Vindkraft, land",114.2229
+Globalt miljöperspektiv,2055,"Vindkraft, hav",64.1813
+Globalt miljöperspektiv,2055,"Kärnkraft, befintlig",47.7744
+Globalt miljöperspektiv,2055,"Kärnkraft, ny",9.537
+Globalt miljöperspektiv,2055,"Solkraft, tak",10.2465
+Globalt miljöperspektiv,2055,"Solkraft, mark",7.6867
+Globalt miljöperspektiv,2055,Industriell kraftvärme,4.0349
+Globalt miljöperspektiv,2055,Kraftvärme,1.5951
+Globalt miljöperspektiv,2055,Övrig värmekraft,0
+Globalt miljöperspektiv,2055,Totalt,327.4519
+Globalt miljöperspektiv,2055,Import minus export,33.5204
+Globalt miljöperspektiv,2055,Elanvändning,360.9723
+Globalt miljöperspektiv,2060,Vattenkraft,68.3923
+Globalt miljöperspektiv,2060,"Vindkraft, land",114.7587
+Globalt miljöperspektiv,2060,"Vindkraft, hav",64.1813
+Globalt miljöperspektiv,2060,"Kärnkraft, befintlig",47.7744
+Globalt miljöperspektiv,2060,"Kärnkraft, ny",9.537
+Globalt miljöperspektiv,2060,"Solkraft, tak",10.2465
+Globalt miljöperspektiv,2060,"Solkraft, mark",7.6867
+Globalt miljöperspektiv,2060,Industriell kraftvärme,4.2185
+Globalt miljöperspektiv,2060,Kraftvärme,1.3399
+Globalt miljöperspektiv,2060,Övrig värmekraft,0
+Globalt miljöperspektiv,2060,Totalt,328.1353
+Globalt miljöperspektiv,2060,Import minus export,39.0922
+Globalt miljöperspektiv,2060,Elanvändning,367.2275
+Regional försörjning,2030,Vattenkraft,67.2611
+Regional försörjning,2030,"Vindkraft, land",69.7497
+Regional försörjning,2030,"Vindkraft, hav",0.2693
+Regional försörjning,2030,"Kärnkraft, befintlig",51.755
+Regional försörjning,2030,"Kärnkraft, ny",0
+Regional försörjning,2030,"Solkraft, tak",5.1875
+Regional försörjning,2030,"Solkraft, mark",2.212
+Regional försörjning,2030,Industriell kraftvärme,6.4739
+Regional försörjning,2030,Kraftvärme,9.3174
+Regional försörjning,2030,Övrig värmekraft,0
+Regional försörjning,2030,Totalt,212.2259
+Regional försörjning,2030,Import minus export,-50.8517
+Regional försörjning,2030,Elanvändning,161.3742
+Regional försörjning,2035,Vattenkraft,67.4862
+Regional försörjning,2035,"Vindkraft, land",89.6485
+Regional försörjning,2035,"Vindkraft, hav",0.2693
+Regional försörjning,2035,"Kärnkraft, befintlig",51.755
+Regional försörjning,2035,"Kärnkraft, ny",0
+Regional försörjning,2035,"Solkraft, tak",6.4978
+Regional försörjning,2035,"Solkraft, mark",2.212
+Regional försörjning,2035,Industriell kraftvärme,5.877
+Regional försörjning,2035,Kraftvärme,5.9593
+Regional försörjning,2035,Övrig värmekraft,0
+Regional försörjning,2035,Totalt,229.7051
+Regional försörjning,2035,Import minus export,-50.473
+Regional försörjning,2035,Elanvändning,179.2321
+Regional försörjning,2040,Vattenkraft,67.6237
+Regional försörjning,2040,"Vindkraft, land",109.6684
+Regional försörjning,2040,"Vindkraft, hav",0
+Regional försörjning,2040,"Kärnkraft, befintlig",51.755
+Regional försörjning,2040,"Kärnkraft, ny",0.8077
+Regional försörjning,2040,"Solkraft, tak",7.5363
+Regional försörjning,2040,"Solkraft, mark",2.212
+Regional försörjning,2040,Industriell kraftvärme,5.9979
+Regional försörjning,2040,Kraftvärme,4.7303
+Regional försörjning,2040,Övrig värmekraft,0
+Regional försörjning,2040,Totalt,250.3312
+Regional försörjning,2040,Import minus export,-53.4733
+Regional försörjning,2040,Elanvändning,196.8579
+Regional försörjning,2045,Vattenkraft,67.7349
+Regional försörjning,2045,"Vindkraft, land",118.1713
+Regional försörjning,2045,"Vindkraft, hav",0
+Regional försörjning,2045,"Kärnkraft, befintlig",51.755
+Regional försörjning,2045,"Kärnkraft, ny",2.5962
+Regional försörjning,2045,"Solkraft, tak",8.4935
+Regional försörjning,2045,"Solkraft, mark",2.212
+Regional försörjning,2045,Industriell kraftvärme,5.9047
+Regional försörjning,2045,Kraftvärme,4.0516
+Regional försörjning,2045,Övrig värmekraft,0
+Regional försörjning,2045,Totalt,260.9192
+Regional försörjning,2045,Import minus export,-43.627
+Regional försörjning,2045,Elanvändning,217.2922
+Regional försörjning,2050,Vattenkraft,67.954
+Regional försörjning,2050,"Vindkraft, land",119.8694
+Regional försörjning,2050,"Vindkraft, hav",0
+Regional försörjning,2050,"Kärnkraft, befintlig",51.755
+Regional försörjning,2050,"Kärnkraft, ny",3.4616
+Regional försörjning,2050,"Solkraft, tak",8.4935
+Regional försörjning,2050,"Solkraft, mark",2.212
+Regional försörjning,2050,Industriell kraftvärme,6.0582
+Regional försörjning,2050,Kraftvärme,3.815
+Regional försörjning,2050,Övrig värmekraft,0
+Regional försörjning,2050,Totalt,263.6186
+Regional försörjning,2050,Import minus export,-40.2264
+Regional försörjning,2050,Elanvändning,223.3922
+Regional försörjning,2055,Vattenkraft,68.1732
+Regional försörjning,2055,"Vindkraft, land",123.7509
+Regional försörjning,2055,"Vindkraft, hav",0
+Regional försörjning,2055,"Kärnkraft, befintlig",51.755
+Regional försörjning,2055,"Kärnkraft, ny",3.4616
+Regional försörjning,2055,"Solkraft, tak",8.4935
+Regional försörjning,2055,"Solkraft, mark",2.4478
+Regional försörjning,2055,Industriell kraftvärme,6.2562
+Regional försörjning,2055,Kraftvärme,3.3819
+Regional försörjning,2055,Övrig värmekraft,0
+Regional försörjning,2055,Totalt,267.7201
+Regional försörjning,2055,Import minus export,-40.4133
+Regional försörjning,2055,Elanvändning,227.3068
+Regional försörjning,2060,Vattenkraft,68.3923
+Regional försörjning,2060,"Vindkraft, land",125.5795
+Regional försörjning,2060,"Vindkraft, hav",0
+Regional försörjning,2060,"Kärnkraft, befintlig",51.755
+Regional försörjning,2060,"Kärnkraft, ny",3.4616
+Regional försörjning,2060,"Solkraft, tak",8.4935
+Regional försörjning,2060,"Solkraft, mark",4.0102
+Regional försörjning,2060,Industriell kraftvärme,6.4473
+Regional försörjning,2060,Kraftvärme,3.0852
+Regional försörjning,2060,Övrig värmekraft,0
+Regional försörjning,2060,Totalt,271.2246
+Regional försörjning,2060,Import minus export,-43.839
+Regional försörjning,2060,Elanvändning,227.3855
+Internationell tillväxt,2030,Vattenkraft,67.2611
+Internationell tillväxt,2030,"Vindkraft, land",82.5684
+Internationell tillväxt,2030,"Vindkraft, hav",0.3065
+Internationell tillväxt,2030,"Kärnkraft, befintlig",51.755
+Internationell tillväxt,2030,"Kärnkraft, ny",0
+Internationell tillväxt,2030,"Solkraft, tak",4.873
+Internationell tillväxt,2030,"Solkraft, mark",2.212
+Internationell tillväxt,2030,Industriell kraftvärme,6.44
+Internationell tillväxt,2030,Kraftvärme,8.8208
+Internationell tillväxt,2030,Övrig värmekraft,0
+Internationell tillväxt,2030,Totalt,224.2366
+Internationell tillväxt,2030,Import minus export,-39.2817
+Internationell tillväxt,2030,Elanvändning,184.955
+Internationell tillväxt,2035,Vattenkraft,67.4862
+Internationell tillväxt,2035,"Vindkraft, land",107.7435
+Internationell tillväxt,2035,"Vindkraft, hav",2.7076
+Internationell tillväxt,2035,"Kärnkraft, befintlig",51.755
+Internationell tillväxt,2035,"Kärnkraft, ny",0
+Internationell tillväxt,2035,"Solkraft, tak",6.5109
+Internationell tillväxt,2035,"Solkraft, mark",3.8714
+Internationell tillväxt,2035,Industriell kraftvärme,6.0652
+Internationell tillväxt,2035,Kraftvärme,5.1857
+Internationell tillväxt,2035,Övrig värmekraft,0
+Internationell tillväxt,2035,Totalt,251.3254
+Internationell tillväxt,2035,Import minus export,-23.6728
+Internationell tillväxt,2035,Elanvändning,227.6526
+Internationell tillväxt,2040,Vattenkraft,67.6237
+Internationell tillväxt,2040,"Vindkraft, land",148.3038
+Internationell tillväxt,2040,"Vindkraft, hav",6.9521
+Internationell tillväxt,2040,"Kärnkraft, befintlig",51.755
+Internationell tillväxt,2040,"Kärnkraft, ny",0.8077
+Internationell tillväxt,2040,"Solkraft, tak",7.5363
+Internationell tillväxt,2040,"Solkraft, mark",3.8714
+Internationell tillväxt,2040,Industriell kraftvärme,5.235
+Internationell tillväxt,2040,Kraftvärme,3.9625
+Internationell tillväxt,2040,Övrig värmekraft,0
+Internationell tillväxt,2040,Totalt,296.0475
+Internationell tillväxt,2040,Import minus export,-13.9236
+Internationell tillväxt,2040,Elanvändning,282.1239
+Internationell tillväxt,2045,Vattenkraft,67.7349
+Internationell tillväxt,2045,"Vindkraft, land",176.9359
+Internationell tillväxt,2045,"Vindkraft, hav",19.0696
+Internationell tillväxt,2045,"Kärnkraft, befintlig",51.755
+Internationell tillväxt,2045,"Kärnkraft, ny",2.5962
+Internationell tillväxt,2045,"Solkraft, tak",8.4935
+Internationell tillväxt,2045,"Solkraft, mark",3.8714
+Internationell tillväxt,2045,Industriell kraftvärme,4.5123
+Internationell tillväxt,2045,Kraftvärme,3.2116
+Internationell tillväxt,2045,Övrig värmekraft,0
+Internationell tillväxt,2045,Totalt,338.1802
+Internationell tillväxt,2045,Import minus export,-18.0208
+Internationell tillväxt,2045,Elanvändning,320.1594
+Internationell tillväxt,2050,Vattenkraft,67.954
+Internationell tillväxt,2050,"Vindkraft, land",190.7103
+Internationell tillväxt,2050,"Vindkraft, hav",36.8405
+Internationell tillväxt,2050,"Kärnkraft, befintlig",47.7744
+Internationell tillväxt,2050,"Kärnkraft, ny",3.4616
+Internationell tillväxt,2050,"Solkraft, tak",8.4935
+Internationell tillväxt,2050,"Solkraft, mark",9.2081
+Internationell tillväxt,2050,Industriell kraftvärme,5.2559
+Internationell tillväxt,2050,Kraftvärme,2.8559
+Internationell tillväxt,2050,Övrig värmekraft,0
+Internationell tillväxt,2050,Totalt,372.5543
+Internationell tillväxt,2050,Import minus export,-15.9102
+Internationell tillväxt,2050,Elanvändning,356.6441
+Internationell tillväxt,2055,Vattenkraft,68.1732
+Internationell tillväxt,2055,"Vindkraft, land",186.6852
+Internationell tillväxt,2055,"Vindkraft, hav",36.8971
+Internationell tillväxt,2055,"Kärnkraft, befintlig",47.7744
+Internationell tillväxt,2055,"Kärnkraft, ny",3.4616
+Internationell tillväxt,2055,"Solkraft, tak",8.4935
+Internationell tillväxt,2055,"Solkraft, mark",9.2081
+Internationell tillväxt,2055,Industriell kraftvärme,5.1621
+Internationell tillväxt,2055,Kraftvärme,2.562
+Internationell tillväxt,2055,Övrig värmekraft,0
+Internationell tillväxt,2055,Totalt,368.4171
+Internationell tillväxt,2055,Import minus export,0.4305
+Internationell tillväxt,2055,Elanvändning,368.8477
+Internationell tillväxt,2060,Vattenkraft,68.3923
+Internationell tillväxt,2060,"Vindkraft, land",183.6199
+Internationell tillväxt,2060,"Vindkraft, hav",41.9319
+Internationell tillväxt,2060,"Kärnkraft, befintlig",47.7744
+Internationell tillväxt,2060,"Kärnkraft, ny",3.4616
+Internationell tillväxt,2060,"Solkraft, tak",8.4935
+Internationell tillväxt,2060,"Solkraft, mark",10.1525
+Internationell tillväxt,2060,Industriell kraftvärme,5.5258
+Internationell tillväxt,2060,Kraftvärme,1.9152
+Internationell tillväxt,2060,Övrig värmekraft,0
+Internationell tillväxt,2060,Totalt,371.2671
+Internationell tillväxt,2060,Import minus export,3.5671
+Internationell tillväxt,2060,Elanvändning,374.8342
+Statistik,2010,Vattenkraft,66.7281
+Statistik,2010,"Vindkraft, land",3.7864
+Statistik,2010,"Vindkraft, hav",0.3
+Statistik,2010,"Kärnkraft, befintlig",55.6267
+Statistik,2010,"Solkraft, tak",0
+Statistik,2010,Industriell kraftvärme,6.2417
+Statistik,2010,Kraftvärme,12.613
+Statistik,2010,Övrig värmekraft,0.2661
+Statistik,2010,Totalt,144.9619
+Statistik,2010,Import minus export,2.0789
+Statistik,2010,Elanvändning,148.831
+Statistik,2011,Vattenkraft,66.6078
+Statistik,2011,"Vindkraft, land",6.4103
+Statistik,2011,"Vindkraft, hav",0.3
+Statistik,2011,"Kärnkraft, befintlig",58.0258
+Statistik,2011,"Solkraft, tak",0.0131
+Statistik,2011,Industriell kraftvärme,5.79
+Statistik,2011,Kraftvärme,11.0065
+Statistik,2011,Övrig värmekraft,0.0394
+Statistik,2011,Totalt,147.5929
+Statistik,2011,Import minus export,-7.2331
+Statistik,2011,Elanvändning,143.542
+Statistik,2012,Vattenkraft,78.4111
+Statistik,2012,"Vindkraft, land",7.4653
+Statistik,2012,"Vindkraft, hav",0.3
+Statistik,2012,"Kärnkraft, befintlig",61.3922
+Statistik,2012,"Solkraft, tak",0.0189
+Statistik,2012,Industriell kraftvärme,6.1114
+Statistik,2012,Kraftvärme,9.3314
+Statistik,2012,Övrig värmekraft,0.0586
+Statistik,2012,Totalt,162.4889
+Statistik,2012,Import minus export,-19.5744
+Statistik,2012,Elanvändning,146.514
+Statistik,2013,Vattenkraft,60.9344
+Statistik,2013,"Vindkraft, land",10.1422
+Statistik,2013,"Vindkraft, hav",0.3
+Statistik,2013,"Kärnkraft, befintlig",63.6033
+Statistik,2013,"Solkraft, tak",0.035
+Statistik,2013,Industriell kraftvärme,5.6397
+Statistik,2013,Kraftvärme,9.1695
+Statistik,2013,Övrig värmekraft,0.0269
+Statistik,2013,Totalt,149.2511
+Statistik,2013,Import minus export,-9.9606
+Statistik,2013,Elanvändning,143.406
+Statistik,2014,Vattenkraft,63.3333
+Statistik,2014,"Vindkraft, land",11.5342
+Statistik,2014,"Vindkraft, hav",0.3
+Statistik,2014,"Kärnkraft, befintlig",62.1847
+Statistik,2014,"Solkraft, tak",0.0469
+Statistik,2014,Industriell kraftvärme,5.5828
+Statistik,2014,Kraftvärme,7.6212
+Statistik,2014,Övrig värmekraft,0.0192
+Statistik,2014,Totalt,150.0223
+Statistik,2014,Import minus export,-15.6222
+Statistik,2014,Elanvändning,139.104
+Statistik,2016,Vattenkraft,61.7092
+Statistik,2016,"Vindkraft, land",15.7794
+Statistik,2016,"Vindkraft, hav",0.3
+Statistik,2016,"Kärnkraft, befintlig",60.5414
+Statistik,2016,"Solkraft, tak",0.1431
+Statistik,2016,Industriell kraftvärme,5.5267
+Statistik,2016,Kraftvärme,9.0124
+Statistik,2016,Övrig värmekraft,0.0164
+Statistik,2016,Totalt,152.4285
+Statistik,2016,Import minus export,-11.7347
+Statistik,2016,Elanvändning,143.635
+Statistik,2017,Vattenkraft,64.6283
+Statistik,2017,"Vindkraft, land",17.9086
+Statistik,2017,"Vindkraft, hav",0.3
+Statistik,2017,"Kärnkraft, befintlig",63.0119
+Statistik,2017,"Solkraft, tak",0.1408
+Statistik,2017,Industriell kraftvärme,5.9856
+Statistik,2017,Kraftvärme,8.9747
+Statistik,2017,Övrig värmekraft,0.0103
+Statistik,2017,Totalt,160.3602
+Statistik,2017,Import minus export,-18.9925
+Statistik,2017,Elanvändning,145.47
+Statistik,2018,Vattenkraft,61.7311
+Statistik,2018,"Vindkraft, land",16.9167
+Statistik,2018,"Vindkraft, hav",0.3
+Statistik,2018,"Kärnkraft, befintlig",65.8011
+Statistik,2018,"Solkraft, tak",0.2589
+Statistik,2018,Industriell kraftvärme,5.9142
+Statistik,2018,Kraftvärme,9.0509
+Statistik,2018,Övrig värmekraft,0.0172
+Statistik,2018,Totalt,159.3901
+Statistik,2018,Import minus export,-17.2231
+Statistik,2018,Elanvändning,144.9
+Statistik,2019,Vattenkraft,64.8653
+Statistik,2019,"Vindkraft, land",20.1467
+Statistik,2019,"Vindkraft, hav",0.3
+Statistik,2019,"Kärnkraft, befintlig",64.3336
+Statistik,2019,"Solkraft, tak",0.4511
+Statistik,2019,Industriell kraftvärme,6.7156
+Statistik,2019,Kraftvärme,9.0234
+Statistik,2019,Övrig värmekraft,0.0114
+Statistik,2019,Totalt,165.247
+Statistik,2019,Import minus export,-26.1606
+Statistik,2019,Elanvändning,141.436
+Statistik,2021,Vattenkraft,73.2961
+Statistik,2021,"Vindkraft, land",27.4083
+Statistik,2021,"Vindkraft, hav",0.3
+Statistik,2021,"Kärnkraft, befintlig",50.9922
+Statistik,2021,"Solkraft, tak",1.1256
+Statistik,2021,Industriell kraftvärme,6.6528
+Statistik,2021,Kraftvärme,8.7475
+Statistik,2021,Övrig värmekraft,0.1231
+Statistik,2021,Totalt,168.0456
+Statistik,2021,Import minus export,-25.5689
+Statistik,2021,Elanvändning,144.687
+Statistik,2022,Vattenkraft,69.3211
+Statistik,2022,"Vindkraft, land",33.36
+Statistik,2022,"Vindkraft, hav",0.3
+Statistik,2022,"Kärnkraft, befintlig",50.0631
+Statistik,2022,"Solkraft, tak",1.965
+Statistik,2022,Industriell kraftvärme,6.75
+Statistik,2022,Kraftvärme,8.4937
+Statistik,2022,Övrig värmekraft,0.2233
+Statistik,2022,Totalt,169.8762
+Statistik,2022,Import minus export,-33.2261
+Statistik,2022,Elanvändning,136.691

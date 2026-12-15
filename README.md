@@ -1,9 +1,8 @@
 # EPSM Data
 
-<!-- EPSM introduction: Pocket CAD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/welcome/epsm_data-dark.png">
-  <img src="docs/assets/welcome/epsm_data.png" width="160" height="160" alt="EPSM Data — Three material and assumption panels; the middle panel is the effective selection.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/epsm_data-dark.png">
+  <img src="docs/assets/logo/epsm_data.png" width="160" height="160" alt="EPSM Data logo">
 </picture>
 
 Meet the materials and constructions behind an EPSM building. EPSM Data helps
@@ -12,7 +11,6 @@ archetypes, operating profiles and renovation measures. Explore the catalogue
 offline, without Core, a database or a simulation engine.
 
 **[Explore the EPSM platform →](https://github.com/SB-Chalmers/epsm/blob/main/docs/platform.md)**
-<!-- /EPSM introduction -->
 
 EPSM Data is a Python library and the catalogue of representative Swedish
 buildings (LoD2 archetypes) for the EPSM platform. It serves researchers and
@@ -22,7 +20,8 @@ dependencies and works offline. It owns:
 
 - **Construction classes** shared with Core: Material → Layer → Component →
   Element / Window → ConstructionSet → Archetype.
-- **The catalogue**: four building types, eras SE.01–SE.07, three renovation
+- **The catalogue**: four building types, seven construction eras from SE.01 (up to
+  1960) to SE.07 (2022 onwards; [all eras](docs/catalogue.md#construction-eras)), three renovation
   states and three climate zones (228 assignments of 76 configurations).
 - **Operating profiles, system templates, renovation definitions**, pinned
   thermal and carbon **sources**, and **sanity checks** against TABULA.
@@ -75,6 +74,9 @@ print(climate_zone_for_point(674571.866, 6580743.008))  # SE.Zone3
 - [Sanity checks](docs/sanity.md): the screens, the report and the `epsm-catalogue` command
 - [Climate zones](docs/climate-zones.md): offline location-to-zone lookup
 - [Validation](docs/validation.md): the measured-data validation contract
+- [Reduced-order models](docs/reduced-order.md): catalogue values for an RC model, in place of era presets
+- [Lifecycle inputs](docs/lifecycle-inputs.md): carrier climate factors and prices by year, component service lives
+- [Glossary](docs/glossary.md): terms, abbreviations and Swedish sources
 
 Notebooks: [01 Select an archetype](examples/01_select_an_archetype.ipynb),
 [02 Operation and systems](examples/02_operation_and_systems.ipynb),
@@ -107,11 +109,17 @@ repository at the release tag.
 
 ## Development
 
+To report a wrong value or propose a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Researchers outside the core team: see
+[Contributing as an outside researcher](https://github.com/SB-Chalmers/epsm_development/blob/main/docs/contributing-for-researchers.md).
+
 ```sh
 python -m pip install -e '.[dev]'
 python -m pytest -q
 python -m ruff check src tests examples tools
 epsm-catalogue --sanity --check
+python -m pip install -e '.[docs]'
+python -m sphinx -b html -W --keep-going docs build/docs
 ```
 
 Edit the catalogue in `src/epsm_data/datasets/lod2/catalogue.json` through a
@@ -122,19 +130,42 @@ definition. After a deliberate physical change, refresh the regression snapshot
 and review both diffs together.
 
 Pull requests run [ci.yml](.github/workflows/ci.yml) (Ruff, tests with the
-`honeybee` extra, the example notebooks, wheel build). Before a release, run the
+`honeybee` extra, the example notebooks, wheel build, the API reference built with
+`-W` and the docstring examples). Before a release, run the
 manual [tests.yml](.github/workflows/tests.yml), which covers every extra on
 Python 3.11 to 3.13. The library adds no logging handler.
 
+## How to cite
+
+If you use EPSM Data in research, please cite the version you used. GitHub's
+"Cite this repository" button gives the reference from [CITATION.cff](CITATION.cff).
+
 ## License and attribution
 
-EPSM-owned software and documentation use the [MIT license](LICENSE). Boverket,
-EPD and other third-party source data keep their providers' terms and
-attribution.
+EPSM-owned software and documentation use the [MIT license](LICENSE).
+Third-party source data keeps its provider's terms and is not covered by the MIT
+license. Cite the provider when you use it.
+
+| Provider | Data in this package | Terms | Notice |
+|---|---|---|---|
+| Boverket | Climate database 02.07.000 (`datasets/sources/boverket.json`); climate factors in `datasets/lifecycle/` | Open data, free to use; name Boverket as the source | [LICENSE-boverket.txt](src/epsm_data/datasets/sources/LICENSE-boverket.txt) |
+| EPD International | Two EPDs (`datasets/sources/epd-ies-*.json`) | Copyright of the EPD owner; the terms forbid redistribution. Under review in [#91](https://github.com/SB-Chalmers/epsm_data/issues/91) | [LICENSE-epd-international.txt](src/epsm_data/datasets/sources/LICENSE-epd-international.txt) |
+| Statistics Sweden (SCB) | County boundaries (`datasets/climate_zones/`); electricity prices | CC0 1.0 | `provenance.json`, `carrier_scenarios.json` |
+| Danish Energy Agency and Energinet | Heating-equipment service lives | CC BY 4.0 | `service_lives.json` |
+| Energimyndigheten | Electricity and district heating scenarios (LS2025) | Public authority report; no licence stated | `carrier_scenarios.json` |
+| Energiföretagen Sverige | District heating climate factors 2010–2024 | Published statistics; no licence stated | `carrier_scenarios.json` |
+| Nils Holgersson group | District heating price | Published survey; no licence stated | `carrier_scenarios.json` |
+| BBSR | Envelope service lives | No licence stated | `service_lives.json` |
+| IWU (TABULA), Sveby, Boverket (BBR, BETSI), Energimyndigheten (STIL2) | Individual values in the catalogue and profiles, each cited at the value | Published reports; individual figures are cited, not reproduced as datasets | provenance in each file |
+
+Where no licence is stated, the values are cited with attribution only. Ask the
+provider before reusing them beyond research. Every dataset file names its
+sources, so a value can be replaced by a private copy (see
+[lifecycle inputs](docs/lifecycle-inputs.md#replacing-a-source)).
 
 Developed at Chalmers University of Technology for the EPSM research platform.
 Funded by the Swedish Energy Agency, project P2024-04053. Partners: Lindholmen
 Science Park AB, Sinom AB and Stiftelsen Chalmers Industriteknik.
 
 Lead developer: Sanjay Somanath. Principal investigator: Alexander Hollberg.
-Contributors: Yinan Yu and Dag Wästberg.
+Contributors: Djamila Mamedova and Johan Blomsterberg.

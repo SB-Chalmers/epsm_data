@@ -78,7 +78,7 @@
       "Calc.Building.Set!CD2627,CD2632",
       "Tab.Building.Measure!P243:Q244"
     ],
-    "baseline": "Retain the intentional 50 mm under-slab EPS and 120 mm concrete family from evidence/sfh_baseline_user_stacks.txt(P03); replace the former 10 mm timber finish with a 40 mm bonded cement finish to avoid burying organic finish beneath the overlay. All depths remain declared nominal defaults.",
+    "baseline": "Retain the intentional 50 mm under-slab EPS and 120 mm concrete family from evidence/constructions/single_family_layers.md(P03); replace the former 10 mm timber finish with a 40 mm bonded cement finish to avoid burying organic finish beneath the overlay. All depths remain declared nominal defaults.",
     "chronology_source_url": "https://lup.lub.lu.se/student-papers/record/2760007/file/8961451.pdf",
     "chronology_locator": "Modin and Sundberg 2012, EPS i grund, printed p. 6 / PDF p. 16; summary PDF p. 3",
     "chronology_scope": "Literature review places foam under slabs in the 1970s, with compressed mineral wool still dominant and EPS/XPS occasional substitutes. 1970 is a representative choice within the era, not an exact first-use claim or a TABULA date requirement. Existing modern EPS100 property grade is a proxy.",
