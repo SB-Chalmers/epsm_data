@@ -61,6 +61,27 @@ def test_measured_office_ventilation_and_explicit_selection_rules():
     assert "measured_use_v1" not in available_operating_profiles()
 
 
+def test_measured_internal_gains_are_an_opt_in_office_value():
+    from epsm_data import select_operating_profile
+
+    sveby = select_operating_profile("office")
+    gains = select_operating_profile("office", internal_gains="measured")
+    assert sveby.values["use"]["business_electricity_kwh_m2_year"] == 50
+    assert gains.values["use"]["business_electricity_kwh_m2_year"] == 57.1
+    assert gains.values["use"]["available_heat_fraction"] == sveby.values["use"]["available_heat_fraction"]
+    assert gains.profile_id.endswith(".measured_gains")
+    assert gains.values["measured_internal_gains"]["status"] == "not_cohort_tested"
+    both = select_operating_profile("office", standard="measured", internal_gains="measured")
+    assert both.values["use"]["mechanical_vent_l_s_m2"] == 1.6
+    assert both.values["use"]["business_electricity_kwh_m2_year"] == 57.1
+    for building_type in ("single_family", "multi_family", "school"):
+        profile = select_operating_profile(building_type, internal_gains="measured")
+        assert profile.values == select_operating_profile(building_type).values
+        assert "none adopted" in profile.notes[-1]
+    with pytest.raises(ValueError, match="internal_gains"):
+        select_operating_profile("office", internal_gains="metered")
+
+
 @pytest.mark.parametrize("building_type, airing, circulation", [
     ("multi_family", 3.6, 25 / 3), ("single_family", 3.6, 20 / 3), ("school", 4.0, None), ("office", 0.0, None)])
 def test_epc_comparison_terms_follow_their_sources(building_type, airing, circulation):

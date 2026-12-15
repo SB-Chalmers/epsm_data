@@ -1,3 +1,9 @@
+## Linked issues
+
+<!-- One closing keyword per issue this pull request resolves. Use "Refs #" for related issues it does not finish. -->
+
+Closes #
+
 ## What this changes
 
 ## Why

@@ -4,6 +4,23 @@
 
 ### New
 
+- The cost model prices existing equipment: `CostModel.removal_cost(product_id,
+  quantity)` for taking out a heat generator, exhaust fan or air handling unit that a
+  measure replaces (labour hours, with their own `k_work`), and
+  `replacement_cost(product_id, quantity)` for buying it again when its service life
+  ends. Heat-generator prices are derived from the Danish Energy Agency's Technology
+  Data (CC BY 4.0), converted from 2025 euros; the rest are marked assumptions
+  ([#156](https://github.com/SB-Chalmers/epsm_data/issues/156)).
+- **PyPI packaging.** The version is written in `pyproject.toml`, so tools can read it
+  without building, and the package metadata carries the README, authors, keywords,
+  classifiers and project links. Publishing to PyPI: tagging `v<version>` now runs
+  `.github/workflows/release.yml`, which builds the sdist and wheel, checks them with
+  twine and that the tag names the package version, and publishes them to PyPI by trusted
+  publishing (GitHub environment `pypi`, no stored token). Development checks now install
+  the built wheel in a fresh environment. (#101)
+- Opt-in measured internal gains: `select_operating_profile(..., internal_gains="measured")`
+  sets office business electricity to 57.1 kWh/m² (STIL survey) instead of Sveby's 50.
+  Not cohort-tested; other uses keep Sveby with a note (#34).
 - End-of-life transport (C2) now uses Boverket's own lorry, fuel and last-mile
   distance (0.00899 kg CO2e/kg) in place of a CO2data lorry value and an assumed 50 km.
   CO2data remains only where Boverket has no value: waste processing, disposal and the
@@ -167,6 +184,11 @@ import line changes, and there are no deprecated aliases
 
 ### Changed values
 
+- **Renovation service lives** now cite their source (#87): wall insulation 40 years
+  (BBSR 335.641, was 50), glazing upgrade 30 (BBSR 334.316, was 25); roof insulation,
+  windows and the heat pump keep their values, now sourced from BBSR and the Danish
+  Energy Agency. Ventilation, sealing, PV, low-flow fittings and basement insulation stay
+  marked as EPSM assumptions. The existing-component table's wall insulation is 40 too.
 - **Office SE.01, existing state**: wall 0.52, window 2.2 and attic floor 0.26 W/(m² K)
   from Boverket's BETSI office inspections (were wall 0.70 and window 2.3 from the STIL2
   school proxy, and attic 0.48). Recorded as calibrated, not validated: the values were
@@ -176,6 +198,16 @@ import line changes, and there are no deprecated aliases
 - **Honeybee thermal bridges**: when the surcharge is larger than the most resistive layer
   can carry, as in an attic with two insulation layers, every layer now gives up the same
   share of its resistance instead of the export failing. Other constructions are unchanged.
+
+### Changed
+
+- EPD values are no longer shipped. EPD International's terms do not allow EPD data to
+  be redistributed, so the three EPD-based carbon references (the Tagene rock fines, the
+  Knauf glass wool and the low-flow mixer set) now ship only the EPD identifier, link and
+  where to read the value. Fetch them from EPD International's public EPD data with
+  `epsm-catalogue --epd-fetch all`, or enter them with `epsm-catalogue --epd-set`; until
+  then they are unknown and listed in `Catalogue.unresolved_epds`. They do not make
+  archetypes incomplete. See `docs/sources.md`.
 
 ## 0.9.0rc2 — release candidate (27 November 2026)
 
