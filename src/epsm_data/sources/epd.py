@@ -73,28 +73,63 @@ def load_resolved(identifier, folder=None):
     return _check_modules(payload.get("modules"), str(path)), raw
 
 
-def save_resolved(identifier, modules, *, per_declared_unit=1, folder=None):
+def _check_indicators(indicators, label):
+    if not isinstance(indicators, dict):
+        raise ValueError(f"{label}: indicators must be a mapping of indicator code to modules")
+    checked = {}
+    for code, modules in indicators.items():
+        if code not in INDICATORS:
+            raise ValueError(f"{label}: unknown EN 15804 indicator {code!r}; "
+                             f"known codes are {sorted(INDICATORS)}")
+        checked[code] = _check_modules(modules, f"{label} {code}")
+    return checked
+
+
+def save_resolved(identifier, modules, *, per_declared_unit=1, folder=None, indicators=None):
     """Save values read from an EPD, converted to the reference's material unit.
 
     ``modules`` holds values as printed in the EPD, in kg CO2e per declared unit.
     ``per_declared_unit`` is how many material units the declared unit holds (1000 for
-    a declared unit of 1000 kg and a reference per kg). Returns the file written.
+    a declared unit of 1000 kg and a reference per kg). ``indicators`` optionally holds
+    other EN 15804 indicators, as ``{code: {module: value}}`` per declared unit in each
+    indicator's unit (see :data:`INDICATORS`); they are converted the same way.
+    Returns the file written.
     """
     if isinstance(per_declared_unit, bool) or not isinstance(per_declared_unit, (int, float)) \
             or not math.isfinite(per_declared_unit) or per_declared_unit <= 0:
         raise ValueError("per_declared_unit must be a positive number")
     entered = _check_modules(modules, identifier)
-    converted = {key: None if value is None else value / per_declared_unit
-                 for key, value in entered.items()}
+
+    def converted(values):
+        return {key: None if value is None else value / per_declared_unit
+                for key, value in values.items()}
+
     path = _file_for(identifier, folder)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "identifier": identifier,
-        "modules": converted,
+        "modules": converted(entered),
         "entered": {"modules": entered, "per_declared_unit": per_declared_unit},
         "saved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
+    if indicators:
+        checked = _check_indicators(indicators, identifier)
+        payload["indicators"] = {code: converted(values) for code, values in checked.items()}
+        payload["entered"]["indicators"] = checked
     return write_json(path, payload)
+
+
+def load_resolved_indicators(identifier, folder=None):
+    """Return the EN 15804 indicators saved for an EPD, or ``None`` when not resolved.
+
+    The answer maps indicator codes from :data:`INDICATORS` to module values per the
+    reference's material unit, in each indicator's own unit. An EPD resolved before
+    indicators were kept, or entered with climate values only, gives ``{}``.
+    """
+    path = _file_for(identifier, folder)
+    if load_resolved(identifier, folder) is None:
+        return None
+    return _check_indicators(read_json(path).get("indicators", {}), str(path))
 
 
 def is_on_use(record):
@@ -240,6 +275,119 @@ def find_datasets(identifier, *, node=EPD_NODE, timeout=30):
             for row in rows if isinstance(row, dict) and row.get("uuid")]
 
 
+#: EN 15804+A2 indicators that :func:`parse_ilcd_epd_indicators` reads, by short code.
+#: ``unit`` is the indicator's unit per declared unit; ``held_in`` says whether an
+#: ILCD+EPD dataset gives it as an LCIA result or as an exchange (resource use);
+#: ``names`` are the codes and spellings that may name it in the dataset.
+INDICATORS = {
+    code: {"name": name, "unit": unit, "held_in": held_in, "names": (code, *aliases)}
+    for code, name, unit, held_in, aliases in (
+        ("GWP-total", "Climate change, total", "kg CO2 eq", "lcia", ("GWP-tot",)),
+        ("GWP-fossil", "Climate change, fossil", "kg CO2 eq", "lcia", ("GWP-fos",)),
+        ("GWP-biogenic", "Climate change, biogenic", "kg CO2 eq", "lcia", ("GWP-bio",)),
+        ("GWP-luluc", "Climate change, land use and land use change", "kg CO2 eq", "lcia",
+         ("GWP-lulucf",)),
+        ("GWP-GHG", "Climate change, GHG (IPCC AR5, biogenic carbon excluded)", "kg CO2 eq",
+         "lcia", ("GWP-IOBC",)),
+        ("ODP", "Depletion of the stratospheric ozone layer", "kg CFC 11 eq", "lcia", ()),
+        ("AP", "Acidification", "mol H+ eq", "lcia", ()),
+        ("EP-freshwater", "Eutrophication, aquatic freshwater", "kg P eq", "lcia",
+         ("EP-fw",)),
+        ("EP-marine", "Eutrophication, aquatic marine", "kg N eq", "lcia", ("EP-m",)),
+        ("EP-terrestrial", "Eutrophication, terrestrial", "mol N eq", "lcia", ("EP-T",)),
+        ("POCP", "Formation of tropospheric ozone", "kg NMVOC eq", "lcia", ()),
+        ("ADPE", "Depletion of abiotic resources, minerals and metals", "kg Sb eq", "lcia",
+         ("ADP-minerals&metals", "ADP-mineralsmetals", "ADPmm")),
+        ("ADPF", "Depletion of abiotic resources, fossil fuels", "MJ", "lcia",
+         ("ADP-fossil",)),
+        ("WDP", "Water deprivation potential", "m3 world eq deprived", "lcia", ()),
+        ("PERE", "Renewable primary energy used as energy carrier", "MJ", "exchange", ()),
+        ("PERM", "Renewable primary energy used as raw materials", "MJ", "exchange", ()),
+        ("PERT", "Total use of renewable primary energy", "MJ", "exchange", ()),
+        ("PENRE", "Non-renewable primary energy used as energy carrier", "MJ", "exchange",
+         ()),
+        ("PENRM", "Non-renewable primary energy used as raw materials", "MJ", "exchange",
+         ()),
+        ("PENRT", "Total use of non-renewable primary energy", "MJ", "exchange", ()),
+        ("SM", "Use of secondary material", "kg", "exchange", ()),
+        ("RSF", "Use of renewable secondary fuels", "MJ", "exchange", ()),
+        ("NRSF", "Use of non-renewable secondary fuels", "MJ", "exchange", ()),
+        ("FW", "Net use of fresh water", "m3", "exchange", ()),
+    )
+}
+
+
+def _names_indicator(text, names):
+    """True when ``text`` holds one of ``names`` as a whole code (case ignored).
+
+    A code counts only when no letter, digit or hyphen touches it, so ``AP`` is not
+    read inside ``ADP`` and ``GWP-total`` is not read inside ``GWP-total-x``.
+    """
+    return any(re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", text, re.IGNORECASE)
+               for name in names)
+
+
+def _module_values(item):
+    """Per-module values of one ILCD+EPD result or exchange, first value per module."""
+    modules = {}
+    for entry in (item.get("other") or {}).get("anies") or []:
+        module, value = entry.get("module"), entry.get("value")
+        if not module or value in (None, "") or entry.get("scenario"):
+            continue
+        if not _ILCD_MODULE.match(module):
+            continue
+        key = "A1A3" if module in {"A1-A3", "A1A3"} else module
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            continue
+        if math.isfinite(number):
+            modules.setdefault(key, number)
+    return modules
+
+
+def parse_ilcd_epd_indicators(dataset):
+    """Read every EN 15804+A2 indicator an ILCD+EPD dataset (JSON) names without doubt.
+
+    LCIA indicators are found by the short description of each result's LCIA method,
+    and resource-use indicators by the short description of each exchange's flow. An
+    indicator is read only when exactly one result or exchange names its code (see
+    :data:`INDICATORS`) and it has module values; nothing is guessed from long names.
+
+    Parameters
+    ----------
+    dataset : dict
+        The node's ``format=JSON&view=extended`` answer for one process dataset.
+
+    Returns
+    -------
+    tuple of (dict, dict)
+        ``{code: {module: value}}`` per declared unit for the indicators read, and
+        ``{code: reason}`` for the ones named in the dataset but not read.
+    """
+    sources = {
+        "lcia": [(_text((r.get("referenceToLCIAMethodDataSet") or {}).get("shortDescription")), r)
+                 for r in (dataset.get("LCIAResults") or {}).get("LCIAResult") or []],
+        "exchange": [(_text((e.get("referenceToFlowDataSet") or {}).get("shortDescription")), e)
+                     for e in (dataset.get("exchanges") or {}).get("exchange") or []],
+    }
+    found, skipped = {}, {}
+    for code, indicator in INDICATORS.items():
+        matches = [item for text, item in sources[indicator["held_in"]]
+                   if _names_indicator(text, indicator["names"])]
+        if not matches:
+            continue
+        if len(matches) > 1:
+            skipped[code] = f"{len(matches)} entries name {code}"
+            continue
+        modules = _module_values(matches[0])
+        if modules:
+            found[code] = modules
+        else:
+            skipped[code] = "no module values"
+    return found, skipped
+
+
 def parse_ilcd_epd(dataset, indicator="GWP-GHG"):
     """Read per-module values of one impact indicator from an ILCD+EPD dataset (JSON).
 
@@ -270,20 +418,7 @@ def parse_ilcd_epd(dataset, indicator="GWP-GHG"):
         names = sorted(_text((r.get("referenceToLCIAMethodDataSet") or {}).get("shortDescription"))
                        for r in results)
         raise ValueError(f"{len(matches)} results name {indicator!r}; the dataset has: {names}")
-    modules = {}
-    for entry in (matches[0].get("other") or {}).get("anies") or []:
-        module, value = entry.get("module"), entry.get("value")
-        if not module or value in (None, "") or entry.get("scenario"):
-            continue
-        if not _ILCD_MODULE.match(module):
-            continue
-        key = "A1A3" if module in {"A1-A3", "A1A3"} else module
-        try:
-            number = float(value)
-        except (TypeError, ValueError):
-            continue
-        if math.isfinite(number):
-            modules.setdefault(key, number)
+    modules = _module_values(matches[0])
     if not modules:
         raise ValueError(f"The {indicator!r} result has no module values")
     return modules
@@ -320,12 +455,16 @@ def fetch_resolved(record, *, dataset=None, node=EPD_NODE, timeout=30, folder=No
                              "Pass the one that matches with --dataset UUID.")
         dataset = found[0]["uuid"]
     url = f"{node}/resource/processes/{dataset}?format=JSON&view=extended"
-    values = parse_ilcd_epd(_get_json(url, timeout), record.get("indicator", "GWP-GHG"))
+    document = _get_json(url, timeout)
+    values = parse_ilcd_epd(document, record.get("indicator", "GWP-GHG"))
     wanted = {key: values.get(key) for key in record.get("modules", {"A1A3": None})}
     if all(value is None for value in wanted.values()):
         raise ValueError(f"{identifier}: the dataset has none of {sorted(wanted)}")
+    indicators, skipped = parse_ilcd_epd_indicators(document)
     path = save_resolved(identifier, wanted, per_declared_unit=record.get("per_declared_unit", 1),
-                         folder=folder)
+                         folder=folder, indicators=indicators)
     payload = read_json(path)
     payload["fetched_from"] = url
+    if skipped:
+        payload["indicators_skipped"] = skipped
     return write_json(path, payload)

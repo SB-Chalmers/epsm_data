@@ -4,6 +4,12 @@
 
 ### New
 
+- A fetched EPD keeps every EN 15804+A2 indicator its dataset names without doubt
+  (ODP, AP, EP, POCP, ADP, WDP, the GWP parts and the primary-energy, secondary-material
+  and fresh-water indicators), beside the unchanged climate values.
+  `parse_ilcd_epd_indicators`, `load_resolved_indicators`, `save_resolved(indicators=)`
+  and the `INDICATORS` table are in `epsm_data.sources.epd`
+  ([#187](https://github.com/SB-Chalmers/epsm_data/issues/187)).
 - Boverket's energy performance number and A to G energy class, as in force from
   1 October 2026: `energy_performance_number` weights delivered energy per carrier
   (BFS 2026:9) and `energy_class` reads the class from the limits in BFS 2026:10 for
