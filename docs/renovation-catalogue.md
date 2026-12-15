@@ -174,7 +174,9 @@ electric boiler stands in for it.
 
 `reduce_dhw` lowers `dhw_kwh_m2_year` by 25 % (RISE/E2B2 measured 28 %) in the
 operation profile and in zone use overrides. Cost 90 SEK/m2 Atemp (SBUF 11488,
-2009, escalated by an assumed 45 %); carbon 0.2 kg CO2e/m2 A1–A3 from mixer EPDs.
+2009, escalated by an assumed 45 %). The A1–A3 carbon comes from two mixer EPDs once you
+have fetched them (see [sources](sources.md)); until then a public fallback of
+0.26 kg CO2e/m2 from CO2data's generic faucets is used and labelled as such.
 Products without a Boverket record carry a `CarbonReference` stated per the
 product's unit, with its source URL and method. Transport (A4) is a proxy from
 Boverket's value for galvanised steel products and site waste (A5.1) is zero,

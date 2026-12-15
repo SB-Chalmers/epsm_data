@@ -104,7 +104,7 @@ def is_on_use(record):
 def strip_on_use(record):
     """Return a copy of a record without the keys that only describe how to resolve it."""
     return {key: value for key, value in record.items()
-            if key not in {"resolve", "read", "per_declared_unit", "parts"}}
+            if key not in {"resolve", "read", "per_declared_unit", "parts", "fallback"}}
 
 
 def _resolve_parts(record, folder):
@@ -118,6 +118,21 @@ def _resolve_parts(record, folder):
     return {"A1A3": total}
 
 
+def _with_fallback(record):
+    """An unresolved record with its public fallback values in place, if it has any."""
+    fallback = record.get("fallback")
+    if not fallback:
+        return record
+    filled = {key: value for key, value in record.items() if key != "fallback"}
+    filled["modules"] = {**record["modules"],
+                         **_check_modules(fallback["modules"], "fallback")}
+    for key in ("name", "method", "url"):
+        if key in fallback:
+            filled[key] = fallback[key]
+    filled["notes"] = [fallback["note"], *record.get("notes", ())]
+    return filled
+
+
 def resolve_reference(record, folder=None):
     """Return a copy of a carbon-reference record with locally resolved modules filled.
 
@@ -125,19 +140,23 @@ def resolve_reference(record, folder=None):
     this machine, are returned unchanged with no digest. A resolved record loses its
     ``resolve``, ``read`` and ``per_declared_unit`` keys. The second value is the
     SHA-256 of the resolved file, or ``None``.
+
+    An unresolved record may carry a public ``fallback``: its ``modules`` fill the
+    unknown ones, and its ``name``, ``method``, ``url`` and ``note`` say where the
+    value comes from, so a result never presents the fallback as the EPD.
     """
     if not is_on_use(record):
         return record, None
     if "parts" in record:
         modules = _resolve_parts(record, folder)
         if modules is None:
-            return record, None
+            return _with_fallback(record), None
         resolved = strip_on_use(record)
         resolved["modules"] = {**record["modules"], **modules}
         return resolved, sha256(json.dumps(modules, sort_keys=True).encode()).hexdigest()
     found = load_resolved(record["identifier"], folder)
     if found is None:
-        return record, None
+        return _with_fallback(record), None
     resolved = strip_on_use(record)
     modules, raw = found
     resolved["modules"] = {**record["modules"], **modules}
