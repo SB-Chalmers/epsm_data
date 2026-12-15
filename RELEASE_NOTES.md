@@ -4,6 +4,13 @@
 
 ### New
 
+- **PyPI packaging.** The version is written in `pyproject.toml`, so tools can read it
+  without building, and the package metadata carries the README, authors, keywords,
+  classifiers and project links. Publishing to PyPI: tagging `v<version>` now runs
+  `.github/workflows/release.yml`, which builds the sdist and wheel, checks them with
+  twine and that the tag names the package version, and publishes them to PyPI by trusted
+  publishing (GitHub environment `pypi`, no stored token). Development checks now install
+  the built wheel in a fresh environment. (#101)
 - End-of-life transport (C2) now uses Boverket's own lorry, fuel and last-mile
   distance (0.00899 kg CO2e/kg) in place of a CO2data lorry value and an assumed 50 km.
   CO2data remains only where Boverket has no value: waste processing, disposal and the
