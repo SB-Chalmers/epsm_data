@@ -83,6 +83,9 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
 
 ### Documentation
 
+- The ventilation templates say which heat-recovery values are assumptions (0.60 and
+  0.75 for older FTX, and the recovery of an observed FTX before 2022) and which have
+  sources ([#82](https://github.com/SB-Chalmers/epsm_data/issues/82)). No values change.
 - Infiltration now names its source in every archetype: the single-family, office and
   school rates are the TABULA air-tightness classes, assigned per era by EPSM; the
   multi-family per-area rates are marked as assumptions. The catalogue guide explains
