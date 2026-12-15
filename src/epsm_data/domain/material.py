@@ -37,7 +37,8 @@ class EmbodiedCarbon(Editable):
     technical_service_life : str
         Source description, retained verbatim; no aging model is attached.
     biogenic_carbon : float or None
-        Biogenic carbon in kg CO2e/kg, including signed values; None if absent.
+        Biogenic carbon content in kg of carbon per kg of product (Boverket's
+        CalculatedBiogenicCarbon); times 44/12 gives kg CO2. None if absent.
 
     Notes
     -----
@@ -54,7 +55,7 @@ class EmbodiedCarbon(Editable):
     conservative_factor: float  # multiplier (e.g. 1.25)
     conversion_factor: float | None  # kg/m3; unknown is not 1
     technical_service_life: str  # may contain symbols like '<', '>'
-    biogenic_carbon: float | None  # kg CO2e/kg; unknown is not zero
+    biogenic_carbon: float | None  # kg C/kg; unknown is not zero
 
     def __post_init__(self) -> None:
         floats = [
