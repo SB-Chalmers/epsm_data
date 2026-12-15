@@ -19,6 +19,8 @@
 - `epsm_data.lifecycle`: yearly carrier climate factors and prices
   (`load_carrier_scenarios`) and component service lives (`load_service_lives`), each
   value with its source. Missing values raise `IncompleteValueError`, never zero.
+  Four Energimyndigheten 2025 scenarios give yearly electricity and district heating
+  climate factors for 2023–2060, converted by `tools/build_carrier_scenarios.py`.
   Electricity (SCB, 2025) and district heating (Nils Holgersson, 2025) prices are
   filled, and service lives of windows, doors, roof coverings, render and roof
   insulation come from BBSR's 2017 table. See
