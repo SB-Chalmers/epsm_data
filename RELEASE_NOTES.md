@@ -4,6 +4,11 @@
 
 ### New
 
+- `tools/calibrate_cost_model.py` fits a calibration factor only from at least three
+  price-book items (`--min-items`), as their geometric mean. Work types with fewer are
+  pooled within a group of similar work or stay at 1.0, and the stored fit no longer
+  holds the lowest and highest ratio, so no stored figure gives back one item's price.
+  An estimate says `(uncalibrated)` when its own work type was not fitted (#170).
 - Two EPD-based references have a climate value on a fresh install. Until its EPD is
   fetched, loose glass wool uses Boverket's generic record for glass wool blown onto an
   attic floor, and the low-flow fitting set uses 0.26 kg CO2e per m2 for A1–A3 from

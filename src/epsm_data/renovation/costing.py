@@ -234,6 +234,7 @@ class CostModel:
     sources: dict = field(default_factory=dict)
     calibration_basis: str = ""
     fitted_to: str | None = None
+    fitted_work_types: frozenset | None = None
     existing_equipment: dict = field(default_factory=dict)
     removal_work_type: str | None = None
 
@@ -321,7 +322,7 @@ class CostModel:
                     labour_hours=round(hours[driver], 4) if category == "labour" else None,
                     source=f"epsm cost model, work type {work.work_type_id}"))
         notes = [f"Modelled from cost centres; work type {work.work_type_id}, k_work {k:g}"
-                 + ("" if self.fitted_to else " (uncalibrated)") + "."]
+                 + ("" if self._is_fitted(work.work_type_id) else " (uncalibrated)") + "."]
         if spec.get("note"):
             notes.append(spec["note"])
         if work.note:
@@ -400,6 +401,12 @@ class CostModel:
             return self.existing_equipment[product_id]
         except KeyError:
             raise KeyError(f"The cost model has no existing equipment {product_id!r}") from None
+
+    def _is_fitted(self, work_type_id):
+        """Whether the work type's factor was fitted; a file without a fit list fits all."""
+        if not self.fitted_to:
+            return False
+        return self.fitted_work_types is None or work_type_id in self.fitted_work_types
 
     def priced(self):
         """Candidate ids the model prices."""
@@ -484,5 +491,7 @@ def load_cost_model(path=None, *, calibration=None):
         work_types=work_types, measures=measures, unpriced=dict(data["unpriced"]),
         k_work={k: _number(v, f"k_work {k}") for k, v in cal["k_work"].items()},
         sources=dict(data["sources"]), calibration_basis=cal.get("basis", ""),
-        fitted_to=cal.get("fitted_to"), existing_equipment=equipment,
+        fitted_to=cal.get("fitted_to"),
+        fitted_work_types=frozenset(cal["fit"]) if "fit" in cal else None,
+        existing_equipment=equipment,
         removal_work_type=removal_work_type)
