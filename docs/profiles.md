@@ -197,6 +197,22 @@ The Standard renovation keeps the existing system. Advanced installs FTX 0.80.
 These are period assumptions from typical Swedish practice, not measured stock
 shares. The rules are in `datasets/profiles/ventilation_templates.json`.
 
+### Fan power
+
+`ventilation_fan_power(system, year=None)` gives the specific fan power (SFP) of a
+mechanical system in W per l/s, which equals kW per m³/s, with its source.
+
+| Fans installed | F | FT | FTX | Source |
+| --- | --- | --- | --- | --- |
+| Before 2021, or unknown | 0.6 | 1.5 | 2.0 | BBR 2008, section 9:6, general advice |
+| From 2021 | 0.5 | 1.1 | 1.5 | BBR 29 (BFS 2011:6 as amended through BFS 2020:4), section 9:6, general advice |
+
+Boverket's advice gives the fan power a new system should not exceed at its design
+airflow. EPSM uses that ceiling as the system's fan power when no measured value is
+known. This is an assumption: measured SFP can be higher or lower, and fans installed
+before 2006 predate the advice. Self-draught has no fans. The ventilation renovation
+measures carry the current values (FTX 1.5, F 0.5) in their payload.
+
 ## Window-to-wall ratios
 
 `catalogue.facade_assumptions(archetype_id)` returns a default window-to-wall
