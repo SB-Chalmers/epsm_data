@@ -13,6 +13,7 @@ from .sources import Source, check_status, load_sources
 
 QUANTITIES = {"climate_factor": "kgCO2e/kWh", "price": "SEK/kWh"}
 METHODS = ("constant", "yearly")
+EXTENSIONS = (None, "hold_last")
 
 
 class IncompleteValueError(LookupError):
@@ -30,7 +31,7 @@ class CarrierTrajectory:
     quantity : str
         ``"climate_factor"`` (kgCO2e/kWh) or ``"price"`` (SEK/kWh, real).
     scenario : str
-        Scenario name, such as ``"constant"`` or ``"decarbonising"``.
+        Scenario name, such as ``"constant"`` or ``"lokal_miljohansyn"``.
     unit : str
         Must match the quantity.
     method : str
@@ -46,6 +47,9 @@ class CarrierTrajectory:
         Calendar year of the first value; required for ``yearly``.
     price_year : int, optional
         Price level of a real price.
+    extend : str, optional
+        ``"hold_last"`` lets a yearly trajectory repeat its last value after its last
+        year; without it, years after the end raise ``ValueError``.
     note : str, optional
 
     Examples
@@ -66,6 +70,7 @@ class CarrierTrajectory:
     values: tuple[float, ...] = ()
     first_year: int | None = None
     price_year: int | None = None
+    extend: str | None = None
     note: str = ""
 
     def __post_init__(self):
@@ -88,6 +93,8 @@ class CarrierTrajectory:
             raise ValueError(f"{label}: a constant trajectory has one value")
         if self.method == "yearly" and values and not isinstance(self.first_year, int):
             raise ValueError(f"{label}: a yearly trajectory needs first_year")
+        if self.extend not in EXTENSIONS:
+            raise ValueError(f"{label}: extend must be one of {EXTENSIONS}")
         object.__setattr__(self, "values", tuple(float(v) for v in values))
 
     @property
@@ -121,6 +128,9 @@ class CarrierTrajectory:
         if self.method == "constant":
             return (self.values[0],) * years
         offset = start_year - self.first_year
+        if self.extend == "hold_last" and offset >= 0:
+            held = self.values + (self.values[-1],) * max(0, offset + years - len(self.values))
+            return held[offset:offset + years]
         if offset < 0 or offset + years > len(self.values):
             covered = self.years
             raise ValueError(
@@ -140,6 +150,8 @@ class CarrierTrajectory:
                 "status": self.status, "note": self.note}
         if self.price_year is not None:
             data["price_year"] = self.price_year
+        if self.extend is not None:
+            data["extend"] = self.extend
         return data
 
     def __repr__(self):
@@ -157,8 +169,8 @@ class CarrierScenarios:
     --------
     >>> from epsm_data.lifecycle import load_carrier_scenarios
     >>> scenarios = load_carrier_scenarios()
-    >>> scenarios.names("district_heating", "climate_factor")
-    ('constant', 'decarbonising', 'historical')
+    >>> scenarios.names("electricity", "climate_factor")[:2]
+    ('constant', 'globalt_miljoperspektiv')
     """
 
     trajectories: tuple[CarrierTrajectory, ...]

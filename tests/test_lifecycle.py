@@ -104,3 +104,45 @@ def test_electricity_price_is_the_scb_household_price():
     price = load_carrier_scenarios().get("electricity", "price", "constant")
     assert price.values_for(2026, 1) == (2.0632,) and price.price_year == 2025
     assert "SCB" in price.describe()
+
+
+SCENARIOS = ("lokal_miljohansyn", "globalt_miljoperspektiv", "regional_forsorjning",
+             "internationell_tillvaxt")
+
+
+def test_scenario_factors_start_at_2023_statistics_and_fall():
+    scenarios = load_carrier_scenarios()
+    for name in SCENARIOS:
+        el = scenarios.get("electricity", "climate_factor", name)
+        dh = scenarios.get("district_heating", "climate_factor", name)
+        assert el.years == range(2023, 2061) and dh.years == range(2023, 2061)
+        assert dh.values_for(2023, 1) == (0.0535,)
+        assert 0.03 < el.values_for(2023, 1)[0] < 0.04
+        assert el.values_for(2060, 1)[0] < el.values_for(2023, 1)[0]
+        assert dh.values_for(2060, 1)[0] < dh.values_for(2023, 1)[0]
+
+
+def test_scenarios_hold_their_last_value_for_a_long_assessment():
+    el = load_carrier_scenarios().get("electricity", "climate_factor", "lokal_miljohansyn")
+    values = el.values_for(2027, 50)
+    assert len(values) == 50 and values[-1] == el.values_for(2060, 1)[0]
+    with pytest.raises(ValueError, match="covers 2023-2060"):
+        el.values_for(2020, 5)
+
+
+def test_the_generator_reproduces_the_bundled_scenarios():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "tools" / "build_carrier_scenarios.py"
+    spec = importlib.util.spec_from_file_location("build_carrier_scenarios", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    built, base_el, _ = module.build()
+    bundled = [t.to_dict() for t in load_carrier_scenarios().trajectories
+               if t.source.source_id == "energimyndigheten-ls-2025"]
+    assert built == bundled
+    # The method applied to 2015-2017 statistics gives Boverket's Swedish mix.
+    rows = module._read("energimyndigheten_ls2025_electricity_generation.csv")
+    mean = sum(module.electricity_factor(rows[("Statistik", y)]) for y in (2015, 2016, 2017)) / 3
+    assert round(mean, 3) == 0.037

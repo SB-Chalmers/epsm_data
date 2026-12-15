@@ -36,9 +36,25 @@ A `constant` trajectory has one value for every year. A `yearly` trajectory has 
 | Electricity | `constant` | sourced | Boverket klimatdatabas, Swedish mix: 0.037 |
 | District heating | `constant` | sourced | Boverket klimatdatabas, Swedish average: 0.056 |
 | District heating | `historical` | sourced | Energiföretagen, national averages 2010–2024 |
-| Electricity, district heating | `decarbonising` | missing | Energimyndigheten, *Långsiktiga scenarier 2025* |
+| Electricity, district heating | `lokal_miljohansyn`, `globalt_miljoperspektiv`, `regional_forsorjning`, `internationell_tillvaxt` | sourced, 2023–2060, held after 2060 | Energimyndigheten, *Långsiktiga scenarier 2025*, converted as below |
 | Electricity | price `constant` | sourced: 2.06 SEK/kWh (2025, households using 15 000 kWh or more) | SCB, *Elpriser och elavtal* |
 | District heating | price `constant` | missing | Nils Holgersson survey |
+
+### Scenario factors
+
+Energimyndigheten's four 2025 scenarios publish electricity generation and district heating supply mixes, not factors. `tools/build_carrier_scenarios.py` converts them from the extracts in `evidence/lifecycle_sources/`. It writes one yearly trajectory per scenario, starting in 2023 (statistics) and running to 2060. Years between the five-year points are interpolated, and the 2060 value is held after 2060 (`extend: "hold_last"`).
+
+- **Electricity:** domestic net generation, weighted by the IPCC AR5 WGIII Annex III lifecycle medians. These are hydro 24, wind 11–12, nuclear 12, PV 41–48, CHP 230 (as dedicated biomass) and other thermal 490 gCO2e/kWh. Net trade is left out. Applied to 2015–2017 statistics, the method gives 0.037 kgCO2e/kWh, the same as Boverket's Swedish mix for those years.
+- **District heating:** supply by fuel, weighted by Boverket klimatdatabas fuel factors: forest chips 21.6, fuel oil 292 and natural gas 267 g/kWh. Electric boilers and heat pumps use the same year's electricity factor, with heat pumps at a seasonal COP of 3. Waste heat counts as zero. Coal and other fuels (mainly waste) have no Boverket record. They share one factor, 0.139 kgCO2e/kWh, chosen so that 2023 matches Energiföretagen's national average of 0.0535. Emissions are divided by deliveries, so network losses are included and nothing is moved to CHP electricity.
+
+| Scenario | Electricity 2030 / 2045 / 2060 | District heating 2030 / 2045 / 2060 |
+|---|---|---|
+| Lokal miljöhänsyn | 0.032 / 0.022 / 0.022 | 0.043 / 0.030 / 0.019 |
+| Globalt miljöperspektiv | 0.031 / 0.020 / 0.020 | 0.043 / 0.028 / 0.018 |
+| Regional försörjning | 0.033 / 0.024 / 0.024 | 0.047 / 0.037 / 0.034 |
+| Internationell tillväxt | 0.031 / 0.020 / 0.020 | 0.044 / 0.033 / 0.028 |
+
+All values are kgCO2e/kWh. To change a factor or the method, edit the constants at the top of the script and run it again.
 
 To use a trajectory in epsm_lca, pass its values for the assessment period:
 
