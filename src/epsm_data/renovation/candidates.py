@@ -923,7 +923,7 @@ class RenovationCatalogue:
 
     def __repr__(self):
         return (f"RenovationCatalogue(id={self.dataset_id!r}, candidates={len(self._candidates)}, "
-                f"packages={len(self._packages)}; try .filter() or .packages())")
+                f"packages={len(self._packages)}; try .filter() or .packages)")
 
     def get(self, candidate_id):
         return self._candidates[candidate_id]
