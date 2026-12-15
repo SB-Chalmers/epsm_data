@@ -44,6 +44,30 @@
       "companions": [
         "seal_envelope.renovated_joints"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 3900.0,
+            "driver": "element_area_m2",
+            "description": "Facade renovation with 170 mm added insulation, render finish",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The whole facade job. The same source gives 3,200 SEK/m2 for the facade renovation without insulation, so insulation adds 700 SEK/m2 where the facade is due for renovation anyway.",
+          "The source example is 170 mm on rendered lightweight concrete; the rate is used unchanged for the 100 mm and 200 mm candidates."
+        ]
+      },
       "service_life_years": 50,
       "notes": [
         "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
@@ -70,6 +94,30 @@
       "companions": [
         "seal_envelope.renovated_joints"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 3900.0,
+            "driver": "element_area_m2",
+            "description": "Facade renovation with 170 mm added insulation, render finish",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The whole facade job. The same source gives 3,200 SEK/m2 for the facade renovation without insulation, so insulation adds 700 SEK/m2 where the facade is due for renovation anyway.",
+          "The source example is 170 mm on rendered lightweight concrete; the rate is used unchanged for the 100 mm and 200 mm candidates."
+        ]
+      },
       "service_life_years": 50,
       "notes": [
         "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
@@ -119,6 +167,29 @@
       "source_references": [
         "Physical records: component:67a9e0724a681f18"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 450.0,
+            "driver": "element_area_m2",
+            "description": "Loose-fill insulation blown onto the attic floor, 300 mm",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The source example is 300 mm of loose wool; the rate is used unchanged for other thicknesses and loose-fill materials."
+        ]
+      },
       "service_life_years": 50,
       "notes": [
         "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
@@ -148,6 +219,29 @@
       "source_references": [
         "Physical records: component:b83bab46ec6ff688"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 450.0,
+            "driver": "element_area_m2",
+            "description": "Loose-fill insulation blown onto the attic floor, 300 mm",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The source example is 300 mm of loose wool; the rate is used unchanged for other thicknesses and loose-fill materials."
+        ]
+      },
       "service_life_years": 50,
       "notes": [
         "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
@@ -177,6 +271,29 @@
       "source_references": [
         "Physical records: component:c2126357402a00ec"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 450.0,
+            "driver": "element_area_m2",
+            "description": "Loose-fill insulation blown onto the attic floor, 300 mm",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The source example is 300 mm of loose wool; the rate is used unchanged for other thicknesses and loose-fill materials."
+        ]
+      },
       "service_life_years": 50,
       "notes": [
         "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
@@ -303,6 +420,29 @@
       "source_references": [
         "Physical records: renovation:component:attic_cellulose_300"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 450.0,
+            "driver": "element_area_m2",
+            "description": "Loose-fill insulation blown onto the attic floor, 300 mm",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The source example is 300 mm of loose wool; the rate is used unchanged for other thicknesses and loose-fill materials."
+        ]
+      },
       "service_life_years": 50,
       "notes": [
         "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
@@ -332,6 +472,29 @@
       "source_references": [
         "Physical records: renovation:component:attic_wood_fibre_300"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 450.0,
+            "driver": "element_area_m2",
+            "description": "Loose-fill insulation blown onto the attic floor, 300 mm",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The source example is 300 mm of loose wool; the rate is used unchanged for other thicknesses and loose-fill materials."
+        ]
+      },
       "service_life_years": 50,
       "notes": [
         "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
@@ -440,6 +603,29 @@
       "companions": [
         "seal_envelope.renovated_joints"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 7000.0,
+            "driver": "window_area_m2",
+            "description": "Window replacement, wooden windows",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The source does not separate prices by U-value. Aluminium-clad wooden windows are 8,000 SEK/m2 and renovating the existing windows without energy measures 3,700 SEK/m2."
+        ]
+      },
       "source_references": [
         "epsm_data LoD2 window record window:21eac0c64cab887c"
       ],
@@ -460,6 +646,29 @@
       "companions": [
         "seal_envelope.renovated_joints"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 7000.0,
+            "driver": "window_area_m2",
+            "description": "Window replacement, wooden windows",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The source does not separate prices by U-value. Aluminium-clad wooden windows are 8,000 SEK/m2 and renovating the existing windows without energy measures 3,700 SEK/m2."
+        ]
+      },
       "source_references": [
         "epsm_data LoD2 window record window:2a97a2809618c594"
       ],
@@ -480,6 +689,29 @@
       "companions": [
         "seal_envelope.renovated_joints"
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 7000.0,
+            "driver": "window_area_m2",
+            "description": "Window replacement, wooden windows",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "The source does not separate prices by U-value. Aluminium-clad wooden windows are 8,000 SEK/m2 and renovating the existing windows without energy measures 3,700 SEK/m2."
+        ]
+      },
       "source_references": [
         "epsm_data LoD2 window record window:a89c0fe5b1650304"
       ],
@@ -514,6 +746,29 @@
           "basis": "Glazed share 0.75 of window area is an EPSM assumption; mass is the Boverket resource's 20 kg/m2 area conversion."
         }
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 6200.0,
+            "driver": "window_area_m2",
+            "description": "Window renovation with a pane replaced by energy glass",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated.",
+          "Includes renovating the existing window, which the source prices at 3,700 SEK/m2 without the energy glass."
+        ]
+      },
       "source_references": [
         "EPSM assumption: retrofit U 1.3 W/(m2 K) for coupled windows with an added low-e unit; verify against product data."
       ],
@@ -574,6 +829,32 @@
           "basis": "Proxy: assessed as galvanised steel."
         }
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 350000.0,
+            "driver": "ahu_count",
+            "description": "Replacement of an old FTX air handling unit, including fans",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "partial",
+        "missing_scope": [
+          "supply and exhaust ductwork",
+          "room terminals",
+          "builder's work where the building has no balanced system"
+        ],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated."
+        ]
+      },
       "source_references": [
         "epsm_data:ventilation_templates.json (FTX_080)"
       ],
@@ -669,6 +950,32 @@
           "basis": "Proxy: assessed as galvanised steel."
         }
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2023,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 350000.0,
+            "driver": "ahu_count",
+            "description": "Replacement of an old FTX air handling unit, including fans",
+            "source": "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet"
+          }
+        ],
+        "coverage": "partial",
+        "missing_scope": [
+          "supply and exhaust ductwork",
+          "room terminals",
+          "builder's work where the building has no balanced system"
+        ],
+        "source_references": [
+          "BeBo (2024-01-31), Vägledning: Lönsamhet och kostnader, table of example costs; republished by Boverket, Energiguiden, Räkna på åtgärders lönsamhet",
+          "https://www.boverket.se/sv/energiguiden/energieffektivisera-flerbostadshus/energirenovera/byggide/valja-atgarder/rakna-pa-lonsamhet/"
+        ],
+        "notes": [
+          "An example cost for multi-family buildings, not a price list: the source says real prices depend on the building and the contractor. VAT treatment is not stated."
+        ]
+      },
       "source_references": [
         "epsm_data:ventilation_templates.json (FTX_075)"
       ],
@@ -813,6 +1120,28 @@
           "basis": "Carbon and mass incomplete: no Boverket generic record exists for heat pumps and no product EPD is selected yet."
         }
       ],
+      "cost": {
+        "currency": "SEK",
+        "price_year": 2013,
+        "items": [
+          {
+            "category": "subcontractor",
+            "rate": 7000.0,
+            "driver": "heating_capacity_kw",
+            "description": "Air-to-water heat pump with accumulator tank, installed, per kW peak output",
+            "source": "CIT Energy Management (2013), Utredning av kostnadsoptimal energieffektivisering i befintliga flerbostadshus, table 2.4 (figures from the project's heat pump industry working group)"
+          }
+        ],
+        "coverage": "complete",
+        "missing_scope": [],
+        "source_references": [
+          "CIT Energy Management (2013), Utredning av kostnadsoptimal energieffektivisering i befintliga flerbostadshus, table 2.4 (figures from the project's heat pump industry working group)",
+          "https://citrenergy.se/app/uploads/2023/03/effsys_kostnadsoptimal_energieff_befintliga_flerbostadshus.pdf"
+        ],
+        "notes": [
+          "Excluding VAT, at the 2013 price level; not escalated. Per kW of peak output including the electric top-up."
+        ]
+      },
       "source_references": [
         "TemaNord 2019:502 (Nordsyn, air-to-water): Nordic field SPFH3/H4 1.2-4.3; lab-derived SPFH3 2.0-3.2 in an average climate",
         "epsm_data:heating_delivery_v1.json (air_water)"
