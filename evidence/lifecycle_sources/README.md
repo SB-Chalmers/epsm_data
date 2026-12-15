@@ -47,3 +47,19 @@ District heating prices for households aren't in SCB.
 - Value used: national average 1 225 kr/MWh including VAT (p. 16) for the reference
   multi-family building with 193 MWh/year heat demand; 236.4 kr/m² per year (216.4 in 2024).
 - Licence: published survey; cite the Nils Holgersson group.
+
+## Danish Energy Agency, Technology Data – Heating installations
+
+- Source file: *Technology Data – Heating installations*, data sheets, version 0007 (April 2026),
+  Danish Energy Agency and Energinet, <https://ens.dk/media/8518/download>; catalogue text at
+  <https://ens.dk/media/8516/download>. Retrieved 15 December 2026 and stored unchanged as
+  `dea_technology_data_heating_installations_0007.xlsx`, SHA-256
+  `569ad466425116a2a3d7833d22a1fe88f5585eaf1e170e34d7b3eeafaff4f3a0`.
+- Content: one sheet per technology and variant (existing or new, single-family or apartment
+  building) for oil, gas and biomass boilers, district heating substations (direct and
+  indirect), heat pumps (air-to-water, ground-to-water, air-to-air, ventilation), electric
+  boilers, solar heating and electric heating. `alldata_flat` holds every value in long form,
+  including *Technical economic lifetime [years]*. Candidate source for the building-services
+  service lives in #125; PV is not covered.
+- Licence: CC BY 4.0, as stated on the workbook's `Index` sheet; cite the Danish Energy Agency
+  and Energinet.
