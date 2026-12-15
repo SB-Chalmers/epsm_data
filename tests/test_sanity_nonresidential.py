@@ -6,7 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from epsm_data import Catalogue, load_sanity_fixture
+from epsm_data import Catalogue
+from epsm_data.sanity import load_sanity_fixture
 from epsm_data.sanity.catalogue import _operation
 from epsm_data.sanity.nonresidential import (
     _metrics,

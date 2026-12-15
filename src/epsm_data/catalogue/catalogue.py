@@ -646,7 +646,7 @@ class Catalogue:
 
     def __repr__(self):
         return (f"Catalogue(id={self.dataset_id!r}, archetypes={len(self.ids())}, "
-                f"configurations={len(self.search()) // len(ZONES)})")
+                f"configurations={len(self.search()) // len(ZONES)}; try .search() or .get(id))")
 
     __str__ = __repr__
 

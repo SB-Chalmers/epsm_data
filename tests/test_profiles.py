@@ -8,15 +8,12 @@ from pathlib import Path
 
 import pytest
 
-from epsm_data import (
-    HVACTemplate,
-    OperatingProfile,
-    load_operating_profile,
-)
+from epsm_data import HVACTemplate, OperatingProfile
+from epsm_data.profiles import load_operating_profile
 
 
 def test_selection_keeps_sveby_and_ben_dhw_separate():
-    from epsm_data import select_dhw_profile, select_operating_profile
+    from epsm_data.profiles import select_dhw_profile, select_operating_profile
 
     residential = select_operating_profile("multi_family")
     assert residential.values["use"]["dhw_kwh_m2_year"] == 21
@@ -32,7 +29,7 @@ def test_selection_keeps_sveby_and_ben_dhw_separate():
 
 @pytest.mark.parametrize("era, setpoint", [("SE.01", 22.2), ("SE.02", 22.6), ("SE.05", 23.0), ("SE.07", 23.0)])
 def test_measured_use_substitutes_betsi_setpoints_by_era(era, setpoint):
-    from epsm_data import select_operating_profile
+    from epsm_data.profiles import select_operating_profile
 
     sveby = select_operating_profile("multi_family")
     measured = select_operating_profile("multi_family", standard="measured", era=era)
@@ -47,7 +44,7 @@ def test_measured_use_substitutes_betsi_setpoints_by_era(era, setpoint):
 
 
 def test_measured_office_ventilation_and_explicit_selection_rules():
-    from epsm_data import available_operating_profiles, select_operating_profile
+    from epsm_data.profiles import available_operating_profiles, select_operating_profile
 
     office = select_operating_profile("office", standard="measured")
     assert office.values["use"]["mechanical_vent_l_s_m2"] == 1.6
@@ -65,7 +62,7 @@ def test_measured_office_ventilation_and_explicit_selection_rules():
 
 
 def test_measured_internal_gains_are_an_opt_in_office_value():
-    from epsm_data import select_operating_profile
+    from epsm_data.profiles import select_operating_profile
 
     sveby = select_operating_profile("office")
     gains = select_operating_profile("office", internal_gains="measured")
@@ -88,7 +85,7 @@ def test_measured_internal_gains_are_an_opt_in_office_value():
 @pytest.mark.parametrize("building_type, airing, circulation", [
     ("multi_family", 3.6, 25 / 3), ("single_family", 3.6, 20 / 3), ("school", 4.0, None), ("office", 0.0, None)])
 def test_epc_comparison_terms_follow_their_sources(building_type, airing, circulation):
-    from epsm_data import select_epc_comparison_terms
+    from epsm_data.profiles import select_epc_comparison_terms
 
     values = select_epc_comparison_terms(building_type, municipality_code="1485").values
     assert values["window_airing_kwh_m2_year"] == pytest.approx(airing)
@@ -97,7 +94,7 @@ def test_epc_comparison_terms_follow_their_sources(building_type, airing, circul
 
 
 def test_epc_comparison_scales_only_housing_airing_by_fgeo():
-    from epsm_data import load_standard_record, select_epc_comparison_terms
+    from epsm_data.profiles import load_standard_record, select_epc_comparison_terms
 
     table = load_standard_record("fgeo_bfs_2026_9")["fgeo_by_municipality"]
     assert len(table) == 290 and (table["2584"], table["1280"]) == (1.8, 0.8)
@@ -121,7 +118,7 @@ def test_epc_comparison_scales_only_housing_airing_by_fgeo():
     ],
 )
 def test_supported_selection_and_requirements(building_type, name):
-    from epsm_data import select_operating_profile
+    from epsm_data.profiles import select_operating_profile
 
     profile = select_operating_profile(building_type)
     assert profile.profile_id == load_operating_profile(name).profile_id
@@ -134,7 +131,7 @@ def test_supported_selection_and_requirements(building_type, name):
 
 
 def test_unsupported_selections_do_not_silently_choose_generic():
-    from epsm_data import select_dhw_profile, select_operating_profile
+    from epsm_data.profiles import select_dhw_profile, select_operating_profile
 
     for kwargs in (
         {"building_type": "hotel"},
@@ -153,7 +150,7 @@ def test_unsupported_selections_do_not_silently_choose_generic():
 
 
 def test_profile_index_and_inputs_are_independent_and_immutable():
-    from epsm_data import available_operating_profiles
+    from epsm_data.profiles import available_operating_profiles
 
     index = available_operating_profiles()
     assert set(index) == {
@@ -211,8 +208,8 @@ import epsm_data
 importlib.resources.files = original
 import epsm_data.profiles
 epsm_data.profiles.files = original
-assert epsm_data.select_operating_profile('school').values['reference_active_days'] == 220
-assert epsm_data.select_dhw_profile('single_family', purpose='epc_normal_use').values['dhw_kwh_m2_year'] == 20
+assert epsm_data.profiles.select_operating_profile('school').values['reference_active_days'] == 220
+assert epsm_data.profiles.select_dhw_profile('single_family', purpose='epc_normal_use').values['dhw_kwh_m2_year'] == 20
 """
     environment = {**os.environ, "PYTHONPATH": str(Path(epsm_data.__file__).parent.parent)}
     result = subprocess.run(
@@ -237,7 +234,7 @@ def test_source_loader_rejects_wrong_identity(monkeypatch):
 
 
 def test_existing_clock_and_zone_definitions_are_preserved():
-    from epsm_data import select_operating_profile
+    from epsm_data.profiles import select_operating_profile
 
     office = select_operating_profile("office").values
     assert office["operation_inputs"]["occupancy_start_hour"] == 8

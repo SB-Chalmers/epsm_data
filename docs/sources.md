@@ -141,7 +141,8 @@ source, add its checksum to the manifest, and select it with the material's
 ## Load and inspect
 
 ```python
-from epsm_data import Catalogue, SourceCache
+from epsm_data import Catalogue
+from epsm_data.sources import SourceCache
 
 cache = SourceCache.load()        # the packaged cache, checksums verified
 catalogue = Catalogue.load(source_cache=cache)

@@ -58,7 +58,7 @@ def archetype_to_dict(archetype: BuildingArchetype) -> dict:
 
     Examples
     --------
-    >>> from epsm_data import build_archetype
+    >>> from epsm_data.catalogue import build_archetype
     >>> arch = build_archetype({
     ...     "archetype_id": "demo", "display_name": "Demo", "construction_year": 1960,
     ...     "building_typology": "multi_family",

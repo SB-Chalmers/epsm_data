@@ -2,9 +2,9 @@
 
 import pytest
 
-from epsm_data import (
+from epsm_data import Catalogue
+from epsm_data.catalogue import (
     ArchetypeKey,
-    Catalogue,
     archetype_from_dict,
     archetype_to_dict,
     export_nominal_constructions,

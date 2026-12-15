@@ -4,12 +4,8 @@ import json
 
 import pytest
 
-from epsm_data import (
-    Catalogue,
-    archetype_from_dict,
-    archetype_to_dict,
-    export_nominal_constructions,
-)
+from epsm_data import Catalogue
+from epsm_data.catalogue import archetype_from_dict, archetype_to_dict, export_nominal_constructions
 
 SAND = "material:4857e866ed223064"
 TAGENE = "EPD-IES-0005222:003"

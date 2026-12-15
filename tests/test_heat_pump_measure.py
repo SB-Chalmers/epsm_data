@@ -1,10 +1,11 @@
 import pytest
 
-from epsm_data import Catalogue, heating_delivery_template
+from epsm_data import Catalogue
 from epsm_data.contract import QuantityDriver
 from epsm_data.renovation import MEASURE_TYPES, PAYLOADS, RenovationCatalogue
 from epsm_data.renovation.candidates import HeatingSwap, Product
 from epsm_data.renovation.operations import SystemOperation
+from epsm_data.templates import heating_delivery_template
 
 
 @pytest.fixture(scope="module")
@@ -77,4 +78,4 @@ def test_heating_swap_is_exported():
     from epsm_data.renovation.candidates import HeatingSwap
 
     assert renovation.HeatingSwap is HeatingSwap
-    assert epsm_data.HeatingSwap is HeatingSwap
+    assert epsm_data.renovation.HeatingSwap is HeatingSwap

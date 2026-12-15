@@ -79,7 +79,8 @@ sheets, whatever the source of the U-value.
 ## Select an archetype
 
 ```python
-from epsm_data import ArchetypeKey, Catalogue
+from epsm_data import Catalogue
+from epsm_data.catalogue import ArchetypeKey
 
 catalogue = Catalogue.load()
 archetype = catalogue.for_year("multi_family", 1970, state="existing")
@@ -244,7 +245,7 @@ properties `epsm_core` and other adapters read. `validate_nominal_handover` chec
 a bundle.
 
 ```python
-from epsm_data import validate_nominal_handover
+from epsm_data.catalogue import validate_nominal_handover
 
 bundle = catalogue.handover("mf_se02", state="existing")
 assert validate_nominal_handover(bundle) == {"honeybee": True, "core": True}

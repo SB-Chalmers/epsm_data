@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from epsm_data import Catalogue, check_catalogue, load_sanity_fixture
+from epsm_data import Catalogue
 from epsm_data.cli import main
+from epsm_data.sanity import check_catalogue, load_sanity_fixture
 from epsm_data.sanity.catalogue import FIXTURE_FILES
 
 FIXTURE = Path(__file__).resolve().parents[1] / "src/epsm_data/datasets/sanity"
@@ -163,7 +164,7 @@ def test_deliberate_wall_deviation_is_reported_without_repairing_layers(catalogu
 
 
 def test_corrected_residential_wall_reference_cases_pass_without_widening_tolerance(catalogue, fixture):
-    from epsm_data import BuildingElement
+    from epsm_data.domain import BuildingElement
 
     report = catalogue.sanity_report(fixture=fixture)
     assert fixture["policy"]["u_value_relative_tolerance"] == 0.2
@@ -187,7 +188,7 @@ def test_one_zone_reference_failure_does_not_mark_other_zones(catalogue, fixture
     target = next(row for row in custom["u_values"] if row["category"] == "single_family"
                   and row["era"] == "SE.01" and row["state"] == "existing")
     actual = catalogue.get("sf_se01").construction_set.elements
-    from epsm_data import BuildingElement
+    from epsm_data.domain import BuildingElement
 
     value = actual[BuildingElement.EXT_WALL].u_value
     target["elements"]["EXT_WALL"]["values_w_m2k"] = {

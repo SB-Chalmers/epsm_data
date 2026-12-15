@@ -4,7 +4,8 @@ from copy import deepcopy
 
 import pytest
 
-from epsm_data import Catalogue, ConstructionSet, Element, export_nominal_constructions
+from epsm_data import Catalogue, ConstructionSet, Element
+from epsm_data.catalogue import export_nominal_constructions
 from epsm_data.domain import BuildingElement as Role
 
 

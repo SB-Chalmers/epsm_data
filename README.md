@@ -54,7 +54,8 @@ Optional extras, for example `python -m pip install -e '.[honeybee]'`:
 ## Quick start
 
 ```python
-from epsm_data import Catalogue, climate_zone_for_point
+from epsm_data import Catalogue
+from epsm_data.climate_zones import climate_zone_for_point
 
 catalogue = Catalogue.load()
 archetype = catalogue.for_year("multi_family", 1970, state="existing")

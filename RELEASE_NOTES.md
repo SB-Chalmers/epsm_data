@@ -124,15 +124,34 @@ These old names are gone; importing or reading them now fails. Use the new name.
 | --- | --- |
 | `epsm_data.classification` | `epsm_data.catalogue.keys` |
 | `epsm_data.library` | `epsm_data.catalogue.catalogue` |
-| `epsm_data.nominal` | `epsm_data.catalogue.handover`, or the package root |
+| `epsm_data.nominal` | `epsm_data.catalogue.handover`, or `epsm_data.catalogue` |
 | `epsm_data.operations` | `epsm_data.renovation.operations` |
-| `epsm_data.serialization` | `epsm_data.catalogue.serialization`, or the package root |
+| `epsm_data.serialization` | `epsm_data.catalogue.serialization`, or `epsm_data.catalogue` |
 | `epsm_data.thermal.boundary_conditions.get_boundary_resistances` | `epsm_data.domain.element.surface_resistances` |
 | `Catalogue.honeybee_materials` | `Catalogue.thermal_materials` |
 | `epsm_data.thermal.boundary_conditions.get_rsi`, `get_rse` | `surface_resistances(...)[0]`, `[1]` |
 | `honeybee_id` in `Catalogue.material_records` and handover material references | `thermal_id` |
 
 Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load as before.
+
+The top level of `epsm_data` is now a short list: `Catalogue`, `RenovationCatalogue`,
+`Archetype`, `ConstructionSet`, `Element`, `Component`, `Layer`, `Material`,
+`EnvironmentalFactor`, `RenovationMeasure`, `OperatingProfile` and `HVACTemplate`. The
+other names are imported from their subpackages. The objects are the same; only the
+import line changes, and there are no deprecated aliases
+([#141](https://github.com/SB-Chalmers/epsm_data/issues/141)).
+
+| Old name, as `epsm_data.<name>` | Use instead |
+| --- | --- |
+| `archetype_from_dict`, `archetype_to_dict`, `ArchetypeKey`, `ArchetypeSlot`, `build_archetype`, `construction_set_from_dict`, `construction_set_to_dict`, `export_nominal_constructions`, `reference_construction_set`, `reference_hvac_template`, `validate_nominal_handover` | `epsm_data.catalogue.<name>` |
+| `AmbiguousClimateZoneError`, `build_climate_zone_boundaries`, `climate_zone_for_building`, `climate_zone_for_county`, `climate_zone_for_point` | `epsm_data.climate_zones.<name>` |
+| `boundary_name`, `Carrier`, `EndUse`, `QuantityDriver` | `epsm_data.contract.<name>` |
+| `build_construction_set`, `BuildingArchetype`, `BuildingElement`, `CarbonReference`, `EmbodiedCarbon`, `EnvelopePerformance`, `LayerMaterial`, `LayerSlot`, `OpaqueMaterial`, `RenovationEvent`, `Roughness`, `ShearingLayer`, `WindowElement`, `WindowMaterial` | `epsm_data.domain.<name>` |
+| `available_operating_profiles`, `load_generic_other_template`, `load_operating_profile`, `load_standard_record`, `select_dhw_profile`, `select_epc_comparison_terms`, `select_operating_profile` | `epsm_data.profiles.<name>` |
+| `Airtightness`, `AirtightnessOperation`, `ConstructionOperation`, `CostEstimate`, `CostItem`, `DHWOperation`, `DHWReduction`, `HeatingSwap`, `LayerAddition`, `MEASURE_TYPES`, `ParameterDefinition`, `Payload`, `PAYLOADS`, `Product`, `PVArray`, `PVOperation`, `RenovationCandidate`, `SystemOperation`, `SystemSwap`, `VentilationLayout`, `WindowSwap` | `epsm_data.renovation.<name>` |
+| `check_catalogue`, `load_sanity_fixture` | `epsm_data.sanity.<name>` |
+| `SourceCache` | `epsm_data.sources.<name>` |
+| `facade_assumptions`, `heating_delivery_template`, `ventilation_fan_power`, `ventilation_template_id`, `ventilation_templates` | `epsm_data.templates.<name>` |
 
 ### Documentation
 

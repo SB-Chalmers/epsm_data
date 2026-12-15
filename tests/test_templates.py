@@ -112,7 +112,7 @@ def test_observed_system_flows_through_year_selection_and_rejects_unknown_codes(
 
 def test_templates_without_heat_recovery_state_zero_recovery():
     """A system change from FTX must not carry its recovery into S, F or FT."""
-    from epsm_data import ventilation_templates
+    from epsm_data.templates import ventilation_templates
 
     for template in ventilation_templates().values():
         airflow = template.to_dict()["values"]["airflow"]
@@ -121,7 +121,7 @@ def test_templates_without_heat_recovery_state_zero_recovery():
 
 
 def test_heat_pump_delivery_template_carries_the_field_average_seasonal_cop():
-    from epsm_data import heating_delivery_template
+    from epsm_data.templates import heating_delivery_template
 
     template = heating_delivery_template("heat_pump")
     heating = template.values["delivery"]["heating"]
@@ -139,7 +139,7 @@ def test_heat_pump_delivery_template_carries_the_field_average_seasonal_cop():
     ("air_water", "SE.05", 2.4), ("air_air", "SE.02", 2.0),
 ])
 def test_heat_pump_delivery_follows_the_epc_pump_type(pump, era, cop):
-    from epsm_data import heating_delivery_template
+    from epsm_data.templates import heating_delivery_template
 
     template = heating_delivery_template("heat_pump", heat_pump_type=pump, era=era)
     assert template.template_id == f"epsm.heating.heat_pump_{pump}"
@@ -148,7 +148,7 @@ def test_heat_pump_delivery_follows_the_epc_pump_type(pump, era, cop):
 
 
 def test_exhaust_air_without_era_falls_back_and_unknown_types_raise():
-    from epsm_data import heating_delivery_template
+    from epsm_data.templates import heating_delivery_template
 
     assert heating_delivery_template("heat_pump", heat_pump_type="exhaust_air").template_id == (
         "epsm.heating.heat_pump_field_average")
@@ -166,7 +166,8 @@ def test_se07_ftx_uses_in_use_recovery_for_every_type(catalogue):
 
 
 def test_fan_power_follows_boverkets_general_advice_by_installation_year():
-    from epsm_data import RenovationCatalogue, ventilation_fan_power
+    from epsm_data import RenovationCatalogue
+    from epsm_data.templates import ventilation_fan_power
 
     assert ventilation_fan_power("S") is None
     assert [ventilation_fan_power(s).w_per_l_s for s in ("F", "FT", "FTX")] == [0.6, 1.5, 2.0]

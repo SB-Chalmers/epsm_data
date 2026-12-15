@@ -6,16 +6,9 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from epsm_data import (
-    Archetype,
-    BuildingArchetype,
-    ConstructionSet,
-    HVACTemplate,
-    OperatingProfile,
-    RenovationEvent,
-    archetype_from_dict,
-    archetype_to_dict,
-)
+from epsm_data import Archetype, ConstructionSet, HVACTemplate, OperatingProfile
+from epsm_data.catalogue import archetype_from_dict, archetype_to_dict
+from epsm_data.domain import BuildingArchetype, RenovationEvent
 
 
 def test_incomplete_authoring_needs_no_year_classification_or_catalogue():
@@ -41,7 +34,7 @@ def test_incomplete_authoring_needs_no_year_classification_or_catalogue():
 
 
 def test_all_composed_sections_roundtrip_without_lookup(archetype):
-    from epsm_data import EnvelopePerformance
+    from epsm_data.domain import EnvelopePerformance
 
     profile = OperatingProfile(
         "custom",
@@ -80,7 +73,7 @@ def test_all_composed_sections_roundtrip_without_lookup(archetype):
 
 @pytest.mark.parametrize("building_type", ["single_family", "multi_family", "office", "school"])
 def test_selected_profiles_are_portable_composed_inputs(archetype, building_type):
-    from epsm_data import select_operating_profile
+    from epsm_data.profiles import select_operating_profile
 
     profile = select_operating_profile(building_type)
     authored = archetype.with_changes(operating_profile=profile)
@@ -147,14 +140,14 @@ def test_real_legacy_field_shape_remains_readable(version):
     ],
 )
 def test_invalid_envelope_inputs_fail_at_authoring(kwargs):
-    from epsm_data import EnvelopePerformance
+    from epsm_data.domain import EnvelopePerformance
 
     with pytest.raises(ValueError):
         EnvelopePerformance(**kwargs)
 
 
 def test_explicit_zero_and_unresolved_envelope_are_distinct():
-    from epsm_data import EnvelopePerformance
+    from epsm_data.domain import EnvelopePerformance
 
     unknown = EnvelopePerformance()
     zero = EnvelopePerformance(
@@ -175,7 +168,7 @@ def test_explicit_zero_and_unresolved_envelope_are_distinct():
 
 
 def test_recipe_authoring_allows_unknown_year(archetype):
-    from epsm_data import build_archetype
+    from epsm_data.catalogue import build_archetype
 
     authored = build_archetype(
         {
