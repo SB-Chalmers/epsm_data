@@ -83,11 +83,11 @@ def test_invalid_falsy_states_do_not_silently_select_existing(payload, state):
 
 
 def test_loaded_catalogue_selection_never_reads_profiles_again(payload, monkeypatch):
-    import epsm_data.profiles as profiles
+    import epsm_data.io as data_io
 
     catalogue = Catalogue(payload)
     expected = catalogue.get("mf_se02")
-    monkeypatch.setattr(profiles, "files", lambda *args: pytest.fail("Unexpected profile file I/O"))
+    monkeypatch.setattr(data_io, "files", lambda *args: pytest.fail("Unexpected profile file I/O"))
     assert catalogue.get("mf_se02") == expected
     assert catalogue.for_year("multi_family", 1970) == expected
 

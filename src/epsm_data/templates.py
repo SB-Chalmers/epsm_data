@@ -1,17 +1,15 @@
 """Simple per-archetype system templates and facade window-to-wall assumptions."""
 
-import json
 from functools import cache
-from importlib.resources import files
 from typing import NamedTuple
 
+from .io import read_dataset_json
 from .profiles import HVACTemplate
 
 
 @cache
 def _table(name):
-    resource = files("epsm_data.datasets.profiles").joinpath(f"{name}.json")
-    return json.loads(resource.read_text(encoding="utf-8"))
+    return read_dataset_json("profiles", f"{name}.json")
 
 
 def ventilation_templates():

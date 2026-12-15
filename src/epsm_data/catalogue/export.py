@@ -11,13 +11,11 @@ the source revision and a content hash. Its schema ships with the package
 from __future__ import annotations
 
 import json
-import os
 import re
-import tempfile
-from importlib.resources import files
 from pathlib import Path
 
 from .._version import __version__
+from ..io import read_dataset_json, write_text_atomic
 from .keys import content_hash
 
 FORMAT = "epsm-data-catalogue-export"
@@ -37,9 +35,7 @@ _SECTIONS = ("materials", "layers", "components", "elements", "construction_sets
 
 def export_schema():
     """Return the JSON Schema of the export format, as a mapping."""
-    text = files("epsm_data.datasets.schemas").joinpath(
-        "catalogue-export-v1.schema.json").read_text(encoding="utf-8")
-    return json.loads(text)
+    return read_dataset_json("schemas", "catalogue-export-v1.schema.json")
 
 
 def _withhold_epd_values(references):
@@ -56,9 +52,8 @@ def _withhold_epd_values(references):
 
 def _renovation_section():
     """The bundled renovation catalogue and packages, with EPD-derived values withheld."""
-    data_files = files("epsm_data.datasets.renovation")
-    renovation = json.loads(data_files.joinpath("catalogue.json").read_text(encoding="utf-8"))
-    packages = json.loads(data_files.joinpath("packages.json").read_text(encoding="utf-8"))
+    renovation = read_dataset_json("renovation", "catalogue.json")
+    packages = read_dataset_json("renovation", "packages.json")
     for candidate in renovation["candidates"]:
         for product in candidate.get("products", ()):
             reference = product.get("carbon_reference")
@@ -138,17 +133,4 @@ def write_catalogue_export(path, catalogue, *, source_revision=None, overwrite=F
         raise FileExistsError(f"{path} exists; pass overwrite=True to replace it")
     text = json.dumps(catalogue_export(catalogue, source_revision=source_revision),
                       ensure_ascii=False, indent=1, sort_keys=True, allow_nan=False) + "\n"
-    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
-    try:
-        with os.fdopen(handle, "w", encoding="utf-8") as stream:
-            stream.write(text)
-        if overwrite:
-            os.replace(temporary, path)
-        else:
-            os.link(temporary, path)
-            os.unlink(temporary)
-    except BaseException:
-        if os.path.exists(temporary):
-            os.unlink(temporary)
-        raise
-    return path
+    return write_text_atomic(path, text, overwrite=overwrite)

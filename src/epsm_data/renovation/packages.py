@@ -8,11 +8,9 @@ candidate of each step that applies to its construction, roof and ventilation.
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass, field
-from importlib.resources import files
-from pathlib import Path
 
+from ..io import read_dataset_json
 from .candidates import MEASURE_TYPES
 
 
@@ -158,12 +156,7 @@ def load_packages(path=None):
     -------
     tuple of StandardPackage
     """
-    if path is None:
-        text = files("epsm_data.datasets.renovation").joinpath("packages.json").read_text(
-            encoding="utf-8")
-    else:
-        text = Path(path).read_text(encoding="utf-8")
-    data = json.loads(text)
+    data = read_dataset_json("renovation", "packages.json", path)
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported renovation package schema")
     packages = tuple(StandardPackage(**{**p, "basis": data.get("basis", "")})

@@ -18,17 +18,15 @@ Examples
 
 from __future__ import annotations
 
-import json
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
-from importlib.resources import files
 from math import isfinite
-from pathlib import Path
 from typing import ClassVar
 
 from ..contract import QuantityDriver
 from ..domain import CarbonReference, Component, WindowElement
 from ..domain.enums import BuildingElement
+from ..io import read_dataset_json, read_json
 from ..profiles import HVACTemplate
 from ..sources.epd import is_on_use, resolve_reference, strip_on_use
 from .operations import (
@@ -953,11 +951,7 @@ class RenovationCatalogue:
             Package definitions. The bundled ``packages.json`` is read when both
             ``path`` and ``packages`` are omitted; a custom ``path`` alone has none.
         """
-        if path is None:
-            source = files("epsm_data.datasets.renovation").joinpath("catalogue.json")
-            data = json.loads(source.read_text(encoding="utf-8"))
-        else:
-            data = json.loads(Path(path).read_text(encoding="utf-8"))
+        data = read_dataset_json("renovation", "catalogue.json", path)
         if data.get("schema_version") != 2:
             raise ValueError("Unsupported renovation catalogue schema")
         overlay = _cost_overlay(costs)
@@ -1089,14 +1083,13 @@ def _physical_records(data, library):
 def _cost_overlay(costs):
     if costs is None:
         return {}
-    data = costs if isinstance(costs, Mapping) else json.loads(Path(costs).read_text(encoding="utf-8"))
+    data = costs if isinstance(costs, Mapping) else read_json(costs)
     data = data.get("costs", data)
     return {key: CostEstimate.from_dict(value) for key, value in data.items()}
 
 
 def _existing_equipment_data():
-    source = files("epsm_data.datasets.renovation").joinpath("existing_equipment.json")
-    data = json.loads(source.read_text(encoding="utf-8"))
+    data = read_dataset_json("renovation", "existing_equipment.json")
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported existing equipment schema")
     return data
@@ -1105,8 +1098,7 @@ def _existing_equipment_data():
 def _boverket_resources(identifiers):
     if not identifiers:
         return {}
-    source = files("epsm_data.datasets.sources").joinpath("boverket.json")
-    resources = json.loads(source.read_text(encoding="utf-8"))["Resources"]
+    resources = read_dataset_json("sources", "boverket.json")["Resources"]
     found = {str(r["ResourceId"]): r for r in resources if str(r["ResourceId"]) in identifiers}
     missing = set(identifiers) - set(found)
     if missing:

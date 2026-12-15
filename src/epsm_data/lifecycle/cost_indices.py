@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import dataclass, field
-from importlib.resources import files
-from pathlib import Path
 from types import MappingProxyType
 
+from ..io import read_dataset_json
 from .sources import Source, load_sources
 
 BUILDINGS = ("multi_family", "single_family")
@@ -158,12 +156,7 @@ def load_cost_indices(path=None):
     -------
     CostIndices
     """
-    if path is None:
-        text = files("epsm_data.datasets.lifecycle").joinpath(
-            "cost_indices.json").read_text(encoding="utf-8")
-    else:
-        text = Path(path).read_text(encoding="utf-8")
-    data = json.loads(text)
+    data = read_dataset_json("lifecycle", "cost_indices.json", path)
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported cost index schema")
     sources = load_sources(data.get("sources"))

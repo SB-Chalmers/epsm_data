@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import json
 import math
 from dataclasses import dataclass, field
-from importlib.resources import files
-from pathlib import Path
 
 from ..catalogue.keys import ERAS
+from ..io import read_dataset_json
 from .carriers import IncompleteValueError
 from .sources import Source, check_status, load_sources
 
@@ -174,12 +172,7 @@ def load_service_lives(path=None):
     -------
     ServiceLives
     """
-    if path is None:
-        text = files("epsm_data.datasets.lifecycle").joinpath(
-            "service_lives.json").read_text(encoding="utf-8")
-    else:
-        text = Path(path).read_text(encoding="utf-8")
-    data = json.loads(text)
+    data = read_dataset_json("lifecycle", "service_lives.json", path)
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported service life schema")
     sources = load_sources(data.get("sources"))
