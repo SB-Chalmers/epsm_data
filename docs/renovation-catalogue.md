@@ -231,8 +231,12 @@ The labour rate is derived from SCB's 2024 pay statistics for carpenters plus
 employer contributions. The material prices, hours and plant are rounded EPSM
 assumptions, marked `assumed` row by row in `datasets/renovation/cost_model.json`.
 Each work type has one calibration factor `k_work` in `cost_calibration.json`; all
-are 1.0 until they are fitted. They will be fitted privately against a licensed price
-book, and only the rounded factors are stored. The public example costs in the table
+are 1.0 until they are fitted. A licence holder fits them with
+`python tools/calibrate_cost_model.py EXPORT.xlsx`, which compares the uncalibrated
+model with a Wikells Sektionsdata export at the model's price year and takes the
+median ratio per work type. It prints, and with `--write` stores, only the factors
+rounded to two significant figures, the edition they were fitted to and the spread of
+ratios. No price, hour or item text from the price book is printed or stored. The public example costs in the table
 above stay as a check on the model. To use your own figures, copy either file, change
 rows and pass the copies: `load_cost_model(path, calibration=...)`.
 

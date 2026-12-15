@@ -4,6 +4,9 @@
 
 ### New
 
+- `tools/calibrate_cost_model.py` fits the cost model's `k_work` factors to a licensed
+  price book export on the licence holder's machine and stores only the rounded
+  factors ([#143](https://github.com/SB-Chalmers/epsm_data/issues/143)).
 - A public cost-centre model prices every renovation candidate
   (`epsm_data.renovation.load_cost_model()`): material quantities from the candidate's
   own layers and products, labour hours and plant by work type, transport and
