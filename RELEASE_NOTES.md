@@ -83,6 +83,11 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
 
 ### Documentation
 
+- Window-to-wall ratios say plainly which parts have a source: the single- and
+  multi-family defaults come from TABULA, while the office and school ratios and every
+  orientation split are assumptions. `facade_assumptions()` returns a new
+  `orientation_tier` ([#83](https://github.com/SB-Chalmers/epsm_data/issues/83)). No
+  values change.
 - Infiltration now names its source in every archetype: the single-family, office and
   school rates are the TABULA air-tightness classes, assigned per era by EPSM; the
   multi-family per-area rates are marked as assumptions. The catalogue guide explains
