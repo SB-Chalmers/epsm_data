@@ -6,6 +6,7 @@ expand calendars, and validate the requirements of a particular simulation.
 
 import json
 import logging
+import math
 from collections.abc import Mapping
 from dataclasses import dataclass
 from importlib.resources import files
@@ -153,6 +154,7 @@ STANDARD_PROFILES = (
     "measured_use_v1",
     "epc_comparison_v1",
     "fgeo_bfs_2026_9",
+    "energy_class_bfs_2026_10",
 )
 # Selected explicitly, or read through a selector; none is a complete operating profile.
 _PARTIAL_PROFILES = (
@@ -160,6 +162,7 @@ _PARTIAL_PROFILES = (
     "measured_use_v1",
     "epc_comparison_v1",
     "fgeo_bfs_2026_9",
+    "energy_class_bfs_2026_10",
 )
 
 _IDENTITIES = dict(
@@ -174,6 +177,7 @@ _IDENTITIES = dict(
             "epsm.measured_use.v1",
             "epsm.epc_comparison.v1",
             "boverket.fgeo.bfs_2026_9",
+            "boverket.energy_class.bfs_2026_10",
         ),
     )
 )
@@ -465,3 +469,97 @@ def select_epc_comparison_terms(building_type, *, municipality_code=None):
         else circulation["not_defined"][building_type],
     }
     return OperatingProfile(values["profile_id"], values, (data["source_uri"],), (data["selection_note"],))
+
+
+def energy_performance_number(delivered_kwh, atemp_m2):
+    """Weight a year's delivered energy per carrier and divide by Atemp (BFS 2026:9).
+
+    ``delivered_kwh`` maps Boverket's carriers (``electricity``,
+    ``district_heating``, ``district_cooling``, ``renewable_fuel``,
+    ``fossil_fuel``) to the energy delivered in a normal year for heating,
+    comfort cooling, hot tap water, ventilation and fixed lighting in common
+    areas. On-site solar, wind and ambient heat are not delivered energy. Which
+    uses the caller's figures cover is the caller's to report: this only
+    weights them. Returns kWh/m² per year. Unknown carriers, negative or
+    non-finite values and a non-positive area raise ValueError.
+
+    Examples
+    --------
+    >>> energy_performance_number({"district_heating": 12000, "electricity": 2000}, 120)
+    100.0
+    """
+    weights = load_standard_record("energy_class_bfs_2026_10")["energy_performance_number"]["weighting_factors"]
+    if not (isinstance(atemp_m2, (int, float)) and math.isfinite(atemp_m2) and atemp_m2 > 0):
+        raise ValueError(f"Atemp must be a positive number of m2, not {atemp_m2!r}")
+    total = 0.0
+    for carrier, kwh in dict(delivered_kwh).items():
+        if carrier not in weights:
+            raise ValueError(f"Unknown carrier {carrier!r}; use one of {', '.join(weights)}")
+        if not (isinstance(kwh, (int, float)) and math.isfinite(kwh) and kwh >= 0):
+            raise ValueError(f"Delivered {carrier} must be a finite nonnegative kWh value, not {kwh!r}")
+        total += weights[carrier] * kwh
+    return total / atemp_m2
+
+
+@dataclass(frozen=True)
+class EnergyClass:
+    """A building's class on Boverket's A to G scale, with the limits it was read against.
+
+    ``limits`` maps A to F to the highest Etal of that class in kWh/m² per
+    year; G is anything above F.
+    """
+
+    letter: str
+    etal_kwh_m2: float
+    category: str
+    fgeo: float
+    limits: Mapping[str, float]
+    source_uri: str
+    source_locator: str
+
+
+def energy_class(etal_kwh_m2, category, *, municipality_code, atemp_m2=None):
+    """Read the energy class for an energy performance number (BFS 2026:10, bilaga 1).
+
+    ``category`` is ``small_house``, ``multi_family``, ``office``,
+    ``education``, ``hospital``, ``hotel_and_restaurant``, ``sports``,
+    ``retail_and_culture`` or ``other``. Small houses take ``atemp_m2`` to pick
+    their band (under 90, 90 to 130, from 130 m²). Fgeo is the municipality's
+    value in BFS 2026:9. Class A0 is not decided by Etal and is never returned.
+    Unsupported selectors raise ValueError.
+
+    Examples
+    --------
+    >>> energy_class(100.0, "multi_family", municipality_code="1480").letter
+    'D'
+    >>> energy_class(85.0, "small_house", municipality_code="0180", atemp_m2=150).letter
+    'B'
+    """
+    data = load_standard_record("energy_class_bfs_2026_10")
+    tables = data["class_limits"]["by_category"]
+    if category == "small_house":
+        if not (isinstance(atemp_m2, (int, float)) and math.isfinite(atemp_m2) and atemp_m2 > 0):
+            raise ValueError("A small house's class needs its Atemp in m2")
+        low, high = data["class_limits"]["small_house_atemp_bands_m2"]
+        key = "small_house_under_90" if atemp_m2 < low else "small_house_90_to_130" if atemp_m2 < high else "small_house_from_130"
+    elif category in tables and not category.startswith("small_house"):
+        key = category
+    else:
+        raise ValueError(f"Unsupported energy class category: {category!r}")
+    if not (isinstance(etal_kwh_m2, (int, float)) and math.isfinite(etal_kwh_m2) and etal_kwh_m2 >= 0):
+        raise ValueError(f"Etal must be a finite nonnegative kWh/m2 value, not {etal_kwh_m2!r}")
+    fgeo_table = load_standard_record("fgeo_bfs_2026_9")["fgeo_by_municipality"]
+    if municipality_code not in fgeo_table:
+        raise ValueError(f"No Fgeo in BFS 2026:9 for municipality code {municipality_code!r}")
+    fgeo = fgeo_table[municipality_code]
+    limits = {letter: round(a + b * fgeo, 6) for letter, (a, b) in zip(data["classes"], tables[key]["a_b"])}
+    letter = next((name for name, limit in limits.items() if etal_kwh_m2 <= limit), "G")
+    return EnergyClass(
+        letter=letter,
+        etal_kwh_m2=float(etal_kwh_m2),
+        category=key,
+        fgeo=fgeo,
+        limits=MappingProxyType(limits),
+        source_uri=data["source_uri"],
+        source_locator=data["class_limits"]["source_locator"],
+    )

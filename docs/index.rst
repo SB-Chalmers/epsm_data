@@ -147,6 +147,12 @@ Operation and systems
 
 .. autofunction:: epsm_data.profiles.select_epc_comparison_terms
 
+.. autofunction:: epsm_data.profiles.energy_performance_number
+
+.. autofunction:: epsm_data.profiles.energy_class
+
+.. autoclass:: epsm_data.profiles.EnergyClass
+
 .. autofunction:: epsm_data.profiles.load_standard_record
 
 .. autofunction:: epsm_data.profiles.load_generic_other_template
