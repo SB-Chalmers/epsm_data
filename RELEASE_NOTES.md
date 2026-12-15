@@ -4,6 +4,9 @@
 
 ### New
 
+- An API reference built from the docstrings with Sphinx (`docs/conf.py`, `docs/index.rst`,
+  the new `docs` extra). Pull-request checks build it with `-W` and run the docstring
+  examples ([#98](https://github.com/SB-Chalmers/epsm_data/issues/98)).
 - `epsm_data.lifecycle`: yearly carrier climate factors and prices
   (`load_carrier_scenarios`) and component service lives (`load_service_lives`), each
   value with its source. Missing values raise `IncompleteValueError`, never zero. See
