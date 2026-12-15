@@ -380,17 +380,29 @@ DHW = {
          "carbon_reference": {
              "identifier": "epsm-derived:dhw.low_flow_fitting_set",
              "name": "Low-flow mixer set, per m2 Atemp",
-             "url": ("https://api.environdec.com/api/v1/EPDLibrary/Files/"
-                     "4b820f7d-0204-4462-f105-08daa04473b0/Data"),
+             "url": "https://www.environdec.com/library/epd7034",
              "method": "EN 15804+A2 GWP-GHG A1-A3 of two product EPDs, combined by EPSM",
-             "unit": "m2", "modules": {"A1A3": 0.2, "A4": round(0.042 * STEEL_PRODUCT_A4, 4),
+             "unit": "m2", "modules": {"A1A3": None, "A4": round(0.042 * STEEL_PRODUCT_A4, 4),
                                        "A5": None, "A5.1": 0.0,
                                        "C1": 0.0, "C2": round(0.042 * END_OF_LIFE_TRANSPORT, 4),
                                        "C3": 0.029, "C4": 0.0},
-             "notes": ["Three mixers per 100 m2 apartment: Gustavsberg Atlantic basin mixer EPD "
-                       "S-P-07034 (4.96 kg CO2e/kg x 1.21 kg) for basin and kitchen, FM Mattsson "
-                       "MMIX II EPD-IES-0014428 (4.51 kg CO2e/kg x 1.78 kg) for shower: 20 kg "
-                       "CO2e per apartment.",
+             "resolve": "on_use",
+             "parts": [
+                 {"identifier": "S-P-07034", "name": "Gustavsberg Atlantic basin mixer",
+                  "url": "https://www.environdec.com/library/epd7034",
+                  "read": "GWP-GHG, A1-A3, kg CO2 eq. per kg of product",
+                  "kg_per_unit": 0.0242},
+                 {"identifier": "EPD-IES-0014428", "name": "FM Mattsson MMIX II shower mixer",
+                  "url": "https://www.environdec.com/library/epd14428",
+                  "read": "GWP-GHG, A1-A3, kg CO2 eq. per kg of product",
+                  "kg_per_unit": 0.0178}],
+             "notes": ["Three mixers per 100 m2 apartment: two basin or kitchen mixers of "
+                       "1.21 kg (EPD S-P-07034) and one shower mixer of 1.78 kg "
+                       "(EPD-IES-0014428).",
+                       "A1-A3 is not shipped: EPD International's terms do not allow EPD "
+                       "data to be redistributed. Fetch it from the public EPD data on your "
+                       "machine with `epsm-catalogue --epd-fetch`, or enter it with "
+                       "`epsm-catalogue --epd-set`.",
                        "End of life from the Finnish emissions database CO2data (Syke, CC BY "
                        "4.0), version 1.01.011: C3 0.29, 0.48 and 1.1 kg CO2e/kg for kitchen, "
                        "bathroom and shower faucets (resources 7000000445, 7000000449, "
