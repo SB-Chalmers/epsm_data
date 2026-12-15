@@ -110,12 +110,16 @@ repository at the release tag.
 ## Development
 
 To report a wrong value or propose a change, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Researchers outside the core team: see
+[Contributing as an outside researcher](https://github.com/SB-Chalmers/epsm_development/blob/main/docs/contributing-for-researchers.md).
 
 ```sh
 python -m pip install -e '.[dev]'
 python -m pytest -q
 python -m ruff check src tests examples tools
 epsm-catalogue --sanity --check
+python -m pip install -e '.[docs]'
+python -m sphinx -b html -W --keep-going docs build/docs
 ```
 
 Edit the catalogue in `src/epsm_data/datasets/lod2/catalogue.json` through a
@@ -126,7 +130,8 @@ definition. After a deliberate physical change, refresh the regression snapshot
 and review both diffs together.
 
 Pull requests run [ci.yml](.github/workflows/ci.yml) (Ruff, tests with the
-`honeybee` extra, the example notebooks, wheel build). Before a release, run the
+`honeybee` extra, the example notebooks, wheel build, the API reference built with
+`-W` and the docstring examples). Before a release, run the
 manual [tests.yml](.github/workflows/tests.yml), which covers every extra on
 Python 3.11 to 3.13. The library adds no logging handler.
 

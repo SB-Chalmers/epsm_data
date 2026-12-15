@@ -4,6 +4,9 @@
 
 ### New
 
+- An API reference built from the docstrings with Sphinx (`docs/conf.py`, `docs/index.rst`,
+  the new `docs` extra). Pull-request checks build it with `-W` and run the docstring
+  examples ([#98](https://github.com/SB-Chalmers/epsm_data/issues/98)).
 - Public example prices for more renovation measures: exterior wall insulation, attic
   loose fill, window replacement, insulating glass, FTX air handling units (partial)
   and the air-to-water heat pump. Sources are BeBo's 2024 cost guide as republished by
