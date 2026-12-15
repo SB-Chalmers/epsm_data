@@ -57,3 +57,21 @@ def test_activities_are_checked():
         UseStageActivity("B2", "building", None, None)
     activity = UseStageActivity("B5", "element_area_m2", 2.0, None, interval_years=15)
     assert UseStageActivity(**json.loads(json.dumps(activity.to_dict()))) == activity
+
+
+def test_loader_reads_another_file_and_values_print_one_short_line(tmp_path):
+    import json
+
+    from epsm_data.io import dataset_file
+    from epsm_data.lifecycle import load_use_stage
+
+    data = json.loads(dataset_file("lifecycle", "use_stage.json").read_text(encoding="utf-8"))
+    kept = sorted(data["candidates"])[:2]
+    data["candidates"] = {key: data["candidates"][key] for key in kept}
+    other = tmp_path / "use_stage.json"
+    other.write_text(json.dumps(data), encoding="utf-8")
+    values = load_use_stage(other)
+    assert values.candidates == tuple(kept)
+    for shown in (repr(values), repr(load_use_stage())):
+        assert "\n" not in shown and len(shown) <= 160
+        assert shown.endswith("use .activities(candidate_id))")

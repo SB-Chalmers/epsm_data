@@ -131,6 +131,10 @@ class UseStageValues:
     basis: str = ""
     not_covered: dict[str, str] = field(default_factory=dict)
 
+    def __repr__(self):
+        return (f"UseStageValues({len(self.entries)} candidates, {len(self.missing)} missing; "
+                "use .activities(candidate_id))")
+
     @property
     def candidates(self):
         """Candidate IDs in the dataset, sorted."""
@@ -163,9 +167,19 @@ class UseStageValues:
         return entry.activities
 
 
-def load_use_stage():
-    """Load the bundled use-stage dataset (``datasets/lifecycle/use_stage.json``)."""
-    data = read_dataset_json("lifecycle", "use_stage.json")
+def load_use_stage(path=None):
+    """Read use-stage values; the bundled ``use_stage.json`` by default.
+
+    Parameters
+    ----------
+    path : str or Path, optional
+        Another file with the same schema, for example one with your own values.
+
+    Returns
+    -------
+    UseStageValues
+    """
+    data = read_dataset_json("lifecycle", "use_stage.json", path)
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported use-stage dataset version")
     sources = load_sources(data["sources"])
