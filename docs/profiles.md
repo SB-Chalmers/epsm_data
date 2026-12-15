@@ -195,7 +195,12 @@ SE.07 uses 0.60, the recovery measured in use, rather than the rated 0.80 of new
 units; the sources are in the `se07_note` of `ventilation_templates.json`.
 The Standard renovation keeps the existing system. Advanced installs FTX 0.80.
 These are period assumptions from typical Swedish practice, not measured stock
-shares. The rules are in `datasets/profiles/ventilation_templates.json`.
+shares. The recovery values 0.60 and 0.75 for older FTX, and the recovery given to an
+observed FTX before 2022, are assumptions too; only the SE.07 in-use 0.60 and the rated
+0.80 of new units have cited sources. Checking the era defaults against the ventilation
+types in the energy-declaration register is open
+([#82](https://github.com/SB-Chalmers/epsm_data/issues/82)). The rules are in
+`datasets/profiles/ventilation_templates.json`.
 
 ### Fan power
 
