@@ -12,6 +12,10 @@
   declared as needing no care (an EPSM assumption). Windows, ventilation, PV and water
   carbon stay missing until a public source is found
   ([#189](https://github.com/SB-Chalmers/epsm_data/issues/189)).
+- `epsm_data.municipalities.municipality_for_point(lon, lat)` finds the municipality
+  that contains a point, offline, from SCB's municipality boundaries (CC0), and flags
+  points near a boundary. `build_municipality_boundaries` refreshes the bundled file
+  ([#196](https://github.com/SB-Chalmers/epsm_data/issues/196)).
 - The catalogue export (`epsm-catalogue --export`) carries the reference datasets in a
   `reference` section with its own `reference_sha256`: operating profiles, ventilation
   and heating-delivery templates, facade assumptions, energy-class and Fgeo rules,
