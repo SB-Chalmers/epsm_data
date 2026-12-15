@@ -19,7 +19,7 @@ from .use_stage import (
     UseStageActivity,
     UseStageEntry,
     UseStageValues,
-    WaterUse,
+    WaterFactor,
     load_use_stage,
 )
 
@@ -38,7 +38,7 @@ __all__ = [
     "UseStageActivity",
     "UseStageEntry",
     "UseStageValues",
-    "WaterUse",
+    "WaterFactor",
     "load_carrier_scenarios",
     "load_cost_indices",
     "load_end_of_life_factors",

@@ -85,7 +85,7 @@ class UseStageEntry:
 
 
 @dataclass(frozen=True)
-class WaterUse:
+class WaterFactor:
     """Price and carbon of one m³ of water supplied and treated (B7)."""
 
     price_per_m3: float | None
@@ -124,7 +124,7 @@ class UseStageValues:
     """
 
     entries: dict[str, UseStageEntry]
-    water: WaterUse
+    water: WaterFactor
     currency: str
     price_year: int
     sources: dict[str, Source] = field(default_factory=dict)
@@ -203,7 +203,7 @@ def load_use_stage(path=None):
     water = data["water"]
     return UseStageValues(
         entries=entries,
-        water=WaterUse(
+        water=WaterFactor(
             price_per_m3=water["price_per_m3"],
             price_status=water["price_status"],
             price_source=source(water["price_source"], "water price"),
