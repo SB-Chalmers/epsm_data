@@ -49,7 +49,7 @@ catalogue values looks like this:
 
 ```python
 import math
-from epsm_rc import Building5R1C, Construction, ConstructionLayer
+from epsm_rc.iso13790 import Building5R1C, Construction, ConstructionLayer
 
 floor_area, storeys, ceiling = 150.0, 2, 2.5
 footprint = floor_area / storeys
