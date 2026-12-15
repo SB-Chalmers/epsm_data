@@ -4,6 +4,12 @@
 
 ### New
 
+- `ventilation_fan_power(system, year=None)` gives the specific fan power of F, FT and
+  FTX systems from Boverket's general advice to BBR section 9:6, with its source. The
+  ventilation renovation measures now carry the current values (FTX 1.5, F 0.5 W per
+  l/s) as `SystemSwap.specific_fan_power_w_per_l_s`, so a building that gets fans also
+  gets their electricity. See [profiles](docs/profiles.md#fan-power)
+  ([#120](https://github.com/SB-Chalmers/epsm_data/issues/120)).
 - `epsm_data.lifecycle`: yearly carrier climate factors and prices
   (`load_carrier_scenarios`) and component service lives (`load_service_lives`), each
   value with its source. Missing values raise `IncompleteValueError`, never zero. See
