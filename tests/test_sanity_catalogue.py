@@ -122,6 +122,7 @@ def test_missing_base_production_still_blocks_carbon_readiness(catalogue, fixtur
     payload = catalogue.resolved_dict()
     reference = payload["carbon_references"][CASES["source_module_placeholder"]["source_id"]]
     reference["modules"]["A1A3"] = None
+    reference.pop("resolve", None)  # an authored gap, not an EPD awaiting local values
     report = check_catalogue(payload, fixture=fixture)
     assert any(row["rule_id"] == "carbon.modules" and row["severity"] == "missing"
                and "A1A3" in row["missing_modules"] for row in report["findings"])

@@ -16,6 +16,8 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from .epd import resolve_reference
+
 _KINDS = {"boverket", "epsm_authored", "carbon_reference"}
 _MAX_RESPONSE_BYTES = 4 * 1024 * 1024
 _MAX_TIMEOUT_SECONDS = 30
@@ -148,6 +150,13 @@ def _validate_records(source_id, source, records):
             raise ValueError(f"Carbon reference revision mismatch: {source_id}/{identifier}")
 
 
+def _resolve_on_use(record, resolved):
+    record, digest = resolve_reference(record)
+    if digest is not None:
+        resolved.append(f"{record['identifier']}:{digest}")
+    return record
+
+
 def _fetch_upstream(upstream, timeout):
     request = Request(
         upstream["url"],
@@ -215,6 +224,7 @@ class SourceCache:
         ):
             raise ValueError("Unsupported source cache manifest")
         captured = {}
+        resolved = []
         used_paths = set()
         for source_id, source in manifest["sources"].items():
             _text(source_id, "source ID")
@@ -234,8 +244,14 @@ class SourceCache:
                 raise ValueError(f"Source cache checksum mismatch: {source_id}")
             records = _record_mapping(source_id, source, _json(record_bytes))
             _validate_records(source_id, source, records)
+            if source["kind"] == "carbon_reference":
+                records = {key: _resolve_on_use(record, resolved) for key, record in records.items()}
             captured[source_id] = records
-        return cls(manifest, captured, sha256(raw).hexdigest())
+        identity = sha256(raw).hexdigest()
+        if resolved:
+            # Locally resolved EPD values change the records, so they change the identity.
+            identity = sha256("\n".join([identity, *sorted(resolved)]).encode()).hexdigest()
+        return cls(manifest, captured, identity)
 
     @property
     def manifest(self):
@@ -244,7 +260,7 @@ class SourceCache:
 
     @property
     def identity(self):
-        """SHA-256 of the exact verified manifest bytes."""
+        """SHA-256 of the verified manifest bytes, combined with any resolved EPD files."""
         return self._identity
 
     def records(self, source_id):

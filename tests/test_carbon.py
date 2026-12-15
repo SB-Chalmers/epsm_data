@@ -98,7 +98,7 @@ def test_missing_baseline_and_unused_records_do_not_prove_stock():
     assert not retained_stock_assessments(data)["stock"]["eligible"]
 
 
-def test_real_shared_materials_require_every_affected_archetype_and_keep_carbon_unknown():
+def test_real_shared_materials_require_every_affected_archetype_and_keep_carbon_unknown(resolved_epds):
     data = _declared_payload()
     assessment = retained_stock_assessments(data)
     catalogue = Catalogue(data)
@@ -120,7 +120,7 @@ def test_real_shared_materials_require_every_affected_archetype_and_keep_carbon_
                            for note in catalogue.get(aid, state=state).notes)
     sand = catalogue.materials["material:4857e866ed223064"]
     assert sand.carbon_reference.identifier == "EPD-IES-0005222:003"
-    assert dict(sand.carbon_reference.modules) == {"A1A3": 0.002, "A4": None, "A5": None}
+    assert dict(sand.carbon_reference.modules) == {"A1A3": 0.005, "A4": None, "A5": None}
     bundle = export_nominal_constructions(catalogue.get("mf_se01"))
     for ref in bundle["material_references"].values():
         if ref.get("json_id") in STOCK:

@@ -11,6 +11,13 @@
   ends. Heat-generator prices are derived from the Danish Energy Agency's Technology
   Data (CC BY 4.0), converted from 2025 euros; the rest are marked assumptions
   ([#156](https://github.com/SB-Chalmers/epsm_data/issues/156)).
+- **PyPI packaging.** The version is written in `pyproject.toml`, so tools can read it
+  without building, and the package metadata carries the README, authors, keywords,
+  classifiers and project links. Publishing to PyPI: tagging `v<version>` now runs
+  `.github/workflows/release.yml`, which builds the sdist and wheel, checks them with
+  twine and that the tag names the package version, and publishes them to PyPI by trusted
+  publishing (GitHub environment `pypi`, no stored token). Development checks now install
+  the built wheel in a fresh environment. (#101)
 - Opt-in measured internal gains: `select_operating_profile(..., internal_gains="measured")`
   sets office business electricity to 57.1 kWh/m² (STIL survey) instead of Sveby's 50.
   Not cohort-tested; other uses keep Sveby with a note (#34).
@@ -167,6 +174,16 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
 - **Honeybee thermal bridges**: when the surcharge is larger than the most resistive layer
   can carry, as in an attic with two insulation layers, every layer now gives up the same
   share of its resistance instead of the export failing. Other constructions are unchanged.
+
+### Changed
+
+- EPD values are no longer shipped. EPD International's terms do not allow EPD data to
+  be redistributed, so the three EPD-based carbon references (the Tagene rock fines, the
+  Knauf glass wool and the low-flow mixer set) now ship only the EPD identifier, link and
+  where to read the value. Fetch them from EPD International's public EPD data with
+  `epsm-catalogue --epd-fetch all`, or enter them with `epsm-catalogue --epd-set`; until
+  then they are unknown and listed in `Catalogue.unresolved_epds`. They do not make
+  archetypes incomplete. See `docs/sources.md`.
 
 ## 0.9.0rc2 — release candidate (27 November 2026)
 
