@@ -5,11 +5,11 @@
   "scb-bki-pr0502": {
    "title": "Byggkostnadsindex (BKI) för bostäder exkl. löneglidning och moms, 1968=100, efter hustyp och kostnadsslag. År",
    "publisher": "Statistics Sweden (SCB)",
-   "version": "Table PR0502A/FPIBOAr, years 1975-2025",
+   "version": "Tables PR0502A/FPIBOAr (years to 2025) and FPIBOM2015 (months to 2026M11)",
    "year": 2026,
    "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/START__PR__PR0502__PR0502A/FPIBOAr/",
    "licence": "CC0, Statistics Sweden's open data",
-   "note": "Yearly index per cost type for multi-family buildings (flerbostadshus) and group-built single-family houses (gruppbyggda småhus). New construction; used for renovation work for want of a renovation index."
+   "note": "Yearly index per cost type for multi-family buildings (flerbostadshus) and group-built single-family houses (gruppbyggda småhus). New construction; used for renovation work for want of a renovation index. The last year is provisional: it is linked from the monthly table and lacks December."
   }
  },
  "series": [
@@ -20,6 +20,9 @@
    "covers": "Building, plumbing and electrical materials",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 737.2,
     "1991": 770.7,
@@ -56,7 +59,8 @@
     "2022": 2724.0,
     "2023": 2836.4,
     "2024": 2887.2,
-    "2025": 2960.1
+    "2025": 2960.1,
+    "2026": 3060.5
    }
   },
   {
@@ -66,6 +70,9 @@
    "covers": "Wages of construction workers, excluding wage drift",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 369.6,
     "1991": 384.7,
@@ -102,7 +109,8 @@
     "2022": 744.6,
     "2023": 772.5,
     "2024": 800.4,
-    "2025": 827.9
+    "2025": 827.9,
+    "2026": 851.2
    }
   },
   {
@@ -112,6 +120,9 @@
    "covers": "Machinery",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 581.3,
     "1991": 630.1,
@@ -148,7 +159,8 @@
     "2022": 1122.8,
     "2023": 1266.5,
     "2024": 1282.1,
-    "2025": 1277.3
+    "2025": 1277.3,
+    "2026": 1277.1
    }
   },
   {
@@ -158,6 +170,9 @@
    "covers": "Transport, fuel and electricity",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 862.4,
     "1991": 903.4,
@@ -194,7 +209,8 @@
     "2022": 2944.9,
     "2023": 3031.9,
     "2024": 2578.2,
-    "2025": 2565.4
+    "2025": 2565.4,
+    "2026": 2779.9
    }
   },
   {
@@ -204,6 +220,9 @@
    "covers": "Contractor's overheads, including salaried staff",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 664.9,
     "1991": 724.6,
@@ -240,7 +259,8 @@
     "2022": 1701.4,
     "2023": 1789.8,
     "2024": 1863.0,
-    "2025": 1911.1
+    "2025": 1911.1,
+    "2026": 1967.4
    }
   },
   {
@@ -250,6 +270,9 @@
    "covers": "Contractor's cost: materials, wages, machinery, transport and overheads together",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 597.4,
     "1991": 629.9,
@@ -286,7 +309,8 @@
     "2022": 1723.9,
     "2023": 1802.9,
     "2024": 1828.5,
-    "2025": 1872.9
+    "2025": 1872.9,
+    "2026": 1933.6
    }
   },
   {
@@ -296,6 +320,9 @@
    "covers": "Client's costs, such as design, interest and fees",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 773.8,
     "1991": 759.1,
@@ -332,7 +359,8 @@
     "2022": 1167.5,
     "2023": 1588.1,
     "2024": 1623.2,
-    "2025": 1482.5
+    "2025": 1482.5,
+    "2026": 1505.3
    }
   },
   {
@@ -342,6 +370,9 @@
    "covers": "Whole construction cost",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 629.2,
     "1991": 654.4,
@@ -378,7 +409,8 @@
     "2022": 1659.2,
     "2023": 1829.9,
     "2024": 1859.2,
-    "2025": 1857.8
+    "2025": 1857.8,
+    "2026": 1911.8
    }
   },
   {
@@ -388,6 +420,9 @@
    "covers": "Building, plumbing and electrical materials",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 763.3,
     "1991": 790.6,
@@ -424,7 +459,8 @@
     "2022": 2596.1,
     "2023": 2678.4,
     "2024": 2752.0,
-    "2025": 2856.5
+    "2025": 2856.5,
+    "2026": 2942.2
    }
   },
   {
@@ -434,6 +470,9 @@
    "covers": "Wages of construction workers, excluding wage drift",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 372.4,
     "1991": 388.0,
@@ -470,7 +509,8 @@
     "2022": 753.2,
     "2023": 781.3,
     "2024": 809.5,
-    "2025": 837.3
+    "2025": 837.3,
+    "2026": 860.7
    }
   },
   {
@@ -480,6 +520,9 @@
    "covers": "Machinery",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 550.7,
     "1991": 594.8,
@@ -516,7 +559,8 @@
     "2022": 1096.7,
     "2023": 1243.0,
     "2024": 1260.5,
-    "2025": 1251.9
+    "2025": 1251.9,
+    "2026": 1252.2
    }
   },
   {
@@ -526,6 +570,9 @@
    "covers": "Transport, fuel and electricity",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 871.1,
     "1991": 909.5,
@@ -562,7 +609,8 @@
     "2022": 2609.6,
     "2023": 2710.7,
     "2024": 2506.4,
-    "2025": 2497.2
+    "2025": 2497.2,
+    "2026": 2677.4
    }
   },
   {
@@ -572,6 +620,9 @@
    "covers": "Contractor's overheads, including salaried staff",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 685.5,
     "1991": 747.1,
@@ -608,7 +659,8 @@
     "2022": 1723.3,
     "2023": 1833.9,
     "2024": 1903.7,
-    "2025": 1943.0
+    "2025": 1943.0,
+    "2026": 1991.7
    }
   },
   {
@@ -618,6 +670,9 @@
    "covers": "Contractor's cost: materials, wages, machinery, transport and overheads together",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 607.4,
     "1991": 637.2,
@@ -654,7 +709,8 @@
     "2022": 1641.9,
     "2023": 1713.7,
     "2024": 1754.3,
-    "2025": 1805.6
+    "2025": 1805.6,
+    "2026": 1859.3
    }
   },
   {
@@ -664,6 +720,9 @@
    "covers": "Client's costs, such as design, interest and fees",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 770.6,
     "1991": 762.9,
@@ -700,7 +759,8 @@
     "2022": 1241.3,
     "2023": 1596.1,
     "2024": 1638.6,
-    "2025": 1534.4
+    "2025": 1534.4,
+    "2026": 1564.1
    }
   },
   {
@@ -710,6 +770,9 @@
    "covers": "Whole construction cost",
    "source": "scb-bki-pr0502",
    "status": "sourced",
+   "provisional_years": [
+    2026
+   ],
    "values": {
     "1990": 625.2,
     "1991": 650.0,
@@ -746,7 +809,8 @@
     "2022": 1577.9,
     "2023": 1721.9,
     "2024": 1764.0,
-    "2025": 1777.6
+    "2025": 1777.6,
+    "2026": 1826.5
    }
   }
  ]

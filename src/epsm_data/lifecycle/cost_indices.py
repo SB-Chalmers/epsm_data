@@ -31,6 +31,8 @@ class CostIndex:
         What the series measures.
     status : str, optional
         ``"sourced"`` or ``"assumed"``.
+    provisional_years : tuple of int, optional
+        Years whose value is not final, such as a year still being published.
     """
 
     cost_centre: str
@@ -39,8 +41,11 @@ class CostIndex:
     source: Source
     covers: str = ""
     status: str = "sourced"
+    provisional_years: tuple = ()
 
     def __post_init__(self):
+        object.__setattr__(self, "provisional_years",
+                           tuple(int(y) for y in self.provisional_years))
         if self.building not in BUILDINGS:
             raise ValueError(f"building must be one of {BUILDINGS}")
         if self.status not in {"sourced", "assumed"}:
@@ -168,5 +173,6 @@ def load_cost_indices(path=None):
             raise ValueError(f"Unknown source {item['source']!r}")
         series.append(CostIndex(item["cost_centre"], item["building"], item["values"],
                                 sources[item["source"]], item.get("covers", ""),
-                                item.get("status", "sourced")))
+                                item.get("status", "sourced"),
+                                tuple(item.get("provisional_years", ()))))
     return CostIndices(tuple(series), sources, data.get("basis", ""))
