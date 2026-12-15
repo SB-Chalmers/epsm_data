@@ -1,7 +1,16 @@
 {
  "schema_version": 1,
- "basis": "End-of-life climate factors (EN 15978 modules C1 to C4) per kg of removed material, GWP fossil, keyed by the Boverket climate database resource that gives the material's production factors. Boverket's database has no end-of-life modules. C3 and C4 are the values the Finnish national emissions database gives for the matching product; it sends each product either to waste processing (C3) or to disposal (C4), and the other module is zero. Biogenic carbon released at end of life is left out, as in Boverket's GWP-GHG. C1 and C2 are the same for every material; see 'common'.",
+ "basis": "End-of-life climate factors (EN 15978 modules C1 to C4) per kg of removed material, GWP fossil, keyed by the Boverket climate database resource that gives the material's production factors. Boverket's database has no end-of-life modules. Transport (C2) uses Boverket's own lorry and fuel values. C3 and C4 are the values the Finnish national emissions database (CO2data) gives for the matching product; it sends each product either to waste processing (C3) or to disposal (C4), and the other module is zero. Biogenic carbon released at end of life is left out, as in Boverket's GWP-GHG. C1 and C2 are the same for every material; see 'common'.",
  "sources": {
+  "boverket-klimatdatabas-2.07": {
+   "title": "Boverkets klimatdatabas",
+   "publisher": "Boverket",
+   "version": "02.07.000",
+   "year": 2026,
+   "url": "https://www.boverket.se/sv/klimatdeklaration/klimatdatabas/",
+   "licence": "Public authority data; cite Boverket. Already bundled in datasets/sources/boverket.json.",
+   "note": "Transport basis: lorry energy use per tonne-km, generic last-mile distance and the diesel climate factor (resource 6000000010)."
+  },
   "co2data-1.01.011": {
    "title": "CO2data: Emissions database for construction",
    "publisher": "Finnish Environment Institute (Syke)",
@@ -29,10 +38,10 @@
    "note": "Parts replaced in a renovation are taken out by hand or with light tools; no machine energy is counted. The source gives demolition (C1) only per m2 of a whole demolished building."
   },
   "C2": {
-   "value_kgco2e_per_kg": 0.00545,
-   "source": "co2data-1.01.011",
+   "value_kgco2e_per_kg": 0.00899,
+   "source": "boverket-klimatdatabas-2.07",
    "status": "assumed",
-   "note": "50 km (EPSM assumption) by heavy delivery lorry, 15 t, 50 % load, highway: 0.109 kg CO2e per tonne-km (CO2data resource 7000000712)."
+   "note": "40 km by lorry at 2.5 MJ per tonne-km on diesel MK1 with reduction obligation, 0.0899 kg CO2e/MJ (Boverket resource 6000000010): Boverket's generic last-mile transport, which its own A4 values use for the trip to the site, applied here to the trip from the site to waste handling."
   }
  },
  "factors": [

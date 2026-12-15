@@ -111,11 +111,11 @@ window.modules["C3"].describe()                    # source, edition, status and
 | Module | Value | Status | Source |
 |---|---|---|---|
 | C1, taking the part out | 0 | assumed | EPSM: removed by hand or with light tools |
-| C2, transport to waste handling | 0.00545 kg CO2e/kg | assumed | 50 km (EPSM) at 0.109 kg CO2e per tonne-km (CO2data, 15 t lorry) |
+| C2, transport to waste handling | 0.00899 kg CO2e/kg | assumed | Boverket's last-mile lorry transport: 40 km at 2.5 MJ per tonne-km on diesel MK1 (0.0899 kg CO2e/MJ, resource 6000000010) |
 | C3, waste processing | per material, for example window 0.018, EPS 3.0, steel 0.002 | sourced | CO2data, the matching product |
 | C4, disposal | per material, for example stone wool 0.057 | sourced | CO2data, the matching product |
 
-The C3 and C4 values come from CO2data, the Finnish national emissions database for construction (Finnish Environment Institute, Syke, version 1.01.011, CC BY 4.0). It sends each product either to waste processing or to disposal, so one of the two is zero. Values are fossil GWP: the biogenic carbon that wood releases at end of life is left out, as in Boverket's GWP-GHG. Three resources have no matching product and use a proxy, marked `assumed`: the all-wood window, EPDM rubber and cement-bonded wood wool. The values describe Finnish waste handling, the nearest public source to Swedish practice that we found.
+Transport uses the same lorry, fuel and distance that Boverket's own A4 values use for the last trip to the site; it is marked `assumed` only because it is applied to the trip away from the site. Boverket has no waste-processing or disposal values, so the C3 and C4 values come from CO2data, the Finnish national emissions database for construction (Finnish Environment Institute, Syke, version 1.01.011, CC BY 4.0). It sends each product either to waste processing or to disposal, so one of the two is zero. Values are fossil GWP: the biogenic carbon that wood releases at end of life is left out, as in Boverket's GWP-GHG. Three resources have no matching product and use a proxy, marked `assumed`: the all-wood window, EPDM rubber and cement-bonded wood wool. The values describe Finnish waste handling, the nearest public source to Swedish practice that we found.
 
 Products with their own carbon reference (heat pump, low-flow fittings, PV balance of system) carry their end-of-life modules in that reference. A material whose reference is a product declaration without end-of-life modules shares the entry of its material: `factors.get("EPD-IES-0013025:003")` returns the glass wool entry (`also_for` in the file).
 
