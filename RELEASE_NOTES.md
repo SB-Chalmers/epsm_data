@@ -4,6 +4,9 @@
 
 ### New
 
+- Opt-in measured internal gains: `select_operating_profile(..., internal_gains="measured")`
+  sets office business electricity to 57.1 kWh/m² (STIL survey) instead of Sveby's 50.
+  Not cohort-tested; other uses keep Sveby with a note (#34).
 - Existing heat generators as products, so a measure that replaces one can count
   its removal: `RenovationCatalogue.existing_equipment()` and
   `existing_heat_generator(carrier, fuel=None)` give a district-heating substation,

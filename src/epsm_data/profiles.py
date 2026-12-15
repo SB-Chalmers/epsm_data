@@ -246,7 +246,8 @@ def available_operating_profiles():
     )
 
 
-def select_operating_profile(building_type, *, standard="sveby", version=None, era=None):
+def select_operating_profile(building_type, *, standard="sveby", version=None, era=None,
+                             internal_gains="sveby"):
     """Read a supported operating definition for an explicitly selected use.
 
     Supports single_family/multi_family (residential 2), office (1) and school
@@ -263,6 +264,13 @@ def select_operating_profile(building_type, *, standard="sveby", version=None, e
     with no adopted measured value returns its Sveby record with a note saying
     so. The record keeps the Sveby schema, so Core resolves it unchanged.
 
+    ``internal_gains="measured"`` is a separate opt-in that replaces the
+    business electricity, which sets equipment gains, with a measured stock
+    value where one is adopted: office 57.1 kWh/m2 Atemp per year from
+    Energimyndigheten's STIL survey, against Sveby's 50. It is not tested against
+    the validation cohort. Other uses keep their Sveby value with a note. It works
+    with either ``standard``.
+
     Examples
     --------
     >>> profile = select_operating_profile("multi_family")
@@ -277,6 +285,8 @@ def select_operating_profile(building_type, *, standard="sveby", version=None, e
     }
     if standard not in ("sveby", "measured") or building_type not in names:
         raise ValueError(f"Unsupported operating profile selection: {standard}/{building_type}")
+    if internal_gains not in ("sveby", "measured"):
+        raise ValueError(f"internal_gains must be 'sveby' or 'measured', not {internal_gains!r}")
     if era is not None and standard != "measured":
         raise ValueError("era selects measured-use values; Sveby normal use does not vary with era")
     name, edition = names[building_type]
@@ -292,7 +302,41 @@ def select_operating_profile(building_type, *, standard="sveby", version=None, e
         )
     if standard == "measured":
         profile = _measured_use(profile, building_type, era)
+    if internal_gains == "measured":
+        profile = _measured_internal_gains(profile, building_type)
     return profile
+
+
+def _measured_internal_gains(profile, building_type):
+    """Substitute the opt-in measured internal gains into a selected profile."""
+    record = load_standard_record("measured_use_v1")["internal_gains"]
+    overrides = record["types"].get(building_type)
+    if overrides is None:
+        return profile.with_changes(
+            notes=profile.notes
+            + (f"Measured internal gains: none adopted for {building_type}. "
+               f"{record['not_adopted'][building_type]}",)
+        )
+    values = _plain(profile.values)
+    changed = []
+    for key, value in overrides["use"].items():
+        values["use"][key] = value
+        changed.append(f"use.{key}")
+    identity = f"{profile.profile_id}.measured_gains"
+    values["profile_id"] = identity
+    values["measured_internal_gains"] = {
+        "status": record["status"],
+        "changed": changed,
+        "source_locators": overrides["source_locators"],
+        "selection_note": record["selection_note"],
+    }
+    return OperatingProfile(
+        identity,
+        values,
+        profile.source_references + (overrides["source_uri"],),
+        profile.notes + ("Measured internal gains replace " + ", ".join(changed)
+                         + "; not tested against the validation cohort.",),
+    )
 
 
 def _measured_use(profile, building_type, era):

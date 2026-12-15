@@ -72,6 +72,26 @@ ventilation to this total minus the building's infiltration, with a floor of
 0.05 ACH. Single-family houses and schools have no measured value and return the
 Sveby profile with a note.
 
+### Measured internal gains (opt-in)
+
+`internal_gains="measured"` replaces the business electricity, which sets the
+equipment gains, with a measured stock value. It is separate from `standard`, so it
+works with Sveby or measured use:
+
+```python
+office = select_operating_profile("office", internal_gains="measured")
+assert office.values["use"]["business_electricity_kwh_m2_year"] == 57.1
+```
+
+| Use | Input | Sveby | Measured | Source |
+| --- | --- | --- | --- | --- |
+| Office | Business electricity | 50 kWh/m² | 57.1 kWh/m² | STIL office survey (Persson 2006), as given in Boverket (2007) table 8 |
+
+Unlike the values above, this one has **not** passed the cohort test; the profile
+records `status: "not_cohort_tested"` under `values["measured_internal_gains"]`. The
+share available as heat stays Sveby's 70 %. Housing and schools keep their Sveby value
+with a note: the apartment metering study's tables disagree, so no value is adopted.
+
 ## Hot water for energy declarations (BEN)
 
 ```python
