@@ -7,7 +7,7 @@
 - Public example prices for more renovation measures: exterior wall insulation, attic
   loose fill, window replacement, insulating glass, FTX air handling units (partial)
   and the air-to-water heat pump. Sources are BeBo's 2024 cost guide as republished by
-  Boverket, and CIT Energy Management (2013) for the heat pump. 18 of 26 candidates
+  Boverket, and CIT Energy Management (2013) for the heat pump. 16 of 26 candidates
   now carry a price; `examples/renovation_costs_example.json` shows how to supply your
   own ([#86](https://github.com/SB-Chalmers/epsm_data/issues/86)).
 - `ventilation_fan_power(system, year=None)` gives the specific fan power of F, FT and
