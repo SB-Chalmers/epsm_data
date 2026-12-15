@@ -141,6 +141,7 @@ These old names are gone; importing or reading them now fails. Use the new name.
 
 | Old | Use instead |
 | --- | --- |
+| `folder=` on `epsm_data.sources.epd.load_resolved`, `save_resolved`, `resolve_reference`, `pending` and `fetch_resolved`; the `"folder"` key in `epsm-catalogue --epd-...` output | `directory=`; the `"directory"` key ([#191](https://github.com/SB-Chalmers/epsm_data/issues/191)) |
 | `epsm_data.classification` | `epsm_data.catalogue.keys` |
 | `epsm_data.library` | `epsm_data.catalogue.catalogue` |
 | `epsm_data.nominal` | `epsm_data.catalogue.handover`, or `epsm_data.catalogue` |

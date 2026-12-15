@@ -2,7 +2,7 @@
 
 EPD International's terms do not allow EPD data to be redistributed, so the package
 ships only each EPD's identifier, link and the place in the EPD to read. The values
-are entered once by the user, from the EPD itself, and saved in a local folder:
+are entered once by the user, from the EPD itself, and saved in a local directory:
 
 - ``$EPSM_DATA_EPD_DIR`` if set, otherwise
 - ``~/.cache/epsm_data/epd`` (``%LOCALAPPDATA%\\epsm_data\\epd`` on Windows).
@@ -28,7 +28,7 @@ ENV_VAR = "EPSM_DATA_EPD_DIR"
 
 
 def epd_dir():
-    """The folder that holds resolved EPD values on this machine."""
+    """The directory that holds resolved EPD values on this machine."""
     configured = os.environ.get(ENV_VAR)
     if configured:
         return Path(configured).expanduser()
@@ -38,9 +38,9 @@ def epd_dir():
     return Path(base) / "epsm_data" / "epd"
 
 
-def _file_for(identifier, folder=None):
+def _file_for(identifier, directory=None):
     safe = re.sub(r"[^A-Za-z0-9._-]", "_", identifier)
-    return Path(folder or epd_dir()) / f"{safe}.json"
+    return Path(directory or epd_dir()) / f"{safe}.json"
 
 
 def _check_modules(modules, label):
@@ -55,12 +55,12 @@ def _check_modules(modules, label):
     return dict(modules)
 
 
-def load_resolved(identifier, folder=None):
+def load_resolved(identifier, directory=None):
     """Return ``(modules, file_bytes)`` saved for an EPD, or ``None`` when not resolved.
 
     Module values are kg CO2e per the reference's material unit.
     """
-    path = _file_for(identifier, folder)
+    path = _file_for(identifier, directory)
     if not path.is_file():
         return None
     raw = read_bytes(path)
@@ -85,7 +85,7 @@ def _check_indicators(indicators, label):
     return checked
 
 
-def save_resolved(identifier, modules, *, per_declared_unit=1, folder=None, indicators=None):
+def save_resolved(identifier, modules, *, per_declared_unit=1, directory=None, indicators=None):
     """Save values read from an EPD, converted to the reference's material unit.
 
     ``modules`` holds values as printed in the EPD, in kg CO2e per declared unit.
@@ -104,7 +104,7 @@ def save_resolved(identifier, modules, *, per_declared_unit=1, folder=None, indi
         return {key: None if value is None else value / per_declared_unit
                 for key, value in values.items()}
 
-    path = _file_for(identifier, folder)
+    path = _file_for(identifier, directory)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "identifier": identifier,
@@ -119,15 +119,15 @@ def save_resolved(identifier, modules, *, per_declared_unit=1, folder=None, indi
     return write_json(path, payload)
 
 
-def load_resolved_indicators(identifier, folder=None):
+def load_resolved_indicators(identifier, directory=None):
     """Return the EN 15804 indicators saved for an EPD, or ``None`` when not resolved.
 
     The answer maps indicator codes from :data:`INDICATORS` to module values per the
     reference's material unit, in each indicator's own unit. An EPD resolved before
     indicators were kept, or entered with climate values only, gives ``{}``.
     """
-    path = _file_for(identifier, folder)
-    if load_resolved(identifier, folder) is None:
+    path = _file_for(identifier, directory)
+    if load_resolved(identifier, directory) is None:
         return None
     return _check_indicators(read_json(path).get("indicators", {}), str(path))
 
@@ -143,11 +143,11 @@ def strip_on_use(record):
             if key not in {"resolve", "read", "per_declared_unit", "parts", "fallback"}}
 
 
-def _resolve_parts(record, folder):
+def _resolve_parts(record, directory):
     """Combine part EPDs (kg CO2e per kg each) into one A1A3 factor, or ``None``."""
     total = 0.0
     for part in record["parts"]:
-        found = load_resolved(part["identifier"], folder)
+        found = load_resolved(part["identifier"], directory)
         if found is None or found[0].get("A1A3") is None:
             return None
         total += part["kg_per_unit"] * found[0]["A1A3"]
@@ -169,7 +169,7 @@ def _with_fallback(record):
     return filled
 
 
-def resolve_reference(record, folder=None):
+def resolve_reference(record, directory=None):
     """Return a copy of a carbon-reference record with locally resolved modules filled.
 
     Records not marked ``"resolve": "on_use"``, and on-use records not yet resolved on
@@ -184,13 +184,13 @@ def resolve_reference(record, folder=None):
     if not is_on_use(record):
         return record, None
     if "parts" in record:
-        modules = _resolve_parts(record, folder)
+        modules = _resolve_parts(record, directory)
         if modules is None:
             return _with_fallback(record), None
         resolved = strip_on_use(record)
         resolved["modules"] = {**record["modules"], **modules}
         return resolved, sha256(json.dumps(modules, sort_keys=True).encode()).hexdigest()
-    found = load_resolved(record["identifier"], folder)
+    found = load_resolved(record["identifier"], directory)
     if found is None:
         return _with_fallback(record), None
     resolved = strip_on_use(record)
@@ -199,7 +199,7 @@ def resolve_reference(record, folder=None):
     return resolved, sha256(raw).hexdigest()
 
 
-def pending(records, folder=None):
+def pending(records, directory=None):
     """List the on-use EPD records with where to read them and whether they are resolved."""
     rows, seen = [], set()
     flat = []
@@ -223,8 +223,8 @@ def pending(records, folder=None):
             "declared_unit": record.get("declared_unit"),
             "per_declared_unit": record.get("per_declared_unit", 1),
             "modules": sorted(record.get("modules", {})),
-            "resolved": load_resolved(record["identifier"], folder) is not None,
-            "file": str(_file_for(record["identifier"], folder)),
+            "resolved": load_resolved(record["identifier"], directory) is not None,
+            "file": str(_file_for(record["identifier"], directory)),
         })
     return rows
 
@@ -424,7 +424,7 @@ def parse_ilcd_epd(dataset, indicator="GWP-GHG"):
     return modules
 
 
-def fetch_resolved(record, *, dataset=None, node=EPD_NODE, timeout=30, folder=None):
+def fetch_resolved(record, *, dataset=None, node=EPD_NODE, timeout=30, directory=None):
     """Fetch an EPD's values from the public EPD data and save them on this machine.
 
     Parameters
@@ -462,7 +462,7 @@ def fetch_resolved(record, *, dataset=None, node=EPD_NODE, timeout=30, folder=No
         raise ValueError(f"{identifier}: the dataset has none of {sorted(wanted)}")
     indicators, skipped = parse_ilcd_epd_indicators(document)
     path = save_resolved(identifier, wanted, per_declared_unit=record.get("per_declared_unit", 1),
-                         folder=folder, indicators=indicators)
+                         directory=directory, indicators=indicators)
     payload = read_json(path)
     payload["fetched_from"] = url
     if skipped:

@@ -90,6 +90,6 @@ def resolved_epds(tmp_path, monkeypatch):
 
     folder = tmp_path / "epd-resolved"
     for identifier, (modules, per_declared_unit) in SYNTHETIC_EPD.items():
-        save_resolved(identifier, modules, per_declared_unit=per_declared_unit, folder=folder)
+        save_resolved(identifier, modules, per_declared_unit=per_declared_unit, directory=folder)
     monkeypatch.setenv(ENV_VAR, str(folder))
     return folder
