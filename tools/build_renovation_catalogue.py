@@ -18,12 +18,34 @@ from epsm_data.contract import QuantityDriver  # noqa: E402
 from epsm_data.templates import ventilation_fan_power  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1] / "src" / "epsm_data" / "datasets"
-SERVICE_LIFE = {"insulate_wall": 50, "insulate_roof": 50, "insulate_basement": 50,
-                "replace_window": 40, "upgrade_window": 25, "upgrade_ventilation": 25,
-                "seal_envelope": 40, "install_pv": 30, "reduce_dhw": 15,
-                "install_heat_pump": 20}
-SERVICE_LIFE_BASIS = ("EPSM assumption: reference service lives for Swedish residential "
-                      "building parts; replace with a sourced table before B4 assessment.")
+BBSR = ("BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB "
+        "(Stand 24.02.2017)")
+DEA = "Danish Energy Agency, Technology Data – Heating installations 0007 (CC BY 4.0)"
+ASSUMED = ("EPSM assumption: no public table found for this part; replace with a sourced "
+           "value when one is available. epsm_data.lifecycle.load_service_lives() marks it "
+           "'assumed'.")
+# Service life per measure type: (years, note). The same sources as
+# datasets/lifecycle/service_lives.json; see docs/lifecycle-inputs.md.
+SERVICE_LIFE = {
+    "insulate_wall": (40, f"Sourced: {BBSR}, 335.641, external thermal insulation composite "
+                          "system (insulation with render): 40 a."),
+    "insulate_roof": (50, f"Sourced: {BBSR}, 364.211, insulation between, on or under the "
+                          "roof structure: ≥ 50 a, entered as the table's 50-year reference "
+                          "period."),
+    "insulate_basement": (50, "Same as roof insulation (BBSR 364.211, ≥ 50 a): insulation on "
+                              "the underside of the basement ceiling is protected in the same "
+                              "way. " + ASSUMED),
+    "replace_window": (40, f"Sourced: {BBSR}, 334.212, window with plastic or treated "
+                           "softwood frame and sash: 40 a."),
+    "upgrade_window": (30, f"Sourced: {BBSR}, 334.316, insulating glazing: 30 a."),
+    "upgrade_ventilation": (25, "BBSR covers construction elements only and the DEA heating "
+                                "data has no ventilation units. " + ASSUMED),
+    "seal_envelope": (40, "Assumed equal to the window it is installed with. " + ASSUMED),
+    "install_pv": (30, ASSUMED),
+    "reduce_dhw": (15, ASSUMED),
+    "install_heat_pump": (20, f"Sourced: {DEA}, 207 air-to-water heat pump, single-family "
+                              "and apartment: 20 a (range 14–25)."),
+}
 INSULANTS = ("wool", "eps", "insulation", "cellulose", "fibre")
 TYPICAL_WINDOW_M2 = 1.08  # 9x12 module, the unit priced by Swedish renovation price books
 
@@ -530,8 +552,9 @@ def main():
             "source_references": [f"epsm_data LoD2 window record {window_id}"]})
     candidates.extend((UPGRADE_WINDOW, *VENTILATION, HEAT_PUMP, PV, DHW, SEALING))
     for record in candidates:
-        record["service_life_years"] = SERVICE_LIFE[record["measure_type"]]
-        record["notes"] = [SERVICE_LIFE_BASIS]
+        years, basis = SERVICE_LIFE[record["measure_type"]]
+        record["service_life_years"] = years
+        record["notes"] = [basis]
     candidates = [with_payload(record) for record in candidates]
     result = {
         "schema_version": 2,

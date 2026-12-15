@@ -158,6 +158,11 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
 
 ### Changed values
 
+- **Renovation service lives** now cite their source (#87): wall insulation 40 years
+  (BBSR 335.641, was 50), glazing upgrade 30 (BBSR 334.316, was 25); roof insulation,
+  windows and the heat pump keep their values, now sourced from BBSR and the Danish
+  Energy Agency. Ventilation, sealing, PV, low-flow fittings and basement insulation stay
+  marked as EPSM assumptions. The existing-component table's wall insulation is 40 too.
 - **Office SE.01, existing state**: wall 0.52, window 2.2 and attic floor 0.26 W/(m² K)
   from Boverket's BETSI office inspections (were wall 0.70 and window 2.3 from the STIL2
   school proxy, and attic 0.48). Recorded as calibrated, not validated: the values were

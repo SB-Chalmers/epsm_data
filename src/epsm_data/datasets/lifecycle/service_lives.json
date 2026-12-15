@@ -65,11 +65,11 @@
     },
     {
       "component": "external_wall_insulation",
-      "service_life_years": 50,
+      "service_life_years": 40,
       "eras": null,
-      "source": "epsm-renovation-assumption",
-      "status": "assumed",
-      "note": "Same as the insulate_wall candidate. BBSR: cavity insulation ≥ 50 a (335.611), ETICS 40 a (335.641); not changed until the candidate's construction is fixed."
+      "source": "bbsr-bnb-2017",
+      "status": "sourced",
+      "note": "BBSR 335.641, external thermal insulation composite system (insulation with render): 40 a, as for the insulate_wall candidates. Cavity insulation is ≥ 50 a (335.611)."
     },
     {
       "component": "roof_insulation",

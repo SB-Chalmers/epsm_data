@@ -143,7 +143,7 @@ for heat pumps, so its carbon is a proxy: the Finnish emissions database CO2data
 17 kg CO2e per kg for a split air-to-air heat pump, including the refrigerant charge,
 and the unit is assumed to weigh 15 kg per kW. That is 255 kg CO2e per kW for
 production and 7 kg CO2e per kW at end of life. Check the mass against the product you
-choose. Its 20-year service life is a placeholder like the others.
+choose. Its 20-year service life is the Danish Energy Agency's central value for an air-to-water heat pump.
 
 ### Existing heat generators
 
@@ -280,6 +280,27 @@ renovations = RenovationCatalogue.load(Catalogue.load(), costs="private/costs.js
 `tools/wikells_cost_overlay.py EXPORT.xlsx OUT.json` builds such an overlay from a
 Wikells Sektionsdata export. It records which work item prices which measure.
 
+## Service lives
+
+Each candidate's `service_life_years` comes from the same sources as
+[`load_service_lives()`](lifecycle-inputs.md#service-lives), and its first note says which:
+
+| Measure type | Years | Source |
+|---|---|---|
+| `insulate_wall` | 40 | BBSR 2017, 335.641 (insulation with render) |
+| `insulate_roof` | 50 | BBSR 2017, 364.211 (≥ 50 a) |
+| `replace_window` | 40 | BBSR 2017, 334.212 (plastic or softwood frame) |
+| `upgrade_window` | 30 | BBSR 2017, 334.316 (insulating glazing) |
+| `install_heat_pump` | 20 | Danish Energy Agency, Technology Data 0007, 207 |
+| `insulate_basement` | 50 | Assumed, as roof insulation |
+| `upgrade_ventilation` | 25 | Assumed |
+| `seal_envelope` | 40 | Assumed, as the window |
+| `install_pv` | 30 | Assumed |
+| `reduce_dhw` | 15 | Assumed |
+
+BBSR covers construction elements only, and the Danish data covers heat generation, so
+services other than the heat pump have no public source yet.
+
 ## Ventilation quantities (Core)
 
 For each conditioned part, with a conditioned basement counted as a storey:
@@ -343,7 +364,7 @@ installable candidate, and any operation that fails to apply.
 
 - Upgrade-window U 1.3, the glazed share, the ventilation layout, and the
   AHU/terminal masses (galvanised-steel proxies) are EPSM assumptions to calibrate.
-- Service lives are placeholders; B4 replacement is not assessed yet.
+- Service lives for ventilation, sealing, PV, low-flow fittings and basement insulation are EPSM assumptions; no public table covers them yet (see [Service lives](#service-lives)).
 - Materials whose carbon comes from an EPD reference (for example the loose
   glass wool) need external-carbon support in `epsm_lca`.
 - No public price was found for ventilation ductwork and terminals, exhaust

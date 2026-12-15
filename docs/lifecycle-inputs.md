@@ -86,7 +86,7 @@ An entry can be limited to construction eras. An era entry takes precedence over
 | Facade render | 45 | sourced | BBSR 335.311 (mineral render on solid backing) |
 | External door | 35 | sourced | BBSR 334.115 (softwood) |
 | Roof insulation | 50 | sourced | BBSR 364.211 (≥ 50) |
-| External wall insulation | 50 | assumed | Renovation candidate value; BBSR gives 50 for cavity insulation, 40 for ETICS |
+| External wall insulation | 40 | sourced | BBSR 335.641, insulation with render (ETICS), as the renovation candidates; cavity insulation is ≥ 50 |
 | Heat pump | 20 | sourced | DEA 207, air-to-water (ground-to-water 22, air-to-air 14, exhaust-air 15) |
 | District heating substation | 25 | sourced | DEA 203, direct and indirect |
 | Boiler | 20 | sourced | DEA 201/202/204, single-family oil, gas and biomass (apartment buildings 25, electric 25) |

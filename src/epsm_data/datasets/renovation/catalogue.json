@@ -68,9 +68,9 @@
           "The source example is 170 mm on rendered lightweight concrete; the rate is used unchanged for the 100 mm and 200 mm candidates."
         ]
       },
-      "service_life_years": 50,
+      "service_life_years": 40,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 335.641, external thermal insulation composite system (insulation with render): 40 a."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -118,9 +118,9 @@
           "The source example is 170 mm on rendered lightweight concrete; the rate is used unchanged for the 100 mm and 200 mm candidates."
         ]
       },
-      "service_life_years": 50,
+      "service_life_years": 40,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 335.641, external thermal insulation composite system (insulation with render): 40 a."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -144,9 +144,9 @@
       "companions": [
         "seal_envelope.renovated_joints"
       ],
-      "service_life_years": 50,
+      "service_life_years": 40,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 335.641, external thermal insulation composite system (insulation with render): 40 a."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -192,7 +192,7 @@
       },
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 364.211, insulation between, on or under the roof structure: ≥ 50 a, entered as the table's 50-year reference period."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -244,7 +244,7 @@
       },
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 364.211, insulation between, on or under the roof structure: ≥ 50 a, entered as the table's 50-year reference period."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -296,7 +296,7 @@
       },
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 364.211, insulation between, on or under the roof structure: ≥ 50 a, entered as the table's 50-year reference period."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -325,7 +325,7 @@
       ],
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 364.211, insulation between, on or under the roof structure: ≥ 50 a, entered as the table's 50-year reference period."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -350,7 +350,7 @@
       ],
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 364.211, insulation between, on or under the roof structure: ≥ 50 a, entered as the table's 50-year reference period."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -375,7 +375,7 @@
       ],
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Same as roof insulation (BBSR 364.211, ≥ 50 a): insulation on the underside of the basement ceiling is protected in the same way. EPSM assumption: no public table found for this part; replace with a sourced value when one is available. epsm_data.lifecycle.load_service_lives() marks it 'assumed'."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -398,7 +398,7 @@
       ],
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Same as roof insulation (BBSR 364.211, ≥ 50 a): insulation on the underside of the basement ceiling is protected in the same way. EPSM assumption: no public table found for this part; replace with a sourced value when one is available. epsm_data.lifecycle.load_service_lives() marks it 'assumed'."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -445,7 +445,7 @@
       },
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 364.211, insulation between, on or under the roof structure: ≥ 50 a, entered as the table's 50-year reference period."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -497,7 +497,7 @@
       },
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 364.211, insulation between, on or under the roof structure: ≥ 50 a, entered as the table's 50-year reference period."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -527,9 +527,9 @@
       "companions": [
         "seal_envelope.renovated_joints"
       ],
-      "service_life_years": 50,
+      "service_life_years": 40,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 335.641, external thermal insulation composite system (insulation with render): 40 a."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -554,9 +554,9 @@
       "companions": [
         "seal_envelope.renovated_joints"
       ],
-      "service_life_years": 50,
+      "service_life_years": 40,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 335.641, external thermal insulation composite system (insulation with render): 40 a."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -581,7 +581,7 @@
       "description": "Insulation fixed under the floor above an unheated basement.",
       "service_life_years": 50,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Same as roof insulation (BBSR 364.211, ≥ 50 a): insulation on the underside of the basement ceiling is protected in the same way. EPSM assumption: no public table found for this part; replace with a sourced value when one is available. epsm_data.lifecycle.load_service_lives() marks it 'assumed'."
       ],
       "payload": {
         "kind": "layer_addition",
@@ -631,7 +631,7 @@
       ],
       "service_life_years": 40,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 334.212, window with plastic or treated softwood frame and sash: 40 a."
       ],
       "payload": {
         "kind": "window_swap",
@@ -674,7 +674,7 @@
       ],
       "service_life_years": 40,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 334.212, window with plastic or treated softwood frame and sash: 40 a."
       ],
       "payload": {
         "kind": "window_swap",
@@ -717,7 +717,7 @@
       ],
       "service_life_years": 40,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 334.212, window with plastic or treated softwood frame and sash: 40 a."
       ],
       "payload": {
         "kind": "window_swap",
@@ -772,9 +772,9 @@
       "source_references": [
         "EPSM assumption: retrofit U 1.3 W/(m2 K) for coupled windows with an added low-e unit; verify against product data."
       ],
-      "service_life_years": 25,
+      "service_life_years": 30,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: BBSR, Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB (Stand 24.02.2017), 334.316, insulating glazing: 30 a."
       ],
       "payload": {
         "kind": "window_swap",
@@ -861,7 +861,7 @@
       ],
       "service_life_years": 25,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "BBSR covers construction elements only and the DEA heating data has no ventilation units. EPSM assumption: no public table found for this part; replace with a sourced value when one is available. epsm_data.lifecycle.load_service_lives() marks it 'assumed'."
       ],
       "payload": {
         "kind": "system_swap",
@@ -984,7 +984,7 @@
       ],
       "service_life_years": 25,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "BBSR covers construction elements only and the DEA heating data has no ventilation units. EPSM assumption: no public table found for this part; replace with a sourced value when one is available. epsm_data.lifecycle.load_service_lives() marks it 'assumed'."
       ],
       "payload": {
         "kind": "system_swap",
@@ -1071,7 +1071,7 @@
       ],
       "service_life_years": 25,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "BBSR covers construction elements only and the DEA heating data has no ventilation units. EPSM assumption: no public table found for this part; replace with a sourced value when one is available. epsm_data.lifecycle.load_service_lives() marks it 'assumed'."
       ],
       "payload": {
         "kind": "system_swap",
@@ -1178,7 +1178,7 @@
       ],
       "service_life_years": 20,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Sourced: Danish Energy Agency, Technology Data – Heating installations 0007 (CC BY 4.0), 207 air-to-water heat pump, single-family and apartment: 20 a (range 14–25)."
       ],
       "payload": {
         "kind": "heating_swap",
@@ -1276,7 +1276,7 @@
       ],
       "service_life_years": 30,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "EPSM assumption: no public table found for this part; replace with a sourced value when one is available. epsm_data.lifecycle.load_service_lives() marks it 'assumed'."
       ],
       "payload": {
         "kind": "pv_array",
@@ -1369,7 +1369,7 @@
       ],
       "service_life_years": 15,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "EPSM assumption: no public table found for this part; replace with a sourced value when one is available. epsm_data.lifecycle.load_service_lives() marks it 'assumed'."
       ],
       "payload": {
         "kind": "dhw_reduction",
@@ -1386,7 +1386,7 @@
       ],
       "service_life_years": 40,
       "notes": [
-        "EPSM assumption: reference service lives for Swedish residential building parts; replace with a sourced table before B4 assessment."
+        "Assumed equal to the window it is installed with. EPSM assumption: no public table found for this part; replace with a sourced value when one is available. epsm_data.lifecycle.load_service_lives() marks it 'assumed'."
       ],
       "payload": {
         "kind": "airtightness",
