@@ -1,0 +1,28 @@
+EPD International (the International EPD System)
+
+Files: epd-ies-0005222.json (EPD-IES-0005222, version 003)
+       epd-ies-0013025.json (EPD-IES-0013025, version 003)
+Provider: EPD International AB; the data in each EPD is owned by its EPD owner.
+Source: https://www.environdec.com/library/epd5222
+        https://www.environdec.com/library/epd13025
+Terms: https://environdec.com/general-terms
+
+EPD International's General Terms of Use (section 3) say that the data is
+copyright-protected, that all data in an EPD is owned by the EPD owner, and that
+it may be used for any application within those terms, "as it is". They also say
+that a user may not redistribute or sell EPD data or parts of it, or use it to
+create another data product. Section 6 requires the source (the International
+EPD System) to be named.
+
+Status: shipping these values in a public package may not be allowed under those
+terms. The decision on licensed data is open in
+https://github.com/SB-Chalmers/epsm_data/issues/91, and the catalogue export
+already withholds EPD International values until it is settled. Until then, do
+not redistribute these files or values outside EPSM. Questions about reuse go to
+EPD International (https://www.environdec.com) or the EPD owner.
+
+Required attribution:
+    Source: The International EPD System, EPD-IES-0005222 and EPD-IES-0013025
+    (www.environdec.com).
+
+This data is not covered by the MIT licence of epsm_data.

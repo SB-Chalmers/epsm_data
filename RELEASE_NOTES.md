@@ -75,6 +75,9 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
 
 ### Documentation
 
+- Licence notices for third-party data: `LICENSE-boverket.txt` and
+  `LICENSE-epd-international.txt` ship next to the source files, and the README lists
+  each provider's terms ([#67](https://github.com/SB-Chalmers/epsm_data/issues/67)).
 - [Validation](docs/validation.md#one-building-one-year) says the ±20 % match band is
   a working choice, that match rates depend strongly on it, and that matching one of
   three states should be judged against chance.

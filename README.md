@@ -142,9 +142,26 @@ If you use EPSM Data in research, please cite the version you used. GitHub's
 
 ## License and attribution
 
-EPSM-owned software and documentation use the [MIT license](LICENSE). Boverket,
-EPD and other third-party source data keep their providers' terms and
-attribution.
+EPSM-owned software and documentation use the [MIT license](LICENSE).
+Third-party source data keeps its provider's terms and is not covered by the MIT
+license. Cite the provider when you use it.
+
+| Provider | Data in this package | Terms | Notice |
+|---|---|---|---|
+| Boverket | Climate database 02.07.000 (`datasets/sources/boverket.json`); climate factors in `datasets/lifecycle/` | Open data, free to use; name Boverket as the source | [LICENSE-boverket.txt](src/epsm_data/datasets/sources/LICENSE-boverket.txt) |
+| EPD International | Two EPDs (`datasets/sources/epd-ies-*.json`) | Copyright of the EPD owner; the terms forbid redistribution. Under review in [#91](https://github.com/SB-Chalmers/epsm_data/issues/91) | [LICENSE-epd-international.txt](src/epsm_data/datasets/sources/LICENSE-epd-international.txt) |
+| Statistics Sweden (SCB) | County boundaries (`datasets/climate_zones/`); electricity prices | CC0 1.0 | `provenance.json`, `carrier_scenarios.json` |
+| Danish Energy Agency and Energinet | Heating-equipment service lives | CC BY 4.0 | `service_lives.json` |
+| Energimyndigheten | Electricity and district heating scenarios (LS2025) | Public authority report; no licence stated | `carrier_scenarios.json` |
+| Energiföretagen Sverige | District heating climate factors 2010–2024 | Published statistics; no licence stated | `carrier_scenarios.json` |
+| Nils Holgersson group | District heating price | Published survey; no licence stated | `carrier_scenarios.json` |
+| BBSR | Envelope service lives | No licence stated | `service_lives.json` |
+| IWU (TABULA), Sveby, Boverket (BBR, BETSI), Energimyndigheten (STIL2) | Individual values in the catalogue and profiles, each cited at the value | Published reports; individual figures are cited, not reproduced as datasets | provenance in each file |
+
+Where no licence is stated, the values are cited with attribution only. Ask the
+provider before reusing them beyond research. Every dataset file names its
+sources, so a value can be replaced by a private copy (see
+[lifecycle inputs](docs/lifecycle-inputs.md#replacing-a-source)).
 
 Developed at Chalmers University of Technology for the EPSM research platform.
 Funded by the Swedish Energy Agency, project P2024-04053. Partners: Lindholmen
