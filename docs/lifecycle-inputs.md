@@ -38,7 +38,7 @@ A `constant` trajectory has one value for every year. A `yearly` trajectory has 
 | District heating | `historical` | sourced | Energiföretagen, national averages 2010–2024 |
 | Electricity, district heating | `lokal_miljohansyn`, `globalt_miljoperspektiv`, `regional_forsorjning`, `internationell_tillvaxt` | sourced, 2023–2060, held after 2060 | Energimyndigheten, *Långsiktiga scenarier 2025*, converted as below |
 | Electricity | price `constant` | sourced: 2.06 SEK/kWh (2025, households using 15 000 kWh or more) | SCB, *Elpriser och elavtal* |
-| District heating | price `constant` | missing | Nils Holgersson survey |
+| District heating | price `constant` | sourced: 1.225 SEK/kWh (2025, incl. VAT) | Nils Holgersson survey 2025 |
 
 ### Scenario factors
 

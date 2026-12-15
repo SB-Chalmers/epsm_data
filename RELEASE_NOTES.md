@@ -4,12 +4,19 @@
 
 ### New
 
+- `ventilation_fan_power(system, year=None)` gives the specific fan power of F, FT and
+  FTX systems from Boverket's general advice to BBR section 9:6, with its source. The
+  ventilation renovation measures now carry the current values (FTX 1.5, F 0.5 W per
+  l/s) as `SystemSwap.specific_fan_power_w_per_l_s`, so a building that gets fans also
+  gets their electricity. See [profiles](docs/profiles.md#fan-power)
+  ([#120](https://github.com/SB-Chalmers/epsm_data/issues/120)).
 - `epsm_data.lifecycle`: yearly carrier climate factors and prices
   (`load_carrier_scenarios`) and component service lives (`load_service_lives`), each
   value with its source. Missing values raise `IncompleteValueError`, never zero.
   Four Energimyndigheten 2025 scenarios give yearly electricity and district heating
-  climate factors for 2023–2060, converted by `tools/build_carrier_scenarios.py`. See
-  [lifecycle inputs](docs/lifecycle-inputs.md).
+  climate factors for 2023–2060, converted by `tools/build_carrier_scenarios.py`.
+  Electricity (SCB, 2025) and district heating (Nils Holgersson, 2025) prices are
+  filled. See [lifecycle inputs](docs/lifecycle-inputs.md).
 - `Catalogue.weather_shell(archetype_id, state=None)` returns a configuration's
   representative weather shell as a layered `ROOF` element, so an authoring model
   over a cold attic can carry the same roof that the handover's thermal values
