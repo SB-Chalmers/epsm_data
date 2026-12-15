@@ -1,6 +1,17 @@
 {
   "EPD-IES-0013025:003": {
     "declared_unit": "1 m² of 100 mm insulation containing 2.00 kg glass mineral wool",
+    "fallback": {
+      "method": "GWP-GHG AR4, Boverket climate database 02.07.000, conservative A1-A3",
+      "modules": {
+        "A1A3": 1.13,
+        "A4": 0.045,
+        "A5.1": 0.0117
+      },
+      "name": "Glass wool, blowing wool, attic floor (public fallback value)",
+      "note": "Fallback value: Boverket's generic record for glass wool blown onto an attic floor (resource 6000000005), conservative A1-A3 with its A4 and A5.1, per kg. The product EPD replaces these values once it is fetched on this machine.",
+      "url": "https://www.boverket.se/sv/klimatdeklaration/klimatdatabas/"
+    },
     "identifier": "EPD-IES-0013025:003",
     "method": "EN 15804:2012+A2:2019/AC:2021; additional GWP-GHG indicator, declared EN 15804+A1-equivalent",
     "modules": {

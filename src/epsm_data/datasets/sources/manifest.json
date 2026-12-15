@@ -27,7 +27,7 @@
     "epd-ies-0013025": {
       "release": "003",
       "records_path": "epd-ies-0013025.json",
-      "sha256": "9263b68e4e3dc96e4199d2aafdd4d48f12a398c391d08efe99ea7c5126a5a373",
+      "sha256": "27d494f85b533a6bc4837699057b8ebb3798b23bde0c7b476270d1d5ba5a2f6f",
       "kind": "carbon_reference",
       "source_url": "https://www.environdec.com/library/epd13025"
     },

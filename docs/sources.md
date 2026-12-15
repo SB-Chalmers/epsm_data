@@ -111,14 +111,23 @@ Values are saved as one small JSON file per EPD in `~/.cache/epsm_data/epd`
 source cache identity changes so results stay traceable.
 `Catalogue.unresolved_epds` names any that are still missing.
 
+Two EPD-based references have a public fallback, so results are complete before any
+fetch. The reference's name, method and first note say "fallback" while it is in use,
+and the EPD values replace it once saved:
+
+| Reference | Fallback | Source |
+|---|---|---|
+| Loose glass wool (EPD-IES-0013025:003) | A1–A3 1.13, A4 0.045, A5.1 0.0117 kg CO₂e/kg | Boverket, glass wool blown onto an attic floor (6000000005), conservative |
+| Low-flow mixer set | A1–A3 0.26 kg CO₂e per m² | CO2data's generic faucets; Boverket has no faucet or brass record |
+
+The rock fines (EPD-IES-0005222:003) have no fallback: Boverket has no aggregate record,
+and the material is existing fill that stays in place.
+
 The low-flow mixer set in the renovation catalogue combines two EPDs
 (S-P-07034 and EPD-IES-0014428). Enter each one per kg of product and the set's
 factor per m² is worked out from the masses in the catalogue.
-Until both are saved, the set uses a public fallback so that results stay complete:
-0.26 kg CO₂e per m² for A1–A3, from CO2data's conservative values for a kitchen, a
-bathroom and a shower faucet at the same masses. Boverket's database has no faucet or
-brass record. The reference's name, method and first note say "fallback" while it is
-in use, and the EPD values replace it once fetched.
+The set's fallback uses CO2data's conservative values for a kitchen, a bathroom and a
+shower faucet at the same masses.
 
 Unchanged historic stock with no suitable factor can declare
 `carbon_assessment.status = "retained_existing_unmapped"` with a reason. This

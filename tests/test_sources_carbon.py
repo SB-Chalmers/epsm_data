@@ -182,6 +182,25 @@ def test_resolved_epd_changes_the_cache_identity(tmp_path, monkeypatch):
     assert "resolve" not in after.records("epd-ies-0005222")[TAGENE]
 
 
+def test_glass_wool_uses_boverket_fallback_until_its_epd_is_resolved(tmp_path, monkeypatch):
+    from epsm_data.sources.cache import SourceCache
+    from epsm_data.sources.epd import ENV_VAR, save_resolved
+
+    wool = "EPD-IES-0013025:003"
+    record = SourceCache.load().records("epd-ies-0013025")[wool]
+    # Boverket's generic glass wool blown onto an attic floor (6000000005), conservative.
+    assert record["modules"] == {"A1A3": 1.13, "A4": 0.045, "A5": None, "A5.1": 0.0117}
+    assert "fallback" in record["name"] and "Boverket" in record["method"]
+    assert record["notes"][0].startswith("Fallback value") and "fallback" not in record
+    assert record["resolve"] == "on_use"  # still listed as an EPD to fetch
+    monkeypatch.setenv(ENV_VAR, str(tmp_path))
+    save_resolved(wool, {"A1A3": 3.0, "A4": 0.2, "A5": 0.1}, per_declared_unit=2)
+    resolved = SourceCache.load().records("epd-ies-0013025")[wool]
+    assert resolved["modules"] == {"A1A3": 1.5, "A4": 0.1, "A5": 0.05}
+    assert "fallback" not in resolved["name"] and "fallback" not in resolved
+    assert not any(note.startswith("Fallback value") for note in resolved["notes"])
+
+
 def test_cli_lists_epds_and_saves_values_per_material_unit(tmp_path, monkeypatch, capsys):
     from epsm_data.cli import main
     from epsm_data.sources.epd import ENV_VAR

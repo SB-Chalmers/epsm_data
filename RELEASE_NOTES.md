@@ -4,10 +4,11 @@
 
 ### New
 
-- The low-flow fitting set has a climate value on a fresh install: a public fallback
-  for A1–A3 (0.26 kg CO2e per m2, CO2data's generic faucets) stands in until the two
-  mixer EPDs are fetched, and the reference is labelled as the fallback while it is in
-  use (#166).
+- Two EPD-based references have a climate value on a fresh install. Until its EPD is
+  fetched, loose glass wool uses Boverket's generic record for glass wool blown onto an
+  attic floor, and the low-flow fitting set uses 0.26 kg CO2e per m2 for A1–A3 from
+  CO2data's generic faucets (Boverket has none). Each reference is labelled as the
+  fallback while it is in use (#166).
 - End-of-life factors for the renovation catalogue's own insulation materials:
   cellulose loose fill, and wood fibre loose fill and batts by proxy, so a step that
   replaces them gets a climate total (#163).
@@ -194,7 +195,8 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
   Knauf glass wool and the low-flow mixer set) now ship only the EPD identifier, link and
   where to read the value. Fetch them from EPD International's public EPD data with
   `epsm-catalogue --epd-fetch all`, or enter them with `epsm-catalogue --epd-set`; until
-  then they are unknown and listed in `Catalogue.unresolved_epds`. They do not make
+  then they are listed in `Catalogue.unresolved_epds` and use a public fallback where
+  one exists (the rock fines have none and stay unknown). They do not make
   archetypes incomplete. See `docs/sources.md`.
 
 ## 0.9.0rc2 — release candidate (27 November 2026)
