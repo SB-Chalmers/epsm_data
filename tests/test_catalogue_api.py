@@ -239,3 +239,25 @@ def test_top_level_is_the_short_list_and_printouts_suggest_a_next_step():
     renovations = RenovationCatalogue.load(catalogue)
     for text in (repr(catalogue), repr(renovations)):
         assert "; try ." in text and len(text) <= 160 and "\n" not in text
+
+
+def test_record_types_print_one_short_line_with_a_next_step():
+    from epsm_data import Catalogue, EnvironmentalFactor
+
+    catalogue = Catalogue.load()
+    construction_set = catalogue.get(catalogue.ids()[0]).construction_set
+    element = next(iter(construction_set.elements.values()))
+    component = element.components[0]
+    layer = component.layers[0].layer
+    material = layer.materials[0].material
+    records = [
+        construction_set,
+        element,
+        component,
+        layer,
+        material,
+        EnvironmentalFactor(1.5, "kg", "A1-A3", "x" * 400),
+    ]
+    for record in records:
+        text = repr(record)
+        assert "; try ." in text and len(text) <= 160 and "\n" not in text, text

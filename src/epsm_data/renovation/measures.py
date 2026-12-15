@@ -5,6 +5,7 @@ from math import isfinite
 from typing import Literal
 
 from ..catalogue.serialization import _encode
+from ..domain.editing import short_repr
 from .candidates import CostEstimate
 from .operations import (
     AirtightnessOperation,
@@ -101,6 +102,9 @@ class RenovationMeasure:
     target_element_ids: tuple[str, ...] = ()
     requires_measure_ids: tuple[str, ...] = ()
     incompatible_measure_ids: tuple[str, ...] = ()
+
+    def __repr__(self):
+        return short_repr("RenovationMeasure", ".operations or .to_dict()", id=self.measure_id, category=str(self.category), operations=len(self.operations))
 
     def __post_init__(self) -> None:
         for field in ("measure_id", "category", "name", "description", "target"):

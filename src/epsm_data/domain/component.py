@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Tuple
 
-from .editing import Editable
+from .editing import Editable, short_repr
 from .enums import BuildingElement, ShearingLayer
 from .layer import Layer
 
@@ -57,6 +57,9 @@ class Component(Editable):
     application: BuildingElement
     layers: Tuple[LayerSlot, ...]
     shearing_layer: ShearingLayer
+
+    def __repr__(self):
+        return short_repr("Component", ".layers or .to_dict()", name=self.name, layers=len(self.layers))
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "layers", tuple(self.layers))

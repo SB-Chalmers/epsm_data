@@ -4,6 +4,10 @@
 
 ### New
 
+- Printing a `ConstructionSet`, `Element`, `Component`, `Layer`, `Material`,
+  `EnvironmentalFactor` or `RenovationMeasure` now gives one short line with its key
+  values and a suggested next step, instead of the full nested record
+  ([#169](https://github.com/SB-Chalmers/epsm_data/issues/169)).
 - [Using Data in a study](docs/using-data-in-a-study.md): a researcher's tour of what a
   study takes from this package (archetypes, the renovation catalogue and packages,
   sourced and assumed values, the uncalibrated cost model, EPD values and their

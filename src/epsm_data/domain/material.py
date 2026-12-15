@@ -14,7 +14,7 @@ from types import MappingProxyType
 from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 
-from .editing import Editable
+from .editing import Editable, short_repr
 from .enums import Roughness
 
 
@@ -262,6 +262,9 @@ class OpaqueMaterial(Editable):
     uuid: UUID = field(default_factory=uuid4)
     carbon_reference: CarbonReference | None = None
 
+    def __repr__(self):
+        return short_repr("Material", ".to_dict() or .with_changes(...)", name=self.name, conductivity_w_mk=float(self.conductivity), density_kg_m3=float(self.density))
+
     def __post_init__(self) -> None:
         _validate_carbon_reference(self.carbon_reference, self.boverket_id, self.embodied_carbon)
         if not self.name:
@@ -412,6 +415,9 @@ class EnvironmentalFactor(Editable):
     unit: str
     module: str
     source: str
+
+    def __repr__(self):
+        return short_repr("EnvironmentalFactor", ".source or .to_dict()", value=float(self.value), unit=self.unit, module=self.module)
 
     def __post_init__(self):
         if isinstance(self.value, bool) or not isinstance(self.value, (int, float)) or not math.isfinite(self.value):

@@ -14,7 +14,7 @@ from math import isfinite
 from typing import Tuple
 
 from .component import Component
-from .editing import Editable
+from .editing import Editable, short_repr
 from .enums import BuildingElement
 from .material import CarbonReference, _validate_carbon_reference
 
@@ -50,6 +50,9 @@ class Element(Editable):
     age: int | None
     components: Tuple[Component, ...]
     application: BuildingElement
+
+    def __repr__(self):
+        return short_repr("Element", ".components or .u_value", name=self.name, components=len(self.components))
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "components", tuple(self.components))
