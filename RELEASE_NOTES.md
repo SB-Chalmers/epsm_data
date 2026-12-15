@@ -12,6 +12,12 @@
   declared as needing no care (an EPSM assumption). Windows, ventilation, PV and water
   carbon stay missing until a public source is found
   ([#189](https://github.com/SB-Chalmers/epsm_data/issues/189)).
+- The catalogue export (`epsm-catalogue --export`) carries the reference datasets in a
+  `reference` section with its own `reference_sha256`: operating profiles, ventilation
+  and heating-delivery templates, facade assumptions, energy-class and Fgeo rules,
+  service lives, end-of-life factors, cost indices, carrier scenarios, the renovation
+  cost model and existing-equipment defaults, each with its sources. The cost
+  calibration stays out ([#193](https://github.com/SB-Chalmers/epsm_data/issues/193)).
 - Boverket's energy performance number and A to G energy class, as in force from
   1 October 2026: `energy_performance_number` weights delivered energy per carrier
   (BFS 2026:9) and `energy_class` reads the class from the limits in BFS 2026:10 for
@@ -143,6 +149,7 @@ These old names are gone; importing or reading them now fails. Use the new name.
 
 | Old | Use instead |
 | --- | --- |
+| `folder=` on `epsm_data.sources.epd.load_resolved`, `save_resolved`, `resolve_reference`, `pending` and `fetch_resolved`; the `"folder"` key in `epsm-catalogue --epd-...` output | `directory=`; the `"directory"` key ([#191](https://github.com/SB-Chalmers/epsm_data/issues/191)) |
 | `epsm_data.classification` | `epsm_data.catalogue.keys` |
 | `epsm_data.library` | `epsm_data.catalogue.catalogue` |
 | `epsm_data.nominal` | `epsm_data.catalogue.handover`, or `epsm_data.catalogue` |
