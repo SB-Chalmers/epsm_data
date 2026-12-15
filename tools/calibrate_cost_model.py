@@ -39,8 +39,9 @@ def rounded(value, figures=2):
 def reference_quantities(library, candidate):
     """Driver values of ``candidate`` on a three-storey reference building, or None."""
     try:
-        from epsm_core import Building, Footprint, GeometrySpec
+        from epsm_core import Building, Footprint
         from epsm_core.measures import apply_candidates
+        from epsm_core.specs import GeometrySpec
     except ImportError:
         return None
     building = Building(
