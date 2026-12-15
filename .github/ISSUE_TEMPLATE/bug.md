@@ -15,3 +15,5 @@ labels: bug
 **What happened** (error or wrong result):
 
 **What you expected**:
+
+**Done when**: (how we will know this is fixed)
