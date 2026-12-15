@@ -62,7 +62,7 @@ def test_measured_office_ventilation_and_explicit_selection_rules():
 
 
 def test_measured_internal_gains_are_an_opt_in_office_value():
-    from epsm_data import select_operating_profile
+    from epsm_data.profiles import select_operating_profile
 
     sveby = select_operating_profile("office")
     gains = select_operating_profile("office", internal_gains="measured")
