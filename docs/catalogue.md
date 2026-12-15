@@ -43,6 +43,24 @@ renovated fabric states. An omitted state selects `existing`.
 `catalogue.for_year(category, year)` picks the era from the construction year. The
 boundaries are in `epsm_data/catalogue/keys.py` (`ERAS`).
 
+### Where the existing window U-values come from
+
+Every window value names its source and a `provenance.tier` in
+`datasets/sources/custom_thermal.json`. For the existing (or default) state:
+
+| Archetypes | Kind of value | Source |
+| --- | --- | --- |
+| Single- and multi-family SE.01–SE.05 | Published typology | TABULA original windows |
+| School SE.01 | Published typology, matches the survey | TABULA original timber window (2.30), equal to the STIL2 school median |
+| School SE.02, office SE.02 | Survey | STIL2 school inspections, ER 2007:11 (office uses schools as a proxy) |
+| Office SE.01 | Survey, calibrated | BETSI office inspections (see [validation](validation.md#office-se01-existing-state-betsi-calibrated)) |
+| Office SE.03–SE.06, school SE.03–SE.06 | Assumption (`tier: assumption`) | EPSM period tables; no published survey for these eras ([#84](https://github.com/SB-Chalmers/epsm_data/issues/84)) |
+| Single- and multi-family SE.06 and SE.07 | Period profile (`tier: derived`), not yet checked against a published source | EPSM period profile, optics from current product sheets |
+| Office and school SE.07 | Published typology | TABULA renovation window (0.9) |
+
+Window optics (SHGC, VT) are derived from TABULA pane counts, Poirazis (2008) or product
+sheets, whatever the source of the U-value.
+
 ## Select an archetype
 
 ```python
