@@ -10,6 +10,12 @@
   `parse_ilcd_epd_indicators`, `load_resolved_indicators`, `save_resolved(indicators=)`
   and the `INDICATORS` table are in `epsm_data.sources.epd`
   ([#187](https://github.com/SB-Chalmers/epsm_data/issues/187)).
+- The catalogue export (`epsm-catalogue --export`) carries the reference datasets in a
+  `reference` section with its own `reference_sha256`: operating profiles, ventilation
+  and heating-delivery templates, facade assumptions, energy-class and Fgeo rules,
+  service lives, end-of-life factors, cost indices, carrier scenarios, the renovation
+  cost model and existing-equipment defaults, each with its sources. The cost
+  calibration stays out ([#193](https://github.com/SB-Chalmers/epsm_data/issues/193)).
 - Boverket's energy performance number and A to G energy class, as in force from
   1 October 2026: `energy_performance_number` weights delivered energy per carrier
   (BFS 2026:9) and `energy_class` reads the class from the limits in BFS 2026:10 for
