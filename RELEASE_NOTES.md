@@ -88,6 +88,10 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
   multi-family per-area rates are marked as assumptions. The catalogue guide explains
   the two units ([#81](https://github.com/SB-Chalmers/epsm_data/issues/81)). No values
   change.
+- The existing window U-values of office SE.03–SE.06 and school SE.03–SE.06 are now
+  marked as assumptions in their provenance (they come from internal period tables), and
+  the catalogue guide lists where every existing window value comes from
+  ([#84](https://github.com/SB-Chalmers/epsm_data/issues/84)). No values change.
 - Licence notices for third-party data: `LICENSE-boverket.txt` and
   `LICENSE-epd-international.txt` ship next to the source files, and the README lists
   each provider's terms ([#67](https://github.com/SB-Chalmers/epsm_data/issues/67)).

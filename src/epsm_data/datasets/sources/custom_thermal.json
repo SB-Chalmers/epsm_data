@@ -1712,7 +1712,7 @@
     "u_factor": 2.8,
     "user_data": {
       "provenance": {
-        "basis": "Office whole-window U from the office period matrix; SHGC/VT derived from the Poirazis (2008) Figure 4.2 glazing and Table H.1 with area-weighted glazing fraction.",
+        "basis": "Office whole-window U is an EPSM period assumption (evidence/constructions/office_layers.md: 'assumed whole-window values, not source-verified'); no published office window survey covers this era. SHGC/VT derived from the Poirazis (2008) Figure 4.2 glazing and Table H.1 with area-weighted glazing fraction.",
         "sources": [
           {
             "reference": "evidence/poirazis_2008_office_building.md"
@@ -1721,7 +1721,7 @@
             "reference": "evidence/constructions/office_layers.md"
           }
         ],
-        "tier": "derived"
+        "tier": "assumption"
       }
     },
     "vt": 0.5101413579674405
@@ -1734,7 +1734,7 @@
     "u_factor": 2.359495605462134,
     "user_data": {
       "provenance": {
-        "basis": "Office whole-window U from the office period matrix; SHGC/VT derived from the Poirazis (2008) Figure 4.2 glazing and Table H.1 with area-weighted glazing fraction.",
+        "basis": "Office whole-window U is an EPSM period assumption (evidence/constructions/office_layers.md: 'assumed whole-window values, not source-verified'); no published office window survey covers this era. SHGC/VT derived from the Poirazis (2008) Figure 4.2 glazing and Table H.1 with area-weighted glazing fraction.",
         "sources": [
           {
             "reference": "evidence/poirazis_2008_office_building.md"
@@ -1743,7 +1743,7 @@
             "reference": "evidence/constructions/office_layers.md"
           }
         ],
-        "tier": "derived"
+        "tier": "assumption"
       }
     },
     "vt": 0.5101413579674405
@@ -1756,7 +1756,7 @@
     "u_factor": 1.9882926829268293,
     "user_data": {
       "provenance": {
-        "basis": "Office whole-window U from the office period matrix; SHGC/VT derived from the Poirazis (2008) Figure 4.2 glazing and Table H.1 with area-weighted glazing fraction.",
+        "basis": "Office whole-window U is an EPSM period assumption (evidence/constructions/office_layers.md: 'assumed whole-window values, not source-verified'); no published office window survey covers this era. SHGC/VT derived from the Poirazis (2008) Figure 4.2 glazing and Table H.1 with area-weighted glazing fraction.",
         "sources": [
           {
             "reference": "evidence/poirazis_2008_office_building.md"
@@ -1765,7 +1765,7 @@
             "reference": "evidence/constructions/office_layers.md"
           }
         ],
-        "tier": "derived"
+        "tier": "assumption"
       }
     },
     "vt": 0.5101413579674405
@@ -1778,7 +1778,7 @@
     "u_factor": 1.3,
     "user_data": {
       "provenance": {
-        "basis": "Office whole-window U from the office period matrix; SHGC/VT derived from the Poirazis (2008) Figure 4.2 glazing and Table H.1 with area-weighted glazing fraction.",
+        "basis": "Office whole-window U is an EPSM period assumption (evidence/constructions/office_layers.md: 'assumed whole-window values, not source-verified'); no published office window survey covers this era. SHGC/VT derived from the Poirazis (2008) Figure 4.2 glazing and Table H.1 with area-weighted glazing fraction.",
         "sources": [
           {
             "reference": "evidence/poirazis_2008_office_building.md"
@@ -1787,7 +1787,7 @@
             "reference": "evidence/constructions/office_layers.md"
           }
         ],
-        "tier": "derived"
+        "tier": "assumption"
       }
     },
     "vt": 0.5101413579674405
@@ -1800,7 +1800,7 @@
     "u_factor": 2.25,
     "user_data": {
       "provenance": {
-        "basis": "Uw from the period profile evidence; optics for a two-pane period window (Uw >= 2.2).",
+        "basis": "Uw is a modelling assumption from an earlier EPSM school model's period profile (evidence/school_window_period_profile.md), not a published survey value; optics for a two-pane period window (Uw >= 2.2).",
         "sources": [
           {
             "reference": "EPSM whole-window convention: glazing value x (1 - frame fraction 0.30)",
@@ -1815,7 +1815,7 @@
             "url": "https://episcope.eu/fileadmin/tabula/public/calc/TABULA-xlsm_Download.zip"
           }
         ],
-        "tier": "derived"
+        "tier": "assumption"
       }
     },
     "vt": 0.525
@@ -1828,7 +1828,7 @@
     "u_factor": 1.9,
     "user_data": {
       "provenance": {
-        "basis": "Uw from the period profile evidence; optics for a three-pane period window (1.6 <= Uw < 2.2).",
+        "basis": "Uw is a modelling assumption from an earlier EPSM school model's period profile (evidence/school_window_period_profile.md), not a published survey value; optics for a three-pane period window (1.6 <= Uw < 2.2).",
         "sources": [
           {
             "reference": "EPSM whole-window convention: glazing value x (1 - frame fraction 0.30)",
@@ -1843,7 +1843,7 @@
             "url": "https://episcope.eu/fileadmin/tabula/public/calc/TABULA-xlsm_Download.zip"
           }
         ],
-        "tier": "derived"
+        "tier": "assumption"
       }
     },
     "vt": 0.525
@@ -1856,7 +1856,7 @@
     "u_factor": 1.6,
     "user_data": {
       "provenance": {
-        "basis": "Uw from the period profile evidence; optics for a three-pane period window (1.6 <= Uw < 2.2).",
+        "basis": "Uw is a modelling assumption from an earlier EPSM school model's period profile (evidence/school_window_period_profile.md), not a published survey value; optics for a three-pane period window (1.6 <= Uw < 2.2).",
         "sources": [
           {
             "reference": "EPSM whole-window convention: glazing value x (1 - frame fraction 0.30)",
@@ -1871,7 +1871,7 @@
             "url": "https://episcope.eu/fileadmin/tabula/public/calc/TABULA-xlsm_Download.zip"
           }
         ],
-        "tier": "derived"
+        "tier": "assumption"
       }
     },
     "vt": 0.525
@@ -1884,7 +1884,7 @@
     "u_factor": 1.1428571428571428,
     "user_data": {
       "provenance": {
-        "basis": "Uw from the period profile evidence; optics for a low-e insulating glazing (Uw < 1.6).",
+        "basis": "Uw is a modelling assumption from an earlier EPSM school model's period profile (evidence/school_window_period_profile.md), not a published survey value; optics for a low-e insulating glazing (Uw < 1.6).",
         "sources": [
           {
             "reference": "EPSM whole-window convention: glazing value x (1 - frame fraction 0.30)",
@@ -1899,7 +1899,7 @@
             "url": "https://xlbygg.se/media/page_attachments/Produktblad_EF_Original_ALU_qoaM3uA.pdf"
           }
         ],
-        "tier": "derived"
+        "tier": "assumption"
       }
     },
     "vt": 0.525
