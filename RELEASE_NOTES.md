@@ -4,6 +4,10 @@
 
 ### New
 
+- [Using Data in a study](docs/using-data-in-a-study.md): a researcher's tour of what a
+  study takes from this package (archetypes, the renovation catalogue and packages,
+  sourced and assumed values, the uncalibrated cost model, EPD values and their
+  fallbacks, and the opt-ins). Its code runs as a test (#173).
 - `tools/calibrate_cost_model.py` fits a calibration factor only from at least three
   price-book items (`--min-items`), as their geometric mean. Work types with fewer are
   pooled within a group of similar work or stay at 1.0, and the stored fit no longer

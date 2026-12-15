@@ -67,6 +67,7 @@ print(climate_zone_for_point(674571.866, 6580743.008))  # SE.Zone3
 
 ## Documentation
 
+- [Using Data in a study](docs/using-data-in-a-study.md): a researcher's tour of archetypes, packages, sources, costs, EPD values and opt-ins
 - [Catalogue](docs/catalogue.md): types, eras, states, selection, composition, Core handover
 - [Authoring](docs/authoring.md): write, edit and save archetypes; apply them to a building
 - [Profiles](docs/profiles.md): operating profiles, ventilation templates, window-to-wall ratios
