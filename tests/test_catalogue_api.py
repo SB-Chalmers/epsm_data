@@ -10,16 +10,15 @@ from uuid import uuid4
 
 import pytest
 
-from epsm_data import (
-    BuildingElement,
-    Catalogue,
-    RenovationEvent,
+from epsm_data import Catalogue
+from epsm_data.catalogue import (
     archetype_from_dict,
     archetype_to_dict,
     build_archetype,
     export_nominal_constructions,
     validate_nominal_handover,
 )
+from epsm_data.domain import BuildingElement, RenovationEvent
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -194,7 +193,7 @@ def test_current_paths_do_not_warn():
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         import epsm_data.catalogue.keys  # noqa: F401
-        from epsm_data import Catalogue, validate_nominal_handover  # noqa: F401
+        from epsm_data.catalogue import validate_nominal_handover  # noqa: F401
 
 
 def test_docs_era_table_matches_era_boundaries():
@@ -214,3 +213,29 @@ def test_docs_era_table_matches_era_boundaries():
         else:
             expected[era] = f"{start}–{end}"
     assert rows == expected
+
+
+def test_top_level_is_the_short_list_and_printouts_suggest_a_next_step():
+    import epsm_data
+    from epsm_data import Catalogue, RenovationCatalogue
+
+    assert set(epsm_data.__all__) == {
+        "Archetype",
+        "Catalogue",
+        "Component",
+        "ConstructionSet",
+        "Element",
+        "EnvironmentalFactor",
+        "HVACTemplate",
+        "Layer",
+        "Material",
+        "OperatingProfile",
+        "RenovationCatalogue",
+        "RenovationMeasure",
+        "__version__",
+    }
+    assert not hasattr(epsm_data, "RenovationCandidate")
+    catalogue = Catalogue.load()
+    renovations = RenovationCatalogue.load(catalogue)
+    for text in (repr(catalogue), repr(renovations)):
+        assert "; try ." in text and len(text) <= 160 and "\n" not in text

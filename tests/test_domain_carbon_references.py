@@ -6,19 +6,15 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from epsm_data import (
-    CarbonReference,
-    EnvironmentalFactor,
-    Material,
-    Roughness,
-    WindowElement,
-    WindowMaterial,
+from epsm_data import EnvironmentalFactor, Material
+from epsm_data.catalogue import (
     archetype_from_dict,
     archetype_to_dict,
     build_archetype,
     export_nominal_constructions,
 )
 from epsm_data.catalogue.serialization import element_from_dict, element_to_dict
+from epsm_data.domain import CarbonReference, Roughness, WindowElement, WindowMaterial
 
 
 def reference(**changes):

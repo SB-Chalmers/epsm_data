@@ -4,7 +4,9 @@ from uuid import uuid4
 
 import pytest
 
-from epsm_data import Archetype, BuildingElement, Catalogue, archetype_to_dict
+from epsm_data import Archetype, Catalogue
+from epsm_data.catalogue import archetype_to_dict
+from epsm_data.domain import BuildingElement
 
 
 @pytest.fixture(scope="module")

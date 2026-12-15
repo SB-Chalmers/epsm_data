@@ -26,7 +26,8 @@ Only an ID and a display name are required. A construction year, geometry or a
 real building record is optional.
 
 ```python
-from epsm_data import Archetype, EnvelopePerformance, OperatingProfile
+from epsm_data import Archetype, OperatingProfile
+from epsm_data.domain import EnvelopePerformance
 
 archetype = Archetype("study:school", "Representative school")
 authored = archetype.with_changes(
@@ -97,7 +98,7 @@ In every input, `None` means unknown and `0` means a known zero.
 
 ```python
 import json
-from epsm_data import archetype_from_dict, archetype_to_dict
+from epsm_data.catalogue import archetype_from_dict, archetype_to_dict
 
 record = archetype_to_dict(authored)
 restored = archetype_from_dict(json.loads(json.dumps(record)))

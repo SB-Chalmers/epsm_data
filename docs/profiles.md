@@ -17,7 +17,7 @@ and `epsm_data/templates.py`.
 ## Normal use (Sveby)
 
 ```python
-from epsm_data import available_operating_profiles, select_operating_profile
+from epsm_data.profiles import available_operating_profiles, select_operating_profile
 
 profiles = available_operating_profiles()
 profile = select_operating_profile("multi_family")
@@ -75,7 +75,7 @@ Sveby profile with a note.
 ## Hot water for energy declarations (BEN)
 
 ```python
-from epsm_data import select_dhw_profile
+from epsm_data.profiles import select_dhw_profile
 
 ben = select_dhw_profile("multi_family", purpose="epc_normal_use")
 assert ben.values["dhw_kwh_m2_year"] == 25
@@ -90,7 +90,7 @@ supports `single_family`, `multi_family`, `office`, `school` and
 ## Heat that an EPC includes
 
 ```python
-from epsm_data import select_epc_comparison_terms
+from epsm_data.profiles import select_epc_comparison_terms
 
 terms = select_epc_comparison_terms("multi_family", municipality_code="1485")
 assert round(terms.values["window_airing_kwh_m2_year"], 2) == 3.6
@@ -112,7 +112,7 @@ comparison applies them to is its own decision, see [validation](validation.md).
 ## Heat-pump delivery
 
 ```python
-from epsm_data import heating_delivery_template
+from epsm_data.templates import heating_delivery_template
 
 template = heating_delivery_template("heat_pump")
 ```

@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from epsm_data import Catalogue, export_nominal_constructions
+from epsm_data import Catalogue
 from epsm_data.carbon import retained_stock_assessments
+from epsm_data.catalogue import export_nominal_constructions
 from epsm_data.sanity.catalogue import check_catalogue
 
 CASE = json.loads((Path(__file__).parent / "fixtures/sanity_cases/retained_stock_carbon.json").read_text())

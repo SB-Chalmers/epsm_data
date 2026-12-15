@@ -367,7 +367,8 @@ def test_assumed_custom_thermal_values_stay_visible_for_review(raw):
 
 
 def test_packaged_custom_records_all_declare_provenance():
-    from epsm_data import Catalogue, check_catalogue
+    from epsm_data import Catalogue
+    from epsm_data.sanity import check_catalogue
 
     report = check_catalogue(Catalogue.load())
     rows = [row for row in report["findings"] if row["rule_id"] == "thermal.provenance"]

@@ -8,25 +8,28 @@ import pytest
 
 from epsm_data import (
     Archetype,
-    BuildingArchetype,
-    BuildingElement,
     Component,
-    ConstructionOperation,
     ConstructionSet,
     EnvironmentalFactor,
     Layer,
-    LayerMaterial,
-    LayerSlot,
     Material,
-    OpaqueMaterial,
     RenovationMeasure,
-    ShearingLayer,
-    SystemOperation,
+)
+from epsm_data.catalogue import (
     construction_set_from_dict,
     construction_set_to_dict,
     reference_construction_set,
     reference_hvac_template,
 )
+from epsm_data.domain import (
+    BuildingArchetype,
+    BuildingElement,
+    LayerMaterial,
+    LayerSlot,
+    OpaqueMaterial,
+    ShearingLayer,
+)
+from epsm_data.renovation import ConstructionOperation, SystemOperation
 
 
 def test_shared_names_are_the_same_types():

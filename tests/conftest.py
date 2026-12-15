@@ -2,7 +2,9 @@
 
 import pytest
 
-from epsm_data import EmbodiedCarbon, Material, Roughness, build_archetype
+from epsm_data import Material
+from epsm_data.catalogue import build_archetype
+from epsm_data.domain import EmbodiedCarbon, Roughness
 
 
 def make_example():

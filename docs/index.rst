@@ -11,78 +11,78 @@ Catalogue
 .. autoclass:: epsm_data.Catalogue
    :members:
 
-.. autoclass:: epsm_data.ArchetypeKey
+.. autoclass:: epsm_data.catalogue.ArchetypeKey
 
-.. autoclass:: epsm_data.ArchetypeSlot
+.. autoclass:: epsm_data.catalogue.ArchetypeSlot
 
-.. autofunction:: epsm_data.check_catalogue
+.. autofunction:: epsm_data.sanity.check_catalogue
 
-.. autofunction:: epsm_data.load_sanity_fixture
+.. autofunction:: epsm_data.sanity.load_sanity_fixture
 
-.. autoclass:: epsm_data.SourceCache
+.. autoclass:: epsm_data.sources.SourceCache
 
-.. autofunction:: epsm_data.reference_construction_set
+.. autofunction:: epsm_data.catalogue.reference_construction_set
 
-.. autofunction:: epsm_data.reference_hvac_template
+.. autofunction:: epsm_data.catalogue.reference_hvac_template
 
-.. autofunction:: epsm_data.export_nominal_constructions
+.. autofunction:: epsm_data.catalogue.export_nominal_constructions
 
-.. autofunction:: epsm_data.validate_nominal_handover
+.. autofunction:: epsm_data.catalogue.validate_nominal_handover
 
 Archetypes and constructions
 ----------------------------
 
 .. autoclass:: epsm_data.Archetype
 
-.. autoclass:: epsm_data.BuildingArchetype
+.. autoclass:: epsm_data.domain.BuildingArchetype
 
 .. autoclass:: epsm_data.ConstructionSet
 
 .. autoclass:: epsm_data.Element
 
-.. autoclass:: epsm_data.WindowElement
+.. autoclass:: epsm_data.domain.WindowElement
 
 .. autoclass:: epsm_data.Component
 
-.. autoclass:: epsm_data.LayerSlot
+.. autoclass:: epsm_data.domain.LayerSlot
 
 .. autoclass:: epsm_data.Layer
 
-.. autoclass:: epsm_data.LayerMaterial
+.. autoclass:: epsm_data.domain.LayerMaterial
 
 .. autoclass:: epsm_data.Material
 
-.. autoclass:: epsm_data.OpaqueMaterial
+.. autoclass:: epsm_data.domain.OpaqueMaterial
 
-.. autoclass:: epsm_data.WindowMaterial
+.. autoclass:: epsm_data.domain.WindowMaterial
 
 .. autoclass:: epsm_data.EnvironmentalFactor
 
-.. autoclass:: epsm_data.CarbonReference
+.. autoclass:: epsm_data.domain.CarbonReference
 
-.. autoclass:: epsm_data.EmbodiedCarbon
+.. autoclass:: epsm_data.domain.EmbodiedCarbon
 
-.. autoclass:: epsm_data.EnvelopePerformance
+.. autoclass:: epsm_data.domain.EnvelopePerformance
 
-.. autoclass:: epsm_data.BuildingElement
+.. autoclass:: epsm_data.domain.BuildingElement
 
-.. autoclass:: epsm_data.Roughness
+.. autoclass:: epsm_data.domain.Roughness
 
-.. autoclass:: epsm_data.ShearingLayer
+.. autoclass:: epsm_data.domain.ShearingLayer
 
-.. autoclass:: epsm_data.RenovationEvent
+.. autoclass:: epsm_data.domain.RenovationEvent
 
-.. autofunction:: epsm_data.build_construction_set
+.. autofunction:: epsm_data.domain.build_construction_set
 
-.. autofunction:: epsm_data.build_archetype
+.. autofunction:: epsm_data.catalogue.build_archetype
 
-.. autofunction:: epsm_data.archetype_from_dict
+.. autofunction:: epsm_data.catalogue.archetype_from_dict
 
-.. autofunction:: epsm_data.archetype_to_dict
+.. autofunction:: epsm_data.catalogue.archetype_to_dict
 
-.. autofunction:: epsm_data.construction_set_from_dict
+.. autofunction:: epsm_data.catalogue.construction_set_from_dict
 
-.. autofunction:: epsm_data.construction_set_to_dict
+.. autofunction:: epsm_data.catalogue.construction_set_to_dict
 
 Renovation catalogue
 --------------------
@@ -92,43 +92,43 @@ Renovation catalogue
 
 .. autoclass:: epsm_data.RenovationMeasure
 
-.. autoclass:: epsm_data.RenovationCandidate
+.. autoclass:: epsm_data.renovation.RenovationCandidate
 
-.. autoclass:: epsm_data.ParameterDefinition
+.. autoclass:: epsm_data.renovation.ParameterDefinition
 
-.. autoclass:: epsm_data.Product
+.. autoclass:: epsm_data.renovation.Product
 
-.. autoclass:: epsm_data.CostEstimate
+.. autoclass:: epsm_data.renovation.CostEstimate
 
-.. autoclass:: epsm_data.CostItem
+.. autoclass:: epsm_data.renovation.CostItem
 
-.. autoclass:: epsm_data.VentilationLayout
+.. autoclass:: epsm_data.renovation.VentilationLayout
 
-.. autoclass:: epsm_data.Payload
+.. autoclass:: epsm_data.renovation.Payload
 
-.. autoclass:: epsm_data.LayerAddition
+.. autoclass:: epsm_data.renovation.LayerAddition
 
-.. autoclass:: epsm_data.WindowSwap
+.. autoclass:: epsm_data.renovation.WindowSwap
 
-.. autoclass:: epsm_data.SystemSwap
+.. autoclass:: epsm_data.renovation.SystemSwap
 
-.. autoclass:: epsm_data.HeatingSwap
+.. autoclass:: epsm_data.renovation.HeatingSwap
 
-.. autoclass:: epsm_data.DHWReduction
+.. autoclass:: epsm_data.renovation.DHWReduction
 
-.. autoclass:: epsm_data.Airtightness
+.. autoclass:: epsm_data.renovation.Airtightness
 
-.. autoclass:: epsm_data.PVArray
+.. autoclass:: epsm_data.renovation.PVArray
 
-.. autoclass:: epsm_data.ConstructionOperation
+.. autoclass:: epsm_data.renovation.ConstructionOperation
 
-.. autoclass:: epsm_data.SystemOperation
+.. autoclass:: epsm_data.renovation.SystemOperation
 
-.. autoclass:: epsm_data.AirtightnessOperation
+.. autoclass:: epsm_data.renovation.AirtightnessOperation
 
-.. autoclass:: epsm_data.DHWOperation
+.. autoclass:: epsm_data.renovation.DHWOperation
 
-.. autoclass:: epsm_data.PVOperation
+.. autoclass:: epsm_data.renovation.PVOperation
 
 Operation and systems
 ---------------------
@@ -137,50 +137,50 @@ Operation and systems
 
 .. autoclass:: epsm_data.HVACTemplate
 
-.. autofunction:: epsm_data.available_operating_profiles
+.. autofunction:: epsm_data.profiles.available_operating_profiles
 
-.. autofunction:: epsm_data.load_operating_profile
+.. autofunction:: epsm_data.profiles.load_operating_profile
 
-.. autofunction:: epsm_data.select_operating_profile
+.. autofunction:: epsm_data.profiles.select_operating_profile
 
-.. autofunction:: epsm_data.select_dhw_profile
+.. autofunction:: epsm_data.profiles.select_dhw_profile
 
-.. autofunction:: epsm_data.select_epc_comparison_terms
+.. autofunction:: epsm_data.profiles.select_epc_comparison_terms
 
-.. autofunction:: epsm_data.load_standard_record
+.. autofunction:: epsm_data.profiles.load_standard_record
 
-.. autofunction:: epsm_data.load_generic_other_template
+.. autofunction:: epsm_data.profiles.load_generic_other_template
 
-.. autofunction:: epsm_data.facade_assumptions
+.. autofunction:: epsm_data.templates.facade_assumptions
 
-.. autofunction:: epsm_data.heating_delivery_template
+.. autofunction:: epsm_data.templates.heating_delivery_template
 
-.. autofunction:: epsm_data.ventilation_template_id
+.. autofunction:: epsm_data.templates.ventilation_template_id
 
-.. autofunction:: epsm_data.ventilation_templates
+.. autofunction:: epsm_data.templates.ventilation_templates
 
-.. autofunction:: epsm_data.ventilation_fan_power
+.. autofunction:: epsm_data.templates.ventilation_fan_power
 
 Energy carriers and end uses
 ----------------------------
 
-.. autoclass:: epsm_data.Carrier
+.. autoclass:: epsm_data.contract.Carrier
 
-.. autoclass:: epsm_data.EndUse
+.. autoclass:: epsm_data.contract.EndUse
 
-.. autoclass:: epsm_data.QuantityDriver
+.. autoclass:: epsm_data.contract.QuantityDriver
 
-.. autofunction:: epsm_data.boundary_name
+.. autofunction:: epsm_data.contract.boundary_name
 
 Climate zones
 -------------
 
-.. autofunction:: epsm_data.climate_zone_for_point
+.. autofunction:: epsm_data.climate_zones.climate_zone_for_point
 
-.. autofunction:: epsm_data.climate_zone_for_county
+.. autofunction:: epsm_data.climate_zones.climate_zone_for_county
 
-.. autofunction:: epsm_data.climate_zone_for_building
+.. autofunction:: epsm_data.climate_zones.climate_zone_for_building
 
-.. autofunction:: epsm_data.build_climate_zone_boundaries
+.. autofunction:: epsm_data.climate_zones.build_climate_zone_boundaries
 
-.. autoclass:: epsm_data.AmbiguousClimateZoneError
+.. autoclass:: epsm_data.climate_zones.AmbiguousClimateZoneError

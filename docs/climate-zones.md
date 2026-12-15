@@ -9,7 +9,7 @@ boundaries. The code is in `epsm_data/climate_zones.py`.
 Coordinates are **EPSG:3006 (SWEREF 99 TM), in metres, as (easting, northing)**.
 
 ```python
-from epsm_data import climate_zone_for_county, climate_zone_for_point
+from epsm_data.climate_zones import climate_zone_for_county, climate_zone_for_point
 
 assert climate_zone_for_point(674571.866, 6580743.008) == "SE.Zone3"
 assert climate_zone_for_county("25") == "SE.Zone1"
@@ -45,7 +45,7 @@ the boundaries more accurate than [their source](https://www.scb.se/hitta-statis
 Rebuilding needs the optional `geography` extra (`pip install -e '.[geography]'`):
 
 ```python
-from epsm_data import build_climate_zone_boundaries
+from epsm_data.climate_zones import build_climate_zone_boundaries
 
 path = build_climate_zone_boundaries("climate_zones.json.gz")
 ```

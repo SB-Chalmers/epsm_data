@@ -5,7 +5,8 @@ import json
 import math
 from pathlib import Path
 
-from epsm_data import Catalogue, WindowElement
+from epsm_data import Catalogue
+from epsm_data.domain import WindowElement
 
 
 def _physical(element):

@@ -6,14 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from epsm_data import (
+from epsm_data import Catalogue, RenovationCatalogue
+from epsm_data.domain import BuildingElement
+from epsm_data.renovation import (
     MEASURE_TYPES,
-    BuildingElement,
-    Catalogue,
     CostEstimate,
     CostItem,
     LayerAddition,
-    RenovationCatalogue,
     SystemSwap,
     WindowSwap,
 )
@@ -154,7 +153,8 @@ def test_new_envelope_options_use_their_own_side_and_boundaries(library, renovat
 
 
 def test_pv_and_dhw_candidates_and_carbon_references(renovations):
-    from epsm_data import CarbonReference, Product
+    from epsm_data.domain import CarbonReference
+    from epsm_data.renovation import Product
 
     pv = renovations.get("install_pv.roof_south_15")
     array = pv.payload
@@ -174,7 +174,8 @@ def test_pv_and_dhw_candidates_and_carbon_references(renovations):
 
 
 def test_payloads_round_trip_and_the_contract_names_every_driver(renovations):
-    from epsm_data import Payload, QuantityDriver, RenovationCandidate, boundary_name
+    from epsm_data.contract import QuantityDriver, boundary_name
+    from epsm_data.renovation import Payload, RenovationCandidate
 
     for candidate in renovations:
         data = json.loads(json.dumps(candidate.to_dict()))

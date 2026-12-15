@@ -4,7 +4,8 @@ from copy import deepcopy
 
 import pytest
 
-from epsm_data import BuildingElement, Catalogue
+from epsm_data import Catalogue
+from epsm_data.domain import BuildingElement
 
 
 @pytest.fixture

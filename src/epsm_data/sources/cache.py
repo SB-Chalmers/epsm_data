@@ -189,6 +189,9 @@ class SourceCache:
         self._records = deepcopy(records)
         self._identity = identity
 
+    def __repr__(self):
+        return f"SourceCache(records={len(self._records)}; try .records() or .check_versions())"
+
     @classmethod
     def load(cls, path=None):
         """Verify a manifest and all referenced local files, without network I/O.

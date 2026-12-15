@@ -8,24 +8,16 @@ from itertools import product
 
 import pytest
 
-from epsm_data import (
-    Archetype,
-    ArchetypeKey,
+from epsm_data import Archetype, Catalogue, Component, ConstructionSet, Element, Layer, Material
+from epsm_data.catalogue import ArchetypeKey, archetype_from_dict, archetype_to_dict
+from epsm_data.domain import (
     BuildingElement,
-    Catalogue,
-    Component,
-    ConstructionSet,
-    Element,
     EmbodiedCarbon,
-    Layer,
     LayerMaterial,
     LayerSlot,
-    Material,
     Roughness,
     ShearingLayer,
     WindowElement,
-    archetype_from_dict,
-    archetype_to_dict,
 )
 
 CATEGORIES = ("single_family", "multi_family", "office", "school")

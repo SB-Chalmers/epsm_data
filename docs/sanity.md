@@ -15,7 +15,8 @@ code is in `epsm_data/sanity/`: `catalogue.py` runs the checks; `physics.py`,
 ## Run the checks
 
 ```python
-from epsm_data import Catalogue, check_catalogue, load_sanity_fixture
+from epsm_data import Catalogue
+from epsm_data.sanity import check_catalogue, load_sanity_fixture
 
 catalogue = Catalogue.load()
 report = catalogue.sanity_report()

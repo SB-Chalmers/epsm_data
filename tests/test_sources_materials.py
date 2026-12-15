@@ -6,13 +6,10 @@ from importlib.resources import files
 
 import pytest
 
-from epsm_data import (
-    BuildingElement,
-    Catalogue,
-    SourceCache,
-    archetype_from_dict,
-    archetype_to_dict,
-)
+from epsm_data import Catalogue
+from epsm_data.catalogue import archetype_from_dict, archetype_to_dict
+from epsm_data.domain import BuildingElement
+from epsm_data.sources import SourceCache
 
 
 def test_catalogue_stores_names_and_references_instead_of_copied_properties():

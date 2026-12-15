@@ -5,14 +5,13 @@ from copy import deepcopy
 
 import pytest
 
-from epsm_data import (
-    Archetype,
-    Material,
-    Roughness,
+from epsm_data import Archetype, Material
+from epsm_data.catalogue import (
     build_archetype,
     export_nominal_constructions,
     validate_nominal_handover,
 )
+from epsm_data.domain import Roughness
 
 
 def make_material(identifier, conductivity, density, specific_heat):
