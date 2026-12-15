@@ -228,6 +228,7 @@ The file has a header and the resolved catalogue:
 | `counts` | Records per section |
 | `catalogue` | `materials` (opaque materials and whole-window definitions, `kind` `opaque` or `window`), `layers`, `components`, `elements`, `construction_sets`, `archetypes`, `aliases` and the pinned `thermal` and `boverket` source records |
 | `renovation`, `renovation_sha256` | The [renovation catalogue](renovation-catalogue.md): measure types, quantity drivers, candidates by ID with their payloads, products and costs, renovation-only records, and the ready-made `packages` |
+| `reference`, `reference_sha256` | The bundled reference datasets as shipped, by folder and file name: `profiles` (Sveby and other operating profiles, ventilation and heating-delivery templates, facade assumptions, Boverket's energy-class and Fgeo rules), `lifecycle` (service lives, end-of-life factors, cost indices, carrier scenarios) and `renovation` (the cost model and existing-equipment defaults). Each keeps its `sources`. The cost calibration is not exported |
 
 Records keep their native IDs, so references resolve inside the file. The JSON
 Schema ships with the package at `epsm_data/datasets/schemas/catalogue-export-v1.schema.json`

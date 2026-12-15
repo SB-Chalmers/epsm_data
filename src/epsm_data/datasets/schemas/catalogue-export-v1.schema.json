@@ -15,7 +15,9 @@
     "counts",
     "catalogue",
     "renovation",
-    "renovation_sha256"
+    "renovation_sha256",
+    "reference",
+    "reference_sha256"
   ],
   "properties": {
     "format": {
@@ -308,6 +310,40 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "reference_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the reference object, computed like content_sha256."
+    },
+    "reference": {
+      "type": "object",
+      "description": "The bundled reference datasets as EPSM Data ships them, keyed by dataset folder and then by file name without .json: profiles (operating profiles, ventilation and heating-delivery templates, facade assumptions, energy-class and Fgeo rules), lifecycle (service lives, end-of-life factors, cost indices, carrier scenarios) and renovation (the cost model and existing-equipment defaults). Each dataset keeps its own sources and basis.",
+      "required": [
+        "profiles",
+        "lifecycle",
+        "renovation"
+      ],
+      "properties": {
+        "profiles": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "lifecycle": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "renovation": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
           }
         }
       }

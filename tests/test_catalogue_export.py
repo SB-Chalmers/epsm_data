@@ -95,3 +95,17 @@ def test_renovation_candidates_and_packages_are_included(export):
             if reference and ("S-P-" in json.dumps(reference) or "environdec" in json.dumps(reference)):
                 assert all(v is None for v in reference["modules"].values())
     assert "4.96 kg CO2e" not in text
+
+
+def test_reference_datasets_travel_with_their_sources(export):
+    from epsm_data.catalogue.export import REFERENCE_FILES
+
+    reference = export["reference"]
+    assert export["reference_sha256"] == content_hash(reference)
+    for folder, names in REFERENCE_FILES.items():
+        assert sorted(reference[folder]) == sorted(names)
+    costs = reference["renovation"]["cost_model"]
+    assert costs["currency"] == "SEK" and isinstance(costs["price_year"], int)
+    assert costs["sources"] and reference["lifecycle"]["service_lives"]["sources"]
+    assert reference["profiles"]["energy_class_bfs_2026_10"]["classes"]
+    assert "cost_calibration" not in reference["renovation"]
