@@ -128,17 +128,8 @@
         "depth_m": 0.1,
         "mass_kg": 2
       },
-      "source_GWP_GHG_kgCO2e_per_declared_unit": {
-        "A1A3": 1.56,
-        "A4": 0.151,
-        "A5": 0.0877
-      },
-      "imported_kgCO2e_per_kg": {
-        "A1A3": 0.78,
-        "A4": 0.0755,
-        "A5": 0.04385
-      },
-      "selection": "Use the separately declared GWP-GHG row, described by its footnote as EN 15804+A1-equivalent. Divide each source value by the declared 2 kg mass.",
+      "source_GWP_GHG_kgCO2e_per_declared_unit": "Value not copied here: EPD International's terms do not allow EPD data to be redistributed. Read it in the EPD.",
+      "selection": "Use the separately declared GWP-GHG row, described by its footnote as EN 15804+A1-equivalent. Divide each value by the declared 2 kg mass (`epsm-catalogue --epd-set` does this).",
       "thermal_scope": "The EPD density is 20 kg/m³ ±10%. Its conductivity is 0.038 W/(m K); the separately supported selected thermal grade remains 0.037. No thermal properties or layer depths were changed.",
       "scenario": "A4 assumes 600 km transport. Product A5 includes 2% material loss, packaging treatment and 0.02 MJ/kg installation electricity. Additional site processes and ancillary products remain project inputs.",
       "pdf_size_bytes": 667308,

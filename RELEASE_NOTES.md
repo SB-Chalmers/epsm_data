@@ -166,6 +166,16 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
   can carry, as in an attic with two insulation layers, every layer now gives up the same
   share of its resistance instead of the export failing. Other constructions are unchanged.
 
+### Changed
+
+- EPD values are no longer shipped. EPD International's terms do not allow EPD data to
+  be redistributed, so the three EPD-based carbon references (the Tagene rock fines, the
+  Knauf glass wool and the low-flow mixer set) now ship only the EPD identifier, link and
+  where to read the value. Fetch them from EPD International's public EPD data with
+  `epsm-catalogue --epd-fetch all`, or enter them with `epsm-catalogue --epd-set`; until
+  then they are unknown and listed in `Catalogue.unresolved_epds`. They do not make
+  archetypes incomplete. See `docs/sources.md`.
+
 ## 0.9.0rc2 — release candidate (27 November 2026)
 
 A candidate for 0.9.0. It replaces 0.9.0rc1, which was never published. The reasoning and

@@ -615,7 +615,14 @@ def _check_external_carbon(identifier, record, path, emit):
             emit("carbon.modules", "error", path + ".modules", "Factor must be finite or null.",
                  actual={str(module): value})
     missing = [module for module in ("A1A3", "A4", "A5") if not _number(modules.get(module))]
-    if missing:
+    if missing and record.get("resolve") == "on_use":
+        emit("carbon.modules", "review", path + ".modules",
+             "EPD values are not shipped and have not been resolved on this machine; "
+             "run `epsm-catalogue --epd` to enter them from the EPD.",
+             actual=dict(modules), expected={"resolve": "on_use", "read": record.get("read")},
+             known_modules={key: value for key, value in modules.items() if _number(value)},
+             missing_modules=missing, partial_modules=[])
+    elif missing:
         emit("carbon.modules", "missing" if "A1A3" in missing else "review", path + ".modules",
              "Base production data is required; undeclared transport/installation modules remain unknown, never zero. The consuming assessment selects its required modules.",
              actual=dict(modules), expected={"required_base_modules": ["A1A3"], "optional_coverage": ["A4", "A5"],

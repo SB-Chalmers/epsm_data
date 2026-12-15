@@ -61,7 +61,7 @@
         "density": 22,
         "epd": "EPD-IES-0028919:001",
         "epd_url": "https://www.environdec.com/library/epd28919",
-        "gwp_a1a3": "0.535 kg CO2e per m2 at R=1"
+        "gwp_a1a3": "Value not copied here: EPD International's terms do not allow EPD data to be redistributed. Read it in the EPD."
       }
     ],
     "facade_and_wind_barrier_stone_wool": [
@@ -177,7 +177,7 @@
         "lambda": 0.21,
         "density": 758,
         "epd": "EPD-IES-0000391:002",
-        "gwp_a1a3": "1.66 kg CO2e/m2"
+        "gwp_a1a3": "Value not copied here: EPD International's terms do not allow EPD data to be redistributed. Read it in the EPD."
       },
       {
         "manufacturer": "Gyproc",
@@ -185,7 +185,7 @@
         "lambda": 0.21,
         "areal_mass_kg_m2": 9.0,
         "epd": "EPD-IES-0017752:003",
-        "gwp_a1a3": "1.17 kg CO2e/m2"
+        "gwp_a1a3": "Value not copied here: EPD International's terms do not allow EPD data to be redistributed. Read it in the EPD."
       }
     ],
     "aerated_concrete": [
@@ -203,7 +203,7 @@
         "product": "Flexilight",
         "areal_mass_kg_m2": 0.74,
         "epd": "EPD-IES-0022489:002",
-        "gwp_a1a3": "0.712 kg CO2e/m2",
+        "gwp_a1a3": "Value not copied here: EPD International's terms do not allow EPD data to be redistributed. Read it in the EPD.",
         "note": "no lambda or density declared"
       }
     ],
@@ -261,7 +261,7 @@
         "product": "Retro MF-AL",
         "epd": "EPD-IES-0019847:001",
         "epd_url": "https://www.environdec.com/library/epd19847",
-        "gwp_a1a3": "52.3 kg CO2e/m2"
+        "gwp_a1a3": "Value not copied here: EPD International's terms do not allow EPD data to be redistributed. Read it in the EPD."
       }
     ],
     "tabula_windows": {
