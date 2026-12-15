@@ -95,6 +95,15 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
   consumer that applies the flow on a building's own volume gets a lower ACH. The value
   is unchanged.
 
+### Changed values
+
+- **Office SE.01, existing state**: wall 0.52, window 2.2 and attic floor 0.26 W/(m² K)
+  from Boverket's BETSI office inspections (were wall 0.70 and window 2.3 from the STIL2
+  school proxy, and attic 0.48). Recorded as calibrated, not validated: the values were
+  chosen after seeing this cohort's EPC result. The standard and advanced attic floors add
+  their insulation on top of the existing one (0.135 and 0.091, were 0.176 and 0.108)
+  ([#132](https://github.com/SB-Chalmers/epsm_data/issues/132)).
+
 ## 0.9.0rc2 — release candidate (27 November 2026)
 
 A candidate for 0.9.0. It replaces 0.9.0rc1, which was never published. The reasoning and

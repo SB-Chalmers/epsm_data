@@ -184,7 +184,8 @@ stays the default.
 | Exhaust-air COP 3.0 | SE.07 only | Top of the Energimyndigheten 2013 floor-heating range | Sourced default for one era |
 | FTX in-use recovery 0.60 | SE.07, every building type | Field studies of heat recovery in use | Sourced default. Checked on the available SE.07 buildings only, with none held out |
 | STIL2 "as found" wall and window U-values | School SE.01 and SE.02, existing state | ER 2007:11 inspections | Measured survey values, not fitted |
-| STIL2 school values as a proxy | Office SE.01 and SE.02, existing state | ER 2007:11 inspections of schools | Sourced default; no office survey with U-values exists |
+| STIL2 school values as a proxy | Office SE.02, existing state | ER 2007:11 inspections of schools | Sourced default; no office survey with U-values for this era |
+| BETSI office wall, window and attic floor U-values | Office SE.01, existing state | Boverket BETSI inspections of offices (2010) | Calibrated: chosen after seeing this cohort's result, not tested on unused buildings |
 
 The sections below explain each value that did not pass the two-sample rule.
 
@@ -228,22 +229,35 @@ wall, roof and window U-values with the build year and the envelope measures car
   windows keep period two-pane optics. Standard and advanced are unchanged.
 - These are values from a measured stock survey. They were not fitted to measured heating.
 
-### Office SE.01 existing state (STIL2, school proxy)
+### Office SE.01 existing state (BETSI, calibrated)
 
-Office SE.01 (to 1960) uses the same STIL2 "as found" wall and window U-values as school
-SE.01. No office survey with inspected U-values was found: STIL2's office report
-(ER 2007:34) and STIL3 (ER 2025:25) give energy use and systems but no envelope values, so
-schools of the same era serve as the proxy.
+Office SE.01 (to 1960) uses the envelope that Boverket's BETSI survey found in the
+inspected office stock (*Energi i bebyggelsen – tekniska egenskaper och beräkningar*,
+Boverket 2010, sections 2.3.3 to 2.3.5). It replaces the STIL2 school proxy used before.
 
-- External wall 0.70 W/(m² K) (the original recipe gave 0.95): the 510 mm brick layer gets
-  an equivalent conductivity of 0.417, with mass and heat capacity unchanged.
-- Window 2.3 W/(m² K) (was 2.8). The office existing optics are kept (SHGC 0.486, VT 0.510).
-- Roof, ground, airtightness, standard and advanced are unchanged.
+- External wall 0.52 W/(m² K) (was 0.70): the 510 mm brick layer gets an equivalent
+  conductivity of 0.297, with mass and heat capacity unchanged.
+- Window 2.2 W/(m² K) (was 2.3). The office existing optics are kept (SHGC 0.486, VT 0.510).
+- Attic floor 0.26 W/(m² K) (was 0.48): 73 mm of loose stone wool on the joists stands for
+  insulation added since construction. The standard and advanced renovations add their
+  insulation on top of it, so their attic floor is 0.135 and 0.091 (were 0.176 and 0.108).
+  The original wood shavings stay unchanged in every state, as the retained-stock carbon
+  rule requires.
+- Roof, ground, airtightness and the standard and advanced walls and windows are unchanged.
+
+**This state is calibrated, not validated.** The values were adopted after seeing this
+cohort's result against measured EPC heating, and no unused office SE.01 buildings exist
+to test them on. With them the cohort moves from weak to passing at ±20 %, and two random
+halves of the cohort agree. The figures are on
+[#89](https://github.com/SB-Chalmers/epsm_data/issues/89). BETSI values cover offices of
+all ages, not one era.
 
 ### Office SE.02 existing state (STIL2, school proxy)
 
 Office SE.02 (1961–1975) uses the same STIL2 "as found" wall and window U-values as school
-SE.02, for the same reason as office SE.01.
+SE.02. No office survey with inspected U-values for this era was found: STIL2's office
+report (ER 2007:34) and STIL3 (ER 2025:25) give energy use and systems but no envelope
+values, so schools of the same era serve as the proxy.
 
 - External wall 0.40 W/(m² K) (the original recipe gave 0.60): the 150 mm concrete layer
   gets an equivalent conductivity of 0.167, with mass and heat capacity unchanged. The other

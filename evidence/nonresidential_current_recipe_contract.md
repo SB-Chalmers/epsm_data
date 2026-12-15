@@ -119,10 +119,14 @@ savings, especially when the original envelope is already insulated.
 
 ### Forward nominal values
 
+Update 15 December 2026: office SE.01 existing now uses the BETSI office values (wall 0.52,
+window 2.2, attic floor 0.26), calibrated, and its standard and advanced attic floors build on
+the existing attic insulation. See `docs/validation.md#office-se01-existing-state-betsi-calibrated`.
+The office SE.01 rows below predate that change.
+
 The existing wall and window of school SE.01–SE.02 use the measured STIL2 values
 (ER 2007:11), and office SE.01–SE.02 use the same values as a proxy. See
 `docs/validation.md#school-existing-state-stil2`,
-`docs/validation.md#office-se01-existing-state-stil2-school-proxy` and
 `docs/validation.md#office-se02-existing-state-stil2-school-proxy`.
 
 Values are W/(m² K), computed from stored nominal layers and declared films.

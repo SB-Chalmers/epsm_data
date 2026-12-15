@@ -7095,7 +7095,7 @@
           "position": 2
         }
       ],
-      "name": "Structure office_se01 existing STIL2",
+      "name": "Structure office_se01 existing BETSI",
       "shearing_layer": "Structure"
     },
     "component:5835159164490662": {
@@ -7120,6 +7120,17 @@
       ],
       "name": "Structure office_se02 existing STIL2",
       "shearing_layer": "Structure"
+    },
+    "component:ccf5494a0d7db17f": {
+      "application": "TOP_FLOOR",
+      "layers": [
+        {
+          "layer_id": "layer:3e883ea908065f3b",
+          "position": 0
+        }
+      ],
+      "name": "Insulation office_se01 existing BETSI",
+      "shearing_layer": "Skin"
     }
   },
   "construction_sets": {
@@ -7189,7 +7200,7 @@
         "INTERMEDIATE_FLOOR": "element:d0e7da1d45648140",
         "INT_WALL_NONLOADBEARING": "element:48e34fee0ad2d65d",
         "ROOF": "element:4ea2487438f16cd2",
-        "TOP_FLOOR": "element:2e761f8b85eadcfd",
+        "TOP_FLOOR": "element:2969f3b31c2b51fb",
         "WINDOW": "element:310146bffcb423bf"
       }
     },
@@ -7721,7 +7732,7 @@
         "INTERMEDIATE_FLOOR": "element:d0e7da1d45648140",
         "INT_WALL_NONLOADBEARING": "element:48e34fee0ad2d65d",
         "ROOF": "element:4ea2487438f16cd2",
-        "TOP_FLOOR": "element:436b8134d64ca71a",
+        "TOP_FLOOR": "element:a3951ebedd10306e",
         "WINDOW": "element:2a510342650971da"
       }
     },
@@ -7849,7 +7860,7 @@
         "INTERMEDIATE_FLOOR": "element:d0e7da1d45648140",
         "INT_WALL_NONLOADBEARING": "element:48e34fee0ad2d65d",
         "ROOF": "element:4ea2487438f16cd2",
-        "TOP_FLOOR": "element:6d4f08a79ae226bd",
+        "TOP_FLOOR": "element:06c741d37c3b80cf",
         "WINDOW": "element:2a1a377afe55174e"
       }
     },
@@ -8276,16 +8287,6 @@
       "name": "Window",
       "role": "WINDOW",
       "window_material_id": "window:e78dcd6b394ba8db"
-    },
-    "element:2e761f8b85eadcfd": {
-      "assembly_family": "cold_attic_ceiling",
-      "components": [
-        "component:b83bab46ec6ff688",
-        "component:2031435f415c4c19"
-      ],
-      "name": "Attic thermal ceiling",
-      "role": "TOP_FLOOR",
-      "side_convention": "outside_to_inside"
     },
     "element:2f754ef20fbb42ac": {
       "name": "TABULA original two-pane timber window",
@@ -9879,6 +9880,34 @@
       "name": "Window",
       "role": "WINDOW",
       "window_material_id": "window:0ed490e1523ca07e"
+    },
+    "element:2969f3b31c2b51fb": {
+      "assembly_family": "cold_attic_ceiling",
+      "components": [
+        "component:b83bab46ec6ff688",
+        "component:ccf5494a0d7db17f",
+        "component:2031435f415c4c19"
+      ],
+      "name": "Attic thermal ceiling",
+      "role": "TOP_FLOOR",
+      "side_convention": "outside_to_inside"
+    },
+    "element:06c741d37c3b80cf": {
+      "components": [
+        "component:ccf5494a0d7db17f",
+        "component:2031435f415c4c19"
+      ],
+      "name": "Top Floor",
+      "role": "TOP_FLOOR"
+    },
+    "element:a3951ebedd10306e": {
+      "components": [
+        "component:2262240aa513ccc8",
+        "component:ccf5494a0d7db17f",
+        "component:2031435f415c4c19"
+      ],
+      "name": "Top Floor",
+      "role": "TOP_FLOOR"
     }
   },
   "layers": {
@@ -11611,7 +11640,7 @@
           "thickness": 0.51
         }
       ],
-      "name": "Brick, 510 mm (as found, STIL2)",
+      "name": "Brick, 510 mm (as found, BETSI)",
       "thickness": 0.51
     },
     "layer:32f459d6d3e59b33": {
@@ -11625,6 +11654,18 @@
       ],
       "name": "Concrete, 150 mm (as found, STIL2)",
       "thickness": 0.15
+    },
+    "layer:3e883ea908065f3b": {
+      "is_composite": false,
+      "materials": [
+        {
+          "area_fraction": 1.0,
+          "material_id": "material:d479d6d7f0424d78",
+          "thickness": 0.0732341958041958
+        }
+      ],
+      "name": "Attic loose stone wool, 73 mm (as found, BETSI)",
+      "thickness": 0.0732341958041958
     }
   },
   "materials": {
@@ -12549,12 +12590,12 @@
       "kind": "opaque",
       "material_family": "masonry",
       "notes": [
-        "Equivalent conductivity of the 510 mm brick layer that gives wall U 0.70 W/(m² K), the STIL2 median of the 43 inspected schools built before 1961 (ER 2007:11 Bilaga 4), used as a proxy for offices of the same era. Mass and heat capacity unchanged."
+        "Equivalent conductivity of the 510 mm brick layer that gives wall U 0.52 W/(m² K), the BETSI external-wall value for inspected offices; calibrated on the office SE.01 EPC cohort, not validated. Mass and heat capacity unchanged."
       ],
-      "epsm_material_name": "Brick, office SE.01 as found (STIL2 school proxy, effective)",
+      "epsm_material_name": "Brick, office SE.01 as found (BETSI, effective)",
       "thermal_ref": {
         "source": "epsm-custom",
-        "identifier": "EPSM_office_se01_brick_as_found_stil2"
+        "identifier": "EPSM_office_se01_brick_as_found_betsi"
       },
       "carbon_ref": {
         "source": "boverket",
@@ -12566,10 +12607,10 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=2.3 W/(m² K), SHGC=0.4857214787019664, VT=0.5101413579674405",
+      "epsm_material_name": "Whole window U=2.2 W/(m² K), SHGC=0.4857214787019664, VT=0.5101413579674405",
       "thermal_ref": {
         "source": "epsm-custom",
-        "identifier": "EPSM_window_office_se01_existing_stil2"
+        "identifier": "EPSM_window_office_se01_existing_betsi"
       },
       "carbon_ref": {
         "source": "boverket",
