@@ -1,11 +1,12 @@
 # Lifecycle inputs
 
-LCA and LCC need two inputs that do not come from the building model:
+LCA and LCC need three inputs that do not come from the building model:
 
 - the climate factor and price of each energy carrier, year by year, over the operating period;
-- how long each component lasts, so existing parts can be replaced at the right time.
+- how long each component lasts, so existing parts can be replaced at the right time;
+- the climate factor of a removed part's end of life.
 
-`epsm_data.lifecycle` holds both, each value with its source. A value that is not in the dataset yet has the status `missing`. Asking for it raises `IncompleteValueError`, so a result can show it as incomplete. It is never read as zero.
+`epsm_data.lifecycle` holds all three, each value with its source. A value that is not in the dataset yet has the status `missing`. Asking for it raises `IncompleteValueError`, so a result can show it as incomplete. It is never read as zero.
 
 The bundled values are a first set from public sources. The sources were chosen in [data#92](https://github.com/SB-Chalmers/epsm_data/issues/92); the `missing` entries are being filled from them.
 
@@ -90,6 +91,30 @@ An entry can be limited to construction eras. An era entry takes precedence over
 | District heating substation, boiler, radiators, hot-water heater | — | missing | No public source yet |
 
 BBSR's table, *Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB* (24 February 2017), covers construction elements only. Building services (heating, ventilation, hot water, PV) still need a public source, so those entries stay `assumed` or `missing`. BBSR lists alternatives for other materials, such as an aluminium window frame (≥ 50) or a steel roof (45). Use an era entry or a replacement file when a building differs from the default.
+
+## End-of-life factors
+
+Boverket's climate database has production, transport and site-waste factors, but none for the end of life (modules C1 to C4). Without them, a result that removes or replaces a part has no complete climate total. `load_end_of_life_factors()` gives the four modules in kg CO2e per kg for every Boverket resource the catalogues use:
+
+```python
+from epsm_data.lifecycle import load_end_of_life_factors
+
+factors = load_end_of_life_factors()
+window = factors.get("6000000103")                 # by Boverket resource ID
+window.modules["C3"].value_kgco2e_per_kg           # 0.018
+window.modules["C3"].describe()                    # source, edition, status and record
+```
+
+| Module | Value | Status | Source |
+|---|---|---|---|
+| C1, taking the part out | 0 | assumed | EPSM: removed by hand or with light tools |
+| C2, transport to waste handling | 0.00545 kg CO2e/kg | assumed | 50 km (EPSM) at 0.109 kg CO2e per tonne-km (CO2data, 15 t lorry) |
+| C3, waste processing | per material, for example window 0.018, EPS 3.0, steel 0.002 | sourced | CO2data, the matching product |
+| C4, disposal | per material, for example stone wool 0.057 | sourced | CO2data, the matching product |
+
+The C3 and C4 values come from CO2data, the Finnish national emissions database for construction (Finnish Environment Institute, Syke, version 1.01.011, CC BY 4.0). It sends each product either to waste processing or to disposal, so one of the two is zero. Values are fossil GWP: the biogenic carbon that wood releases at end of life is left out, as in Boverket's GWP-GHG. Three resources have no matching product and use a proxy, marked `assumed`: the all-wood window, EPDM rubber and cement-bonded wood wool. The values describe Finnish waste handling, the nearest public source to Swedish practice that we found.
+
+Products with their own carbon reference (heat pump, low-flow fittings, PV balance of system) carry their end-of-life modules in that reference. A material whose reference is a product declaration without end-of-life modules shares the entry of its material: `factors.get("EPD-IES-0013025:003")` returns the glass wool entry (`also_for` in the file).
 
 ## Replacing a source
 

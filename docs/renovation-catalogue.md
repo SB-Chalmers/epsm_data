@@ -138,9 +138,12 @@ Hot water keeps its current supply.
 `electric_direct`, `fuel`, `heat_pump`); pass the building's carrier as `heating=` to
 `applies_to` or `StandardPackage.select`. Core sizes the unit from the design heat load
 and reports it under the `heating_capacity_kw` driver. The product
-`heat_pump.air_water_unit` is per kW of rated capacity. It has no carbon or mass yet:
-there is no Boverket generic record for heat pumps, so LCA reports it as incomplete. It
-has no cost either, and its 20-year service life is a placeholder like the others.
+`heat_pump.air_water_unit` is per kW of rated capacity. Boverket has no generic record
+for heat pumps, so its carbon is a proxy: the Finnish emissions database CO2data gives
+17 kg CO2e per kg for a split air-to-air heat pump, including the refrigerant charge,
+and the unit is assumed to weigh 15 kg per kW. That is 255 kg CO2e per kW for
+production and 7 kg CO2e per kW at end of life. Check the mass against the product you
+choose. Its 20-year service life is a placeholder like the others.
 
 ## Low-flow DHW
 
@@ -148,8 +151,10 @@ has no cost either, and its 20-year service life is a placeholder like the other
 operation profile and in zone use overrides. Cost 90 SEK/m2 Atemp (SBUF 11488,
 2009, escalated by an assumed 45 %); carbon 0.2 kg CO2e/m2 A1–A3 from mixer EPDs.
 Products without a Boverket record carry a `CarbonReference` stated per the
-product's unit, with its source URL and method; undeclared modules (here A4 and
-A5) are explicit unknowns. Core passes the reference with each installation and
+product's unit, with its source URL and method. Transport (A4) is a proxy from
+Boverket's value for galvanised steel products and site waste (A5.1) is zero,
+since the product is installed whole; the rest of A5 is an explicit unknown.
+Core passes the reference with each installation and
 LCA reads it like any other external declaration.
 
 ## Cost attribute
@@ -277,5 +282,5 @@ installable candidate, and any operation that fails to apply.
 - No public price was found for ventilation ductwork and terminals, exhaust
   ventilation, roof boards, basement insulation, or brick-faced and interior wall
   insulation.
-- The heat pump has no carbon or mass yet, and no ground-source candidate (its
-  COP is known, but borehole quantities are not).
+- The heat pump's carbon is a proxy from an air-to-air unit and an assumed mass per kW.
+  There is no ground-source candidate (its COP is known, but borehole quantities are not).

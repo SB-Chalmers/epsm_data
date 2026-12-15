@@ -150,3 +150,47 @@ def test_the_generator_reproduces_the_bundled_scenarios():
     rows = module._read("energimyndigheten_ls2025_electricity_generation.csv")
     mean = sum(module.electricity_factor(rows[("Statistik", y)]) for y in (2015, 2016, 2017)) / 3
     assert round(mean, 3) == 0.037
+
+
+def test_every_boverket_resource_in_use_has_end_of_life_factors():
+    from epsm_data import Catalogue, RenovationCatalogue
+    from epsm_data.lifecycle import load_end_of_life_factors
+
+    factors = load_end_of_life_factors()
+    library = Catalogue.load()
+    used = set(library.boverket_resources) | set(
+        RenovationCatalogue.load(library).boverket_resources)
+    assert used == set(factors.boverket_ids)
+    window = factors.get("6000000103")
+    assert set(window.modules) == {"C1", "C2", "C3", "C4"}
+    assert window.modules["C3"].value_kgco2e_per_kg == 0.018
+    assert window.modules["C3"].status == "sourced" and "7000000518" in window.modules["C3"].note
+    assert window.modules["C1"].status == window.modules["C2"].status == "assumed"
+    assert window.total_kgco2e_per_kg == pytest.approx(0.02345)
+    assert factors.get("6000000104").modules["C3"].status == "assumed"  # proxy record
+    wool = factors.get("6000000125")
+    assert (wool.modules["C3"].value_kgco2e_per_kg, wool.modules["C4"].value_kgco2e_per_kg) == (0.0, 0.057)
+    assert "Syke" in window.modules["C3"].describe() and "Creative Commons" in window.modules["C3"].source.licence
+    assert factors.get("0") is None
+    # A product declaration without end-of-life modules shares its material's entry.
+    assert factors.get("EPD-IES-0013025:003") is factors.get("6000000006")
+
+
+def test_end_of_life_files_are_checked_on_load(tmp_path):
+    import json
+    from importlib.resources import files
+
+    from epsm_data.lifecycle import load_end_of_life_factors
+
+    data = json.loads(files("epsm_data.datasets.lifecycle").joinpath(
+        "end_of_life.json").read_text(encoding="utf-8"))
+    data["factors"][0]["c3_kgco2e_per_kg"] = -1
+    path = tmp_path / "end_of_life.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="non-negative"):
+        load_end_of_life_factors(path)
+    data["factors"][0]["c3_kgco2e_per_kg"] = 0.0
+    data["factors"].append(dict(data["factors"][0]))
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="More than one"):
+        load_end_of_life_factors(path)

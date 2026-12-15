@@ -165,7 +165,7 @@ def test_pv_and_dhw_candidates_and_carbon_references(renovations):
     assert 0 < dhw.payload.fraction < 1 and dhw.cost.items[0].driver == "floor_area_m2"
     fittings = dhw.products[0].carbon_reference
     assert isinstance(fittings, CarbonReference) and fittings.unit == "m2"
-    assert fittings.modules["A1A3"] == 0.2 and fittings.modules["A4"] is None
+    assert fittings.modules["A1A3"] == 0.2 and fittings.modules["A4"] == 0.0087
     reference = fittings.to_dict()
     with pytest.raises(ValueError, match="per m2, the product per m"):
         Product("x", "x", "building", "m", carbon_reference=reference)
