@@ -3,7 +3,10 @@
 EPSM Studio and other consumers read the catalogue from this file instead of from
 the library. The file holds the resolved catalogue (materials, windows, layers,
 components, elements, construction sets and archetype configurations, with their
-native IDs) and the renovation catalogue with its ready-made packages, under a header that states the format version, the EPSM Data version,
+native IDs), the renovation catalogue with its ready-made packages and the reference
+datasets (operating profiles, ventilation and heating-delivery templates, the renovation
+cost model, cost indices, service lives, end-of-life factors, carrier scenarios and
+Boverket's energy-class rules), under a header that states the format version, the EPSM Data version,
 the source revision and a content hash. Its schema ships with the package
 (``epsm_data/datasets/schemas/catalogue-export-v1.schema.json``).
 """
@@ -78,6 +81,28 @@ def _renovation_section():
     }
 
 
+#: Reference datasets the export carries, as ``(folder, file)`` under their section.
+#: ``renovation/cost_calibration.json`` stays out: its factors are fitted to licensed prices.
+REFERENCE_FILES = {
+    "profiles": (
+        "sveby_residential_v2", "sveby_office_v1", "sveby_school_v1", "generic_other",
+        "dhw_epc_normal_use_v1", "heating_delivery_v1", "ventilation_templates",
+        "facade_assumptions", "measured_use_v1", "epc_comparison_v1",
+        "energy_class_bfs_2026_10", "fgeo_bfs_2026_9",
+    ),
+    "lifecycle": ("service_lives", "end_of_life", "cost_indices", "carrier_scenarios"),
+    "renovation": ("cost_model", "existing_equipment"),
+}
+
+
+def _reference_section():
+    """The bundled reference datasets, by folder and file name (without ``.json``)."""
+    return {
+        folder: {name: read_dataset_json(folder, f"{name}.json") for name in names}
+        for folder, names in REFERENCE_FILES.items()
+    }
+
+
 def catalogue_export(catalogue, *, source_revision=None):
     """Return the export of a loaded catalogue as a portable mapping.
 
@@ -94,13 +119,16 @@ def catalogue_export(catalogue, *, source_revision=None):
         ``format``, ``format_version``, ``epsm_data_version``, ``source_revision``,
         ``dataset_id``, ``content_sha256`` (of ``catalogue``), ``counts`` and the
         ``catalogue`` sections and ``renovation`` (the bundled renovation candidates,
-        their renovation-only records and the ready-made packages). EPD module values
-        are withheld (set to None).
+        their renovation-only records and the ready-made packages), ``reference`` (the
+        bundled profiles, templates, cost model, cost indices, service lives, end-of-life
+        factors, carrier scenarios and energy-class rules, as in :data:`REFERENCE_FILES`)
+        and ``reference_sha256``. EPD module values are withheld (set to None).
     """
     resolved = catalogue.resolved_dict()
     sections = {name: resolved.get(name, {}) for name in _SECTIONS}
     sections["carbon_references"] = _withhold_epd_values(sections["carbon_references"])
     renovation = _renovation_section()
+    reference = _reference_section()
     return {
         "format": FORMAT,
         "format_version": FORMAT_VERSION,
@@ -114,6 +142,8 @@ def catalogue_export(catalogue, *, source_revision=None):
         "catalogue": sections,
         "renovation": renovation,
         "renovation_sha256": content_hash(renovation),
+        "reference": reference,
+        "reference_sha256": content_hash(reference),
     }
 
 
