@@ -17,6 +17,11 @@
   pooled within a group of similar work or stay at 1.0, and the stored fit no longer
   holds the lowest and highest ratio, so no stored figure gives back one item's price.
   An estimate says `(uncalibrated)` when its own work type was not fitted (#170).
+- The cost model is calibrated to Wikells Sektionsdata ROT 2026-10-01 under the
+  three-item rule: `k_work` is 0.85 for facade boards (render and brick) and roof boards
+  above the deck (pooled as exterior insulation), 1.3 for blown loose fill in the attic
+  and 1.4 for interior lining. The other work types have fewer than three items and stay
+  at 1.0. Pass `k_work=1.0` to `estimate()` for the uncalibrated model.
 - Two EPD-based references have a climate value on a fresh install. Until its EPD is
   fetched, loose glass wool uses Boverket's generic record for glass wool blown onto an
   attic floor, and the low-flow fitting set uses 0.26 kg CO2e per m2 for A1–A3 from
