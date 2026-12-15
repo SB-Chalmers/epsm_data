@@ -35,7 +35,8 @@ def test_capacity_product_is_marked_incomplete(renovations):
     assert product.driver == QuantityDriver.HEATING_CAPACITY_KW and product.unit == "kW"
     assert product.boverket_id is None and product.carbon_reference is None
     assert "incomplete" in product.basis.casefold()
-    assert renovations.get("install_heat_pump.air_water").cost is None
+    cost = renovations.get("install_heat_pump.air_water").cost
+    assert cost.drivers == ("heating_capacity_kw",) and cost.price_year == 2013
 
 
 def test_applicability_follows_current_heating(renovations):

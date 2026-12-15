@@ -112,7 +112,7 @@ candidate, effect, stage entry and log record, but:
 - `layout` (ventilation only): design airflow, terminal densities, branch and
   main duct lengths, riser spacing, unit size, and the duct networks and terminals
   that are new for each existing system (S, F, FT, FTX)
-- `cost`: a `CostEstimate`, normally supplied by an overlay (see below)
+- `cost`: a `CostEstimate`, bundled where a public price exists or supplied by an overlay (see below)
 
 ## PV
 
@@ -167,8 +167,38 @@ Drivers are the quantities Core resolves: `element_area_m2`, `window_area_m2`,
 `building`. An estimate marked partial must name what it does not price. LCA then
 reports the priced subtotal but leaves the total open.
 
-The bundled dataset carries only publicly sourced prices (PV, DHW). Licensed price books belong in an overlay
-outside the repository. Overlay keys are a candidate ID, `<measure_type>/<role>`
+### Which measures come with a price
+
+The bundled prices are public example costs, good for comparing packages and for a
+first estimate. They are not quotes: use your own prices when a study depends on them.
+
+| Measure | Bundled price | Source |
+|---|---|---|
+| Exterior wall insulation, 100 and 200 mm | 3,900 SEK per m2 of facade, the whole facade job (2023) | BeBo 2024, republished by Boverket |
+| Attic loose fill, all thicknesses and materials | 450 SEK per m2 of attic floor (2023) | BeBo 2024, republished by Boverket |
+| Window replacement, all three windows | 7,000 SEK per m2 of window (2023) | BeBo 2024, republished by Boverket |
+| Insulating glass in the inner sash | 6,200 SEK per m2 of window, with the window renovation (2023) | BeBo 2024, republished by Boverket |
+| FTX ventilation | 350,000 SEK per air handling unit (2023). Partial: ducts, terminals and builder's work are not priced | BeBo 2024, republished by Boverket |
+| Air-to-water heat pump | 7,000 SEK per kW of peak output, installed, excl. VAT (2013, not escalated) | CIT Energy Management 2013 |
+| Roof PV | 12,100 SEK per kWp, excl. VAT (2024) | IEA PVPS NSR Sweden 2024 |
+| Low-flow fittings | 90 SEK per m2 Atemp (2026) | SBUF 11488 |
+| Brick-faced and interior wall insulation, roof boards, basement insulation, exhaust ventilation (F) | none: supply your own | |
+
+Sealing is priced with its host measure. The BeBo table gives one example cost per
+measure for multi-family buildings and does not say whether VAT is included. It has
+one insulation thickness per measure, so the same rate is used for every thickness;
+each estimate's `notes` say what the source example was. The facade and window rates
+are the price of the whole job. Where the facade or the windows are due for
+maintenance anyway, the same table prices the work without the energy measure
+(3,200 SEK per m2 of facade, 3,700 SEK per m2 of window), and the difference is what
+the energy measure adds.
+
+### Using your own prices
+
+Prices from licensed price books must stay outside the repository. Put them, or any
+other prices of your own, in an overlay file. An overlay replaces the bundled
+estimate for the measures it names. [`examples/renovation_costs_example.json`](../examples/renovation_costs_example.json)
+shows the format with made-up values. Overlay keys are a candidate ID, `<measure_type>/<role>`
 or `<measure_type>`, and the most specific key wins:
 
 ```python
@@ -244,7 +274,8 @@ installable candidate, and any operation that fails to apply.
 - Service lives are placeholders; B4 replacement is not assessed yet.
 - Materials whose carbon comes from an EPD reference (for example the loose
   glass wool) need external-carbon support in `epsm_lca`.
-- Price books seen so far do not price air handling units, ductwork or window
-  glazing retrofits.
-- The heat pump has no carbon, mass or cost yet, and no ground-source candidate (its
+- No public price was found for ventilation ductwork and terminals, exhaust
+  ventilation, roof boards, basement insulation, or brick-faced and interior wall
+  insulation.
+- The heat pump has no carbon or mass yet, and no ground-source candidate (its
   COP is known, but borehole quantities are not).

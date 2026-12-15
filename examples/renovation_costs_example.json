@@ -1,0 +1,88 @@
+{
+  "source": "EXAMPLE VALUES ONLY. Replace every rate with your own price before use.",
+  "costs": {
+    "insulate_basement": {
+      "currency": "SEK",
+      "price_year": 2026,
+      "items": [
+        {
+          "category": "material",
+          "rate": 100.0,
+          "driver": "element_area_m2",
+          "description": "EXAMPLE: insulation and lining, per m2 of insulated surface",
+          "source": "example"
+        },
+        {
+          "category": "labour",
+          "rate": 200.0,
+          "driver": "element_area_m2",
+          "labour_hours": 0.4,
+          "description": "EXAMPLE: fitting",
+          "source": "example"
+        }
+      ],
+      "coverage": "complete",
+      "missing_scope": [],
+      "includes_vat": false,
+      "source_references": [
+        "example"
+      ],
+      "notes": [
+        "Example values, not prices."
+      ]
+    },
+    "insulate_roof/ROOF": {
+      "currency": "SEK",
+      "price_year": 2026,
+      "items": [
+        {
+          "category": "subcontractor",
+          "rate": 1000.0,
+          "driver": "element_area_m2",
+          "description": "EXAMPLE: roof boards laid by a roofing contractor",
+          "source": "example"
+        }
+      ],
+      "coverage": "partial",
+      "missing_scope": [
+        "new roof covering"
+      ],
+      "includes_vat": false,
+      "source_references": [
+        "example"
+      ],
+      "notes": [
+        "Example values, not prices."
+      ]
+    },
+    "upgrade_ventilation.f": {
+      "currency": "SEK",
+      "price_year": 2026,
+      "items": [
+        {
+          "category": "subcontractor",
+          "rate": 50000.0,
+          "driver": "ahu_count",
+          "description": "EXAMPLE: exhaust fan, installed",
+          "source": "example"
+        },
+        {
+          "category": "subcontractor",
+          "rate": 500.0,
+          "driver": "duct_length_m",
+          "description": "EXAMPLE: exhaust ductwork, installed",
+          "source": "example"
+        }
+      ],
+      "coverage": "complete",
+      "missing_scope": [],
+      "includes_vat": false,
+      "source_references": [
+        "example"
+      ],
+      "notes": [
+        "Example values, not prices."
+      ]
+    }
+  }
+}
