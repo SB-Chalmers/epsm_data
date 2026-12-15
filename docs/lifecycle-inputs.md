@@ -78,7 +78,18 @@ lives.remaining("window", installed=1995, assessment_year=2026)   # 9.0
 
 An entry can be limited to construction eras. An era entry takes precedence over the general entry for the same component. No public source we know of gives service life by era, so for now the era only sets the install year of an original part. `remaining` returns 0 for a part that is already past its service life.
 
-The values marked `assumed` are the ones the renovation candidates already use. The `missing` entries are the components where the proposed source, the BBSR table *Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB* (2017), still has to be transcribed and its reuse terms confirmed.
+| Component | Years | Status | Source |
+|---|---|---|---|
+| Window | 40 | sourced | BBSR 334.212 (softwood or plastic frame) |
+| Roof covering | 50 | sourced | BBSR 363.512/363.513 (clay or concrete tiles, ≥ 50) |
+| Facade render | 45 | sourced | BBSR 335.311 (mineral render on solid backing) |
+| External door | 35 | sourced | BBSR 334.115 (softwood) |
+| Roof insulation | 50 | sourced | BBSR 364.211 (≥ 50) |
+| External wall insulation | 50 | assumed | Renovation candidate value; BBSR gives 50 for cavity insulation, 40 for ETICS |
+| Ventilation unit, heat pump, PV array | 25, 20, 30 | assumed | Renovation candidate values |
+| District heating substation, boiler, radiators, hot-water heater | — | missing | No public source yet |
+
+BBSR's table, *Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB* (24 February 2017), covers construction elements only. Building services (heating, ventilation, hot water, PV) still need a public source, so those entries stay `assumed` or `missing`. BBSR lists alternatives for other materials, such as an aluminium window frame (≥ 50) or a steel roof (45). Use an era entry or a replacement file when a building differs from the default.
 
 ## Replacing a source
 
