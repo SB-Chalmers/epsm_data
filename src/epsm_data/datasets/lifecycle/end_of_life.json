@@ -239,6 +239,36 @@
    "note": ""
   },
   {
+   "boverket_id": "6000000135",
+   "record_id": "7000000193",
+   "record_name": "Cellulose insulation, loose-fill",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "assumed",
+   "note": "Proxy: the source has no wood fibre insulation record; its cellulose loose-fill insulation is used."
+  },
+  {
+   "boverket_id": "6000000136",
+   "record_id": "7000000194",
+   "record_name": "Cellulose insulation board",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "assumed",
+   "note": "Proxy: the source has no wood fibre insulation record; its cellulose insulation board is used."
+  },
+  {
+   "boverket_id": "6000000137",
+   "record_id": "7000000193",
+   "record_name": "Cellulose insulation, loose-fill",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
    "boverket_id": "6000000140",
    "record_id": "7000000270",
    "record_name": "Bitumen waterproofing membrane, bottom layer",
