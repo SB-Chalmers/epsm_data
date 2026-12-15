@@ -46,5 +46,25 @@
   "not_adopted": {
     "single_family": "BETSI table 3.3 setpoints by era (20.8-21.9 C) and the 0.40 ACH self-draught total are not adopted for single-family houses; see docs/validation.md. The gap there is mainly geometric (the model conditions more floor than the EPC Atemp), not an operating one.",
     "school": "No school operating input has a sourced measured-use range yet."
+  },
+  "internal_gains": {
+    "selection_note": "Opt-in measured internal gains, selected with internal_gains=\"measured\" independently of standard. Not tested against the validation cohort of measured buildings; Sveby normal use stays the default.",
+    "status": "not_cohort_tested",
+    "types": {
+      "office": {
+        "use": {
+          "business_electricity_kwh_m2_year": 57.1
+        },
+        "source_uri": "https://www.boverket.se/globalassets/publikationer/dokument/2007/indata_for_energiberakning_i_kontor_och_smahus.pdf",
+        "source_locators": {
+          "use.business_electricity_kwh_m2_year": "Boverket (2007) Indata för energiberäkningar i kontor och småhus, table 8, p. 25: 'Summa verksamhetsel', STIL average 57.1 kWh/m2 Atemp per year, from Energimyndigheten's STIL office survey (Persson 2006). Sveby kontor 1.0 uses 50. The 70 % available-heat fraction stays Sveby's."
+        }
+      }
+    },
+    "not_adopted": {
+      "multi_family": "Household electricity from the 2009 Energimyndigheten metering study of about 400 households ranges from about 22 to 44 kWh/m2 by household type, and its tables disagree; Sveby's value is kept.",
+      "single_family": "No measured value adopted; Sveby's value is kept.",
+      "school": "No measured value adopted; Sveby's value is kept."
+    }
   }
 }
