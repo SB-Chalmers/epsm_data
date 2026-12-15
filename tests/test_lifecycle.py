@@ -37,7 +37,7 @@ def test_historical_district_heating_covers_its_years_only():
 
 def test_missing_values_raise_instead_of_returning_zero():
     scenarios = load_carrier_scenarios()
-    price = scenarios.get("electricity", "price", "constant")
+    price = scenarios.get("district_heating", "price", "constant")
     assert not price.complete and price in scenarios.incomplete()
     with pytest.raises(IncompleteValueError, match="not in the dataset yet"):
         price.values_for(2026, 1)
@@ -67,11 +67,11 @@ def test_a_replacement_file_swaps_one_source(tmp_path):
     data = load_carrier_scenarios().to_dict()
     data["sources"]["local"] = source().to_dict()
     for t in data["trajectories"]:
-        if (t["carrier"], t["quantity"]) == ("electricity", "price"):
+        if (t["carrier"], t["quantity"]) == ("district_heating", "price"):
             t.update(values=[1.85], status="sourced", source="local", price_year=2025)
     path = tmp_path / "scenarios.json"
     path.write_text(json.dumps(data), encoding="utf-8")
-    price = load_carrier_scenarios(path).get("electricity", "price", "constant")
+    price = load_carrier_scenarios(path).get("district_heating", "price", "constant")
     assert price.values_for(2030, 1) == (1.85,) and price.source.title == "Title"
     assert load_carrier_scenarios(path).to_dict() == data
 
@@ -98,3 +98,9 @@ def test_service_lives_prefer_an_era_entry_and_report_gaps(tmp_path):
     path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="more than one entry"):
         load_service_lives(path)
+
+
+def test_electricity_price_is_the_scb_household_price():
+    price = load_carrier_scenarios().get("electricity", "price", "constant")
+    assert price.values_for(2026, 1) == (2.0632,) and price.price_year == 2025
+    assert "SCB" in price.describe()

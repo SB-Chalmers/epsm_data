@@ -7,7 +7,7 @@ LCA and LCC need two inputs that do not come from the building model:
 
 `epsm_data.lifecycle` holds both, each value with its source. A value that is not in the dataset yet has the status `missing`. Asking for it raises `IncompleteValueError`, so a result can show it as incomplete. It is never read as zero.
 
-The bundled values are a first set from public sources. Which sources EPSM adopts is still being decided ([data#92](https://github.com/SB-Chalmers/epsm_data/issues/92)), so expect the `missing` entries to be filled and some sources to change.
+The bundled values are a first set from public sources. The sources were chosen in [data#92](https://github.com/SB-Chalmers/epsm_data/issues/92); the `missing` entries are being filled from them.
 
 ## Carrier scenarios
 
@@ -37,7 +37,7 @@ A `constant` trajectory has one value for every year. A `yearly` trajectory has 
 | District heating | `constant` | sourced | Boverket klimatdatabas, Swedish average: 0.056 |
 | District heating | `historical` | sourced | Energiföretagen, national averages 2010–2024 |
 | Electricity, district heating | `decarbonising` | missing | Energimyndigheten, *Långsiktiga scenarier 2025* |
-| Electricity | price `constant` | missing | SCB, *Elpriser och elavtal* |
+| Electricity | price `constant` | sourced: 2.06 SEK/kWh (2025, households using 15 000 kWh or more) | SCB, *Elpriser och elavtal* |
 | District heating | price `constant` | missing | Nils Holgersson survey |
 
 To use a trajectory in epsm_lca, pass its values for the assessment period:

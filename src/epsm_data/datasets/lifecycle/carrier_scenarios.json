@@ -136,10 +136,13 @@
       "unit": "SEK/kWh",
       "method": "constant",
       "first_year": null,
-      "values": [],
+      "values": [
+        2.0632
+      ],
       "source": "scb-en0301",
-      "status": "missing",
-      "note": "Constant real price; use LCA's price_escalation for sensitivity."
+      "status": "sourced",
+      "note": "SCB EN0301 household total price (energy, grid fee, energy tax, VAT), band 15 000 kWh or more, mean of 2025H1 and 2025H2: 206.32 öre/kWh. Held constant in real 2025 prices; use LCA's price_escalation for sensitivity. Other bands: evidence/lifecycle_sources/scb_en0301_household_electricity_prices_annual.csv.",
+      "price_year": 2025
     },
     {
       "carrier": "district_heating",
