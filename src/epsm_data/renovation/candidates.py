@@ -38,7 +38,7 @@ from .operations import (
     SystemOperation,
 )
 
-COST_CATEGORIES = ("material", "labour", "subcontractor", "overhead")
+COST_CATEGORIES = ("material", "labour", "plant", "transport", "subcontractor", "overhead")
 VENTILATION_SYSTEMS = ("S", "F", "FT", "FTX")
 #: Space-heating carriers as Core's delivery step names them.
 HEATING_CARRIERS = ("district_heat", "electric_direct", "fuel", "heat_pump")
@@ -78,8 +78,9 @@ class CostItem:
 
     Parameters
     ----------
-    category : {"material", "labour", "subcontractor", "overhead"}
-        Cost share, kept separate so that labour and material can be reported apart.
+    category : {"material", "labour", "plant", "transport", "subcontractor", "overhead"}
+        Cost centre, kept separate so that each can be reported and re-priced apart.
+        ``"subcontractor"`` is an all-in rate that is not split further.
     rate : float
         Nonnegative amount per driver unit in the estimate's currency.
     driver : str
@@ -152,6 +153,54 @@ class CostEstimate:
     @property
     def drivers(self):
         return tuple(dict.fromkeys(item.driver for item in self.items))
+
+    def at_price_year(self, year, indices, *, building="multi_family", growth=None):
+        """Return this estimate in another year's prices, one cost centre at a time.
+
+        Each item is moved with the index of its own category, so labour and
+        material follow their own price trends.
+
+        Parameters
+        ----------
+        year : int
+            The price year wanted.
+        indices : epsm_data.lifecycle.CostIndices
+            Index series per cost centre, such as ``load_cost_indices()``.
+        building : str, optional
+            ``"multi_family"`` or ``"single_family"`` series.
+        growth : float or mapping of str to float, optional
+            Yearly price change after the last published year, as a fraction. One
+            number for every cost centre, or one per category. Without it a year
+            beyond the series raises.
+
+        Returns
+        -------
+        CostEstimate
+            With ``price_year`` set to ``year`` and a note naming the indices used.
+
+        Examples
+        --------
+        >>> from epsm_data.lifecycle import load_cost_indices
+        >>> estimate = CostEstimate("SEK", 2015, (
+        ...     CostItem("material", 100.0, "element_area_m2"),
+        ...     CostItem("labour", 100.0, "element_area_m2")))
+        >>> later = estimate.at_price_year(2025, load_cost_indices())
+        >>> [round(item.rate) for item in later.items]
+        [166, 126]
+        """
+        if year == self.price_year:
+            return self
+        items = []
+        for item in self.items:
+            series = indices.get(item.category, building)
+            rate = growth.get(item.category) if isinstance(growth, Mapping) else growth
+            factor = series.factor(self.price_year, year, growth=rate)
+            items.append(replace(item, rate=item.rate * factor))
+        source = next(iter(indices.sources.values()), None)
+        named = f"{source.publisher}, {source.version}" if source is not None else "the given indices"
+        note = (f"Moved from {self.price_year} to {year} prices per cost centre with {named}"
+                + ("" if growth is None else "; years after the series use the given growth") + ".")
+        return replace(self, price_year=year, items=tuple(items), notes=(*self.notes, note))
 
     def to_dict(self):
         return {"currency": self.currency, "price_year": self.price_year,
