@@ -83,6 +83,11 @@ Saved catalogue payloads that still use `honeybee` and `honeybee_id` keys load a
 
 ### Documentation
 
+- Infiltration now names its source in every archetype: the single-family, office and
+  school rates are the TABULA air-tightness classes, assigned per era by EPSM; the
+  multi-family per-area rates are marked as assumptions. The catalogue guide explains
+  the two units ([#81](https://github.com/SB-Chalmers/epsm_data/issues/81)). No values
+  change.
 - Licence notices for third-party data: `LICENSE-boverket.txt` and
   `LICENSE-epd-international.txt` ship next to the source files, and the README lists
   each provider's terms ([#67](https://github.com/SB-Chalmers/epsm_data/issues/67)).

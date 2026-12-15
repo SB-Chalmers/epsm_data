@@ -43,6 +43,22 @@ renovated fabric states. An omitted state selects `existing`.
 `catalogue.for_year(category, year)` picks the era from the construction year. The
 boundaries are in `epsm_data/catalogue/keys.py` (`ERAS`).
 
+### Infiltration
+
+Single-family, office and school archetypes give infiltration in air changes per hour
+on the TABULA reference volume (Atemp × 2.5 m). The values are the four air-tightness
+classes of the TABULA calculation method (Loga and Diefenbach, IWU 2013, Table 4):
+0.4 (high leakage, n50 above 3), 0.2 (medium), 0.1 (low) and 0.05 1/h (minimal, n50 up
+to 0.6). Which class an era and state gets is an EPSM assumption: existing SE.01–SE.02
+are high and SE.03–SE.06 medium, standard renovation is medium, advanced is medium,
+low or minimal by era, and SE.07 is minimal.
+
+Multi-family archetypes give infiltration in L/(s m²) Atemp (0.2, 0.1, 0.05, 0.025).
+These have no published source and are marked as assumptions. The two units come from
+different authoring routes and have not been aligned
+([#81](https://github.com/SB-Chalmers/epsm_data/issues/81)). Each archetype's
+`envelope_performance` carries these references and notes.
+
 ## Select an archetype
 
 ```python
