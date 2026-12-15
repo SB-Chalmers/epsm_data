@@ -152,7 +152,7 @@ license. Cite the provider when you use it.
 |---|---|---|---|
 | Boverket | Climate database 02.07.000 (`datasets/sources/boverket.json`); climate factors in `datasets/lifecycle/` | Open data, free to use; name Boverket as the source | [LICENSE-boverket.txt](src/epsm_data/datasets/sources/LICENSE-boverket.txt) |
 | EPD International | Two EPDs (`datasets/sources/epd-ies-*.json`) | Copyright of the EPD owner; the terms forbid redistribution. Under review in [#91](https://github.com/SB-Chalmers/epsm_data/issues/91) | [LICENSE-epd-international.txt](src/epsm_data/datasets/sources/LICENSE-epd-international.txt) |
-| Statistics Sweden (SCB) | County boundaries (`datasets/climate_zones/`); electricity prices | CC0 1.0 | `provenance.json`, `carrier_scenarios.json` |
+| Statistics Sweden (SCB) | County and municipality boundaries (`datasets/climate_zones/`, `datasets/municipalities/`); electricity prices | CC0 1.0 | `provenance.json`, `boundaries.json.gz` source block, `carrier_scenarios.json` |
 | Danish Energy Agency and Energinet | Heating-equipment service lives | CC BY 4.0 | `service_lives.json` |
 | Energimyndigheten | Electricity and district heating scenarios (LS2025) | Public authority report; no licence stated | `carrier_scenarios.json` |
 | Energiföretagen Sverige | District heating climate factors 2010–2024 | Published statistics; no licence stated | `carrier_scenarios.json` |

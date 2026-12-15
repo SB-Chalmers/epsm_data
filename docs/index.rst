@@ -190,3 +190,14 @@ Climate zones
 .. autofunction:: epsm_data.climate_zones.build_climate_zone_boundaries
 
 .. autoclass:: epsm_data.climate_zones.AmbiguousClimateZoneError
+
+Municipalities
+--------------
+
+.. autofunction:: epsm_data.municipalities.municipality_for_point
+
+.. autoclass:: epsm_data.municipalities.Municipality
+
+.. autofunction:: epsm_data.municipalities.wgs84_to_sweref99tm
+
+.. autofunction:: epsm_data.municipalities.build_municipality_boundaries

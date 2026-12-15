@@ -369,8 +369,14 @@ def _county_code(row: Any, columns: Any) -> str:
     )
 
 
-def _extract_county_archive(source: Path, temporary: Path, depth: int = 0) -> tuple[Path, str]:
-    """Select one county dataset and extract only its required file cohort."""
+def _extract_county_archive(
+    source: Path, temporary: Path, depth: int = 0, *, layer: str = "lan", name: str = "counties"
+) -> tuple[Path, str]:
+    """Select one county dataset and extract only its required file cohort.
+
+    ``layer`` is the normalised file-name prefix (``lan`` for counties, ``kommun``
+    for municipalities); ``name`` is the stem of the extracted files.
+    """
     if depth > 2:
         raise ValueError("County archive nesting exceeds the supported two levels.")
     with zipfile.ZipFile(source) as archive:
@@ -380,26 +386,28 @@ def _extract_county_archive(source: Path, temporary: Path, depth: int = 0) -> tu
             member
             for member in members
             if member.filename.lower().endswith(".shp")
-            and _normalise(Path(member.filename).stem).startswith("lan")
+            and _normalise(Path(member.filename).stem).startswith(layer)
         ]
         nested = [
             member
             for member in members
             if member.filename.lower().endswith(".zip")
-            and _normalise(Path(member.filename).stem).startswith("lan")
+            and _normalise(Path(member.filename).stem).startswith(layer)
         ]
         if len(packages) + len(shapes) + len(nested) != 1:
             raise ValueError(
                 "Expected exactly one GeoPackage, county Shapefile or nested county ZIP in archive."
             )
         if nested:
-            target = temporary / f"county_archive_{depth}.zip"
+            target = temporary / f"{name}_archive_{depth}.zip"
             with archive.open(nested[0]) as entry, target.open("wb") as stream:
                 shutil.copyfileobj(entry, stream)
-            data_file, member_name = _extract_county_archive(target, temporary, depth + 1)
+            data_file, member_name = _extract_county_archive(
+                target, temporary, depth + 1, layer=layer, name=name
+            )
             return data_file, f"{nested[0].filename}/{member_name}"
         if packages:
-            target = temporary / "counties.gpkg"
+            target = temporary / f"{name}.gpkg"
             with archive.open(packages[0]) as entry, target.open("wb") as stream:
                 shutil.copyfileobj(entry, stream)
             return target, packages[0].filename
@@ -414,10 +422,10 @@ def _extract_county_archive(source: Path, temporary: Path, depth: int = 0) -> tu
             # Archive paths never determine an output directory or filename.
             with (
                 archive.open(cohort[0]) as entry,
-                (temporary / f"counties{suffix}").open("wb") as stream,
+                (temporary / f"{name}{suffix}").open("wb") as stream,
             ):
                 shutil.copyfileobj(entry, stream)
-        return temporary / "counties.shp", shape.filename
+        return temporary / f"{name}.shp", shape.filename
 
 
 def build_climate_zone_boundaries(

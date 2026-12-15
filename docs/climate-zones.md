@@ -64,3 +64,29 @@ still keeps a 1 mm numerical tolerance.
 Test cases for cities, counties and boundary edges are in
 `tests/fixtures/climate_zones/`. The tests read another prepared snapshot when
 the `EPSM_CLIMATE_ZONE_BOUNDARIES` environment variable points to one.
+
+## Municipality from a location
+
+`epsm_data.municipalities.municipality_for_point(lon, lat)` returns the
+municipality (kommun) that contains a WGS84 point, as a `Municipality` with the
+four-digit `code` used by the Fgeo table, its `name` and a `near_boundary` flag.
+It projects the point to SWEREF 99 TM (`wgs84_to_sweref99tm`, Lantmäteriet's
+Gauss–Krüger formulas) and tests it against municipality polygons: no centroids,
+no network and no optional packages.
+
+The polygons come from the municipality layer of the same SCB Digitala gränser
+archive (CC0, `Kommun_Sweref99TM`, generalised by SCB). Because SCB generalises the boundaries, a point within 100 m of a
+neighbour is flagged with `near_boundary=True`, and a point up to 1 km outside
+the generalised coastline gets the nearest municipality, also flagged. Use the
+result as a default that the user confirms or changes.
+
+Build the bundled file from the downloaded archive (needs `epsm_data[geography]`):
+
+```python
+from epsm_data.municipalities import build_municipality_boundaries
+
+build_municipality_boundaries(
+    "src/epsm_data/datasets/municipalities/boundaries.json.gz",
+    source_path="shape_svenska_260225.zip",
+)
+```
