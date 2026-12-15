@@ -34,7 +34,7 @@
     "epsm-custom": {
       "release": "0.9.0",
       "records_path": "custom_thermal.json",
-      "sha256": "fd8a813aeae86277d480789f68d7a71941a47d1862907061a0570fa3c554ec72",
+      "sha256": "561bf772aabf8affe75307b59f26f13e5484b3fc235cf431f3676eb44722203b",
       "kind": "epsm_authored"
     }
   }

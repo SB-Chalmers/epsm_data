@@ -599,8 +599,8 @@
       "u_value": 2.8386974271337704
     },
     "TOP_FLOOR": {
-      "physics": "9fd48b7c8ee6c8515fb1adbf2b3c27c142bdbba1c24f22e0cf185b5797bbfbc1",
-      "u_value": 0.10816260264506729
+      "physics": "0e5a87f3808b8b1fec16e0e38e97929e92a0a2e38c054ccdd6bc23e535a93bae",
+      "u_value": 0.09100000000000001
     },
     "WINDOW": {
       "physics": "6ddecf14466af8991adf089a71738734f60c843b850239416231a7ee82500105",
@@ -617,8 +617,8 @@
       "u_value": 1.2219959266802443
     },
     "EXT_WALL": {
-      "physics": "b932353b2cc5b785918b4f865940787a568c839a05b260411b50cd3079cabbee",
-      "u_value": 0.7000000000000001
+      "physics": "4d73c4dbe4a48d574904fefc51fbddf9b9c155d5ff0232bb007dd596abd8b4d7",
+      "u_value": 0.52
     },
     "GROUND_FLOOR": {
       "physics": "7e991db324a1a9f347538897ffb5e42fe89d72e6ab0a4fae2acc7fc7420633e1",
@@ -637,12 +637,12 @@
       "u_value": 2.8386974271337704
     },
     "TOP_FLOOR": {
-      "physics": "3bf4bed3318c0746d43cc44f0c3a29a89b84a4a97c3a09f49057f7a1e50b12d2",
-      "u_value": 0.47562821173770603
+      "physics": "bb37140a4cb862e050be501773e7f10a957641b81d820b1f30f9271e20e22714",
+      "u_value": 0.26
     },
     "WINDOW": {
-      "physics": "9a1e4d65e286701db277cd661c0957942fbd3c514f52f34d3afc373914ca8113",
-      "u_value": 2.3
+      "physics": "58f5b83911d14a5be953de19dcb3871e9cb810ee7b20ffb3502cd327b634f7ac",
+      "u_value": 2.2
     }
   },
   "office_se01:standard": {
@@ -675,8 +675,8 @@
       "u_value": 2.8386974271337704
     },
     "TOP_FLOOR": {
-      "physics": "3c978ba9f34d22e7e8e844cc50a220b974761a9ed00fbfd54d4914f17ced1f54",
-      "u_value": 0.17624527144148738
+      "physics": "7a3c4d90f0dd2f07b7f07e0f52326322cb8a80d80df95b45bdf250d28cbaa545",
+      "u_value": 0.13481481481481483
     },
     "WINDOW": {
       "physics": "f6a70509c0629d6750e875c5a9379a52f3d363ea2ec6ab68bf6744a09519af89",
