@@ -4,6 +4,13 @@
 
 ### New
 
+- **PyPI packaging.** The version is written in `pyproject.toml`, so tools can read it
+  without building, and the package metadata carries the README, authors, keywords,
+  classifiers and project links. Publishing to PyPI: tagging `v<version>` now runs
+  `.github/workflows/release.yml`, which builds the sdist and wheel, checks them with
+  twine and that the tag names the package version, and publishes them to PyPI by trusted
+  publishing (GitHub environment `pypi`, no stored token). Development checks now install
+  the built wheel in a fresh environment. (#101)
 - Opt-in measured internal gains: `select_operating_profile(..., internal_gains="measured")`
   sets office business electricity to 57.1 kWh/m² (STIL survey) instead of Sveby's 50.
   Not cohort-tested; other uses keep Sveby with a note (#34).
