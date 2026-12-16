@@ -4,6 +4,9 @@
 
 ### New
 
+- New docs page [How renovation costs are set up](docs/costing-guide.md): an illustrated
+  guide to the cost-centre model, the Wikells calibration rules, the current factors,
+  the checks and the limits ([#217](https://github.com/SB-Chalmers/epsm_data/issues/217)).
 - The cost calibration reports how the model ranks candidates against the price book
   on a reference building (Spearman's rho, swapped pairs, largest rank shift)
   ([#214](https://github.com/SB-Chalmers/epsm_data/issues/214)).
