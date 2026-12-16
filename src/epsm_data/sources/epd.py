@@ -346,6 +346,26 @@ def _module_values(item):
     return modules
 
 
+def _declared_modules(dataset):
+    """Modules the dataset gives a non-zero value in any result or exchange.
+
+    ILCD+EPD has no field that lists the declared modules, and some datasets write
+    ``0`` for a module the EPD does not declare (A4 and C2 to C4 of EPD-IES-0005222:003,
+    for example). A module counts as declared when at least one LCIA result or
+    exchange gives it a value other than zero.
+    """
+    items = list((dataset.get("LCIAResults") or {}).get("LCIAResult") or [])
+    items += (dataset.get("exchanges") or {}).get("exchange") or []
+    return {module for item in items for module, value in _module_values(item).items()
+            if value != 0}
+
+
+def _unknown_when_undeclared(modules, declared):
+    """Read a literal 0 in a module the dataset does not declare as unknown (``None``)."""
+    return {module: None if value == 0 and module not in declared else value
+            for module, value in modules.items()}
+
+
 def parse_ilcd_epd_indicators(dataset):
     """Read every EN 15804+A2 indicator an ILCD+EPD dataset (JSON) names without doubt.
 
@@ -363,7 +383,8 @@ def parse_ilcd_epd_indicators(dataset):
     -------
     tuple of (dict, dict)
         ``{code: {module: value}}`` per declared unit for the indicators read, and
-        ``{code: reason}`` for the ones named in the dataset but not read.
+        ``{code: reason}`` for the ones named in the dataset but not read. A 0 in a
+        module the dataset does not declare is ``None``, as in :func:`parse_ilcd_epd`.
     """
     sources = {
         "lcia": [(_text((r.get("referenceToLCIAMethodDataSet") or {}).get("shortDescription")), r)
@@ -371,6 +392,7 @@ def parse_ilcd_epd_indicators(dataset):
         "exchange": [(_text((e.get("referenceToFlowDataSet") or {}).get("shortDescription")), e)
                      for e in (dataset.get("exchanges") or {}).get("exchange") or []],
     }
+    declared = _declared_modules(dataset)
     found, skipped = {}, {}
     for code, indicator in INDICATORS.items():
         matches = [item for text, item in sources[indicator["held_in"]]
@@ -382,7 +404,7 @@ def parse_ilcd_epd_indicators(dataset):
             continue
         modules = _module_values(matches[0])
         if modules:
-            found[code] = modules
+            found[code] = _unknown_when_undeclared(modules, declared)
         else:
             skipped[code] = "no module values"
     return found, skipped
@@ -402,7 +424,9 @@ def parse_ilcd_epd(dataset, indicator="GWP-GHG"):
     Returns
     -------
     dict
-        Module values per declared unit, such as ``{"A1A3": 1.2, "A4": 0.05}``.
+        Module values per declared unit, such as ``{"A1A3": 1.2, "A4": 0.05}``. A
+        module whose value is 0 in every result and exchange of the dataset is not
+        declared, and its value is ``None`` (unknown), never 0.
 
     Raises
     ------
@@ -421,7 +445,7 @@ def parse_ilcd_epd(dataset, indicator="GWP-GHG"):
     modules = _module_values(matches[0])
     if not modules:
         raise ValueError(f"The {indicator!r} result has no module values")
-    return modules
+    return _unknown_when_undeclared(modules, _declared_modules(dataset))
 
 
 def fetch_resolved(record, *, dataset=None, node=EPD_NODE, timeout=30, directory=None):

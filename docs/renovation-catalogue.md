@@ -263,16 +263,21 @@ are 1.0 until they are fitted. A licence holder fits them with
 model with a Wikells Sektionsdata export at the model's price year.
 
 A factor fitted to one price-book item, times the public model price, would give that
-item's price back. So every factor rests on at least three compared candidates
-(`--min-items`) and is their geometric mean, which is no single candidate's ratio. Work
-types with fewer are pooled within a group of similar work (exterior insulation,
+item's price back. So every factor rests on at least three compared items
+(`--min-items`) and is their geometric mean, which is no single item's ratio. An item is
+one candidate compared with one price-book post; a candidate can be compared with more
+than one post that describes the same work (`ALTERNATIVES` in
+`tools/wikells_cost_overlay.py`), so a work type with a single candidate can still be
+fitted. Work types with fewer items are pooled within a group of similar work (exterior insulation,
 interior insulation, windows, building services) and share one factor when together
-they reach the minimum; otherwise they stay at 1.0. A work type with its own factor is
+they reach the minimum; otherwise they stay at 1.0. A factor whose items disagree by
+more than a factor of three (highest over lowest ratio, `--max-spread`) also stays at
+1.0, because its items do not describe the same work closely enough. A work type with its own factor is
 kept out of the pool, so no two published factors differ by fewer than three items.
 
 The tool prints, and with `--write` stores, only the factors rounded to two significant
 figures, the edition they were fitted to, each factor's basis (own items or a pool),
-the number of candidates and the width of their spread. No price, hour, item text or
+the number of candidates and items and the width of their spread. No price, hour, item text or
 single item's ratio is printed or stored. An estimate's first note says
 `(uncalibrated)` when its own work type was not fitted. The public example costs in the table
 above stay as a check on the model. To use your own figures, copy either file, change

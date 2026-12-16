@@ -14,12 +14,11 @@ that a user may not redistribute or sell EPD data or parts of it, or use it to
 create another data product. Section 6 requires the source (the International
 EPD System) to be named.
 
-Status: shipping these values in a public package may not be allowed under those
-terms. The decision on licensed data is open in
-https://github.com/SB-Chalmers/epsm_data/issues/91, and the catalogue export
-already withholds EPD International values until it is settled. Until then, do
-not redistribute these files or values outside EPSM. Questions about reuse go to
-EPD International (https://www.environdec.com) or the EPD owner.
+Status: decided in https://github.com/SB-Chalmers/epsm_data/issues/91. These files
+ship only each EPD's identifier, link and where to read the value, never the values.
+`epsm-catalogue --epd-fetch` reads the values from the public data node and saves them
+on your machine only. Questions about reuse go to EPD International
+(https://www.environdec.com) or the EPD owner.
 
 Required attribution:
     Source: The International EPD System, EPD-IES-0005222 and EPD-IES-0013025

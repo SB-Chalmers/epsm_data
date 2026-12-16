@@ -10,7 +10,7 @@
     "interior_lining": 1.4,
     "ceiling_boards": 1.0,
     "floor_insulation_screed": 1.0,
-    "window_replacement": 1.0,
+    "window_replacement": 2.0,
     "window_glazing_upgrade": 1.0,
     "ventilation_ftx": 1.0,
     "ventilation_exhaust": 1.0,
@@ -20,31 +20,43 @@
     "equipment_removal": 1.0
   },
   "min_items": 3,
+  "max_spread": 3.0,
   "fit": {
     "attic_blow_loose_fill": {
       "basis": "own items",
       "candidates": 5,
+      "items": 5,
       "spread": 2.1
     },
     "facade_board_brick": {
       "basis": "pooled: exterior_insulation",
       "candidates": 5,
+      "items": 5,
       "spread": 1.9
     },
     "facade_board_render": {
       "basis": "pooled: exterior_insulation",
       "candidates": 5,
+      "items": 5,
       "spread": 1.9
     },
     "interior_lining": {
       "basis": "own items",
       "candidates": 3,
+      "items": 3,
       "spread": 2.3
     },
     "roof_board_above_deck": {
       "basis": "pooled: exterior_insulation",
       "candidates": 5,
+      "items": 5,
       "spread": 1.9
+    },
+    "window_replacement": {
+      "basis": "own items",
+      "candidates": 3,
+      "items": 3,
+      "spread": 1.4
     }
   }
 }

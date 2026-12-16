@@ -4,6 +4,12 @@
 
 ### New
 
+- The cost calibration counts compared items, not candidates: a candidate can be
+  compared with more than one price-book post that describes the same work, so the
+  basement ceiling and floor work types can be fitted. The calibration file's `fit`
+  block now also gives the number of items behind each factor, and a factor whose
+  items spread wider than a factor of three (`--max-spread`) stays at 1.0
+  ([#203](https://github.com/SB-Chalmers/epsm_data/issues/203)).
 - A fetched EPD keeps every EN 15804+A2 indicator its dataset names without doubt
   (ODP, AP, EP, POCP, ADP, WDP, the GWP parts and the primary-energy, secondary-material
   and fresh-water indicators), beside the unchanged climate values.
@@ -190,6 +196,11 @@ import line changes, and there are no deprecated aliases
 
 ### Documentation
 
+- [Sources: Licensed data](docs/sources.md#licensed-data) sets out in one place how
+  licensed values are handled: none ship, EPD values are fetched onto your machine,
+  Wikells stays with the licence holder apart from rounded calibration factors, and a
+  missing value means incomplete, never zero
+  ([#91](https://github.com/SB-Chalmers/epsm_data/issues/91)).
 - The ventilation era defaults and heat-recovery values now cite their sources where
   public ones exist: residential defaults up to 2005 follow Boverket's BETSI stock
   inspection, and the 0.75 and 0.80 recovery values are set against the EU minimum
@@ -247,6 +258,16 @@ import line changes, and there are no deprecated aliases
   (GWP-fossil plus GWP-luluc). Before, both were unknown. Historic coke-ash fill stays
   unknown, listed as a known gap in [Sources](docs/sources.md#historic-materials)
   ([#88](https://github.com/SB-Chalmers/epsm_data/issues/88)).
+- `epsm-catalogue --epd-fetch` saves a `0` in a module the EPD does not declare as
+  unknown, not as zero. A module counts as declared when at least one result or exchange
+  in the dataset gives it a non-zero value. For EPD-IES-0005222:003 (Tagene rock fines)
+  this turns A4 and C2 to C4 from 0 into unknown; fetch again to update a saved file
+  ([#202](https://github.com/SB-Chalmers/epsm_data/issues/202)).
+- `evidence/swedish_product_inventory.json` no longer copies GWP figures from EPD Norge
+  (NEPD-4340-3565-EN) or EPD Danmark (MD-22046-EN). Like EPD International, their figures
+  are not redistributed: the EPD numbers and links stay, and the thermal values that cite
+  these EPDs are unchanged. Neither figure was used in any calculation
+  ([#85](https://github.com/SB-Chalmers/epsm_data/issues/85)).
 - Exterior wall insulation (`insulate_wall.stone_wool_100` and `.stone_wool_200`) now
   installs a 20 mm lime-cement render (Boverket 6000000091, 36 kg per m2) outside the
   stone wool board. Before, only the board was inventoried, while the price and the
