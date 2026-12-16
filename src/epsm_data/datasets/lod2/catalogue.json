@@ -12268,21 +12268,19 @@
       "carbon_ref": null
     },
     "material:622fee5beaa8a10c": {
-      "carbon_assessment": {
-        "reason": "Hardboard is a different board grade; its former proxy is removed. A better modern wet-process softboard EPD candidate is retained in the evidence material, pending compatible carbon indicators.",
-        "status": "retained_existing_unmapped"
-      },
       "kind": "opaque",
       "notes": [
-        "Hardboard is a different board grade; its former proxy is removed. A better modern wet-process softboard EPD candidate is retained in the evidence material, pending compatible carbon indicators.",
-        "This material belongs to retained existing stock in the authored catalogue. Carbon factors remain unknown; new installation, removal, or an assessment including original construction still requires the relevant sourced factors."
+        "Carbon from ÖKOBAUDAT's generic wet-process wood fibre board (Sphera, 2023), as a modern proxy for historic porous board; GWP-GHG basis. Hardboard, the former proxy, is a different board grade."
       ],
       "epsm_material_name": "Soft wood-fibre board",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_woodfiber_board"
       },
-      "carbon_ref": null
+      "carbon_ref": {
+        "source": "oekobaudat-c91aa879",
+        "identifier": "c91aa879-2826-4078-8bfa-baae349549cb:20.26.070"
+      }
     },
     "material:64821b09b361452a": {
       "kind": "opaque",
@@ -12434,21 +12432,19 @@
       }
     },
     "material:d9698d5db7cf2fc0": {
-      "carbon_assessment": {
-        "reason": "Particleboard includes pressing and binders absent from loose historic shavings; its former proxy is removed. A modern shavings-insulation EPD candidate is retained in the evidence material, pending compatible carbon indicators.",
-        "status": "retained_existing_unmapped"
-      },
       "kind": "opaque",
       "notes": [
-        "Particleboard includes pressing and binders absent from loose historic shavings; its former proxy is removed. A modern shavings-insulation EPD candidate is retained in the evidence material, pending compatible carbon indicators.",
-        "This material belongs to retained existing stock in the authored catalogue. Carbon factors remain unknown; new installation, removal, or an assessment including original construction still requires the relevant sourced factors."
+        "Carbon from the Baufritz HOIZ planer-shavings insulation EPD on ÖKOBAUDAT (2025), as a modern proxy for historic loose shavings; GWP-GHG basis. Particleboard, the former proxy, includes pressing and binders that loose shavings lack."
       ],
       "epsm_material_name": "Wood Shavings",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_sf_wood_shavings"
       },
-      "carbon_ref": null
+      "carbon_ref": {
+        "source": "oekobaudat-bcf5c14e",
+        "identifier": "bcf5c14e-f6c1-4a53-bfd0-32dd6b493028:00.00.010"
+      }
     },
     "material:f1cfc49793192104": {
       "carbon_source_grade": "EPS 100",
@@ -12996,6 +12992,8 @@
     "boverket": "02.07.000",
     "epd-ies-0005222": "003",
     "epd-ies-0013025": "003",
-    "epsm-custom": "0.9.0"
+    "epsm-custom": "0.9.0",
+    "oekobaudat-bcf5c14e": "00.00.010",
+    "oekobaudat-c91aa879": "20.26.070"
   }
 }

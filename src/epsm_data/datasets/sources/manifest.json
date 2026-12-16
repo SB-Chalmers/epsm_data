@@ -36,6 +36,20 @@
       "records_path": "custom_thermal.json",
       "sha256": "e4d822d98e242c93b2861e91fa18d8cec557249a3b7f4c04f6781106429a0758",
       "kind": "epsm_authored"
+    },
+    "oekobaudat-bcf5c14e": {
+      "release": "00.00.010",
+      "records_path": "oekobaudat-baufritz-hoiz.json",
+      "sha256": "5324e10d52ec6656de3e23468b444c4c3e923d4a6ae5c2666cf7039f505e688b",
+      "kind": "carbon_reference",
+      "source_url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=bcf5c14e-f6c1-4a53-bfd0-32dd6b493028&version=00.00.010"
+    },
+    "oekobaudat-c91aa879": {
+      "release": "20.26.070",
+      "records_path": "oekobaudat-wood-fibre-board-wet.json",
+      "sha256": "3cdacb88accc41aceaeb57c115895b39ee7e30b634f9be8fc149972bedbd385b",
+      "kind": "carbon_reference",
+      "source_url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=c91aa879-2826-4078-8bfa-baae349549cb&version=20.26.070"
     }
   }
 }

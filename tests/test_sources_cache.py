@@ -70,6 +70,7 @@ def test_packaged_sources_are_pinned_and_load_without_network(monkeypatch):
     assert counts == {
         "epsm-custom": 62, "boverket": 230,
         "epd-ies-0005222": 1, "epd-ies-0013025": 1,
+        "oekobaudat-bcf5c14e": 1, "oekobaudat-c91aa879": 1,
     }
     assert {r["Version"] for r in cache.records("boverket").values()} == {"02.07.000"}
     report = cache.check_versions()

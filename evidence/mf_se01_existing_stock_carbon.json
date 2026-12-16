@@ -46,5 +46,17 @@
   "coke_ash": "No suitable pinned Boverket resource or matching historic coke-ash EPD was found. Modern incinerator bottom ash, LECA granules and LECA blocks are not asserted to be equivalent.",
   "renovation_accounting": "Retained existing stock is excluded from original production by default in epsm_lca. Actual added/removed material flows determine which factors are needed. Use retained-component additions for insulation packages; replacing a whole element records removal and installation of the whole element.",
   "strict_cases": "Unknown newly installed, removed, or include-baseline products still produce missing LCA factors. Existing-stock declarations are not non-product exemptions and never supply zero emissions.",
-  "scope": "These three shared material definitions are retained across their current authored states. The validation guard refuses newly introduced, changed or relocated uses."
+  "scope": "These three shared material definitions are retained across their current authored states. The validation guard refuses newly introduced, changed or relocated uses.",
+  "update_2026_12_16": {
+    "issue": "https://github.com/SB-Chalmers/epsm_data/issues/88",
+    "adopted": {
+      "material:622fee5beaa8a10c": "ÖKOBAUDAT generic Holzfaserdämmplatte (Nassverfahren) c91aa879-2826-4078-8bfa-baae349549cb 20.26.070, GWP-fossil + GWP-luluc (GWP-GHG basis); open licence. Source: oekobaudat-c91aa879.",
+      "material:d9698d5db7cf2fc0": "Baufritz HOIZ shavings EPD on ÖKOBAUDAT, bcf5c14e-f6c1-4a53-bfd0-32dd6b493028 00.00.010, GWP-fossil + GWP-luluc (GWP-GHG basis); open licence. Source: oekobaudat-bcf5c14e."
+    },
+    "indicator_basis": "The metric limitation above is reconciled by using GWP-fossil plus GWP-luluc, which excludes biogenic carbon like Boverket's GWP-GHG; only characterisation-factor vintage differs (EN 15804+A2 vs AR4).",
+    "not_used": "NEPD-10882-10882-2 (EPD Norge figures are not shipped, #85). ÖKOBAUDAT Steinkohleflugasche is fine power-station fly ash, not granular coke-ash fill.",
+    "still_retained_unmapped": [
+      "material:24606d33cd33ee52"
+    ]
+  }
 }
