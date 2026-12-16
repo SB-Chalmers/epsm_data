@@ -138,3 +138,48 @@ def test_hand_entered_indicators_are_checked_and_converted(tmp_path):
         epd.save_resolved("EPD-Z", {"A1A3": 1.0}, directory=tmp_path, indicators={"CO2": {"A1A3": 1}})
     with pytest.raises(ValueError, match="invalid lifecycle module"):
         epd.save_resolved("EPD-Z", {"A1A3": 1.0}, directory=tmp_path, indicators={"AP": {"X9": 1}})
+
+
+def _exchange(name, modules):
+    return {"referenceToFlowDataSet": {"shortDescription": [{"lang": "en", "value": name}]},
+            "other": {"anies": [{"module": m, "value": str(v)} for m, v in modules.items()]}}
+
+
+# Shaped like EPD-IES-0005222:003 (Tagene rock fines): the dataset writes 0 for A4 and
+# C2 to C4, which the EPD does not declare, and leaves A5 out.
+UNDECLARED_ZEROS = {
+    "LCIAResults": {"LCIAResult": [
+        _result("Climate change - GWP-GHG",
+                {"A1-A3": 2.1, "A4": 0, "C1": 0.4, "C2": 0, "C3": 0, "C4": 0}),
+        _result("Climate change - total (GWP-total)",
+                {"A1-A3": 2.2, "A4": 0, "C1": 0.4, "C2": 0, "C3": 0, "C4": 0}),
+        _result("Acidification (AP)", {"A1-A3": 0.01, "A4": 0, "C1": 0, "C2": 0, "C3": 0, "C4": 0}),
+    ]},
+    "exchanges": {"exchange": [
+        _exchange("Use of net fresh water (FW)", {"A1-A3": 0.5, "A4": 0, "C1": 0, "C3": 0}),
+    ]},
+}
+
+
+def test_a_zero_in_an_undeclared_module_is_unknown():
+    modules = epd.parse_ilcd_epd(UNDECLARED_ZEROS)
+    assert modules == {"A1A3": 2.1, "A4": None, "C1": 0.4, "C2": None, "C3": None, "C4": None}
+    indicators, _ = epd.parse_ilcd_epd_indicators(UNDECLARED_ZEROS)
+    # C1 is declared (other indicators give it a value), so its real zeros stay zero.
+    assert indicators["AP"] == {"A1A3": 0.01, "A4": None, "C1": 0.0, "C2": None,
+                                "C3": None, "C4": None}
+    assert indicators["FW"] == {"A1A3": 0.5, "A4": None, "C1": 0.0, "C3": None}
+
+
+def test_fetch_saves_undeclared_modules_as_unknown(tmp_path, monkeypatch):
+    def fake_get(url, timeout):
+        if "registrationNumber=" in url:
+            return {"data": [{"uuid": "tagene", "name": [{"value": "Rock fines"}]}]}
+        return UNDECLARED_ZEROS
+
+    monkeypatch.setattr(epd, "_get_json", fake_get)
+    record = {"identifier": "EPD-IES-0005222:003",
+              "modules": {"A1A3": None, "A4": None, "A5": None}, "per_declared_unit": 1000}
+    path = epd.fetch_resolved(record, directory=tmp_path)
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    assert saved["modules"] == {"A1A3": pytest.approx(0.0021), "A4": None, "A5": None}

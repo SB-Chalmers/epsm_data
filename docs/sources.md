@@ -92,6 +92,11 @@ epsm-catalogue --epd-fetch all
 epsm-catalogue --epd-fetch EPD-IES-0013025:003 --dataset <UUID>
 ```
 
+Some datasets write `0` for a module the EPD does not declare. ILCD+EPD has no field
+that lists the declared modules, so the fetch counts a module as declared only when at
+least one result or exchange in the dataset gives it a value other than zero. A `0` in
+any other module is saved as unknown (`null`), never as zero.
+
 When an EPD has more than one public dataset, the command lists them and you pick the
 one for the product with `--dataset`. Check the saved value against the EPD's PDF,
 whose page and row the `--epd` listing names.
@@ -155,6 +160,31 @@ whole-life assessment still needs a real factor. See [sanity](sanity.md#carbon).
 To add an external factor: store its declared record as a versioned cache
 source, add its checksum to the manifest, and select it with the material's
 `carbon_ref`.
+
+## Licensed data
+
+Some sources are licensed and may not be passed on. epsm_data handles all of them the
+same way:
+
+- **Public releases ship no licensed values.** The repository and the installed
+  package hold only public or openly licensed values, each with its source.
+- **EPD figures are not copied.** For EPDs from EPD International, EPD Norge and EPD
+  Danmark, the repository keeps each EPD's number, link and where to read the value,
+  but not the figures. Where the catalogue uses an EPD International value,
+  `epsm-catalogue --epd-fetch` reads it from the public data node and saves it on your
+  machine (see
+  [EPD values are entered on your machine](#epd-values-are-entered-on-your-machine)).
+- **Wikells Sektionsdata stays with the licence holder.** Only the rounded per-work-type
+  calibration factors `k_work` are public, each resting on at least three items
+  ([costs](renovation-catalogue.md#cost-centre-model)). Prices of your own go in a
+  private overlay file
+  ([Using your own prices](renovation-catalogue.md#using-your-own-prices)), and
+  edited service lives or carrier scenarios are loaded by path
+  ([lifecycle inputs](lifecycle-inputs.md)).
+- **A missing value means incomplete, never zero.** A licensed value that is not on
+  your machine is unknown (`None`), a `0` in an undeclared EPD module is unknown, and
+  results built on unknown values report themselves as incomplete. A public fallback is
+  used only where one is listed above, and its name says so.
 
 ## Load and inspect
 
