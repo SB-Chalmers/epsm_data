@@ -4,6 +4,12 @@
 
 ### New
 
+- `tools/check_public_costs.py` compares the cost-centre model with the bundled public
+  example costs and writes the table in `docs/renovation-catalogue.md`. Where BeBo also
+  prices the job without the energy measure, the model is compared with that increment
+  too. The docs now state the cost basis: per-job contractor costs for a stated scope,
+  calibrated to Wikells, with the public examples as a range check
+  ([#209](https://github.com/SB-Chalmers/epsm_data/issues/209)).
 - The cost calibration counts compared items, not candidates: a candidate can be
   compared with more than one price-book post that describes the same work, so the
   basement ceiling and floor work types can be fitted. The calibration file's `fit`
