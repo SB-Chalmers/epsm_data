@@ -40,6 +40,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CALIBRATION = ROOT / "src" / "epsm_data" / "datasets" / "renovation" / "cost_calibration.json"
 VAT = 1.25
 MIN_ITEMS = 3
+# Widest spread (highest over lowest ratio) a factor may have. Wider means the items
+# disagree about the work, and the factor stays at 1.0.
+MAX_SPREAD = 3.0
 # Work types that are similar enough to share one factor when one of them has too few
 # price-book items of its own.
 POOLS = {
@@ -152,14 +155,15 @@ def _mean(values):
             rounded(max(values) / min(values)))
 
 
-def fit(model, found, *, min_items=MIN_ITEMS, pools=None):
+def fit(model, found, *, min_items=MIN_ITEMS, pools=None, max_spread=MAX_SPREAD):
     """One factor per work type that has enough price-book items behind it.
 
     ``found`` maps each candidate to its ratios, one per compared item. A work type
     with at least ``min_items`` items gets their geometric mean. Those with fewer, but
     at least one, are pooled with the other such work types of their pool and get the
     pooled geometric mean when together they reach ``min_items``. Every other work type
-    is left out and stays at 1.0. Each row gives the factor, its basis, the number of
+    is left out and stays at 1.0, and so is one whose items spread wider than
+    ``max_spread`` (highest over lowest ratio). Each row gives the factor, its basis, the number of
     candidates and items behind it and the width of their spread.
     """
     if min_items < 2:
@@ -182,6 +186,8 @@ def fit(model, found, *, min_items=MIN_ITEMS, pools=None):
                 continue
             basis = f"pooled: {name}"
         values = [r for member in members for r in items[member]]
+        if max(values) / min(values) > max_spread:
+            continue
         factor, spread = _mean(values)
         fitted[work] = {"k_work": factor, "basis": basis,
                         "candidates": sum(len(by_work[member]) for member in members),
@@ -189,7 +195,8 @@ def fit(model, found, *, min_items=MIN_ITEMS, pools=None):
     return fitted
 
 
-def calibrate(export, *, calibration=CALIBRATION, write=False, min_items=MIN_ITEMS):
+def calibrate(export, *, calibration=CALIBRATION, write=False, min_items=MIN_ITEMS,
+              max_spread=MAX_SPREAD):
     """Fit the factors; with ``write`` store them in ``calibration``. Returns the report.
 
     Work types that are not fitted are written as 1.0, so a factor from an earlier
@@ -209,9 +216,9 @@ def calibrate(export, *, calibration=CALIBRATION, write=False, min_items=MIN_ITE
                             wikells_cost_overlay.build_overlay(export), model,
                             load_cost_indices(),
                             wikells_cost_overlay.build_alternatives(export))
-    fitted = fit(model, found, min_items=min_items)
+    fitted = fit(model, found, min_items=min_items, max_spread=max_spread)
     report = {"fitted_to": wikells_cost_overlay.DATABASE, "price_year": model.price_year,
-              "min_items": min_items, "work_types": fitted,
+              "min_items": min_items, "max_spread": max_spread, "work_types": fitted,
               "not_fitted": sorted(set(model.k_work) - set(fitted)), "left_out": skipped}
     if write:
         path = Path(calibration)
@@ -220,6 +227,7 @@ def calibrate(export, *, calibration=CALIBRATION, write=False, min_items=MIN_ITE
         data["k_work"] = {work: fitted[work]["k_work"] if work in fitted else 1.0
                           for work in data["k_work"]}
         data["min_items"] = min_items
+        data["max_spread"] = max_spread
         data["fit"] = {work: {key: row[key] for key in ("basis", "candidates", "items", "spread")}
                        for work, row in fitted.items()}
         path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -235,17 +243,20 @@ def main(arguments=None):
                         help="calibration file to update (the packaged one by default)")
     parser.add_argument("--min-items", type=int, default=MIN_ITEMS,
                         help="fewest price-book items a factor may rest on (default 3)")
+    parser.add_argument("--max-spread", type=float, default=MAX_SPREAD,
+                        help="widest highest-over-lowest ratio a factor may have (default 3)")
     options = parser.parse_args(arguments)
     report = calibrate(options.export, calibration=options.calibration, write=options.write,
-                       min_items=options.min_items)
+                       min_items=options.min_items, max_spread=options.max_spread)
     print(f"Fitted to {report['fitted_to']}, model price year {report['price_year']}, "
-          f"at least {report['min_items']} items per factor")
+          f"at least {report['min_items']} items per factor, spread at most "
+          f"{report['max_spread']:g}")
     for work, row in report["work_types"].items():
         print(f"  {work:28s} k_work {row['k_work']:<6g} {row['basis']}, "
               f"{row['candidates']} candidates, {row['items']} items, "
               f"highest over lowest ratio {row['spread']:g}")
     for work in report["not_fitted"]:
-        print(f"  {work:28s} too few items, 1.0")
+        print(f"  {work:28s} too few items or too wide a spread, 1.0")
     for candidate_id, reason in report["left_out"].items():
         print(f"  left out {candidate_id}: {reason}")
     print("Written to the calibration file." if options.write

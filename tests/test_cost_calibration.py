@@ -107,7 +107,8 @@ def test_calibration_fits_factors_and_stores_no_prices(export, tmp_path, capsys)
     assert data["fitted_to"].startswith("Wikells Sektionsdata")
     assert data["k_work"]["floor_insulation_screed"] == expected_floor
     assert data["k_work"]["pv_install"] == 1.0  # not in the price book: stays 1.0
-    assert data["min_items"] == 3 and set(data["fit"]) == set(fitted)
+    assert data["min_items"] == 3 and data["max_spread"] == 3.0
+    assert set(data["fit"]) == set(fitted)
     for row in data["fit"].values():
         assert set(row) == {"basis", "candidates", "items", "spread"}  # no item's ratio
     for value in data["k_work"].values():
@@ -145,3 +146,12 @@ def test_items_of_one_candidate_count_toward_the_minimum():
     fitted = tool.fit(model, {"a": [1.1], "b": [0.9, 1.0], "c": [1.2]}, pools={"p": ("w", "x", "y")})
     assert {row["basis"] for row in fitted.values()} == {"pooled: p"}
     assert {row["items"] for row in fitted.values()} == {4}
+
+
+def test_a_factor_whose_items_disagree_stays_at_one():
+    from types import SimpleNamespace
+
+    tool = load_tool("calibrate_cost_model")
+    model = SimpleNamespace(measures={"a": {"work_type": "w"}})
+    assert tool.fit(model, {"a": [0.5, 1.0, 4.9]}, pools={}) == {}
+    assert set(tool.fit(model, {"a": [0.5, 1.0, 4.9]}, pools={}, max_spread=10)) == {"w"}

@@ -270,7 +270,9 @@ than one post that describes the same work (`ALTERNATIVES` in
 `tools/wikells_cost_overlay.py`), so a work type with a single candidate can still be
 fitted. Work types with fewer items are pooled within a group of similar work (exterior insulation,
 interior insulation, windows, building services) and share one factor when together
-they reach the minimum; otherwise they stay at 1.0. A work type with its own factor is
+they reach the minimum; otherwise they stay at 1.0. A factor whose items disagree by
+more than a factor of three (highest over lowest ratio, `--max-spread`) also stays at
+1.0, because its items do not describe the same work closely enough. A work type with its own factor is
 kept out of the pool, so no two published factors differ by fewer than three items.
 
 The tool prints, and with `--write` stores, only the factors rounded to two significant
