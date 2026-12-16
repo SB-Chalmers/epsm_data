@@ -71,6 +71,10 @@ for record in MATERIALS.values():
                   visible_absorptance=0.7)
 GYPSUM, STONE_WOOL_BATTS, STONE_WOOL_BOARD = (
     "material:1fd89c413e7a4ed7", "material:8c0e602f796d38cb", "material:a224c4024cbc6c40")
+# Lime-cement render, 1800 kg/m³, with Boverket's plastering mortar type B (6000000091).
+RENDER = "material:cb6437506c8a07cd"
+# The LoD2 facade board layers the rendered facade components are built on.
+FACADE_BOARD_100, FACADE_BOARD_200 = "layer:f4cb41e41dc390fa", "layer:dd881e6b82916b85"
 
 
 def layer(name, material_id, thickness):
@@ -88,6 +92,10 @@ LAYERS = {
     "renovation:layer:stone_wool_batts_70": layer("Stone wool batts, 70 mm", STONE_WOOL_BATTS, 0.07),
     "renovation:layer:gypsum_13": layer("Gypsum plasterboard, 13 mm", GYPSUM, 0.013),
     "renovation:layer:stone_wool_board_100": layer("Stone wool board, 100 mm", STONE_WOOL_BOARD, 0.1),
+    # A thick render coat on mechanically fixed mineral wool, the usual Swedish rendered
+    # facade system. 20 mm is an EPSM assumption; the steel mesh and the fixings are not
+    # inventoried.
+    "renovation:layer:facade_render_20": layer("Lime-cement render, 20 mm", RENDER, 0.02),
 }
 COMPONENTS = {
     "renovation:component:attic_cellulose_300": {
@@ -104,6 +112,14 @@ COMPONENTS = {
         "name": "Interior stone-wool lining, 70 mm, gypsum finish", "application": "EXT_WALL",
         "shearing_layer": "Space",
         "layers": ["renovation:layer:stone_wool_batts_70", "renovation:layer:gypsum_13"]},
+    "renovation:component:facade_stone_wool_100_rendered": {
+        "name": "Rendered facade insulation, stone wool board 100 mm", "application": "EXT_WALL",
+        "shearing_layer": "Skin",
+        "layers": ["renovation:layer:facade_render_20", FACADE_BOARD_100]},
+    "renovation:component:facade_stone_wool_200_rendered": {
+        "name": "Rendered facade insulation, stone wool board 200 mm", "application": "EXT_WALL",
+        "shearing_layer": "Skin",
+        "layers": ["renovation:layer:facade_render_20", FACADE_BOARD_200]},
     "renovation:component:basement_ceiling_stone_wool_100": {
         "name": "Stone wool board under the basement ceiling, 100 mm", "application": "GROUND_FLOOR",
         "shearing_layer": "Space", "layers": ["renovation:layer:stone_wool_board_100"]},
@@ -175,9 +191,9 @@ LAYERED_COST = {
 # (candidate_id, measure_type, role, component IDs outside-to-inside, roof topologies, options)
 LAYERED = [
     ("insulate_wall.stone_wool_100", "insulate_wall", "EXT_WALL",
-     ["component:172370f6bea077c1"], [], {}),
+     ["renovation:component:facade_stone_wool_100_rendered"], [], {}),
     ("insulate_wall.stone_wool_200", "insulate_wall", "EXT_WALL",
-     ["component:50eec349effbca6e"], [], {}),
+     ["renovation:component:facade_stone_wool_200_rendered"], [], {}),
     ("insulate_wall.stone_wool_50_brick_facing", "insulate_wall", "EXT_WALL",
      ["component:983324a412153218"], [], {}),
     ("insulate_roof.attic_loose_glass_wool_200", "insulate_roof", "TOP_FLOOR",

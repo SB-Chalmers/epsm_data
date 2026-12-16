@@ -37,6 +37,16 @@ PROXY_NOTES = {
                                "(Wikells snedtak posts 11.020-11.022 differ by under 1 %).",
     "insulate_basement.ceiling_stone_wool_100": "Underside insulation of a floor over an unheated basement.",
 }
+# Further posts that describe the same work as a candidate's main post above. The
+# calibration compares the candidate with each of them as well, so that a work type with
+# few candidates can still rest on three or more price-book items. The overlay itself
+# keeps one estimate per key and does not use them.
+ALTERNATIVES = {
+    # Underside insulation with a new board ceiling on an existing timber floor.
+    "insulate_basement.ceiling_stone_wool_100": (("9.029", "element_area_m2"),),
+    # Insulating screed on an existing slab.
+    "insulate_basement/GROUND_FLOOR": (("4.009", "element_area_m2"),),
+}
 WINDOW_STANDARD, WINDOW_LOW_ENERGY, WINDOW_REMOVAL = "16.029", "16.031", "16.001"
 LOW_ENERGY_U = 0.85
 VENTILATION_TERMINAL = "200x200 tallriksventil-al"
@@ -111,6 +121,15 @@ def build_overlay(export):
         notes=["Wikells ROT prices ventilation installation as a zero subcontractor placeholder "
                "(20.004 LUFT); only builder-side terminals are priced."])
     return overlay
+
+
+def build_alternatives(export):
+    """Return the further price-book estimates per overlay key, for the calibration only."""
+    posts, _ = measures(export)
+    return {key: [estimate(post_items(posts[code], driver), notes=[
+                "Alternative work item for the calibration; not used as the candidate's cost."])
+                  for code, driver in entries]
+            for key, entries in ALTERNATIVES.items()}
 
 
 def main(export, target):

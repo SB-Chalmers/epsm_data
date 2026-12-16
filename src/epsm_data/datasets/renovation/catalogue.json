@@ -34,12 +34,12 @@
     {
       "candidate_id": "insulate_wall.stone_wool_100",
       "measure_type": "insulate_wall",
-      "name": "Facade stone wool board, 100 mm",
+      "name": "Lime-cement render, 20 mm + Facade stone wool board, 100 mm",
       "performance": {
         "nominal_added_insulation_m": 0.1
       },
       "source_references": [
-        "Physical records: component:172370f6bea077c1"
+        "Physical records: renovation:component:facade_stone_wool_100_rendered"
       ],
       "companions": [
         "seal_envelope.renovated_joints"
@@ -76,7 +76,7 @@
         "kind": "layer_addition",
         "role": "EXT_WALL",
         "component_ids": [
-          "component:172370f6bea077c1"
+          "renovation:component:facade_stone_wool_100_rendered"
         ],
         "roof_topologies": []
       }
@@ -84,12 +84,12 @@
     {
       "candidate_id": "insulate_wall.stone_wool_200",
       "measure_type": "insulate_wall",
-      "name": "Facade stone wool board, 200 mm",
+      "name": "Lime-cement render, 20 mm + Facade stone wool board, 200 mm",
       "performance": {
         "nominal_added_insulation_m": 0.2
       },
       "source_references": [
-        "Physical records: component:50eec349effbca6e"
+        "Physical records: renovation:component:facade_stone_wool_200_rendered"
       ],
       "companions": [
         "seal_envelope.renovated_joints"
@@ -126,7 +126,7 @@
         "kind": "layer_addition",
         "role": "EXT_WALL",
         "component_ids": [
-          "component:50eec349effbca6e"
+          "renovation:component:facade_stone_wool_200_rendered"
         ],
         "roof_topologies": []
       }
@@ -1511,6 +1511,16 @@
           "thickness": 0.1
         }
       ]
+    },
+    "renovation:layer:facade_render_20": {
+      "name": "Lime-cement render, 20 mm",
+      "thickness": 0.02,
+      "materials": [
+        {
+          "material_id": "material:cb6437506c8a07cd",
+          "thickness": 0.02
+        }
+      ]
     }
   },
   "components": {
@@ -1546,6 +1556,24 @@
       "layers": [
         "renovation:layer:stone_wool_batts_70",
         "renovation:layer:gypsum_13"
+      ]
+    },
+    "renovation:component:facade_stone_wool_100_rendered": {
+      "name": "Rendered facade insulation, stone wool board 100 mm",
+      "application": "EXT_WALL",
+      "shearing_layer": "Skin",
+      "layers": [
+        "renovation:layer:facade_render_20",
+        "layer:f4cb41e41dc390fa"
+      ]
+    },
+    "renovation:component:facade_stone_wool_200_rendered": {
+      "name": "Rendered facade insulation, stone wool board 200 mm",
+      "application": "EXT_WALL",
+      "shearing_layer": "Skin",
+      "layers": [
+        "renovation:layer:facade_render_20",
+        "layer:dd881e6b82916b85"
       ]
     },
     "renovation:component:basement_ceiling_stone_wool_100": {

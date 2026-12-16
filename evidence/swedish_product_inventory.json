@@ -13,7 +13,7 @@
         "epd": "NEPD-4340-3565-EN",
         "epd_url": "https://paroc.com/en/documents/uploads/epd-se",
         "datasheet": "https://www.paroc.com/sv-se/documents/uploads/pds-paroc-extra.pdf",
-        "gwp_a1a3": "1.30 kg CO2e per m2 at R=1 (36 mm)"
+        "gwp_a1a3": "Value not copied here: EPD Norge figures are not redistributed in this package. Read it in the EPD."
       },
       {
         "manufacturer": "Rockwool",
@@ -145,7 +145,7 @@
         "density": 463,
         "epd": "MD-22046-EN (EPD Danmark)",
         "epd_url": "https://www.troldtekt.dk/media/jitdwycf/epddanmark_futurecem_natur_25mm-umalet.pdf",
-        "gwp_a1a3": "-1.37 kg CO2e/m2"
+        "gwp_a1a3": "Value not copied here: EPD Danmark figures are not redistributed in this package. Read it in the EPD."
       }
     ],
     "lightweight_expanded_clay": [

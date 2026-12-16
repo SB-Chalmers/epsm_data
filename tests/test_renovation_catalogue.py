@@ -225,3 +225,20 @@ def test_a_heat_pump_names_the_delivery_template_it_installs(renovations):
         payload = candidate.payload
         assert payload.template_id == f"epsm.heating.heat_pump_{payload.heat_pump_type}"
         assert payload.template_id == payload.template.template_id
+
+
+def test_facade_insulation_is_inventoried_with_its_render(renovations):
+    """Price and service life are those of a rendered facade, so the render is installed too."""
+    for candidate_id, board in (
+        ("insulate_wall.stone_wool_100", 0.1),
+        ("insulate_wall.stone_wool_200", 0.2),
+    ):
+        candidate = renovations.get(candidate_id)
+        (component,) = candidate.payload.components
+        render, wool = (slot.layer for slot in component.layers)
+        assert (render.thickness, wool.thickness) == (0.02, board)
+        material = render.materials[0].material
+        assert material.density == 1800
+        assert str(material.embodied_carbon.resource_id) == "6000000091"
+        assert candidate.performance["nominal_added_insulation_m"] == board
+        assert "render finish" in candidate.cost.items[0].description
