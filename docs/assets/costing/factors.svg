@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#111">
+  <title>Calibration factor per work type</title>
+  <rect width="760" height="350" fill="#fff"/>
+<text x="20" y="57">Window replacement</text>
+<rect x="210" y="40" width="440" height="24" fill="#f1f1f1"/>
+<rect x="210" y="40" width="400.0" height="24" fill="#222"/>
+<text x="662" y="57" font-weight="700">2.0</text>
+<text x="20" y="93">Interior lining</text>
+<rect x="210" y="76" width="440" height="24" fill="#f1f1f1"/>
+<rect x="210" y="76" width="280.0" height="24" fill="#222"/>
+<text x="662" y="93" font-weight="700">1.4</text>
+<text x="20" y="129">Attic loose fill</text>
+<rect x="210" y="112" width="440" height="24" fill="#f1f1f1"/>
+<rect x="210" y="112" width="260.0" height="24" fill="#222"/>
+<text x="662" y="129" font-weight="700">1.3</text>
+<text x="20" y="165">Facade, rendered</text>
+<rect x="210" y="148" width="440" height="24" fill="#f1f1f1"/>
+<rect x="210" y="148" width="170.0" height="24" fill="#b8f5d0" stroke="#2f9e63"/>
+<text x="662" y="165" font-weight="700">0.85</text>
+<text x="20" y="201">Facade, brick</text>
+<rect x="210" y="184" width="440" height="24" fill="#f1f1f1"/>
+<rect x="210" y="184" width="170.0" height="24" fill="#b8f5d0" stroke="#2f9e63"/>
+<text x="662" y="201" font-weight="700">0.85</text>
+<text x="20" y="237">Roof boards above deck</text>
+<rect x="210" y="220" width="440" height="24" fill="#f1f1f1"/>
+<rect x="210" y="220" width="170.0" height="24" fill="#b8f5d0" stroke="#2f9e63"/>
+<text x="662" y="237" font-weight="700">0.85</text>
+<text x="20" y="273">Basement ceiling</text>
+<rect x="210" y="256" width="440" height="24" fill="#f1f1f1"/>
+<rect x="210" y="256" width="120.0" height="24" fill="#222"/>
+<text x="662" y="273" font-weight="700">0.6</text>
+<line x1="410.0" y1="30" x2="410.0" y2="292" stroke="#d6334a" stroke-width="2"/>
+<text x="410.0" y="310" text-anchor="middle" font-size="12" fill="#d6334a">1.0 = uncalibrated</text>
+<rect x="20" y="322" width="14" height="14" fill="#222"/><text x="40" y="334" font-size="12">own items</text>
+<rect x="130" y="322" width="14" height="14" fill="#b8f5d0" stroke="#2f9e63"/><text x="150" y="334" font-size="12">pooled exterior insulation (5 items)</text>
+</svg>

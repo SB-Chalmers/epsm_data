@@ -268,6 +268,8 @@ is well below its public example.
 
 ### Cost-centre model
 
+For a step-by-step, illustrated walk-through, see [How renovation costs are set up](costing-guide.md).
+
 `load_cost_model()` prices every candidate from public quantities and price factors,
 so a study is never left without a cost. Per unit of one of Core's drivers:
 
