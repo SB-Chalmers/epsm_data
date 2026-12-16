@@ -179,6 +179,14 @@ import line changes, and there are no deprecated aliases
 
 ### Documentation
 
+- The ventilation era defaults and heat-recovery values now cite their sources where
+  public ones exist: residential defaults up to 2005 follow Boverket's BETSI stock
+  inspection, and the 0.75 and 0.80 recovery values are set against the EU minimum
+  rated efficiency for heat recovery units (Regulation (EU) No 1253/2014). The premises
+  defaults, the residential FTX default from 2006 and recovery for units before 2006
+  stay labelled as EPSM assumptions. No value changes
+  ([#82](https://github.com/SB-Chalmers/epsm_data/issues/82)).
+
 - The ventilation templates say which heat-recovery values are assumptions (0.60 and
   0.75 for older FTX, and the recovery of an observed FTX before 2022) and which have
   sources ([#82](https://github.com/SB-Chalmers/epsm_data/issues/82)). No values change.
