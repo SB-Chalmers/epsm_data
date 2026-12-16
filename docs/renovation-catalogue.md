@@ -309,7 +309,12 @@ item's price back. So every factor rests on at least three compared items
 one candidate compared with one price-book post; a candidate can be compared with more
 than one post that describes the same work (`ALTERNATIVES` in
 `tools/wikells_cost_overlay.py`), so a work type with a single candidate can still be
-fitted. Work types with fewer items are pooled within a group of similar work (exterior insulation,
+fitted. Where no post has the candidate's build-up, the candidate is instead compared
+with estimates rebuilt from the price book's resource lines (`COMPOSITES`): the lines
+for the same layers and tasks, with material scaled to the candidate's thickness and
+labour kept, plus the posts' own overhead share. The tool also prints, without storing
+it, how the price book's material cost per m³ compares with the model's material price
+factors where three or more lines price the same material. Work types with fewer items are pooled within a group of similar work (exterior insulation,
 interior insulation, windows, building services) and share one factor when together
 they reach the minimum; otherwise they stay at 1.0. A factor whose items disagree by
 more than a factor of three (highest over lowest ratio, `--max-spread`) also stays at

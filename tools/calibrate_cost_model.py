@@ -107,25 +107,31 @@ def book_estimate(overlay, candidate):
     return None if key is None else CostEstimate.from_dict(overlay[key])
 
 
-def ratios(library, renovations, overlay, model, indices, alternatives=None):
+def ratios(library, renovations, overlay, model, indices, alternatives=None, composites=None):
     """Price book over uncalibrated model per candidate, one ratio per compared item.
 
     Each candidate is compared with its main price-book estimate and with the further
-    estimates in ``alternatives`` under the same overlay key. Returns the ratios per
-    candidate and, for candidates left out, the reason.
+    estimates in ``alternatives`` under the same overlay key. A candidate in
+    ``composites`` is compared only with the estimates rebuilt from resource lines for
+    its own build-up. Returns the ratios per candidate and, for candidates left out,
+    the reason.
     """
     from epsm_data.renovation.candidates import CostEstimate
 
     alternatives = alternatives or {}
+    composites = composites or {}
     found, skipped = {}, {}
     for candidate_id in model.priced():
         candidate = renovations.get(candidate_id)
         key = overlay_key(overlay, candidate)
-        if key is None:
+        if candidate_id in composites:
+            books = [CostEstimate.from_dict(entry) for entry in composites[candidate_id]]
+        elif key is None:
             skipped[candidate_id] = "no price-book item is mapped to it"
             continue
-        books = [CostEstimate.from_dict(overlay[key]),
-                 *(CostEstimate.from_dict(entry) for entry in alternatives.get(key, ()))]
+        else:
+            books = [CostEstimate.from_dict(overlay[key]),
+                     *(CostEstimate.from_dict(e) for e in alternatives.get(key, ()))]
         modelled = model.estimate(candidate, k_work=1.0)
         values, reasons = [], []
         for book in books:
@@ -147,6 +153,36 @@ def ratios(library, renovations, overlay, model, indices, alternatives=None):
         else:
             skipped[candidate_id] = reasons[0]
     return found, skipped
+
+
+def material_report(model, prices, indices, *, min_items=MIN_ITEMS, max_spread=MAX_SPREAD,
+                    price_year=None):
+    """Price book over model per material factor, per m3 of finished layer.
+
+    Only material factors with at least ``min_items`` price-book lines are reported,
+    as a rounded geometric mean and the width of the spread. This is a check on the
+    model's assumed material prices; nothing is stored.
+    """
+    from epsm_data.renovation.candidates import CostEstimate
+
+    report = {}
+    for key, values in sorted(prices.items()):
+        values = [v for v in values if v > 0]
+        if len(values) < min_items:
+            continue
+        model_per_m3 = model.factor(key).value * (1 + model.waste)
+        moved = []
+        for value in values:
+            book = CostEstimate.from_dict({
+                "currency": "SEK", "price_year": price_year or model.price_year,
+                "items": [{"category": "material", "rate": value,
+                           "driver": "element_area_m2"}]})
+            moved.append(book.at_price_year(model.price_year, indices).items[0].rate
+                         / model_per_m3)
+        factor, spread = _mean(moved)
+        report[key] = {"ratio": factor, "lines": len(moved), "spread": spread,
+                       "within_spread": max(moved) / min(moved) <= max_spread}
+    return report
 
 
 def _mean(values):
@@ -212,14 +248,19 @@ def calibrate(export, *, calibration=CALIBRATION, write=False, min_items=MIN_ITE
 
     library = Catalogue.load()
     model = load_cost_model()
+    indices = load_cost_indices()
     found, skipped = ratios(library, RenovationCatalogue.load(library),
-                            wikells_cost_overlay.build_overlay(export), model,
-                            load_cost_indices(),
-                            wikells_cost_overlay.build_alternatives(export))
+                            wikells_cost_overlay.build_overlay(export), model, indices,
+                            wikells_cost_overlay.build_alternatives(export),
+                            wikells_cost_overlay.build_composites(export))
     fitted = fit(model, found, min_items=min_items, max_spread=max_spread)
+    materials = material_report(model, wikells_cost_overlay.material_prices(export), indices,
+                                min_items=min_items, max_spread=max_spread,
+                                price_year=wikells_cost_overlay.PRICE_YEAR)
     report = {"fitted_to": wikells_cost_overlay.DATABASE, "price_year": model.price_year,
               "min_items": min_items, "max_spread": max_spread, "work_types": fitted,
-              "not_fitted": sorted(set(model.k_work) - set(fitted)), "left_out": skipped}
+              "not_fitted": sorted(set(model.k_work) - set(fitted)), "left_out": skipped,
+              "materials": materials}
     if write:
         path = Path(calibration)
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -257,6 +298,10 @@ def main(arguments=None):
               f"highest over lowest ratio {row['spread']:g}")
     for work in report["not_fitted"]:
         print(f"  {work:28s} too few items or too wide a spread, 1.0")
+    for key, row in report["materials"].items():
+        print(f"  material {key:30s} price book / model {row['ratio']:g} per m3, "
+              f"{row['lines']} lines, highest over lowest {row['spread']:g}"
+              + ("" if row["within_spread"] else " (too wide to rely on)"))
     for candidate_id, reason in report["left_out"].items():
         print(f"  left out {candidate_id}: {reason}")
     print("Written to the calibration file." if options.write
