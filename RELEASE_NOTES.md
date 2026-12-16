@@ -4,6 +4,11 @@
 
 ### New
 
+- The cost calibration counts compared items, not candidates: a candidate can be
+  compared with more than one price-book post that describes the same work, so the
+  basement ceiling and floor work types can be fitted. The calibration file's `fit`
+  block now also gives the number of items behind each factor
+  ([#203](https://github.com/SB-Chalmers/epsm_data/issues/203)).
 - A fetched EPD keeps every EN 15804+A2 indicator its dataset names without doubt
   (ODP, AP, EP, POCP, ADP, WDP, the GWP parts and the primary-energy, secondary-material
   and fresh-water indicators), beside the unchanged climate values.
