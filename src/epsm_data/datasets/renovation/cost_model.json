@@ -610,6 +610,9 @@
     {
       "candidate_id": "insulate_wall.stone_wool_100",
       "work_type": "facade_board_render",
+      "layers_in_extra_materials": [
+        "Plaster"
+      ],
       "extra_materials": [
         {
           "driver": "element_area_m2",
@@ -618,11 +621,14 @@
           "unit": "m2/m2"
         }
       ],
-      "note": ""
+      "note": "The candidate's render layer is priced by the render system row, per m² of facade, and not by its volume."
     },
     {
       "candidate_id": "insulate_wall.stone_wool_200",
       "work_type": "facade_board_render",
+      "layers_in_extra_materials": [
+        "Plaster"
+      ],
       "extra_materials": [
         {
           "driver": "element_area_m2",
@@ -631,7 +637,7 @@
           "unit": "m2/m2"
         }
       ],
-      "note": ""
+      "note": "The candidate's render layer is priced by the render system row, per m² of facade, and not by its volume."
     },
     {
       "candidate_id": "insulate_wall.stone_wool_50_brick_facing",

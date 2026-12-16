@@ -240,6 +240,15 @@ import line changes, and there are no deprecated aliases
 
 ### Changed values
 
+- Exterior wall insulation (`insulate_wall.stone_wool_100` and `.stone_wool_200`) now
+  installs a 20 mm lime-cement render (Boverket 6000000091, 36 kg per m2) outside the
+  stone wool board. Before, only the board was inventoried, while the price and the
+  40-year service life were those of a rendered facade. The measure's production impact
+  rises from about 14 to about 24 kg CO2e per m2 of wall at 100 mm, and the render is
+  counted again when the facade is renewed. The 20 mm thickness is an EPSM assumption;
+  the steel mesh and the fixings are still not inventoried. The cost model prices the
+  render as before, so costs do not change. The wall's U-value changes by under 1 %
+  ([#200](https://github.com/SB-Chalmers/epsm_data/issues/200)).
 - **Renovation service lives** now cite their source (#87): wall insulation 40 years
   (BBSR 335.641, was 50), glazing upgrade 30 (BBSR 334.316, was 25); roof insulation,
   windows and the heat pump keep their values, now sourced from BBSR and the Danish
