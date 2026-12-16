@@ -135,3 +135,27 @@ def test_removal_reproduces_the_source_and_bad_requests_are_refused(model):
         model.removal_cost("heat_generator.unknown", 10.0)
     with pytest.raises(ValueError, match="quantity"):
         model.replacement_cost("fan.exhaust_300", 0.0)
+
+
+def test_a_measure_can_price_a_material_with_another_factor(tmp_path):
+    import json
+
+    from epsm_data import Catalogue
+    from epsm_data.io import read_dataset_json
+    from epsm_data.renovation import RenovationCatalogue, load_cost_model
+
+    renovations = RenovationCatalogue.load(Catalogue.load())
+    ceiling = renovations.get("insulate_basement.ceiling_stone_wool_100")
+    model = load_cost_model()
+    factors = [row.factor for row in model.quantities(ceiling)]
+    assert factors == ["material.stone_wool_batts"]
+    facade = renovations.get("insulate_wall.stone_wool_100")
+    assert "material.stone_wool_board_facade" in [r.factor for r in model.quantities(facade)]
+    data = read_dataset_json("renovation", "cost_model.json")
+    for row in data["measures"]:
+        if row["candidate_id"] == ceiling.candidate_id:
+            row["material_factors"] = {"Facade stone wool board": "material.nope"}
+    copy = tmp_path / "cost_model.json"
+    copy.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="unknown price factor"):
+        load_cost_model(copy)

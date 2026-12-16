@@ -4,6 +4,10 @@
 
 ### New
 
+- A cost-model measure can price a material with another factor (`material_factors`).
+  The basement ceiling's stone wool board is priced at the batts rate instead of the
+  facade-board rate, and its calibration factor is refitted with it
+  ([#211](https://github.com/SB-Chalmers/epsm_data/issues/211)).
 - The cost calibration can rebuild a candidate's build-up from price-book resource
   lines when no whole post matches it (basement ceiling and floor), and prints a check
   of the model's material price factors per m³ against the price book's lines
