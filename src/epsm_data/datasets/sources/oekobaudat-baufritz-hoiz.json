@@ -1,0 +1,24 @@
+{
+  "bcf5c14e-f6c1-4a53-bfd0-32dd6b493028:00.00.010": {
+    "identifier": "bcf5c14e-f6c1-4a53-bfd0-32dd6b493028:00.00.010",
+    "name": "Baufritz HOIZ planer-shavings insulation, loose (BAU-EPD-Baufritz-2025-1-GaBi-Hoiz, ÖKOBAUDAT)",
+    "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=bcf5c14e-f6c1-4a53-bfd0-32dd6b493028&version=00.00.010",
+    "method": "EN 15804:2012+A2:2019; GWP-fossil plus GWP-luluc (GWP-GHG basis, biogenic carbon excluded)",
+    "unit": "kg",
+    "declared_unit": "1 m³ of loose shavings insulation, 70 kg",
+    "modules": {
+      "A1A3": 0.210978,
+      "A4": 0.026802,
+      "A5": null
+    },
+    "proxy_for": "Historic loose wood-shavings fill; a modern spruce planer-shavings product treated with whey and soda, not a verified historic product match",
+    "notes": [
+      "Product-specific EPD dataset (Bau EPD GmbH for Baufritz GmbH & Co KG) on ÖKOBAUDAT; reference year 2025, valid until 2030. Licence stated in the dataset: free of charge for all users and uses, no access restrictions; ÖKOBAUDAT and the EPD must be named as the source.",
+      "A1-A3 and A4 are GWP-fossil plus GWP-luluc as published, divided by the dataset's 70 kg per m³. This matches GWP-GHG (biogenic uptake and release excluded), the basis of Boverket's values; the dataset uses EN 15804+A2 characterisation factors, Boverket AR4, so the two differ slightly.",
+      "Values as published, kg CO2 eq. per declared unit (70 kg): GWP-fossil: A1A3 13.843710518583297, A4 1.84068685667914; GWP-luluc: A1A3 0.9247649997039408, A4 0.0354856548313358.",
+      "A4 follows the EPD's transport scenario (truck, 267 km on average in Germany). A5 is written as 0 in every indicator and is read as not declared, so it stays unknown.",
+      "The catalogue material is denser (100 kg/m³) than the declared product (70 kg/m³); the factor is applied per kg.",
+      "The catalogue's thermal properties are not changed to fit this carbon reference."
+    ]
+  }
+}

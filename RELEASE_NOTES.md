@@ -240,6 +240,13 @@ import line changes, and there are no deprecated aliases
 
 ### Changed values
 
+- Soft wood-fibre board and wood shavings, two historic materials, now have carbon
+  factors from open ÖKOBAUDAT datasets (free of charge for all users and uses): the
+  generic wet-process wood fibre board (A1–A3 0.722 kg CO₂e/kg) and the Baufritz HOIZ
+  planer-shavings EPD (A1–A3 0.211, A4 0.027 kg CO₂e/kg), both on the GWP-GHG basis
+  (GWP-fossil plus GWP-luluc). Before, both were unknown. Historic coke-ash fill stays
+  unknown, listed as a known gap in [Sources](docs/sources.md#historic-materials)
+  ([#88](https://github.com/SB-Chalmers/epsm_data/issues/88)).
 - Exterior wall insulation (`insulate_wall.stone_wool_100` and `.stone_wool_200`) now
   installs a 20 mm lime-cement render (Boverket 6000000091, 36 kg per m2) outside the
   stone wool board. Before, only the board was inventoried, while the price and the

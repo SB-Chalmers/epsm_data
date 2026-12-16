@@ -15,6 +15,7 @@ needs no network. The code is in `epsm_data/sources/cache.py` and
 | `boverket` | 02.07.000 | Boverket's climate database: the full response, 230 resources and metadata |
 | `epsm-custom` | 0.9.0 | 57 EPSM-authored thermal records |
 | `epd-ies-0005222`, `epd-ies-0013025` | 003 | Two external carbon records (EPDs); values entered on your machine, see below |
+| `oekobaudat-c91aa879`, `oekobaudat-bcf5c14e` | 20.26.070, 00.00.010 | Two open ÖKOBAUDAT carbon records for historic materials, see [Historic materials](#historic-materials) |
 
 `manifest.json` records each source's kind, release, file path, format and
 SHA-256 checksum. The catalogue's `source_versions` pins each namespace to one
@@ -146,6 +147,27 @@ The low-flow mixer set in the renovation catalogue combines two EPDs
 factor per m² is worked out from the masses in the catalogue.
 The set's fallback uses CO2data's conservative values for a kitchen, a bathroom and a
 shower faucet at the same masses.
+
+### Historic materials
+
+Three materials in the existing stock have no Boverket record. Open sources were
+searched for each (Boverket, ÖKOBAUDAT, CO2data, INIES and open LCA datasets):
+
+| Material | Carbon factor | Source |
+|---|---|---|
+| Soft wood-fibre board | A1–A3 0.722 kg CO₂e/kg; A4 and A5 unknown | ÖKOBAUDAT generic dataset *Holzfaserdämmplatte (Nassverfahren)*, Sphera, 2023 |
+| Wood shavings | A1–A3 0.211, A4 0.027 kg CO₂e/kg; A5 unknown | Baufritz HOIZ planer-shavings insulation EPD on ÖKOBAUDAT (BAU-EPD-Baufritz-2025-1-GaBi-Hoiz) |
+| Historic coke-ash fill | Unknown (known gap) | No open dataset for coke ash or slag fill was found |
+
+Both factors are GWP-fossil plus GWP-luluc from the EN 15804+A2 datasets, which is the
+GWP-GHG basis Boverket uses (biogenic uptake and release left out). Both are modern
+products standing in for historic ones, and each record says so in `proxy_for`. The
+EPD Norge softboard candidate in `evidence/mf_se01_existing_stock_carbon.json` is not
+used, because EPD Norge figures are not shipped. ÖKOBAUDAT's coal fly ash
+(*Steinkohleflugasche*) is a fine power-station by-product, not a granular fill, so it
+is not used for coke ash. Coke-ash fill keeps its retained-stock declaration below:
+removing it, or counting original construction, leaves its carbon unknown and the
+result incomplete.
 
 Unchanged historic stock with no suitable factor can declare
 `carbon_assessment.status = "retained_existing_unmapped"` with a reason. This

@@ -1,0 +1,24 @@
+{
+  "c91aa879-2826-4078-8bfa-baae349549cb:20.26.070": {
+    "identifier": "c91aa879-2826-4078-8bfa-baae349549cb:20.26.070",
+    "name": "Holzfaserdämmplatte (Nassverfahren), wood fibre board, wet process (ÖKOBAUDAT generic dataset)",
+    "url": "https://oekobaudat.de/OEKOBAU.DAT/datasetdetail/process.xhtml?uuid=c91aa879-2826-4078-8bfa-baae349549cb&version=20.26.070",
+    "method": "EN 15804:2012+A2:2019; GWP-fossil plus GWP-luluc (GWP-GHG basis, biogenic carbon excluded)",
+    "unit": "kg",
+    "declared_unit": "1 m³ of board, 160 kg",
+    "modules": {
+      "A1A3": 0.721768,
+      "A4": null,
+      "A5": null
+    },
+    "proxy_for": "Historic soft (porous) wood-fibre board, often bitumen-impregnated; a modern German wet-process board, not a verified historic product match",
+    "notes": [
+      "ÖKOBAUDAT generic dataset by Sphera Solutions GmbH, published by BBSR; reference year 2023, valid until 2026. Licence: free of charge for all users and uses; ÖKOBAUDAT must be named as the source.",
+      "A1-A3 is GWP-fossil plus GWP-luluc as published, divided by the dataset's 160 kg per m³. This matches GWP-GHG (biogenic uptake and release excluded), the basis of Boverket's values; the dataset uses EN 15804+A2 characterisation factors, Boverket AR4, so the two differ slightly.",
+      "Values as published, kg CO2 eq. per declared unit (160 kg): GWP-fossil: A1A3 115.372336192051, C2 0.580306050655729, C3 5.47432656879209; GWP-luluc: A1A3 0.110610318258221, C2 0.0111664614045243, C3 0.00159327819153184.",
+      "The dataset declares no A4, A5, C1 or C4 values; they stay unknown. Its C2 and C3 (incineration) are listed above but not used as catalogue modules.",
+      "The dataset's board uses paraffin and PVAc, not bitumen; a bitumen-impregnated historic board may differ.",
+      "The catalogue's thermal properties are not changed to fit this carbon reference."
+    ]
+  }
+}
