@@ -259,12 +259,16 @@ class CostModel:
                         name = share.material.name
                         if name in covered:
                             continue
-                        if name not in self.materials:
+                        # A measure can price a material with another factor, where the
+                        # same material is used in a cheaper or dearer form of work.
+                        factor = spec.get("material_factors", {}).get(name)
+                        factor = factor or self.materials.get(name)
+                        if factor is None:
                             raise KeyError(f"{candidate.candidate_id}: no price factor mapped "
                                            f"for material {name!r}")
                         volume = share.thickness * share.area_fraction * (1 + self.waste)
                         rows.append(Quantity(QuantityDriver.ELEMENT_AREA_M2,
-                                             self.materials[name], volume, "m3/m2",
+                                             factor, volume, "m3/m2",
                                              f"{slot.layer.name}, plus {self.waste:.0%} waste"))
         for product in candidate.products:
             if product.product_id not in self.products:
@@ -465,6 +469,10 @@ def load_cost_model(path=None, *, calibration=None):
     for row in data["measures"]:
         if row["work_type"] not in work_types:
             raise ValueError(f"{row['candidate_id']}: unknown work type {row['work_type']!r}")
+        for name, key in row.get("material_factors", {}).items():
+            if key not in factors:
+                raise ValueError(f"{row['candidate_id']}: unknown price factor {key!r} "
+                                 f"for material {name!r}")
         measures[row["candidate_id"]] = row
     table = data.get("existing_equipment", {})
     equipment = {}

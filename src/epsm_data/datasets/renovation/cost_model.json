@@ -703,7 +703,10 @@
       "candidate_id": "insulate_basement.ceiling_stone_wool_100",
       "work_type": "ceiling_boards",
       "extra_materials": [],
-      "note": ""
+      "note": "The board under the ceiling is priced at the stone wool batts rate, not the rigid facade board rate: a calibration check against price-book resource lines found ceiling and lining stone wool close to the batts rate (epsm_data#211). EPSM assumption.",
+      "material_factors": {
+        "Facade stone wool board": "material.stone_wool_batts"
+      }
     },
     {
       "candidate_id": "insulate_wall.interior_wood_fibre_70",

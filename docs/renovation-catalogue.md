@@ -283,6 +283,11 @@ cost = k_work × (1 + overhead) × (material × (1 + transport) + labour + plant
 | plant | m² of scaffold or roof access per driver unit, by work type | SEK per m² |
 | transport, overhead | 5 % of material; 15 % of the direct cost | shares |
 
+A measure row in `cost_model.json` can price one of its materials with another factor
+(`material_factors`), where the same material is used in a different form of work. The
+stone wool board under a basement ceiling is priced at the batts rate, not the rigid
+facade-board rate.
+
 ```python
 from epsm_data.renovation import load_cost_model
 model = load_cost_model()
