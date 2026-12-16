@@ -4,6 +4,12 @@
 
 ### New
 
+- A fetched EPD keeps every EN 15804+A2 indicator its dataset names without doubt
+  (ODP, AP, EP, POCP, ADP, WDP, the GWP parts and the primary-energy, secondary-material
+  and fresh-water indicators), beside the unchanged climate values.
+  `parse_ilcd_epd_indicators`, `load_resolved_indicators`, `save_resolved(indicators=)`
+  and the `INDICATORS` table are in `epsm_data.sources.epd`
+  ([#187](https://github.com/SB-Chalmers/epsm_data/issues/187)).
 - `epsm_data.municipalities.municipality_for_point(lon, lat)` finds the municipality
   that contains a point, offline, from SCB's municipality boundaries (CC0), and flags
   points near a boundary. `build_municipality_boundaries` refreshes the bundled file

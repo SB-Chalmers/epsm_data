@@ -111,6 +111,24 @@ Values are saved as one small JSON file per EPD in `~/.cache/epsm_data/epd`
 source cache identity changes so results stay traceable.
 `Catalogue.unresolved_epds` names any that are still missing.
 
+#### Indicators beyond climate
+
+A fetched EPD also keeps every EN 15804+A2 indicator the dataset names without doubt,
+beside the climate values: GWP-total, GWP-fossil, GWP-biogenic, GWP-luluc, ODP, AP,
+EP-freshwater, EP-marine, EP-terrestrial, POCP, ADPE, ADPF and WDP from its LCIA
+results, and PERE, PERM, PERT, PENRE, PENRM, PENRT, SM, RSF, NRSF and FW from its
+exchanges. `epsm_data.sources.epd.INDICATORS` lists each code with its name and unit.
+An indicator is read only when exactly one result or exchange names its code; one
+that is named twice, or has no module values, is left out and listed under
+`indicators_skipped` in the saved file. The values are converted to the reference's
+material unit like the climate values, and
+`epsm_data.sources.epd.load_resolved_indicators(identifier)` reads them back.
+`save_resolved(..., indicators={"AP": {"A1A3": ...}})` saves values you enter by hand.
+
+Boverket's climate database gives climate values only, so these indicators exist only
+for materials that use an EPD. epsm_lca reports the other materials as missing for
+those indicators rather than counting them as zero.
+
 Two EPD-based references have a public fallback, so results are complete before any
 fetch. The reference's name, method and first note say "fallback" while it is in use,
 and the EPD values replace it once saved:
