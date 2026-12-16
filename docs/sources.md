@@ -150,8 +150,8 @@ shower faucet at the same masses.
 
 ### Historic materials
 
-Three materials in the existing stock have no Boverket record. Open sources were
-searched for each (Boverket, ÖKOBAUDAT, CO2data, INIES and open LCA datasets):
+Three materials in the existing stock have no Boverket record. Boverket and ÖKOBAUDAT
+were searched for each:
 
 | Material | Carbon factor | Source |
 |---|---|---|
