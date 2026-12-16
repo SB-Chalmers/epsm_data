@@ -89,9 +89,12 @@ def test_legacy_catalogue_without_external_section_still_reports_missing_mapping
         material.pop("carbon_reference_id", None)
     authored = Catalogue(payload)
     assert not authored.carbon_references
-    assert authored.completeness("office_se01")["missing_values"] == (
+    # Every material that uses an external source loses it (the ÖKOBAUDAT wood
+    # shavings record is used in office SE.01 too).
+    assert set(authored.completeness("office_se01")["missing_values"]) == {
         f"materials.{SAND}.boverket_id",
-    )
+        "materials.material:d9698d5db7cf2fc0.boverket_id",
+    }
 
 
 def test_portable_and_nominal_exports_keep_proxy_source_and_unknown_modules():

@@ -12,6 +12,12 @@
   declared as needing no care (an EPSM assumption). Windows, ventilation, PV and water
   carbon stay missing until a public source is found
   ([#189](https://github.com/SB-Chalmers/epsm_data/issues/189)).
+- `tools/check_public_costs.py` compares the cost-centre model with the bundled public
+  example costs and writes the table in `docs/renovation-catalogue.md`. Where BeBo also
+  prices the job without the energy measure, the model is compared with that increment
+  too. The docs now state the cost basis: per-job contractor costs for a stated scope,
+  calibrated to Wikells, with the public examples as a range check
+  ([#209](https://github.com/SB-Chalmers/epsm_data/issues/209)).
 - The cost calibration counts compared items, not candidates: a candidate can be
   compared with more than one price-book post that describes the same work, so the
   basement ceiling and floor work types can be fitted. The calibration file's `fit`
@@ -259,6 +265,13 @@ import line changes, and there are no deprecated aliases
 
 ### Changed values
 
+- Soft wood-fibre board and wood shavings, two historic materials, now have carbon
+  factors from open ÖKOBAUDAT datasets (free of charge for all users and uses): the
+  generic wet-process wood fibre board (A1–A3 0.722 kg CO₂e/kg) and the Baufritz HOIZ
+  planer-shavings EPD (A1–A3 0.211, A4 0.027 kg CO₂e/kg), both on the GWP-GHG basis
+  (GWP-fossil plus GWP-luluc). Before, both were unknown. Historic coke-ash fill stays
+  unknown, listed as a known gap in [Sources](docs/sources.md#historic-materials)
+  ([#88](https://github.com/SB-Chalmers/epsm_data/issues/88)).
 - `epsm-catalogue --epd-fetch` saves a `0` in a module the EPD does not declare as
   unknown, not as zero. A module counts as declared when at least one result or exchange
   in the dataset gives it a non-zero value. For EPD-IES-0005222:003 (Tagene rock fines)

@@ -1,0 +1,29 @@
+ÖKOBAUDAT
+
+Files: oekobaudat-wood-fibre-board-wet.json
+         Holzfaserdämmplatte (Nassverfahren), generic dataset
+         c91aa879-2826-4078-8bfa-baae349549cb, version 20.26.070, Sphera Solutions GmbH
+       oekobaudat-baufritz-hoiz.json
+         Baufritz GaBi HOIZ Hobelspandämmung NA, BAU-EPD-Baufritz-2025-1-GaBi-Hoiz
+         bcf5c14e-f6c1-4a53-bfd0-32dd6b493028, version 00.00.010, Bau EPD GmbH
+Provider: ÖKOBAUDAT, published by the Federal Institute for Research on Building,
+          Urban Affairs and Spatial Development (BBSR) for the Federal Ministry for
+          Housing, Urban Development and Building (BMWSB), Germany
+Source: https://www.oekobaudat.de
+Terms: https://www.oekobaudat.de/en/guidance/data-users.html
+
+Both datasets state the licence type "Free of charge for all users and uses".
+ÖKOBAUDAT's terms of use say the BMWSB provides the data free of charge and without
+restrictions, and that free distribution of unmodified data is permitted provided
+the source is named. BMWSB and BBSR take no responsibility for the accuracy of the
+data.
+
+The files copy the published GWP-fossil and GWP-luluc values unchanged and add
+their sum per kg as the catalogue factor; the derivation is stated in each record.
+
+Required attribution:
+    Source: ÖKOBAUDAT (www.oekobaudat.de), datasets c91aa879-2826-4078-8bfa-baae349549cb
+    (Sphera Solutions GmbH) and bcf5c14e-f6c1-4a53-bfd0-32dd6b493028
+    (Bau EPD GmbH, BAU-EPD-Baufritz-2025-1-GaBi-Hoiz).
+
+This data is not covered by the MIT licence of epsm_data.
