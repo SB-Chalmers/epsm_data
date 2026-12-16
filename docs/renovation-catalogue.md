@@ -319,7 +319,13 @@ with estimates rebuilt from the price book's resource lines (`COMPOSITES`): the 
 for the same layers and tasks, with material scaled to the candidate's thickness and
 labour kept, plus the posts' own overhead share. The tool also prints, without storing
 it, how the price book's material cost per m³ compares with the model's material price
-factors where three or more lines price the same material. Work types with fewer items are pooled within a group of similar work (exterior insulation,
+factors where three or more lines price the same material. It also checks whether the model ranks
+the candidates like the price book, each priced on the same reference building. On the
+2026-10 edition (11 candidates): Spearman 0.69 uncalibrated and 0.96 calibrated, with 2
+of 55 pairs in a different order. The factors were fitted to the same items, so this
+shows the fit working rather than an independent test. The price book gives several
+candidates of one measure the same price (insulation thicknesses, the two lower-grade
+windows), because they map to one post; the model orders those by quantity. Work types with fewer items are pooled within a group of similar work (exterior insulation,
 interior insulation, windows, building services) and share one factor when together
 they reach the minimum; otherwise they stay at 1.0. A factor whose items disagree by
 more than a factor of three (highest over lowest ratio, `--max-spread`) also stays at
