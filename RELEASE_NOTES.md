@@ -190,6 +190,11 @@ import line changes, and there are no deprecated aliases
 
 ### Documentation
 
+- [Sources: Licensed data](docs/sources.md#licensed-data) sets out in one place how
+  licensed values are handled: none ship, EPD values are fetched onto your machine,
+  Wikells stays with the licence holder apart from rounded calibration factors, and a
+  missing value means incomplete, never zero
+  ([#91](https://github.com/SB-Chalmers/epsm_data/issues/91)).
 - The ventilation era defaults and heat-recovery values now cite their sources where
   public ones exist: residential defaults up to 2005 follow Boverket's BETSI stock
   inspection, and the 0.75 and 0.80 recovery values are set against the EU minimum
@@ -240,6 +245,11 @@ import line changes, and there are no deprecated aliases
 
 ### Changed values
 
+- `epsm-catalogue --epd-fetch` saves a `0` in a module the EPD does not declare as
+  unknown, not as zero. A module counts as declared when at least one result or exchange
+  in the dataset gives it a non-zero value. For EPD-IES-0005222:003 (Tagene rock fines)
+  this turns A4 and C2 to C4 from 0 into unknown; fetch again to update a saved file
+  ([#202](https://github.com/SB-Chalmers/epsm_data/issues/202)).
 - Exterior wall insulation (`insulate_wall.stone_wool_100` and `.stone_wool_200`) now
   installs a 20 mm lime-cement render (Boverket 6000000091, 36 kg per m2) outside the
   stone wool board. Before, only the board was inventoried, while the price and the
