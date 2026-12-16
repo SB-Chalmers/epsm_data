@@ -41,11 +41,35 @@ PROXY_NOTES = {
 # calibration compares the candidate with each of them as well, so that a work type with
 # few candidates can still rest on three or more price-book items. The overlay itself
 # keeps one estimate per key and does not use them.
-ALTERNATIVES = {
-    # Underside insulation with a new board ceiling on an existing timber floor.
-    "insulate_basement.ceiling_stone_wool_100": (("9.029", "element_area_m2"),),
-    # Insulating screed on an existing slab.
-    "insulate_basement/GROUND_FLOOR": (("4.009", "element_area_m2"),),
+ALTERNATIVES = {}
+# Where no post has a candidate's build-up, the calibration rebuilds it from resource
+# lines instead: each variant is a list of (post, line row, factor) whose material cost is
+# scaled by ``factor`` (the candidate's layer thickness over the line's), while labour and
+# subcontracted cost are kept as they are. The candidate is then compared with these
+# variants and not with whole posts. Line costs are per unit of their post (m2 here).
+COMPOSITES = {
+    # Stone wool board 100 mm fixed to the underside of a basement ceiling.
+    "insulate_basement.ceiling_stone_wool_100": (
+        (("9.028", 8, 1.0),),                      # 100 board fixed from below (EPS board)
+        (("9.029", 6, 1.0), ("9.029", 7, 100 / 45)),  # battens and stone wool board
+        (("9.031", 1, 1.0),),                      # 100 stone wool on a timber floor
+    ),
+    # EPS 45 mm and a 50 mm screed on an existing slab.
+    "insulate_basement.floor_eps_45_screed_50": (
+        (("4.022", 5, 45 / 100), ("9.025", 3, 1.0)),   # EPS on slab, 50 overlay concrete
+        (("9.028", 8, 45 / 100), ("9.025", 3, 1.0)),   # EPS board, 50 overlay concrete
+        (("4.022", 5, 45 / 100), ("4.009", 1, 50 / 30)),  # EPS on slab, levelling screed
+    ),
+}
+# Resource lines that price one of the model's material factors, with the line's layer
+# thickness in metres. Used for a report of SEK per m3 against the model's factors.
+MATERIAL_LINES = {
+    "material.stone_wool_batts": (("7.029", 8, 0.045), ("7.031", 4, 0.070),
+                                  ("6.004", 8, 0.070), ("6.005", 6, 0.095),
+                                  ("9.029", 7, 0.045), ("9.031", 1, 0.100)),
+    "material.gypsum_board": (("7.029", 9, 0.013), ("7.031", 7, 0.013), ("6.004", 9, 0.013),
+                              ("6.005", 8, 0.013), ("9.032", 6, 0.013)),
+    "material.eps": (("4.022", 5, 0.100), ("9.028", 8, 0.100), ("11.024", 3, 0.100)),
 }
 WINDOW_STANDARD, WINDOW_LOW_ENERGY, WINDOW_REMOVAL = "16.029", "16.031", "16.001"
 LOW_ENERGY_U = 0.85
@@ -121,6 +145,64 @@ def build_overlay(export):
         notes=["Wikells ROT prices ventilation installation as a zero subcontractor placeholder "
                "(20.004 LUFT); only builder-side terminals are priced."])
     return overlay
+
+
+def resources(path):
+    """Resource lines by (post code, row); costs and hours are per unit of the post."""
+    workbook = openpyxl.load_workbook(path, read_only=True)
+    if "Resources" not in workbook.sheetnames:
+        return {}
+    rows = list(workbook["Resources"].iter_rows(values_only=True))
+    header = rows[0]
+    return {(row[header.index("Code")], row[header.index("Row")]): dict(zip(header, row))
+            for row in rows[1:]}
+
+
+def composite(posts, lines, parts, driver="element_area_m2"):
+    """A price-book estimate rebuilt from resource lines, with the posts' own overhead."""
+    material = labour = hours = subcontractor = 0.0
+    shares = []
+    for code, row, factor in parts:
+        line, post = lines[(code, row)], posts[code]
+        material += (line["Material_SEK"] or 0.0) * factor
+        line_hours = line["Labour_h"] or 0.0
+        hours += line_hours
+        if post["Labour_h"]:
+            labour += line_hours * post["Labour_SEK"] / post["Labour_h"]
+        subcontractor += line["Subcontractor_SEK"] or 0.0
+        direct = post.get("Direct_cost_SEK") or sum(
+            post[c] or 0.0 for c in ("Material_SEK", "Labour_SEK", "Subcontractor_SEK"))
+        if direct:
+            shares.append((post["Overhead_SEK"] or 0.0) / direct)
+    overhead = (material + labour + subcontractor) * (statistics.mean(shares) if shares else 0.0)
+    source = f"{DATABASE} resource lines"
+    items = []
+    for category, value in (("material", material), ("labour", labour),
+                            ("subcontractor", subcontractor), ("overhead", overhead)):
+        if value > 0:
+            item = {"category": category, "rate": round(value, 2), "driver": driver,
+                    "description": "Rebuilt from resource lines", "source": source}
+            if category == "labour":
+                item["labour_hours"] = round(hours, 4)
+            items.append(item)
+    return estimate(items, notes=["Rebuilt from price-book resource lines for the calibration."])
+
+
+def build_composites(export):
+    """The rebuilt estimates per candidate, for the calibration only."""
+    posts, _ = measures(export)
+    lines = resources(export)
+    return {key: [composite(posts, lines, parts) for parts in variants]
+            for key, variants in COMPOSITES.items()
+            if all((code, row) in lines for parts in variants for code, row, _ in parts)}
+
+
+def material_prices(export):
+    """Price-book material cost per m3 of finished layer, per model material factor."""
+    lines = resources(export)
+    return {key: [(lines[(code, row)]["Material_SEK"] or 0.0) / thickness
+                  for code, row, thickness in entries if (code, row) in lines]
+            for key, entries in MATERIAL_LINES.items()}
 
 
 def build_alternatives(export):
