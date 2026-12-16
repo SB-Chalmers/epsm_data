@@ -225,6 +225,47 @@ maintenance anyway, the same table prices the work without the energy measure
 (3,200 SEK per m2 of facade, 3,700 SEK per m2 of window), and the difference is what
 the energy measure adds.
 
+### Cost basis and the public range check
+
+EPSM's costs are per-job contractor costs for a stated scope: the added layers, the new
+window or the installed unit, priced the same way for every measure so that packages
+can be compared. They come from the cost-centre model below, calibrated to the Wikells
+price book. The split between the cost of the energy measure and work that would be
+done anyway (a facade that is due for new render) is not made yet; the full cost of the
+stated scope is used.
+
+The public example costs above are one figure per measure for a typical multi-family
+job, so they are a range check, not a target. Where BeBo also prices the job without
+the energy measure, the model's scope should lie between that increment and the whole
+job. `python tools/check_public_costs.py --write` regenerates this table from public
+data only (model price divided by public price, at the model's price year):
+
+<!-- public-check:start -->
+| Candidate | Work type | Model / public, uncalibrated | Model / public, calibrated | Model / energy-measure increment |
+|---|---|---|---|---|
+| `insulate_wall.stone_wool_100` | facade_board_render | 0.45 | 0.38 | 2.14 |
+| `insulate_wall.stone_wool_200` | facade_board_render | 0.53 | 0.45 | 2.51 |
+| `insulate_roof.attic_loose_glass_wool_200` | attic_blow_loose_fill | 0.47 | 0.62 |  |
+| `insulate_roof.attic_loose_stone_wool_300` | attic_blow_loose_fill | 0.72 | 0.94 |  |
+| `insulate_roof.attic_loose_glass_wool_500` | attic_blow_loose_fill | 0.97 | 1.27 |  |
+| `insulate_roof.attic_cellulose_300` | attic_blow_loose_fill | 0.64 | 0.83 |  |
+| `insulate_roof.attic_wood_fibre_300` | attic_blow_loose_fill | 0.89 | 1.16 |  |
+| `replace_window.u_1_22` | window_replacement | 0.76 | 1.52 | 3.22 |
+| `replace_window.u_0_90` | window_replacement | 0.93 | 1.86 | 3.94 |
+| `replace_window.u_0_76` | window_replacement | 1.10 | 2.20 | 4.66 |
+| `upgrade_window.insulating_glass_inner_sash` | window_glazing_upgrade (not fitted) | 0.25 | 0.25 | 0.61 |
+| `install_heat_pump.air_water` | heat_pump_install (not fitted) | 1.04 | 1.04 |  |
+| `install_pv.roof_south_15` | pv_install (not fitted) | 1.21 | 1.21 |  |
+| `reduce_dhw.low_flow_fittings` | fittings_swap (not fitted) | 0.54 | 0.54 |  |
+<!-- public-check:end -->
+
+The facade candidates lie inside their range: more than the insulation increment,
+because they include new render, and less than the whole facade renovation. Attic loose
+fill is close to the public example. Window replacement, calibrated, is 1.5 to 2.2 times
+the BeBo example; the price book prices single windows with removal, while the BeBo
+figure is a whole-building job. The insulating-glass upgrade has no price-book item and
+is well below its public example.
+
 ### Cost-centre model
 
 `load_cost_model()` prices every candidate from public quantities and price factors,
@@ -279,8 +320,8 @@ The tool prints, and with `--write` stores, only the factors rounded to two sign
 figures, the edition they were fitted to, each factor's basis (own items or a pool),
 the number of candidates and items and the width of their spread. No price, hour, item text or
 single item's ratio is printed or stored. An estimate's first note says
-`(uncalibrated)` when its own work type was not fitted. The public example costs in the table
-above stay as a check on the model. To use your own figures, copy either file, change
+`(uncalibrated)` when its own work type was not fitted. The public example costs stay as
+a range check on the model (see [Cost basis and the public range check](#cost-basis-and-the-public-range-check)). To use your own figures, copy either file, change
 rows and pass the copies: `load_cost_model(path, calibration=...)`.
 
 ### Existing equipment: removal and like-for-like replacement
