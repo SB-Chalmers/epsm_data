@@ -250,10 +250,15 @@ class CostModel:
         if payload.kind == "layer_addition":
             if not payload.components:
                 raise ValueError(f"{candidate.candidate_id}: payload is not resolved")
+            # Layers whose price is one of the measure's extra rows, such as a render
+            # system priced per m² of facade.
+            covered = set(spec.get("layers_in_extra_materials", ()))
             for component in payload.components:
                 for slot in component.layers:
                     for share in slot.layer.materials:
                         name = share.material.name
+                        if name in covered:
+                            continue
                         if name not in self.materials:
                             raise KeyError(f"{candidate.candidate_id}: no price factor mapped "
                                            f"for material {name!r}")
