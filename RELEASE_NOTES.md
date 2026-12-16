@@ -4,6 +4,9 @@
 
 ### New
 
+- The cost calibration reports how the model ranks candidates against the price book
+  on a reference building (Spearman's rho, swapped pairs, largest rank shift)
+  ([#214](https://github.com/SB-Chalmers/epsm_data/issues/214)).
 - A cost-model measure can price a material with another factor (`material_factors`).
   The basement ceiling's stone wool board is priced at the batts rate instead of the
   facade-board rate, and its calibration factor is refitted with it
