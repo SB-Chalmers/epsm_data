@@ -321,8 +321,9 @@ labour kept, plus the posts' own overhead share. The tool also prints, without s
 it, how the price book's material cost per m³ compares with the model's material price
 factors where three or more lines price the same material. It also checks whether the model ranks
 the candidates like the price book, each priced on the same reference building. On the
-2026-10 edition (11 candidates): Spearman 0.69 uncalibrated and 0.96 calibrated, with 2
-of 55 pairs in a different order. The factors were fitted to the same items, so this
+2026-10 edition (11 candidates, the basement floor priced by its rebuilt estimate):
+Spearman 0.72 uncalibrated and 0.98 calibrated, no pair in a different order and no
+candidate more than one rank away. The factors were fitted to the same items, so this
 shows the fit working rather than an independent test. The price book gives several
 candidates of one measure the same price (insulation thicknesses, the two lower-grade
 windows), because they map to one post; the model orders those by quantity. Work types with fewer items are pooled within a group of similar work (exterior insulation,
