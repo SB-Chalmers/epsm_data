@@ -12,6 +12,12 @@
   declared as needing no care (an EPSM assumption). Windows, ventilation, PV and water
   carbon stay missing until a public source is found
   ([#189](https://github.com/SB-Chalmers/epsm_data/issues/189)).
+- A fetched EPD keeps every EN 15804+A2 indicator its dataset names without doubt
+  (ODP, AP, EP, POCP, ADP, WDP, the GWP parts and the primary-energy, secondary-material
+  and fresh-water indicators), beside the unchanged climate values.
+  `parse_ilcd_epd_indicators`, `load_resolved_indicators`, `save_resolved(indicators=)`
+  and the `INDICATORS` table are in `epsm_data.sources.epd`
+  ([#187](https://github.com/SB-Chalmers/epsm_data/issues/187)).
 - `epsm_data.municipalities.municipality_for_point(lon, lat)` finds the municipality
   that contains a point, offline, from SCB's municipality boundaries (CC0), and flags
   points near a boundary. `build_municipality_boundaries` refreshes the bundled file
@@ -40,6 +46,11 @@
   pooled within a group of similar work or stay at 1.0, and the stored fit no longer
   holds the lowest and highest ratio, so no stored figure gives back one item's price.
   An estimate says `(uncalibrated)` when its own work type was not fitted (#170).
+- The cost model is calibrated to Wikells Sektionsdata ROT 2026-10-01 under the
+  three-item rule: `k_work` is 0.85 for facade boards (render and brick) and roof boards
+  above the deck (pooled as exterior insulation), 1.3 for blown loose fill in the attic
+  and 1.4 for interior lining. The other work types have fewer than three items and stay
+  at 1.0. Pass `k_work=1.0` to `estimate()` for the uncalibrated model.
 - Two EPD-based references have a climate value on a fresh install. Until its EPD is
   fetched, loose glass wool uses Boverket's generic record for glass wool blown onto an
   attic floor, and the low-flow fitting set uses 0.26 kg CO2e per m2 for A1–A3 from
@@ -186,6 +197,14 @@ import line changes, and there are no deprecated aliases
 | `facade_assumptions`, `heating_delivery_template`, `ventilation_fan_power`, `ventilation_template_id`, `ventilation_templates` | `epsm_data.templates.<name>` |
 
 ### Documentation
+
+- The ventilation era defaults and heat-recovery values now cite their sources where
+  public ones exist: residential defaults up to 2005 follow Boverket's BETSI stock
+  inspection, and the 0.75 and 0.80 recovery values are set against the EU minimum
+  rated efficiency for heat recovery units (Regulation (EU) No 1253/2014). The premises
+  defaults, the residential FTX default from 2006 and recovery for units before 2006
+  stay labelled as EPSM assumptions. No value changes
+  ([#82](https://github.com/SB-Chalmers/epsm_data/issues/82)).
 
 - The ventilation templates say which heat-recovery values are assumptions (0.60 and
   0.75 for older FTX, and the recovery of an observed FTX before 2022) and which have
