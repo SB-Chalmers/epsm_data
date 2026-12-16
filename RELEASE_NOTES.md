@@ -12,6 +12,10 @@
   declared as needing no care (an EPSM assumption). Windows, ventilation, PV and water
   carbon stay missing until a public source is found
   ([#189](https://github.com/SB-Chalmers/epsm_data/issues/189)).
+- The cost calibration can rebuild a candidate's build-up from price-book resource
+  lines when no whole post matches it (basement ceiling and floor), and prints a check
+  of the model's material price factors per m³ against the price book's lines
+  ([#208](https://github.com/SB-Chalmers/epsm_data/issues/208)).
 - `tools/check_public_costs.py` compares the cost-centre model with the bundled public
   example costs and writes the table in `docs/renovation-catalogue.md`. Where BeBo also
   prices the job without the energy measure, the model is compared with that increment

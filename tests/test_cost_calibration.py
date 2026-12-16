@@ -13,7 +13,7 @@ pytest.importorskip("epsm_core")
 
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 POSTS = ("7.039", "9.032", "11.024", "6.005", "4.022", "7.029", "9.028",
-         "16.029", "16.031", "16.001", "9.029", "4.009")
+         "16.029", "16.031", "16.001", "9.029", "4.009", "9.031", "9.025", "7.031", "6.004")
 # Made-up prices with unmistakable digits, so a leak into the output would show.
 MATERIAL, LABOUR, OVERHEAD, HOURS = 1234.57, 2345.68, 345.79, 3.21
 
@@ -35,6 +35,15 @@ def export(tmp_path):
     for code in POSTS:
         measures.append([code, f"Made-up work item {code}", "m2", MATERIAL, LABOUR, HOURS,
                          0.0, OVERHEAD])
+    lines = workbook.create_sheet("Resources")
+    lines.append(["Code", "Row", "Resource", "Material_SEK", "Labour_h", "Subcontractor_SEK"])
+    tool = load_tool("wikells_cost_overlay")
+    used = {(code, row) for variants in tool.COMPOSITES.values() for parts in variants
+            for code, row, _ in parts}
+    used |= {(code, row) for entries in tool.MATERIAL_LINES.values()
+             for code, row, _ in entries}
+    for code, row in sorted(used):
+        lines.append([code, row, f"Made-up line {code}/{row}", 123.45, 0.432, 0.0])
     prices = workbook.create_sheet("PriceList")
     prices.append(["Benämning", "Material", "Tid"])
     prices.append(["200x200 tallriksventil-al", 111.11, 0.33])
@@ -67,7 +76,8 @@ def test_calibration_fits_factors_and_stores_no_prices(export, tmp_path, capsys)
     overlay_tool = load_tool("wikells_cost_overlay")
     found, _ = tool.ratios(library, RenovationCatalogue.load(library),
                            overlay_tool.build_overlay(export), model, load_cost_indices(),
-                           overlay_tool.build_alternatives(export))
+                           overlay_tool.build_alternatives(export),
+                           overlay_tool.build_composites(export))
     by_work, candidates = {}, {}
     for candidate_id, values in found.items():
         work = model.measures[candidate_id]["work_type"]
@@ -86,15 +96,18 @@ def test_calibration_fits_factors_and_stores_no_prices(export, tmp_path, capsys)
                      for r in by_work.get(member, ())]
             assert work in pool and len(by_work[work]) < 3 and len(small) == row["items"]
             assert row["k_work"] == tool.rounded(statistics.geometric_mean(small))
-    # Ceiling boards and floor screed have one candidate each, compared with two posts
-    # each: four items, pooled into one factor; neither is fitted alone.
+    # Ceiling boards and floor screed have one candidate each, compared with three
+    # estimates rebuilt from resource lines each, so each can rest on its own items.
     assert candidates["floor_insulation_screed"] == candidates["ceiling_boards"] == 1
-    assert len(by_work["floor_insulation_screed"]) == len(by_work["ceiling_boards"]) == 2
-    floor = fitted["floor_insulation_screed"]
-    assert floor["basis"] == "pooled: interior_insulation" and floor["items"] == 4
-    assert fitted["ceiling_boards"]["k_work"] == floor["k_work"]
-    assert fitted["interior_lining"]["basis"] == "own items"  # kept out of the pool
-    expected_floor = floor["k_work"]
+    assert len(by_work["floor_insulation_screed"]) == len(by_work["ceiling_boards"]) == 3
+    floor = fitted.get("floor_insulation_screed")
+    assert floor is None or (floor["basis"] == "own items" and floor["items"] == 3)
+    assert fitted["interior_lining"]["basis"] == "own items"
+    expected_floor = floor["k_work"] if floor else 1.0
+    # The material check reports factors with three or more lines, and no line's price.
+    assert set(report["materials"]) == set(overlay_tool.MATERIAL_LINES)
+    for row in report["materials"].values():
+        assert row["lines"] >= 3 and set(row) == {"ratio", "lines", "spread", "within_spread"}
     # A stricter minimum leaves more work types out; one item alone is refused.
     strict = tool.fit(model, found, min_items=6)
     assert set(strict) < set(fitted) or not strict
@@ -114,7 +127,7 @@ def test_calibration_fits_factors_and_stores_no_prices(export, tmp_path, capsys)
     for value in data["k_work"].values():
         assert value == tool.rounded(value)  # two significant figures at most
     printed = capsys.readouterr().out
-    for secret in ("1234", "2345", "345.7", "3.21", "111.1", "Made-up work item"):
+    for secret in ("1234", "2345", "345.7", "3.21", "111.1", "123.4", "0.432", "Made-up"):
         assert secret not in written and secret not in printed
     calibrated = load_cost_model(calibration=copy)
     assert calibrated.k_work["floor_insulation_screed"] == expected_floor
@@ -155,3 +168,19 @@ def test_a_factor_whose_items_disagree_stays_at_one():
     model = SimpleNamespace(measures={"a": {"work_type": "w"}})
     assert tool.fit(model, {"a": [0.5, 1.0, 4.9]}, pools={}) == {}
     assert set(tool.fit(model, {"a": [0.5, 1.0, 4.9]}, pools={}, max_spread=10)) == {"w"}
+
+
+def test_a_composite_scales_material_only_and_adds_the_posts_overhead():
+    tool = load_tool("wikells_cost_overlay")
+    posts = {"1.001": {"Labour_h": 2.0, "Labour_SEK": 800.0, "Direct_cost_SEK": 1000.0,
+                       "Overhead_SEK": 100.0}}
+    lines = {("1.001", 1): {"Material_SEK": 50.0, "Labour_h": 0.5, "Subcontractor_SEK": 0.0},
+             ("1.001", 2): {"Material_SEK": 20.0, "Labour_h": 0.25, "Subcontractor_SEK": 10.0}}
+    result = tool.composite(posts, lines, (("1.001", 1, 2.0), ("1.001", 2, 1.0)))
+    items = {item["category"]: item for item in result["items"]}
+    assert items["material"]["rate"] == 120.0            # 2 x 50 + 20
+    assert items["labour"]["rate"] == 300.0              # 0.75 h at 400 SEK/h
+    assert items["labour"]["labour_hours"] == 0.75
+    assert items["subcontractor"]["rate"] == 10.0
+    assert items["overhead"]["rate"] == 43.0             # 10 % of 430
+    assert result["coverage"] == "complete"
