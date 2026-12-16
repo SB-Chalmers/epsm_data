@@ -104,6 +104,10 @@ def test_calibration_fits_factors_and_stores_no_prices(export, tmp_path, capsys)
     assert floor is None or (floor["basis"] == "own items" and floor["items"] == 3)
     assert fitted["interior_lining"]["basis"] == "own items"
     expected_floor = floor["k_work"] if floor else 1.0
+    # The ranking check gives rank statistics only.
+    for row in report["ranking"].values():
+        assert set(row) == {"candidates", "spearman", "pairs_swapped", "largest_rank_shift"}
+        assert row["candidates"] >= 10
     # The material check reports factors with three or more lines, and no line's price.
     assert set(report["materials"]) == set(overlay_tool.MATERIAL_LINES)
     for row in report["materials"].values():
@@ -184,3 +188,12 @@ def test_a_composite_scales_material_only_and_adds_the_posts_overhead():
     assert items["subcontractor"]["rate"] == 10.0
     assert items["overhead"]["rate"] == 43.0             # 10 % of 430
     assert result["coverage"] == "complete"
+
+
+def test_rank_agreement():
+    tool = load_tool("calibrate_cost_model")
+    same = tool.rank_agreement([1, 2, 3, 4], [10, 20, 30, 40])
+    assert same == {"candidates": 4, "spearman": 1.0, "pairs_swapped": 0.0,
+                    "largest_rank_shift": 0}
+    swapped = tool.rank_agreement([1, 2, 3, 4], [20, 10, 30, 40])
+    assert swapped["pairs_swapped"] == round(1 / 6, 2) and swapped["largest_rank_shift"] == 1
