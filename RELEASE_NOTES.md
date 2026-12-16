@@ -240,6 +240,11 @@ import line changes, and there are no deprecated aliases
 
 ### Changed values
 
+- `evidence/swedish_product_inventory.json` no longer copies GWP figures from EPD Norge
+  (NEPD-4340-3565-EN) or EPD Danmark (MD-22046-EN). Like EPD International, their figures
+  are not redistributed: the EPD numbers and links stay, and the thermal values that cite
+  these EPDs are unchanged. Neither figure was used in any calculation
+  ([#85](https://github.com/SB-Chalmers/epsm_data/issues/85)).
 - Exterior wall insulation (`insulate_wall.stone_wool_100` and `.stone_wool_200`) now
   installs a 20 mm lime-cement render (Boverket 6000000091, 36 kg per m2) outside the
   stone wool board. Before, only the board was inventoried, while the price and the
