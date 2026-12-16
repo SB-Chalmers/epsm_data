@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Ventilation templates for every archetype configuration, read by epsm_core through BuildingArchetype.hvac_template. Any archetype may use any system: a building's observed system (for example its EPC ventilation type) selects the template, and the era default applies only when no observed system is known. Airflow only: operating profiles supply occupied ventilation rates and envelope_performance supplies infiltration.",
-  "basis": "EPSM assumption from typical Swedish practice: self-draught (S) in older buildings, mechanical exhaust (F) as the residential norm from the 1960s-1970s, supply/exhaust (FT) in 1960s-1970s premises, and heat recovery (FTX) in premises from the 1980s and in most new construction after the 2006 energy rules. The era default is used only when a building's own ventilation system is unknown. Advanced renovation installs FTX; Standard renovation keeps the existing system. Not measured stock shares.",
+  "basis": "Residential era defaults up to 2005 follow BETSI, Boverket's 2007-2008 inspection of a representative stock sample (Boverket (2010), Energi i bebyggelsen - tekniska egenskaper och beräkningar: resultat från projektet BETSI, summary p. 11 and section 2.2.7): in single-family houses built before 1976 self-draught (S) dominates and later houses almost all have mechanical ventilation (F, often with an exhaust-air heat pump); in multi-family buildings just under half of those built before 1961 have self-draught, later ones almost exclusively mechanical ventilation, about 60 % mechanical exhaust and FTX in about 15 % of heated floor area. EPSM gives each era its most common type, so a share of buildings has another system. EPSM assumptions without a stock source: supply/exhaust (FT) and heat recovery (FTX) in premises (BETSI recorded system types in premises but published no shares by era), and FTX as the residential default from 2006 (BETSI's sample ends in 2005). The era default is used only when a building's own ventilation system is unknown. Advanced renovation installs FTX; Standard renovation keeps the existing system.",
   "templates": {
     "epsm.ventilation.S": {
       "airflow": {
@@ -31,21 +31,21 @@
         "topology": "FTX",
         "sensible_recovery_effectiveness": 0.6
       },
-      "note": "Early heat recovery (cross-flow plate or run-around coil), effectiveness 0.6: an EPSM period assumption, not from a cited source. The same value is the in-use recovery for SE.07, which is sourced (see se07_note)."
+      "note": "Early heat recovery (cross-flow plate or run-around coil), effectiveness 0.6: an EPSM period assumption for units before 2006; no public source gives in-use recovery by installation period. The same value is the in-use recovery for SE.07, which is sourced (see se07_note)."
     },
     "epsm.ventilation.FTX_075": {
       "airflow": {
         "topology": "FTX",
         "sensible_recovery_effectiveness": 0.75
       },
-      "note": "Rotary or counter-flow recovery 2006-2021, effectiveness 0.75: an EPSM period assumption, not from a cited source. It lies within the field range in se07_note (BeBo 2016 median about 0.70)."
+      "note": "Rotary or counter-flow recovery 2006-2021, effectiveness 0.75. For units placed on the market from 2018 it matches the EU minimum rated thermal efficiency of 73 % for heat recovery in non-residential bidirectional units (67 % from 2016; Commission Regulation (EU) No 1253/2014 (ecodesign of ventilation units), Annex III); residential units have no minimum there. For 2006-2015 it is an EPSM assumption. It lies within the field range in se07_note (BeBo 2016 median about 0.70)."
     },
     "epsm.ventilation.FTX_080": {
       "airflow": {
         "topology": "FTX",
         "sensible_recovery_effectiveness": 0.8
       },
-      "note": "Current rated recovery for new units and advanced renovation, effectiveness 0.8: the rated value of new units noted in se07_note; in-use recovery is lower."
+      "note": "Current rated recovery for new units and advanced renovation, effectiveness 0.8: the rated value of new units noted in se07_note, above the EU minimum of 73 % (Commission Regulation (EU) No 1253/2014 (ecodesign of ventilation units), Annex III); in-use recovery is lower."
     }
   },
   "renovation": {
@@ -114,7 +114,7 @@
     }
   },
   "se07_note": "SE.07 (2022 onwards) uses an in-use FTX heat recovery of 0.60 for every building type, both as the era default and for an observed FTX. Rated recovery of new units is about 0.80, but field studies find lower values in use because of leakage, defrost and imbalance: about 60 % in situ (REHVA Journal large-scale residential analysis, citing Merzkirch et al., Faes et al. and Knoll et al.), 0.65 +/- 0.24 for retrofitted residential MVHR, no clear heat-demand difference between exhaust and heat recovery outside sub-zero weather in a modern Swedish single-family house with a ground-source heat pump (Energy and Buildings 2025, S0378778825000593), and BeBo 2016 multi-family flow-corrected 0.49-0.92 (median about 0.70). Advanced renovation still installs FTX 0.80. See docs/validation.md.",
-  "observed_rule": "An observed S, F or FT system is used as-is in Existing and Standard. An observed FTX is assumed retrofitted (0.75) in buildings before 1976, original early recovery (0.60) in 1976-2005, and period recovery from 2006. These assignments are EPSM assumptions with no cited source. Advanced always installs FTX 0.80. SE.07 uses in-use 0.60 for every type (observed_ftx_by_category_era).",
+  "observed_rule": "An observed S, F or FT system is used as-is in Existing and Standard. An observed FTX is assumed retrofitted (0.75) in buildings before 1976, original early recovery (0.60) in 1976-2005, and period recovery from 2006. These assignments are EPSM assumptions: no public source gives the recovery of installed FTX units by building age. Advanced always installs FTX 0.80. SE.07 uses in-use 0.60 for every type (observed_ftx_by_category_era).",
   "fan_power": {
     "unit": "W per l/s, equal to kW per m3/s (SFP)",
     "basis": "Boverket's general advice on the specific fan power a ventilation system should not exceed at its design airflow. EPSM uses the ceiling as the system's fan power where no measured value is known. Fans installed before the advice existed (2006) get the older values as an assumption; measured SFP can be higher or lower. Self-draught (S) has no fans.",

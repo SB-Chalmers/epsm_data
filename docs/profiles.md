@@ -251,12 +251,22 @@ pump is a heating-system input.
 SE.07 uses 0.60, the recovery measured in use, rather than the rated 0.80 of new
 units; the sources are in the `se07_note` of `ventilation_templates.json`.
 The Standard renovation keeps the existing system. Advanced installs FTX 0.80.
-These are period assumptions from typical Swedish practice, not measured stock
-shares. The recovery values 0.60 and 0.75 for older FTX, and the recovery given to an
-observed FTX before 2022, are assumptions too; only the SE.07 in-use 0.60 and the rated
-0.80 of new units have cited sources. Checking the era defaults against the ventilation
-types in the energy-declaration register is open
-([#82](https://github.com/SB-Chalmers/epsm_data/issues/82)). The rules are in
+The residential era defaults up to 2005 follow BETSI, Boverket's inspection of a
+representative stock sample in 2007-2008 (*Energi i bebyggelsen*, 2010): self-draught
+dominates in houses built before 1976 and in just under half of multi-family buildings
+built before 1961; later residential buildings almost all have mechanical exhaust, and FTX
+serves about 15 % of multi-family floor area. Each era gets its most common type, so some
+buildings have another system. The premises defaults and the residential FTX default
+from 2006 are EPSM assumptions: BETSI published no shares for premises and its sample
+ends in 2005.
+
+Recovery values: the rated 0.80 of new units and the SE.07 in-use 0.60 have cited
+sources. 0.75 matches the EU minimum rated efficiency of 73 % for non-residential heat
+recovery units sold from 2018 (67 % from 2016, Regulation (EU) No 1253/2014); for
+2006-2015 units it is an assumption. 0.60 for units before 2006, and the recovery given to
+an observed FTX before 2022, are assumptions: no public source gives in-use recovery by
+installation period. A check against the ventilation types in the energy-declaration
+register needs the register data (lab machine). The rules are in
 `datasets/profiles/ventilation_templates.json`.
 
 ### Fan power
