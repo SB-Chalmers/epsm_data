@@ -7,7 +7,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 name = "epsm_data"
 # Keep in step with src/epsm_data/_version.py (a unit test checks).
-version = "0.9.0rc2"
+version = "0.10.0"
 description = "Building archetype data library for energy performance and stock modelling"
 readme = "README.md"
 authors = [{name = "Sanjay Somanath"}]

@@ -34,7 +34,7 @@ assessment to `epsm_lca`; stock records to `epsm_db`.
 Requires Python 3.11 or newer. Install a release from its tag:
 
 ```sh
-python -m pip install "epsm_data @ git+https://github.com/SB-Chalmers/epsm_data@v0.8.0"
+python -m pip install "epsm_data @ git+https://github.com/SB-Chalmers/epsm_data@v0.10.0"
 ```
 
 Or install from a checkout:

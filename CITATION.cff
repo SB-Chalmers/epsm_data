@@ -17,7 +17,7 @@ authors:
     given-names: Johan
 repository-code: "https://github.com/SB-Chalmers/epsm_data"
 license: MIT
-version: 0.8.0
+version: 0.10.0
 date-released: 2026-11-21
 keywords:
   - urban building energy modelling
