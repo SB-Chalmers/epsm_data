@@ -185,6 +185,64 @@ def material_report(model, prices, indices, *, min_items=MIN_ITEMS, max_spread=M
     return report
 
 
+def _ranks(values):
+    order = sorted(range(len(values)), key=values.__getitem__)
+    ranks = [0.0] * len(values)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and values[order[j + 1]] == values[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            ranks[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return ranks
+
+
+def rank_agreement(first, second):
+    """Spearman's rho, the share of pairs ordered differently and the largest rank shift."""
+    a, b = _ranks(first), _ranks(second)
+    rho = statistics.correlation(a, b) if len(a) > 2 else float("nan")
+    pairs = [(i, j) for i in range(len(a)) for j in range(i + 1, len(a))]
+    swapped = sum(1 for i, j in pairs if (first[i] - first[j]) * (second[i] - second[j]) < 0)
+    return {"candidates": len(a), "spearman": round(rho, 2),
+            "pairs_swapped": round(swapped / len(pairs), 2) if pairs else 0.0,
+            "largest_rank_shift": int(max(abs(x - y) for x, y in zip(a, b))) if a else 0}
+
+
+def rank_check(library, renovations, overlay, model, indices, composites=None):
+    """Do the model and the price book rank the candidates the same way?
+
+    Every candidate with a complete price-book estimate is priced on the same reference
+    building, by the price book (its main post or first rebuilt estimate) and by the
+    model, uncalibrated and calibrated. Only rank statistics are returned.
+    """
+    from epsm_data.renovation.candidates import CostEstimate
+
+    composites = composites or {}
+    book_costs, raw, calibrated = [], [], []
+    for candidate_id in model.priced():
+        candidate = renovations.get(candidate_id)
+        if candidate_id in composites:
+            book = CostEstimate.from_dict(composites[candidate_id][0])
+        else:
+            book = book_estimate(overlay, candidate)
+        if book is None or book.coverage != "complete":
+            continue
+        quantities = reference_quantities(library, candidate)
+        uncal = model.estimate(candidate, k_work=1.0)
+        cal = model.estimate(candidate)
+        book = book.at_price_year(model.price_year, indices)
+        drivers = {item.driver for item in (*book.items, *uncal.items)}
+        if quantities is None or not drivers <= set(quantities):
+            continue
+        book_costs.append(total(book, quantities))
+        raw.append(total(uncal, quantities))
+        calibrated.append(total(cal, quantities))
+    return {"uncalibrated": rank_agreement(raw, book_costs),
+            "calibrated": rank_agreement(calibrated, book_costs)}
+
+
 def _mean(values):
     """Geometric mean and width of the spread (highest over lowest), both rounded."""
     return (rounded(statistics.geometric_mean(values)),
@@ -254,13 +312,16 @@ def calibrate(export, *, calibration=CALIBRATION, write=False, min_items=MIN_ITE
                             wikells_cost_overlay.build_alternatives(export),
                             wikells_cost_overlay.build_composites(export))
     fitted = fit(model, found, min_items=min_items, max_spread=max_spread)
+    overlay = wikells_cost_overlay.build_overlay(export)
+    ranking = rank_check(library, RenovationCatalogue.load(library), overlay, model, indices,
+                         wikells_cost_overlay.build_composites(export))
     materials = material_report(model, wikells_cost_overlay.material_prices(export), indices,
                                 min_items=min_items, max_spread=max_spread,
                                 price_year=wikells_cost_overlay.PRICE_YEAR)
     report = {"fitted_to": wikells_cost_overlay.DATABASE, "price_year": model.price_year,
               "min_items": min_items, "max_spread": max_spread, "work_types": fitted,
               "not_fitted": sorted(set(model.k_work) - set(fitted)), "left_out": skipped,
-              "materials": materials}
+              "materials": materials, "ranking": ranking}
     if write:
         path = Path(calibration)
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -302,6 +363,11 @@ def main(arguments=None):
         print(f"  material {key:30s} price book / model {row['ratio']:g} per m3, "
               f"{row['lines']} lines, highest over lowest {row['spread']:g}"
               + ("" if row["within_spread"] else " (too wide to rely on)"))
+    for name, row in report["ranking"].items():
+        print(f"  ranking, {name} model vs price book on a reference building: "
+              f"{row['candidates']} candidates, Spearman {row['spearman']:g}, "
+              f"{row['pairs_swapped']:.0%} of pairs in a different order, "
+              f"largest rank shift {row['largest_rank_shift']}")
     for candidate_id, reason in report["left_out"].items():
         print(f"  left out {candidate_id}: {reason}")
     print("Written to the calibration file." if options.write

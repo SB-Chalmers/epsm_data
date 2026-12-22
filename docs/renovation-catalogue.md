@@ -268,6 +268,8 @@ is well below its public example.
 
 ### Cost-centre model
 
+For a step-by-step, illustrated walk-through, see [How renovation costs are set up](costing-guide.md).
+
 `load_cost_model()` prices every candidate from public quantities and price factors,
 so a study is never left without a cost. Per unit of one of Core's drivers:
 
@@ -282,6 +284,11 @@ cost = k_work × (1 + overhead) × (material × (1 + transport) + labour + plant
 | labour | hours per driver unit, by work type | SEK per hour |
 | plant | m² of scaffold or roof access per driver unit, by work type | SEK per m² |
 | transport, overhead | 5 % of material; 15 % of the direct cost | shares |
+
+A measure row in `cost_model.json` can price one of its materials with another factor
+(`material_factors`), where the same material is used in a different form of work. The
+stone wool board under a basement ceiling is priced at the batts rate, not the rigid
+facade-board rate.
 
 ```python
 from epsm_data.renovation import load_cost_model
@@ -314,7 +321,14 @@ with estimates rebuilt from the price book's resource lines (`COMPOSITES`): the 
 for the same layers and tasks, with material scaled to the candidate's thickness and
 labour kept, plus the posts' own overhead share. The tool also prints, without storing
 it, how the price book's material cost per m³ compares with the model's material price
-factors where three or more lines price the same material. Work types with fewer items are pooled within a group of similar work (exterior insulation,
+factors where three or more lines price the same material. It also checks whether the model ranks
+the candidates like the price book, each priced on the same reference building. On the
+2026-10 edition (11 candidates, the basement floor priced by its rebuilt estimate):
+Spearman 0.72 uncalibrated and 0.98 calibrated, no pair in a different order and no
+candidate more than one rank away. The factors were fitted to the same items, so this
+shows the fit working rather than an independent test. The price book gives several
+candidates of one measure the same price (insulation thicknesses, the two lower-grade
+windows), because they map to one post; the model orders those by quantity. Work types with fewer items are pooled within a group of similar work (exterior insulation,
 interior insulation, windows, building services) and share one factor when together
 they reach the minimum; otherwise they stay at 1.0. A factor whose items disagree by
 more than a factor of three (highest over lowest ratio, `--max-spread`) also stays at

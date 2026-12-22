@@ -12,6 +12,16 @@
   declared as needing no care (an EPSM assumption). Windows, ventilation, PV and water
   carbon stay missing until a public source is found
   ([#189](https://github.com/SB-Chalmers/epsm_data/issues/189)).
+- New docs page [How renovation costs are set up](docs/costing-guide.md): an illustrated
+  guide to the cost-centre model, the Wikells calibration rules, the current factors,
+  the checks and the limits ([#217](https://github.com/SB-Chalmers/epsm_data/issues/217)).
+- The cost calibration reports how the model ranks candidates against the price book
+  on a reference building (Spearman's rho, swapped pairs, largest rank shift)
+  ([#214](https://github.com/SB-Chalmers/epsm_data/issues/214)).
+- A cost-model measure can price a material with another factor (`material_factors`).
+  The basement ceiling's stone wool board is priced at the batts rate instead of the
+  facade-board rate, and its calibration factor is refitted with it
+  ([#211](https://github.com/SB-Chalmers/epsm_data/issues/211)).
 - The cost calibration can rebuild a candidate's build-up from price-book resource
   lines when no whole post matches it (basement ceiling and floor), and prints a check
   of the model's material price factors per m³ against the price book's lines
