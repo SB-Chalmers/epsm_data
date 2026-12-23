@@ -3,7 +3,6 @@
 import math
 from datetime import date
 
-import numpy as np
 import pytest
 
 pytest.importorskip("honeybee_energy")
@@ -120,7 +119,7 @@ def test_measured_school_use_follows_the_school_calendar(catalogue):
 def test_measured_school_use_keeps_the_yearly_electricity(catalogue):
     def electricity(standard):
         program = to_honeybee(catalogue, "school_se03", state="existing", standard=standard).program_type
-        return sum(load.watts_per_area * np.sum(load.schedule.values(timestep=1)) / 1000
+        return sum(load.watts_per_area * sum(load.schedule.values(timestep=1)) / 1000
                    for load in (program.lighting, program.electric_equipment))
 
     assert electricity("measured") == pytest.approx(electricity("sveby"))
