@@ -143,6 +143,12 @@ Operation and systems
 
 .. autofunction:: epsm_data.profiles.select_operating_profile
 
+.. autofunction:: epsm_data.swedish_calendar.school_days
+
+.. autofunction:: epsm_data.swedish_calendar.swedish_active_dates
+
+.. autofunction:: epsm_data.swedish_calendar.swedish_holidays
+
 .. autofunction:: epsm_data.profiles.select_dhw_profile
 
 .. autofunction:: epsm_data.profiles.select_epc_comparison_terms
