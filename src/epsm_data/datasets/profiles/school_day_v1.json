@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "profile_id": "epsm.school_day.v1",
+  "purpose": "how_a_school_is_used_through_the_day_and_year",
+  "source_uri": "https://gupea.ub.gu.se/server/api/core/bitstreams/2ce56c95-83c1-45b9-8c36-85e4316ecb29/content",
+  "applied_with": "measured",
+  "applies_to": [
+    "school",
+    "preschool"
+  ],
+  "selection_note": "With measured use, EPSM describes when a school or preschool is used: a typical Swedish calendar with its breaks, a day that builds up and tapers off, and some electricity at night and on closed days. These are EPSM assumptions from the references below, not survey values. Sveby's yearly electricity, body heat and hot water are kept; only their timing changes. The heating stays on unless the user lowers it, because schools differ a lot in this. Sveby normal use is unchanged.",
+  "lower_setpoint": {
+    "applied_by_default": false,
+    "suggested_setpoint_c": 18,
+    "basis": "A school does not need full heating when nobody is there, but existing schools differ in whether they lower it, and no survey was found that says how many do, or by how much. So it is a choice, for nights and for closed days separately. EPSM suggests 18 C: it lies between the examples (14 to 19 C) and equals the temperature Sveby gives rooms where people don't stay. The suggestion was not fitted to measured energy.",
+    "normal_setpoint_start_hour": 5,
+    "normal_setpoint_start_basis": "Gårda school's timer returned the normal setpoint at 05:00.",
+    "normal_setpoint_end": "when lighting, equipment and ventilation have stopped for the day",
+    "examples": [
+      {
+        "building": "Fredkullaskolan, school",
+        "setpoint_c": 18,
+        "when": "nights and weekends",
+        "kind": "control setting",
+        "source_uri": "https://gupea.ub.gu.se/server/api/core/bitstreams/2ce56c95-83c1-45b9-8c36-85e4316ecb29/content",
+        "locator": "Hult (1997), Skolor med ventilation där självdrag används, Byggforskningsrådet A11:1997, printed p. 137. Mean room temperature over the whole measured period 19.4 C (table 3, printed p. 38)."
+      },
+      {
+        "building": "Gårda skola, school",
+        "setpoint_c": 14,
+        "when": "16:00-05:00 on weekdays, all day on weekends",
+        "kind": "control setting",
+        "source_uri": "https://gupea.ub.gu.se/server/api/core/bitstreams/2ce56c95-83c1-45b9-8c36-85e4316ecb29/content",
+        "locator": "Hult (1997), printed p. 95. The room stayed at 16-17 C on a February night (printed p. 103), as the building cools slowly."
+      },
+      {
+        "building": "A preschool in Stockholm",
+        "setpoint_c": 19,
+        "when": "rooms not in use, also evenings, weekends and holidays",
+        "kind": "control setting",
+        "source_uri": "https://www.diva-portal.org/smash/get/diva2:862155/FULLTEXT01.pdf",
+        "locator": "Härdelin and Holmén (2015), Energikartläggning av förskolor, KTH, printed p. 25: 22 C in use, 19 C otherwise."
+      }
+    ],
+    "context": [
+      {
+        "finding": "Three of the seven schools measured lowered the temperature; none of the three refurbished ones did.",
+        "source_uri": "https://gupea.ub.gu.se/server/api/core/bitstreams/2ce56c95-83c1-45b9-8c36-85e4316ecb29/content",
+        "locator": "Hult (1997), printed pp. 32-33."
+      },
+      {
+        "finding": "Lowering the temperature at night occurs as an operating measure; no value or share is given.",
+        "source_uri": "https://www.sveby.org/wp-content/uploads/2016/05/Sveby-Brukarindata-undervisning-1.0-160525.pdf",
+        "locator": "Sveby Brukarindata undervisning 1.0, chapter 4, printed p. 13."
+      },
+      {
+        "finding": "The guide asks operators to check that the night and weekend reduction works; no value is given.",
+        "source_uri": "https://extra.skr.se/download/18.550f5b1717d613c0313559a2/1638804157459/7164-649-1.pdf",
+        "locator": "SKL (2011), Vägen till energieffektiva skolor, printed p. 26."
+      },
+      {
+        "finding": "The report on about 130 inspected schools and preschools has no indoor temperatures for closed hours.",
+        "source_uri": "https://energimyndigheten.a-w2m.se/System/TemplateView.aspx?p=Arkitektkopia&id=33cfb58e0b254209a2f962bb74885a22",
+        "locator": "Energimyndigheten (2007), STIL2, ER 2007:11."
+      }
+    ]
+  },
+  "calendar": {
+    "function": "epsm_data.swedish_calendar.school_days",
+    "applies_to": "people, lighting, equipment and hot water; also heating and ventilation unless the user says they follow a weekday timer",
+    "basis": "Typical Swedish school year. Skolförordningen (2011:185), chapter 3, sections 2 and 3: at least 178 school days, starting in August and ending in June. Municipalities set the breaks themselves, so users can give their own dates."
+  },
+  "ventilation": {
+    "start_hour": 6,
+    "hours": 12,
+    "basis": "06-18 on days in use, an EPSM assumption. For a school it moves about as much air in a year on 180 days as Sveby's 10 h/day on 220 days; for a preschool it is Sveby's 12 h/day."
+  },
+  "day_shapes": {
+    "basis": "Hourly fractions of the highest value of the day, by the hour that starts. EPSM assumptions for a Swedish school day. EPSM scales them so that the year's electricity and body heat equal Sveby's.",
+    "closed_basis": "Lighting at 0.20 and equipment at 0.37 of the daytime value: the night and weekend shares of the US reference primary school (0.1773/0.9 and 0.35/0.95).",
+    "closed_source_uri": "https://github.com/NREL/openstudio-standards/blob/master/lib/openstudio-standards/standards/ashrae_90_1/data/ashrae_90_1.schedules.json",
+    "closed_check": "With Sveby's yearly electricity the shares give a school about 1.6 W/m2 when closed. A Swedish school from the 1960s was measured at 1.75 W/m2 in a week without occupants (Energies 2020, 13, 2325, table 5).",
+    "closed_check_source_uri": "https://www.mdpi.com/1996-1073/13/9/2325",
+    "school": {
+      "people": {
+        "in_use": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.9, 1.0, 1.0, 1.0, 1.0, 1.0, 0.7, 0.35, 0.15, 0.05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        "closed": 0.0
+      },
+      "lighting": {
+        "in_use": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.4, 0.8, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.8, 0.5, 0.3, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+        "closed": 0.2
+      },
+      "equipment": {
+        "in_use": [0.37, 0.37, 0.37, 0.37, 0.37, 0.37, 0.45, 0.7, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9, 0.7, 0.5, 0.4, 0.37, 0.37, 0.37, 0.37, 0.37, 0.37],
+        "closed": 0.37
+      }
+    },
+    "preschool": {
+      "people": {
+        "in_use": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.5, 0.9, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9, 0.65, 0.35, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        "closed": 0.0
+      },
+      "lighting": {
+        "in_use": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.5, 0.8, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9, 0.7, 0.4, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2],
+        "closed": 0.2
+      },
+      "equipment": {
+        "in_use": [0.37, 0.37, 0.37, 0.37, 0.37, 0.37, 0.5, 0.7, 0.9, 1.0, 1.0, 1.0, 1.0, 1.0, 0.9, 0.8, 0.6, 0.45, 0.37, 0.37, 0.37, 0.37, 0.37, 0.37],
+        "closed": 0.37
+      }
+    }
+  }
+}

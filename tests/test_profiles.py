@@ -50,10 +50,9 @@ def test_measured_office_ventilation_and_explicit_selection_rules():
     assert office.values["use"]["mechanical_vent_l_s_m2"] == 1.6
     assert (office.values["operation_inputs"]["ventilation_start_hour"],
             office.values["operation_inputs"]["ventilation_hours"]) == (6, 14)
-    for building_type in ("single_family", "school"):
-        profile = select_operating_profile(building_type, standard="measured")
-        assert profile.values == select_operating_profile(building_type).values
-        assert "no value adopted" in profile.notes[-1]
+    profile = select_operating_profile("single_family", standard="measured")
+    assert profile.values == select_operating_profile("single_family").values
+    assert "no value adopted" in profile.notes[-1]
     with pytest.raises(ValueError, match="requires an era"):
         select_operating_profile("multi_family", standard="measured")
     with pytest.raises(ValueError, match="does not vary with era"):
@@ -74,7 +73,7 @@ def test_measured_internal_gains_are_an_opt_in_office_value():
     both = select_operating_profile("office", standard="measured", internal_gains="measured")
     assert both.values["use"]["mechanical_vent_l_s_m2"] == 1.6
     assert both.values["use"]["business_electricity_kwh_m2_year"] == 57.1
-    for building_type in ("single_family", "multi_family", "school"):
+    for building_type in ("single_family", "multi_family", "school", "preschool"):
         profile = select_operating_profile(building_type, internal_gains="measured")
         assert profile.values == select_operating_profile(building_type).values
         assert "none adopted" in profile.notes[-1]
@@ -115,6 +114,7 @@ def test_epc_comparison_scales_only_housing_airing_by_fgeo():
         ("multi_family", "sveby_residential_v2"),
         ("office", "sveby_office_v1"),
         ("school", "sveby_school_v1"),
+        ("preschool", "sveby_preschool_v1"),
     ],
 )
 def test_supported_selection_and_requirements(building_type, name):
@@ -124,7 +124,7 @@ def test_supported_selection_and_requirements(building_type, name):
     assert profile.profile_id == load_operating_profile(name).profile_id
     assert building_type in profile.values["applicability"]["building_types"]
     assert "load_reference_area_m2" in profile.values["requirements"]
-    if building_type in ("office", "school"):
+    if building_type in ("office", "school", "preschool"):
         assert "calendar" in profile.values["requirements"]
     if building_type == "single_family":
         assert any("fallback" in note.lower() for note in profile.notes)
@@ -157,6 +157,7 @@ def test_profile_index_and_inputs_are_independent_and_immutable():
         "sveby_residential_v2",
         "sveby_office_v1",
         "sveby_school_v1",
+        "sveby_preschool_v1",
         "generic_other",
     }
     with pytest.raises(TypeError):
@@ -256,6 +257,7 @@ def test_existing_clock_and_zone_definitions_are_preserved():
         "sveby_residential_v2",
         "sveby_office_v1",
         "sveby_school_v1",
+        "sveby_preschool_v1",
         "dhw_epc_normal_use_v1",
         "generic_other",
     ],
@@ -271,3 +273,70 @@ def test_named_operating_profiles_are_independent_plain_data(name):
 def test_hvac_template_rejects_nonportable_values():
     with pytest.raises(ValueError):
         HVACTemplate("bad", {"recovery": float("nan")})
+
+
+def test_preschool_follows_sveby_table_2_1():
+    from epsm_data.profiles import select_operating_profile
+
+    values = select_operating_profile("preschool").values
+    inputs, hours = values["operation_inputs"], values["completion_inputs"]
+    assert values["reference_active_days"] == 47 * 5
+    assert values["use"]["heating_setpoint_c"] == 22
+    assert (inputs["mechanical_vent_l_s_m2"], hours["ventilation_hours"]) == (2.5, 12)
+    # The source prints the yearly electricity these gains add up to: 14.1 and 23.5 kWh/m2.
+    days = values["reference_active_days"] * hours["operating_hours"] / 1000
+    assert (inputs["lighting_gain_w_m2"] + inputs["equipment_gain_w_m2"]) * days == pytest.approx(14.1)
+    kitchen = inputs["kitchen_lighting_gain_w_m2"] + inputs["kitchen_equipment_gain_w_m2"]
+    assert kitchen * days == pytest.approx(23.5)
+    assert hours["base_hours"] + hours["boost_hours"] == hours["ventilation_hours"]
+    assert "10 h/day" in values["source_conflicts"]["ventilation_hours"]
+
+
+@pytest.mark.parametrize("building_type", ["school", "preschool"])
+def test_measured_use_describes_the_school_day(building_type):
+    from epsm_data.profiles import load_standard_record, select_operating_profile
+
+    normal = select_operating_profile(building_type)
+    measured = select_operating_profile(building_type, standard="measured")
+    assert measured.values["use"] == normal.values["use"]
+    assert measured.values["operation_inputs"] == normal.values["operation_inputs"]
+    shapes = measured.values["completion_inputs"]["day_shapes"]
+    assert set(shapes) == {"people", "lighting", "equipment"}
+    for shape in shapes.values():
+        assert len(shape["in_use"]) == 24 and max(shape["in_use"]) == 1
+    assert "no value adopted" in measured.notes[-2]
+    assert "EPSM assumptions" in measured.notes[-1]
+    assert OperatingProfile.from_dict(json.loads(json.dumps(measured.to_dict()))) == measured
+    assert load_standard_record("school_day_v1")["lower_setpoint"]["applied_by_default"] is False
+
+
+@pytest.mark.parametrize("standard", ["sveby", "measured"])
+def test_night_and_closed_day_setpoints_are_separate_choices(standard):
+    from epsm_data.profiles import select_operating_profile
+
+    night = select_operating_profile("school", standard=standard, night_setpoint_c=18)
+    assert night.values["use"]["night_setpoint_c"] == 18
+    assert "closed_setpoint_c" not in night.values["use"]
+    both = select_operating_profile(
+        "school", standard=standard, night_setpoint_c=18, closed_setpoint_c=16
+    )
+    assert both.values["use"]["closed_setpoint_c"] == 16
+    assert both.profile_id.endswith(".night_18c.closed_16c")
+    assert "18 °C at night" in both.notes[-1] and "given by the user" in both.notes[-1]
+    hours = both.values["completion_inputs"]
+    end = 17 if standard == "sveby" else 18
+    assert (hours["setpoint_start_hour"], hours["setpoint_hours"]) == (5, end - 5)
+    for wrong in (23, 4, True, "18", float("nan")):
+        with pytest.raises(ValueError, match="from 5 to 22"):
+            select_operating_profile("school", standard=standard, closed_setpoint_c=wrong)
+
+
+def test_lower_setpoints_are_only_for_schools_and_the_examples_have_sources():
+    from epsm_data.profiles import load_standard_record, select_operating_profile
+
+    with pytest.raises(ValueError, match="school and preschool"):
+        select_operating_profile("office", night_setpoint_c=18)
+    record = load_standard_record("school_day_v1")["lower_setpoint"]
+    for item in record["examples"] + record["context"]:
+        assert item["source_uri"].startswith("https://") and item["locator"]
+    assert {item["setpoint_c"] for item in record["examples"]} == {14, 18, 19}
