@@ -1,12 +1,13 @@
 # Lifecycle inputs
 
-LCA and LCC need three inputs that do not come from the building model:
+LCA and LCC need inputs that do not come from the building model:
 
 - the climate factor and price of each energy carrier, year by year, over the operating period;
 - how long each component lasts, so existing parts can be replaced at the right time;
+- what a renovation measure needs while it is in place (maintenance, repair, refurbishment) and the price of water;
 - the climate factor of a removed part's end of life.
 
-`epsm_data.lifecycle` holds all three, each value with its source. A value that is not in the dataset yet has the status `missing`. Asking for it raises `IncompleteValueError`, so a result can show it as incomplete. It is never read as zero.
+`epsm_data.lifecycle` holds them all, each value with its source. A value that is not in the dataset yet has the status `missing`. Asking for it raises `IncompleteValueError`, so a result can show it as incomplete. It is never read as zero.
 
 The bundled values are a first set from public sources. The sources were chosen in [data#92](https://github.com/SB-Chalmers/epsm_data/issues/92); the `missing` entries are being filled from them.
 
@@ -94,6 +95,30 @@ An entry can be limited to construction eras. An era entry takes precedence over
 | Radiators, hot-water heater | — | missing | No public source yet |
 
 BBSR's table, *Nutzungsdauern von Bauteilen für Lebenszyklusanalysen nach BNB* (24 February 2017), covers construction elements only. Heat generation and substations come from the Danish Energy Agency and Energinet's *Technology Data – Heating installations* (version 0007, April 2026, CC BY 4.0), using the central technical lifetime for 2025. Neither source covers radiators, hot-water heaters, ventilation units or PV, so those entries stay `assumed` or `missing`. The DEA values for a single-family house and an apartment building differ for boilers; the default is the single-family value. BBSR lists alternatives for other materials, such as an aluminium window frame (≥ 50) or a steel roof (45). Use an era entry or a replacement file when a building differs from the default.
+
+## Use stage: maintenance, repair, refurbishment and water
+
+```python
+from epsm_data.lifecycle import load_use_stage
+
+use = load_use_stage()
+use.activities("install_heat_pump.air_water")   # two B2 activities: per unit and per kW
+use.activities("insulate_wall.stone_wool_200")  # (): declared as none
+use.missing                                     # candidates with no source yet
+use.water.price_per_m3                          # 46.41 SEK/m3, excluding VAT
+```
+
+Each renovation candidate has an entry. An entry lists its EN 15978 use-stage activities (B1 in-use emissions, B2 maintenance, B3 repair, B5 refurbishment) as carbon in kg CO2e and cost in SEK, excluding VAT, per unit of one of the candidate's quantity drivers. An activity recurs each year, or every `interval_years`. A value the source does not give is `None`, so that part of a result stays unknown. epsm_lca's `assess_use_stage` uses these entries as its defaults.
+
+| Candidates | Activities | Status | Source |
+|---|---|---|---|
+| Air-to-water heat pump | B2 service, 3069 SEK per unit plus 114.9 SEK per kW a year; carbon unknown | sourced | DEA 207, existing building, "Fixed O&M (other)": a straight line through the single-family (7 kW, 350 EUR) and apartment-block (320 kW, 3600 EUR) values, at 11.0671 SEK/EUR |
+| Insulation, sealing, low-flow fittings | none | assumed | EPSM: no regular care within the service life; replacement is B4 |
+| Windows, window upgrade, ventilation, PV | — | missing | No public source with permissive terms yet |
+
+B7 water is each building state's water use times the water entry. The price, 46.41 SEK/m³ excluding VAT (58.01 including it), is Svenskt Vatten's 2026 mean annual charge for its Typhus B (a block of 15 flats, 116 027 SEK) divided by the type house's 2 000 m³ a year, as Göteborgs Stad reproduces the definition. It is an average that includes fixed charges, so it overstates what a smaller water use saves. No public Swedish carbon factor for one m³ of water supply and treatment has been found yet, so B7 carbon is `missing`.
+
+Heat pump refrigerant leakage (B1) is not declared. The IPCC 2006 Guidelines (vol. 3, ch. 7) give 1–10 % of the charge a year, but the product's charge and refrigerant are not known. `use.not_covered` says so.
 
 ## End-of-life factors
 

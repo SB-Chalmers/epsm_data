@@ -92,7 +92,7 @@ REFERENCE_FILES = {
         "epc_comparison_v1",
         "energy_class_bfs_2026_10", "fgeo_bfs_2026_9",
     ),
-    "lifecycle": ("service_lives", "end_of_life", "cost_indices", "carrier_scenarios"),
+    "lifecycle": ("service_lives", "end_of_life", "cost_indices", "carrier_scenarios", "use_stage"),
     "renovation": ("cost_model", "existing_equipment"),
 }
 
@@ -123,7 +123,7 @@ def catalogue_export(catalogue, *, source_revision=None):
         ``catalogue`` sections and ``renovation`` (the bundled renovation candidates,
         their renovation-only records and the ready-made packages), ``reference`` (the
         bundled profiles, templates, cost model, cost indices, service lives, end-of-life
-        factors, carrier scenarios and energy-class rules, as in :data:`REFERENCE_FILES`)
+        factors, carrier scenarios, use-stage values and energy-class rules, as in :data:`REFERENCE_FILES`)
         and ``reference_sha256``. EPD module values are withheld (set to None).
     """
     resolved = catalogue.resolved_dict()
