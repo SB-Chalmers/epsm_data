@@ -39,6 +39,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 
 from .profiles import select_operating_profile
+from .swedish_calendar import school_days, swedish_active_dates, swedish_holidays
 from .templates import heating_delivery_template
 
 #: Energy to heat one litre of water from 10 to 60 C, in kWh (4.186 kJ/kg K x 50 K).
@@ -59,65 +60,6 @@ def _require_honeybee():
         raise ImportError(
             'Honeybee export needs honeybee-energy: pip install "epsm_data[honeybee]"'
         ) from exc
-
-
-# ---------------------------------------------------------------------------
-# Calendar
-# ---------------------------------------------------------------------------
-
-def _easter(year):
-    """Gregorian Easter Sunday (anonymous algorithm)."""
-    a, b, c = year % 19, year // 100, year % 100
-    d, e = b // 4, b % 4
-    g = (8 * b + 13) // 25
-    h = (19 * a + b - d - g + 15) % 30
-    i, k = c // 4, c % 4
-    l = (32 + 2 * e + 2 * i - h - k) % 7  # noqa: E741
-    m = (a + 11 * h + 19 * l) // 433
-    month = (h + l - 7 * m + 90) // 25
-    return date(year, month, (h + l - 7 * m + 33 * month + 19) % 32)
-
-
-def swedish_holidays(year):
-    """Swedish public holidays and the de facto days off (eves) in ``year``."""
-    easter = _easter(year)
-    midsummer_eve = next(date(year, 6, d) for d in range(19, 26) if date(year, 6, d).weekday() == 4)
-    return {
-        date(year, 1, 1), date(year, 1, 6), easter - timedelta(days=2), easter + timedelta(days=1),
-        date(year, 5, 1), easter + timedelta(days=39), date(year, 6, 6), midsummer_eve,
-        date(year, 12, 24), date(year, 12, 25), date(year, 12, 26), date(year, 12, 31),
-    }
-
-
-def swedish_active_dates(year, n_days):
-    """``n_days`` working days in ``year``: an EPSM calendar assumption, not a Sveby rule.
-
-    Starts from weekdays that are not Swedish holidays, then removes, in order, July,
-    the Christmas and New Year break, the February sports week (week 8), the autumn
-    week (week 44) and the week after Easter, until ``n_days`` remain.
-    """
-    days = [date(year, 1, 1) + timedelta(days=i) for i in range(366 if calendar.isleap(year) else 365)]
-    holidays = swedish_holidays(year)
-    active = [d for d in days if d.weekday() < 5 and d not in holidays]
-    if len(active) < n_days:
-        raise ValueError(f"{year} has only {len(active)} working days, fewer than {n_days}")
-    easter = _easter(year)
-    order = (
-        [d for d in active if d.month == 7]
-        + [d for d in active if (d.month == 12 and d.day >= 20) or (d.month == 1 and d.day <= 6)]
-        + [d for d in active if d.isocalendar()[1] == 8]
-        + [d for d in active if d.isocalendar()[1] == 44]
-        + [d for d in active if easter + timedelta(days=1) < d <= easter + timedelta(days=7)]
-    )
-    removed = set()
-    for d in order:
-        if len(active) - len(removed) == n_days:
-            break
-        removed.add(d)
-    result = [d for d in active if d not in removed]
-    if len(result) != n_days:
-        raise ValueError(f"Cannot reach {n_days} active days in {year}")
-    return tuple(result)
 
 
 # ---------------------------------------------------------------------------
@@ -579,6 +521,7 @@ def _program(identifier, category, values, *, year, active_dates):
         zero = [0.0] * 24
         if category == "office":
             start, hours = inputs["occupancy_start_hour"], inputs["occupancy_hours"]
+            density = inputs["occupant_density_per_m2"]
             occupancy = cal("occupancy", _hours(start, hours, on=inputs["occupancy_on_fraction"]), zero)
             standby = completion.get("standby_fraction", 0)
             eq_on, eq_off = _hours(start, hours, off=standby), [standby] * 24
@@ -593,17 +536,34 @@ def _program(identifier, category, values, *, year, active_dates):
             heating_c, cooling_c = use["heating_setpoint_c"], use["cooling_setpoint_c"]
         else:  # school classrooms
             operating = _hours(completion["operating_start_hour"], completion["operating_hours"])
-            occupancy = cal("occupancy", _hours(completion["occupancy_start_hour"],
-                                                completion["occupancy_hours"]), zero)
-            equipment = ElectricEquipment(f"{identifier}_equipment", inputs["equipment_gain_w_m2"],
-                                          cal("equipment", operating, zero))
-            lighting = Lighting(f"{identifier}_lighting", inputs["lighting_gain_w_m2"],
-                                cal("lighting", operating, zero))
+            shapes = completion.get("day_shapes", {
+                "people": {"in_use": _hours(completion["occupancy_start_hour"], completion["occupancy_hours"]),
+                           "closed": 0.0},
+                "lighting": {"in_use": operating, "closed": 0.0},
+                "equipment": {"in_use": operating, "closed": 0.0},
+            })
+
+            def shaped(name, peak, sveby_hours):
+                in_use, closed = shapes[name]["in_use"], [shapes[name]["closed"]] * 24
+                if "day_shapes" in completion:
+                    # Same yearly total as Sveby: its hours a day on its number of days.
+                    yearly_hours = sveby_hours * values["reference_active_days"]
+                    peak = peak * yearly_hours / _annual_sum(in_use, closed, days, year)
+                return peak, cal("occupancy" if name == "people" else name, in_use, closed)
+
+            density, occupancy = shaped("people", inputs["occupant_density_per_m2"],
+                                        completion["occupancy_hours"])
+            equipment = ElectricEquipment(f"{identifier}_equipment", *shaped(
+                "equipment", inputs["equipment_gain_w_m2"], completion["operating_hours"]))
+            lighting = Lighting(f"{identifier}_lighting", *shaped(
+                "lighting", inputs["lighting_gain_w_m2"], completion["operating_hours"]))
             dhw_on = operating
             mech_flow = inputs["mechanical_vent_l_s_m2"]
-            vent_schedule = cal("ventilation", operating, zero)
+            vent_schedule = cal("ventilation", _hours(
+                completion.get("ventilation_start_hour", completion["operating_start_hour"]),
+                completion.get("ventilation_hours", completion["operating_hours"])), zero)
             heating_c, cooling_c = use["heating_setpoint_c"], completion["cooling_setpoint_c"]
-        people = People(f"{identifier}_people", inputs["occupant_density_per_m2"], occupancy,
+        people = People(f"{identifier}_people", density, occupancy,
                         _constant(f"{identifier}_activity", inputs["occupant_activity_w"], activity_level))
         dhw_schedule = cal("dhw", dhw_on, zero)
         dhw_hours = _annual_sum(dhw_on, zero, days, year)
@@ -641,7 +601,8 @@ def to_honeybee(catalogue, archetype_id, *, state=None, ventilation=None, standa
         ``"sveby"`` (normal use) or ``"measured"`` (observed stock operation).
     active_dates : sequence of datetime.date, optional
         Office or school working days in 2017, the year Honeybee simulates; default
-        :func:`swedish_active_dates` with Sveby's day count. Ignored for housing.
+        :func:`swedish_active_dates` with Sveby's day count, or for schools with
+        ``standard="measured"`` :func:`epsm_data.swedish_calendar.school_days`. Ignored for housing.
     solar_shading_factor : float or str, optional
         Factor on window SHGC. Default ``"behaviour"``: Sveby's occupant factor for
         blinds and curtains (0.71 single-family and office, 0.65 school; multi-family
@@ -688,8 +649,12 @@ def to_honeybee(catalogue, archetype_id, *, state=None, ventilation=None, standa
     if category not in _RESIDENTIAL:
         n_days = values["reference_active_days"]
         if active_dates is None:
-            active_dates = swedish_active_dates(calendar_year, n_days)
-            notes.append(f"Calendar: EPSM assumption of {n_days} Swedish working days in {calendar_year}.")
+            if "school_day" in values:
+                active_dates = school_days(calendar_year, category)
+                notes.append(f"Calendar: a typical Swedish school year, {len(active_dates)} days in {calendar_year}.")
+            else:
+                active_dates = swedish_active_dates(calendar_year, n_days, category)
+                notes.append(f"Calendar: EPSM assumption of {n_days} Swedish working days in {calendar_year}.")
         active_dates = tuple(sorted(active_dates))
     program, cooling_enabled, cooling_off = _program(
         identifier, category, values, year=calendar_year, active_dates=active_dates or ())

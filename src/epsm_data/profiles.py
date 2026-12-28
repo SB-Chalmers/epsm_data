@@ -149,9 +149,11 @@ STANDARD_PROFILES = (
     "sveby_residential_v2",
     "sveby_office_v1",
     "sveby_school_v1",
+    "sveby_preschool_v1",
     "dhw_epc_normal_use_v1",
     "generic_other",
     "measured_use_v1",
+    "school_day_v1",
     "epc_comparison_v1",
     "fgeo_bfs_2026_9",
     "energy_class_bfs_2026_10",
@@ -160,6 +162,7 @@ STANDARD_PROFILES = (
 _PARTIAL_PROFILES = (
     "dhw_epc_normal_use_v1",
     "measured_use_v1",
+    "school_day_v1",
     "epc_comparison_v1",
     "fgeo_bfs_2026_9",
     "energy_class_bfs_2026_10",
@@ -172,9 +175,11 @@ _IDENTITIES = dict(
             "sveby.residential.v2.0.2024-11-11",
             "sveby.office.v1.0.2012-10-10",
             "sveby.school.v1.0.2016-05-16",
+            "sveby.preschool.v1.0.2016-05-16",
             "ben.dhw.normal_use.v1",
             "epsm.generic_other.v1",
             "epsm.measured_use.v1",
+            "epsm.school_day.v1",
             "epsm.epc_comparison.v1",
             "boverket.fgeo.bfs_2026_9",
             "boverket.energy_class.bfs_2026_10",
@@ -236,8 +241,8 @@ def available_operating_profiles():
 
     Keys are names accepted by :func:`load_operating_profile`. Each value is a
     portable definition whose ``values`` includes applicability and requirements.
-    BEN DHW and measured use are separate explicit selections, not complete
-    operating profiles. This reads four packaged records; no catalogue, network
+    BEN DHW, measured use and the school day are separate explicit
+    selections, not complete operating profiles. This reads five packaged records; no catalogue, network
     or Core is needed.
     """
     return MappingProxyType(
@@ -250,11 +255,12 @@ def available_operating_profiles():
 
 
 def select_operating_profile(building_type, *, standard="sveby", version=None, era=None,
-                             internal_gains="sveby"):
+                             internal_gains="sveby", night_setpoint_c=None,
+                             closed_setpoint_c=None):
     """Read a supported operating definition for an explicitly selected use.
 
-    Supports single_family/multi_family (residential 2), office (1) and school
-    (1). Version accepts the source major edition, e.g. ``"2"`` or ``"2.0"``.
+    Supports single_family/multi_family (residential 2), office (1), school (1)
+    and preschool (1). Version accepts the source major edition, e.g. ``"2"`` or ``"2.0"``.
     A small-house selection records Sveby's permitted residential fallback.
     Unsupported uses, standards and versions raise ValueError; no generic
     fallback, installed HVAC, project calendar or reference area is inferred.
@@ -274,17 +280,32 @@ def select_operating_profile(building_type, *, standard="sveby", version=None, e
     the validation cohort. Other uses keep their Sveby value with a note. It works
     with either ``standard``.
 
+    For a school or preschool, ``standard="measured"`` keeps Sveby's yearly
+    electricity, body heat and hot water, and describes when the building is used: a
+    day that builds up and tapers off, some electricity at night, and any number of
+    days in use, such as :func:`epsm_data.swedish_calendar.school_days` gives. These are
+    EPSM assumptions, explained in ``load_standard_record("school_day_v1")``.
+
+    The heating of a school or preschool stays on all year unless you lower it, with
+    either ``standard``: ``night_setpoint_c`` is the setpoint at night, every day, and
+    ``closed_setpoint_c`` the one on weekends and other closed days. 18 °C is a
+    reasonable value for a school that lowers its heating.
+
     Examples
     --------
     >>> profile = select_operating_profile("multi_family")
     >>> profile.values["use"]["dhw_kwh_m2_year"]
     21.0
+    >>> school = select_operating_profile("school", closed_setpoint_c=18)
+    >>> school.values["use"]["closed_setpoint_c"]
+    18.0
     """
     names = {
         "single_family": ("sveby_residential_v2", "2"),
         "multi_family": ("sveby_residential_v2", "2"),
         "office": ("sveby_office_v1", "1"),
         "school": ("sveby_school_v1", "1"),
+        "preschool": ("sveby_preschool_v1", "1"),
     }
     if standard not in ("sveby", "measured") or building_type not in names:
         raise ValueError(f"Unsupported operating profile selection: {standard}/{building_type}")
@@ -307,7 +328,85 @@ def select_operating_profile(building_type, *, standard="sveby", version=None, e
         profile = _measured_use(profile, building_type, era)
     if internal_gains == "measured":
         profile = _measured_internal_gains(profile, building_type)
+    if standard == "measured" and building_type in ("school", "preschool"):
+        profile = _school_day(profile, building_type)
+    if night_setpoint_c is not None or closed_setpoint_c is not None:
+        profile = _lower_setpoint(profile, building_type, night_setpoint_c, closed_setpoint_c)
     return profile
+
+
+def _school_day(profile, building_type):
+    """Describe when a school is used, keeping Sveby's yearly totals."""
+    record = load_standard_record("school_day_v1")
+    values = _plain(profile.values)
+    values["completion_inputs"].update(
+        ventilation_start_hour=record["ventilation"]["start_hour"],
+        ventilation_hours=record["ventilation"]["hours"],
+        day_shapes=record["day_shapes"][building_type],
+    )
+    identity = f"{profile.profile_id}.school_day"
+    values["profile_id"] = identity
+    values["school_day"] = {
+        "profile_id": record["profile_id"],
+        "base_profile_id": profile.profile_id,
+        "selection_note": record["selection_note"],
+    }
+    return OperatingProfile(
+        identity,
+        values,
+        profile.source_references,
+        profile.notes
+        + (
+            "The day builds up and tapers off, with some electricity at night and on closed "
+            "days: EPSM assumptions that keep Sveby's yearly electricity, body heat and hot water.",
+        ),
+    )
+
+
+def _lower_setpoint(profile, building_type, night_c, closed_c):
+    """Lower the heating setpoint of a school at night, on closed days, or both."""
+    record = load_standard_record("school_day_v1")
+    if building_type not in record["applies_to"]:
+        raise ValueError(
+            "night_setpoint_c and closed_setpoint_c are for "
+            f"{' and '.join(record['applies_to'])} buildings, not {building_type}"
+        )
+    normal = profile.values["use"]["heating_setpoint_c"]
+    values = _plain(profile.values)
+    hours = values["completion_inputs"]
+    start = record["lower_setpoint"]["normal_setpoint_start_hour"]
+    end = max(
+        hours["operating_start_hour"] + hours["operating_hours"],
+        hours.get("ventilation_start_hour", 0) + hours.get("ventilation_hours", 0),
+    )
+    hours.update(setpoint_start_hour=start, setpoint_hours=end - start)
+    identity, said = profile.profile_id, []
+    for name, value, when in (
+        ("night", night_c, f"at night, {end:02d}:00 to {start:02d}:00"),
+        ("closed", closed_c, "on weekends and other closed days"),
+    ):
+        if value is None:
+            continue
+        if (
+            isinstance(value, bool)
+            or not isinstance(value, (int, float))
+            or not 5 <= value <= normal
+        ):
+            raise ValueError(
+                f"{name}_setpoint_c is a temperature from 5 to {normal:g} °C, "
+                f"the setpoint when the building is in use; got {value!r}"
+            )
+        values["use"][f"{name}_setpoint_c"] = float(value)
+        identity += f".{name}_{value:g}c"
+        said.append(f"{value:g} °C {when}")
+    values["profile_id"] = identity
+    return OperatingProfile(
+        identity,
+        values,
+        profile.source_references,
+        profile.notes
+        + (f"Heating setpoint {normal:g} °C in use and {' and '.join(said)}: given by the user.",),
+    )
 
 
 def _measured_internal_gains(profile, building_type):

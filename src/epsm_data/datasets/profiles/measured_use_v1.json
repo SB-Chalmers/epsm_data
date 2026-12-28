@@ -45,7 +45,8 @@
   },
   "not_adopted": {
     "single_family": "BETSI table 3.3 setpoints by era (20.8-21.9 C) and the 0.40 ACH self-draught total are not adopted for single-family houses; see docs/validation.md. The gap there is mainly geometric (the model conditions more floor than the EPC Atemp), not an operating one.",
-    "school": "No school operating input has a sourced measured-use range yet."
+    "school": "No school operating input is adopted. STIL2 (ER 2007:11, printed p. 110) gives 2.3 air changes per hour from fan flows and 3,528 fan hours per year on average for schools. With rooms about 3 m high that is about the same yearly air volume as Sveby's 3.0 L/(s m2) for 2,200 h, so the totals agree; the report doesn't say which hours the fans run. For the temperature, Sveby 1.0 (printed p. 13) reports about 22 C measured in Stockholm schools, which is Sveby's own value.",
+    "preschool": "No preschool operating input is adopted. Sveby 1.0 (printed p. 14) calls about 2.5 L/(s m2) common in existing Stockholm preschools, which is Sveby's own value."
   },
   "internal_gains": {
     "selection_note": "Opt-in measured internal gains, selected with internal_gains=\"measured\" independently of standard. Not tested against the validation cohort of measured buildings; Sveby normal use stays the default.",
@@ -64,7 +65,8 @@
     "not_adopted": {
       "multi_family": "Household electricity from the 2009 Energimyndigheten metering study of about 400 households ranges from about 22 to 44 kWh/m2 by household type, and its tables disagree; Sveby's value is kept.",
       "single_family": "No measured value adopted; Sveby's value is kept.",
-      "school": "No measured value adopted; Sveby's value is kept."
+      "school": "No measured value adopted; Sveby's value is kept.",
+      "preschool": "No measured value adopted; Sveby's value is kept."
     }
   }
 }

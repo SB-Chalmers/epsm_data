@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "building_use": "preschool",
+  "profile_id": "sveby.preschool.v1.0.2016-05-16",
+  "area_basis": "Atemp",
+  "source_uri": "https://www.sveby.org/wp-content/uploads/2016/05/Sveby-Brukarindata-undervisning-1.0-160525.pdf",
+  "source_sha256": "6d2b8648613c4d06cf7a7ef63437263999d9f3ee8d40e2ae581172d9c889677f",
+  "reference_active_days": 235,
+  "use": {
+    "heating_setpoint_c": 22,
+    "dhw_kwh_m2_year": 10
+  },
+  "source_locators": {
+    "roles": "Table 2.1, printed p. 8: preschools, kitchen / departments and other areas / plant and storage. 'Departments and other areas' covers everything except kitchens and rooms where people don't normally stay.",
+    "temperature": "Table 2.1: 22 C all day, all year; 18 C in plant and storage rooms.",
+    "airflow": "Table 2.1: departments 2.5 L/s/m2 for 12 h; kitchen 2.0 then 4.0 L/s/m2 for 6 + 6 h; plant and storage 0.35 L/s/m2 for 12 h; 5 days, 47 weeks.",
+    "gains": "Table 2.1: lighting 4 and equipment 2 W/m2 in departments, 5 and 5 W/m2 in the kitchen, 10 h/day.",
+    "people": "Table 2.1: 0.067 persons/m2 for 6 h/day; chapter 9, printed p. 22: 70 W/person, 80 W/person in the kitchen.",
+    "hot_water": "Table 2.1: 10 kWh/m2/year without circulation losses.",
+    "calendar": "Table 2.1: 47 weeks x 5 days, not specific dates.",
+    "airing": "Table 2.1: 4 kWh/m2/year postprocessing, NOT extra infiltration."
+  },
+  "source_conflicts": {
+    "ventilation_hours": "Table 2.1 recommends 12 h/day. Chapter 5 (printed p. 14) gives 10 h/day for both schools and preschools, from SISAB's guidance; table 5.1 (printed p. 15) lists 12 h/day for 230 days for Gothenburg's preschools. The recommended table value is used.",
+    "hot_water": "Chapter 10 (printed p. 24) reports 13.7 kWh/m2/year without circulation, measured for four months in two near-identical Stockholm preschools. The recommended table value is used."
+  },
+  "completion_assumptions": {
+    "operating_hours": "Lighting and equipment 07-17; source prescribes 10 h/day but no clock placement.",
+    "ventilation_hours": "06-18; source prescribes 12 h/day but no clock placement.",
+    "occupancy_hours": "09-15; source prescribes 6 h/day but no clock placement.",
+    "kitchen": "Base 2 L/s/m2 06-12 and boost 4 L/s/m2 12-18; clock ordering is a scenario.",
+    "gain_transfer": "Lighting/equipment heat fully enters zone; source table gives electrical powers.",
+    "cooling": "Disabled; 30 C inactive completion setpoint, not a Sveby target.",
+    "calendar": "Active dates caller supplied; no automatic holiday list.",
+    "shading": "0.65 behaviour factor; fixed geometry is separate.",
+    "area": "Atemp; caller supplies load_reference_area_m2."
+  },
+  "unsupported": [
+    "fan electricity",
+    "window airing correction",
+    "actual HVAC delivery"
+  ],
+  "applicability": {
+    "building_types": [
+      "preschool"
+    ],
+    "automatic_fallback": false
+  },
+  "requirements": [
+    "load_reference_area_m2",
+    "calendar"
+  ],
+  "operation_inputs": {
+    "occupancy_category": "non_residential",
+    "occupant_density_per_m2": 0.067,
+    "occupant_activity_w": 70,
+    "equipment_gain_w_m2": 2,
+    "lighting_gain_w_m2": 4,
+    "mechanical_vent_l_s_m2": 2.5,
+    "service_heating_setpoint_c": 18,
+    "service_mechanical_vent_l_s_m2": 0.35,
+    "boost_mechanical_vent_l_s_m2": 4.0,
+    "base_mechanical_vent_l_s_m2": 2.0,
+    "kitchen_occupant_activity_w": 80,
+    "kitchen_equipment_gain_w_m2": 5,
+    "kitchen_lighting_gain_w_m2": 5,
+    "zone_roles": [
+      "departments",
+      "service",
+      "kitchen"
+    ]
+  },
+  "completion_inputs": {
+    "operating_start_hour": 7,
+    "operating_hours": 10,
+    "ventilation_start_hour": 6,
+    "ventilation_hours": 12,
+    "occupancy_start_hour": 9,
+    "occupancy_hours": 6,
+    "boost_start_hour": 12,
+    "boost_hours": 6,
+    "base_hours": 6,
+    "cooling_setpoint_c": 30,
+    "cooling_enabled": false,
+    "solar_shading_behavior_factor": 0.65
+  }
+}

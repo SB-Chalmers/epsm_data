@@ -26,15 +26,16 @@ print(profile.values["requirements"])
 ```
 
 `select_operating_profile(building_type, standard="sveby", version=None, era=None)`
-supports `single_family`, `multi_family`, `office` and `school`.
+supports `single_family`, `multi_family`, `office`, `school` and `preschool`.
 
 | Use | Source |
 | --- | --- |
 | Single- and multi-family | Sveby *Brukarindata bostadshus* 2.0, 2024 (single-family uses the residential values, as the source allows) |
 | Office | Sveby *Brukarindata kontor* 1.0, 2012 |
-| School | Sveby *Brukarindata undervisning* 1.0, 2016 |
+| School | Sveby *Brukarindata undervisning* 1.0, 2016, table 2.2 |
+| Preschool | Sveby *Brukarindata undervisning* 1.0, 2016, table 2.1 |
 
-Sveby intensities are per m² **Atemp**, the heated floor area. Office and school
+Sveby intensities are per m² **Atemp**, the heated floor area. Office, school and preschool
 schedules need a calendar with active dates; a representative study calendar is
 fine. Core expands the schedules and applies the values to the building.
 
@@ -69,8 +70,45 @@ newest class (1996–2005).
 The self-draught value already includes envelope infiltration. It is stored in
 `values["measured_use"]["ventilation"]["S"]`. The consumer sets natural
 ventilation to this total minus the building's infiltration, with a floor of
-0.05 ACH. Single-family houses and schools have no measured value and return the
+0.05 ACH. Single-family houses have no measured value and return the
 Sveby profile with a note.
+
+### Schools and preschools: when the building is used
+
+No measured operating value was found for schools. `standard="measured"` keeps Sveby's
+yearly electricity, body heat and hot water, and describes *when* the building is used.
+**These are EPSM assumptions, not survey values**, and Sveby normal use is unchanged:
+
+| Input | Normal use (Sveby) | Measured use |
+| --- | --- | --- |
+| Heating setpoint | 22 °C all year | The same |
+| Days in use | 220 (school), 235 (preschool) | A typical Swedish calendar, `school_days(year)` |
+| People, lighting, equipment | On or off | Build up in the morning and taper off in the afternoon |
+| Electricity at night and on closed days | None | Lighting 20 % and equipment 37 % of the daytime value |
+| Ventilation | School 07-17, preschool 06-18 | 06-18 on days in use |
+
+The references and the reasoning are in `load_standard_record("school_day_v1")`.
+The heating stays on unless you lower it, because schools differ in this and no survey
+was found that says how many do. `night_setpoint_c` is the setpoint at night (from 17:00
+or 18:00 to 05:00) and `closed_setpoint_c` the one on weekends and other closed days,
+with normal use too. 18 °C is a reasonable value; examples from schools give 14 to 19 °C:
+
+```python
+from epsm_data.swedish_calendar import school_days
+
+school = select_operating_profile(
+    "school", standard="measured", night_setpoint_c=18, closed_setpoint_c=18
+)
+assert school.values["use"]["closed_setpoint_c"] == 18
+print(school.notes[-1])
+
+days = school_days(2023, sports_week=7)   # Gothenburg's sports break
+assert len(days) == 179
+```
+
+`school_days` closes a school on weekends and public holidays, and over Christmas, the
+sports week, the week after Easter, week 44 and the summer. Each municipality sets its
+own breaks, so use the building's own dates where they are known.
 
 ### Measured internal gains (opt-in)
 

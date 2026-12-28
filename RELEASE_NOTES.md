@@ -4,6 +4,21 @@
 
 ### New
 
+- Preschools have their own operating profile, `select_operating_profile("preschool")`,
+  from Sveby's table 2.1 ([#220](https://github.com/SB-Chalmers/epsm_data/issues/220)).
+- `standard="measured"` describes when a school or preschool is used: a day that builds
+  up and tapers off, and some electricity at night. These are EPSM assumptions that keep
+  Sveby's yearly electricity. Normal use is unchanged
+  ([#223](https://github.com/SB-Chalmers/epsm_data/issues/223)).
+- `night_setpoint_c` and `closed_setpoint_c` lower the heating of a school at night and
+  on closed days. It stays on without them
+  ([#221](https://github.com/SB-Chalmers/epsm_data/issues/221)).
+- `epsm_data.swedish_calendar` holds the Swedish calendar the Honeybee export had, for all
+  packages. `school_days(year)` gives a typical school or preschool year with its breaks.
+  `swedish_active_dates(year, n_days, "school")` gives Sveby's 220 days with public
+  holidays, the days between Christmas and Epiphany and one summer break closed. The
+  Honeybee export uses it for schools, whose days in use therefore change
+  ([#222](https://github.com/SB-Chalmers/epsm_data/issues/222)).
 - New docs page [How renovation costs are set up](docs/costing-guide.md): an illustrated
   guide to the cost-centre model, the Wikells calibration rules, the current factors,
   the checks and the limits ([#217](https://github.com/SB-Chalmers/epsm_data/issues/217)).

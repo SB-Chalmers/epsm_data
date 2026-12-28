@@ -23,6 +23,7 @@ from epsm_data.honeybee import (  # noqa: E402
     swedish_holidays,
     to_honeybee,
 )
+from epsm_data.swedish_calendar import school_days  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -106,6 +107,22 @@ def test_residential_program_matches_sveby(catalogue):
 def test_measured_use_changes_setpoint(catalogue):
     export = to_honeybee(catalogue, "mf_se01", state="existing", standard="measured")
     assert export.program_type.setpoint.heating_setpoint == 22.2
+
+
+def test_measured_school_use_follows_the_school_calendar(catalogue):
+    program = to_honeybee(catalogue, "school_se03", state="existing", standard="measured").program_type
+    flow = program.ventilation.schedule.values(timestep=1)
+    assert sum(flow) == len(school_days(2017)) * 12
+    assert set(program.setpoint.heating_schedule.values(timestep=1)) == {22}
+
+
+def test_measured_school_use_keeps_the_yearly_electricity(catalogue):
+    def electricity(standard):
+        program = to_honeybee(catalogue, "school_se03", state="existing", standard=standard).program_type
+        return sum(load.watts_per_area * sum(load.schedule.values(timestep=1)) / 1000
+                   for load in (program.lighting, program.electric_equipment))
+
+    assert electricity("measured") == pytest.approx(electricity("sveby"))
 
 
 def test_heat_recovery_follows_template(catalogue):

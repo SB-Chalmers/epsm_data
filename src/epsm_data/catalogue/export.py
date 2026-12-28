@@ -85,9 +85,11 @@ def _renovation_section():
 #: ``renovation/cost_calibration.json`` stays out: its factors are fitted to licensed prices.
 REFERENCE_FILES = {
     "profiles": (
-        "sveby_residential_v2", "sveby_office_v1", "sveby_school_v1", "generic_other",
+        "sveby_residential_v2", "sveby_office_v1", "sveby_school_v1", "sveby_preschool_v1",
+        "generic_other",
         "dhw_epc_normal_use_v1", "heating_delivery_v1", "ventilation_templates",
-        "facade_assumptions", "measured_use_v1", "epc_comparison_v1",
+        "facade_assumptions", "measured_use_v1", "school_day_v1",
+        "epc_comparison_v1",
         "energy_class_bfs_2026_10", "fgeo_bfs_2026_9",
     ),
     "lifecycle": ("service_lives", "end_of_life", "cost_indices", "carrier_scenarios"),
