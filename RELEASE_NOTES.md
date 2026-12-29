@@ -4,6 +4,11 @@
 
 ### New
 
+- Make a material from Boverket's climate database: `Material.search_boverket("hemp")`
+  finds it and `Material.from_boverket(boverket_id)` fills in its climate impact, density
+  and, where Boverket gives one value, conductivity. `material.layer(thickness_mm=120)`
+  makes a layer, and `RenovationCandidate.insulation("wall", layers)` a renovation measure
+  ([#226](https://github.com/SB-Chalmers/epsm_data/issues/226)).
 - Preschools have their own operating profile, `select_operating_profile("preschool")`,
   from Sveby's table 2.1 ([#220](https://github.com/SB-Chalmers/epsm_data/issues/220)).
 - `standard="measured"` describes when a school or preschool is used: a day that builds
