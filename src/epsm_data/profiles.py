@@ -117,6 +117,10 @@ class HVACTemplate(Editable):
     def __post_init__(self):
         _validate_template(self, self.template_id)
 
+    def __reduce__(self):
+        # The read-only values cannot be pickled; parallel runs need that.
+        return type(self).from_dict, (self.to_dict(),)
+
     def __deepcopy__(self, memo):
         # All JSON containers and text sequences are frozen on construction.
         return self

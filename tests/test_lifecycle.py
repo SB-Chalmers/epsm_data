@@ -181,7 +181,10 @@ def test_every_boverket_resource_in_use_has_end_of_life_factors():
         "catalogue.json").read_text(encoding="utf-8"))
     own = {record["boverket_id"] for record in renovation["materials"].values()
            if record.get("boverket_id")}
-    assert own and used | own == set(factors.boverket_ids)
+    assert own and used | own <= set(factors.boverket_ids)
+    # Own insulation and boards from Material.from_boverket() need them as well.
+    insulation = {"6000000005", "6000000126", "6000000132", "6000000173", "6000000201"}
+    assert insulation <= set(factors.boverket_ids)
     cellulose = factors.get("6000000137").modules["C3"]
     assert (cellulose.value_kgco2e_per_kg, cellulose.status) == (0.02, "sourced")
     assert factors.get("6000000136").modules["C3"].status == "assumed"  # proxy record

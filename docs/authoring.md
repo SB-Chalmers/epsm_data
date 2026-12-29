@@ -64,6 +64,48 @@ not apply the measure; you supply the result. `RenovationMeasure`,
 `ConstructionOperation` and `SystemOperation` (in `epsm_data/renovation/`)
 describe measures for Core to apply.
 
+## Your own material, layer and renovation
+
+`Material.search(text)` lists the materials in Boverket's climate database, by English
+or Swedish name. `Material.from_boverket(id)` makes one with Boverket's climate impact,
+density and conductivity.
+
+```python
+from epsm_data import Material
+from epsm_data.renovation import RenovationCandidate
+
+Material.search("hemp")
+
+hemp = Material.from_boverket("6000000201")
+gypsum = Material.from_boverket("6000000020", conductivity=0.25)
+
+lining = [
+    hemp.layer(thickness_mm=120),
+    gypsum.layer(thickness_mm=13),
+]
+walls = RenovationCandidate.insulation(
+    "wall", lining, side="inside", name="Hemp lining", service_life_years=40
+)
+```
+
+| Value | Where it comes from |
+| --- | --- |
+| Climate impact, production to site waste | Boverket |
+| Climate impact, end of life | CO2data, for insulation and common boards ([lifecycle inputs](lifecycle-inputs.md)); missing for other materials |
+| Density | Boverket, when the record gives one |
+| Conductivity | Boverket, when the record names exactly one value. That covers most insulation; other materials need `conductivity=` |
+| Heat capacity | An EPSM assumption: 1600 J/(kg K) for materials that store biogenic carbon and 1000 for others. Set `specific_heat=` to change it |
+| Thickness | You choose it on the layer |
+| Service life and cost | You give them. Without them the replacements and the cost are missing, not zero |
+
+`hemp.with_changes(conductivity=0.038)` gives a copy with a product's own value. Layers
+go from the outside to the inside of the building. The parts are `"wall"`, `"attic"`,
+`"roof"`, `"basement wall"`, `"floor"` and `"basement ceiling"`. EPSM does not check
+moisture, which matters for insulation on the inside of a wall.
+
+`RenovationCatalogue.with_candidates(walls)` gives a copy of the catalogue that holds
+your measure. In `epsm`, put the measure straight into a `RenovationPackage`.
+
 ## Envelope inputs
 
 `EnvelopePerformance` holds infiltration and thermal-bridge inputs.
