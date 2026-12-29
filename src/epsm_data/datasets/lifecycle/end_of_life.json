@@ -28,6 +28,15 @@
    "url": "https://github.com/SB-Chalmers/epsm_data",
    "licence": "MIT (this package)",
    "note": "Assumptions for removal by hand and for the transport distance to waste handling. Replace with project values when known."
+  },
+  "co2data-1.01.012": {
+   "title": "CO2data: Emissions database for construction",
+   "publisher": "Finnish Environment Institute (Syke)",
+   "version": "1.01.012 (published 2026-12-15)",
+   "year": 2026,
+   "url": "https://co2data.fi/rakentaminen/",
+   "licence": "Creative Commons Attribution 4.0 (Syke open data licence, https://www.syke.fi/en/environmental-data/use-license-and-responsibilities). Source: Finnish Environment Institute (Syke), CO2data.",
+   "note": "Generic values for products used in Finland. C3 is 'C3' (fossil) of the named resource and C4 its 'C4'. Read from the machine-readable file on 2026-12-15."
   }
  },
  "common": {
@@ -45,6 +54,66 @@
   }
  },
  "factors": [
+  {
+   "boverket_id": "6000000000",
+   "record_id": "7000000374",
+   "record_name": "Chipboard",
+   "c3_kgco2e_per_kg": 0.018,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000001",
+   "record_id": "7000000214",
+   "record_name": "Glass wool insulation, density 20 kg/m3",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000002",
+   "record_id": "7000000224",
+   "record_name": "Glass wool insulation, density 60 kg/m3",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000003",
+   "record_id": "7000000216",
+   "record_name": "Glass wool insulation, blowing",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000004",
+   "record_id": "7000000216",
+   "record_name": "Glass wool insulation, blowing",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000005",
+   "record_id": "7000000216",
+   "record_name": "Glass wool insulation, blowing",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
   {
    "boverket_id": "6000000006",
    "record_id": "7000000214",
@@ -79,6 +148,36 @@
    "note": ""
   },
   {
+   "boverket_id": "6000000016",
+   "record_id": "7000000264",
+   "record_name": "Gypsum plasterboard, hard, fire resistant",
+   "c3_kgco2e_per_kg": 0.0046,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000018",
+   "record_id": "7000000258",
+   "record_name": "Gypsum plasterboard, interiors",
+   "c3_kgco2e_per_kg": 0.0046,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "assumed",
+   "note": "Proxy: the source has no wet room board; its interior plasterboard is used."
+  },
+  {
+   "boverket_id": "6000000019",
+   "record_id": "7000000258",
+   "record_name": "Gypsum plasterboard, interiors",
+   "c3_kgco2e_per_kg": 0.0046,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "assumed",
+   "note": "Proxy: the source has no gypsum floorboard; its interior plasterboard is used."
+  },
+  {
    "boverket_id": "6000000020",
    "record_id": "7000000258",
    "record_name": "Gypsum plasterboard, interiors",
@@ -89,12 +188,32 @@
    "note": ""
   },
   {
+   "boverket_id": "6000000021",
+   "record_id": "7000000264",
+   "record_name": "Gypsum plasterboard, hard, fire resistant",
+   "c3_kgco2e_per_kg": 0.0046,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
    "boverket_id": "6000000023",
    "record_id": "7000000382",
    "record_name": "Plywood, spruce, uncoated",
    "c3_kgco2e_per_kg": 0.018,
    "c4_kgco2e_per_kg": 0.0,
    "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000024",
+   "record_id": "7000000381",
+   "record_name": "OSB panel",
+   "c3_kgco2e_per_kg": 0.019,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
    "status": "sourced",
    "note": ""
   },
@@ -199,6 +318,16 @@
    "note": ""
   },
   {
+   "boverket_id": "6000000124",
+   "record_id": "7000000244",
+   "record_name": "Stone wool, low-density for general building insulation, average density 30 kg/m3",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.012",
+   "status": "assumed",
+   "note": "Proxy: the source has no stone wool board for plastering; its general stone wool is used, and all its stone wool records have the same value."
+  },
+  {
    "boverket_id": "6000000125",
    "record_id": "7000000245",
    "record_name": "Stone wool insulation for facades",
@@ -207,6 +336,16 @@
    "source": "co2data-1.01.011",
    "status": "sourced",
    "note": ""
+  },
+  {
+   "boverket_id": "6000000126",
+   "record_id": "7000000244",
+   "record_name": "Stone wool, low-density for general building insulation, average density 30 kg/m3",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.012",
+   "status": "assumed",
+   "note": "Proxy: the source has no stone wool ground board; its general stone wool is used, and all its stone wool records have the same value."
   },
   {
    "boverket_id": "6000000127",
@@ -229,12 +368,62 @@
    "note": ""
   },
   {
+   "boverket_id": "6000000129",
+   "record_id": "7000000247",
+   "record_name": "Stone wool insulation, blowing, average density 33 kg/m3",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000130",
+   "record_id": "7000000247",
+   "record_name": "Stone wool insulation, blowing, average density 33 kg/m3",
+   "c3_kgco2e_per_kg": 0.0,
+   "c4_kgco2e_per_kg": 0.057,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
    "boverket_id": "6000000131",
    "record_id": "7000000205",
    "record_name": "EPS insulation",
    "c3_kgco2e_per_kg": 3.0,
    "c4_kgco2e_per_kg": 0.0,
    "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000132",
+   "record_id": "7000000259",
+   "record_name": "XPS-insulation",
+   "c3_kgco2e_per_kg": 3.0,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000133",
+   "record_id": "7000000990",
+   "record_name": "Phenolic insulation, glass tissue coating, 80-220mm",
+   "c3_kgco2e_per_kg": 3.0,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000134",
+   "record_id": "7000000193",
+   "record_name": "Cellulose insulation, loose-fill",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
    "status": "sourced",
    "note": ""
   },
@@ -269,12 +458,32 @@
    "note": ""
   },
   {
+   "boverket_id": "6000000138",
+   "record_id": "7000000193",
+   "record_name": "Cellulose insulation, loose-fill",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "sourced",
+   "note": ""
+  },
+  {
    "boverket_id": "6000000140",
    "record_id": "7000000270",
    "record_name": "Bitumen waterproofing membrane, bottom layer",
    "c3_kgco2e_per_kg": 0.7,
    "c4_kgco2e_per_kg": 0.0,
    "source": "co2data-1.01.011",
+   "status": "sourced",
+   "note": ""
+  },
+  {
+   "boverket_id": "6000000173",
+   "record_id": "7000000194",
+   "record_name": "Cellulose insulation board",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
    "status": "sourced",
    "note": ""
   },
@@ -287,6 +496,26 @@
    "source": "co2data-1.01.011",
    "status": "sourced",
    "note": ""
+  },
+  {
+   "boverket_id": "6000000201",
+   "record_id": "7000000194",
+   "record_name": "Cellulose insulation board",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "assumed",
+   "note": "Proxy: the source has no hemp insulation record; its cellulose insulation board is used. A plastic binder would add fossil carbon when burnt, which this value leaves out."
+  },
+  {
+   "boverket_id": "6000000202",
+   "record_id": "7000000194",
+   "record_name": "Cellulose insulation board",
+   "c3_kgco2e_per_kg": 0.02,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "assumed",
+   "note": "Proxy: the source has no hemp insulation record; its cellulose insulation board is used. A plastic binder would add fossil carbon when burnt, which this value leaves out."
   },
   {
    "boverket_id": "6000000203",
@@ -307,6 +536,16 @@
    "source": "co2data-1.01.011",
    "status": "assumed",
    "note": "Proxy: the source has no rubber record; its plastics waste processing is used."
+  },
+  {
+   "boverket_id": "6000000213",
+   "record_id": "7000000241",
+   "record_name": "PU-insulation",
+   "c3_kgco2e_per_kg": 3.0,
+   "c4_kgco2e_per_kg": 0.0,
+   "source": "co2data-1.01.012",
+   "status": "assumed",
+   "note": "Proxy: the source has no PIR record; its PU insulation is used."
   },
   {
    "boverket_id": "6000000221",

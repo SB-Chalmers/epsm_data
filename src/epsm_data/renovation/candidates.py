@@ -18,14 +18,16 @@ Examples
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, replace
+from hashlib import sha256
 from math import isfinite
 from typing import ClassVar
 
 from ..contract import QuantityDriver
-from ..domain import CarbonReference, Component, WindowElement
-from ..domain.enums import BuildingElement
+from ..domain import CarbonReference, Component, Layer, LayerSlot, WindowElement
+from ..domain.enums import BuildingElement, ShearingLayer
 from ..io import read_dataset_json, read_json
 from ..profiles import HVACTemplate
 from ..sources.epd import is_on_use, resolve_reference, strip_on_use
@@ -679,6 +681,19 @@ MEASURE_TYPES = {m.name: m for m in (
 )}
 
 
+#: Measure type, element role, default side and targets of a part the user can insulate.
+_INSULATED_PARTS = {
+    "wall": ("insulate_wall", BuildingElement.EXT_WALL, "exterior", {}),
+    "attic": ("insulate_roof", BuildingElement.TOP_FLOOR, "exterior",
+              {"target_boundaries": ("Outdoors", "Internal"), "roof_topologies": ("cold_attic",)}),
+    "roof": ("insulate_roof", BuildingElement.ROOF, "exterior", {"roof_topologies": ("compact",)}),
+    "basement_wall": ("insulate_basement", BuildingElement.BASEMENT_WALL, "interior", {}),
+    "floor": ("insulate_basement", BuildingElement.GROUND_FLOOR, "interior", {}),
+    "basement_ceiling": ("insulate_basement", BuildingElement.GROUND_FLOOR, "exterior",
+                         {"target_boundaries": ("Internal",)}),
+}
+
+
 @dataclass(frozen=True)
 class RenovationCandidate:
     """One installable option: identity, sources, cost and the payload it installs.
@@ -728,6 +743,63 @@ class RenovationCandidate:
         if self.service_life_years is not None:
             object.__setattr__(self, "service_life_years",
                                _positive(self.service_life_years, "service_life_years"))
+
+    @classmethod
+    def insulation(cls, part, layers, *, side=None, name=None, service_life_years=None,
+                   cost=None, source_references=()):
+        """Insulate a building part with your own layers.
+
+        Parameters
+        ----------
+        part : str
+            ``"wall"``, ``"attic"`` (the floor of a cold attic), ``"roof"`` (a compact
+            roof), ``"basement_wall"``, ``"floor"`` or ``"basement_ceiling"``.
+        layers : Layer or sequence of Layer
+            The added layers in order from the outside to the inside of the building,
+            such as ``[hemp.layer(thickness_mm=120), gypsum.layer(thickness_mm=13)]``.
+        side : {'outside', 'inside'}, optional
+            Where the layers go. Walls and roofs are insulated on the outside by default,
+            basement walls and floors on the inside, a basement ceiling from below.
+        name : str, optional
+            Display name; the layer names otherwise.
+        service_life_years : float, optional
+            Without it, the climate impact of replacements is unknown, not zero.
+        cost : CostEstimate, optional
+            Without it, the cost is unknown, not zero.
+        source_references : sequence of str, optional
+            Where your values come from.
+
+        Examples
+        --------
+        >>> from epsm_data import Material
+        >>> hemp = Material.from_boverket("6000000201")
+        >>> walls = RenovationCandidate.insulation(
+        ...     "wall", hemp.layer(thickness_mm=120), side="inside", service_life_years=40)
+        >>> walls.measure_type
+        'insulate_wall'
+        """
+        if part not in _INSULATED_PARTS:
+            raise ValueError(f"part is one of {', '.join(_INSULATED_PARTS)}, not {part!r}")
+        if side not in (None, "outside", "inside"):
+            raise ValueError(f"side is 'outside' or 'inside', not {side!r}")
+        layers = tuple(layers) if isinstance(layers, (list, tuple)) else (layers,)
+        if not layers or any(not isinstance(layer, Layer) for layer in layers):
+            raise TypeError("layers come from a material: hemp.layer(thickness_mm=120)")
+        measure_type, role, where, target = _INSULATED_PARTS[part]
+        where = {"outside": "exterior", "inside": "interior", None: where}[side]
+        name = name or " + ".join(layer.name for layer in layers)
+        described = json.dumps([[layer.to_dict(), [m.material.to_dict() for m in layer.materials]]
+                                for layer in layers], sort_keys=True, default=str)
+        code = f"own_{sha256(f'{part}|{where}|{described}'.encode()).hexdigest()[:12]}"
+        component = Component(
+            name, "own", role, tuple(LayerSlot(layer, i) for i, layer in enumerate(layers)),
+            ShearingLayer.SKIN if where == "exterior" else ShearingLayer.SPACE)
+        return cls(
+            f"{measure_type}.{code}", measure_type, name,
+            LayerAddition(role, (f"component:{code}",), where, components=(component,), **target),
+            service_life_years=service_life_years, cost=cost,
+            companions=("seal_envelope.renovated_joints",) if part == "wall" else (),
+            source_references=source_references)
 
     @property
     def kind(self):
@@ -911,6 +983,11 @@ class RenovationCatalogue:
         if fuel not in target:
             raise ValueError(f"Unknown fuel {fuel!r}; expected one of {', '.join(target)}")
         return target[fuel]
+
+    def with_candidates(self, *candidates):
+        """A copy of this catalogue that also holds your own candidates."""
+        return type(self)([*self, *candidates], boverket_resources=self.boverket_resources,
+                          dataset_id=self.dataset_id, packages=self.packages)
 
     def __iter__(self):
         return iter(self._candidates.values())
