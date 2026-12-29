@@ -173,6 +173,10 @@ class CarbonReference(Editable):
     def __deepcopy__(self, memo):
         return self
 
+    def __reduce__(self):
+        # The read-only mapping of modules cannot be pickled; parallel runs need that.
+        return type(self).from_dict, (self.to_dict(),)
+
     def to_dict(self) -> dict:
         """Return a JSON-compatible mapping."""
         return {
@@ -264,7 +268,7 @@ class OpaqueMaterial(Editable):
     carbon_reference: CarbonReference | None = None
 
     def __repr__(self):
-        return short_repr("Material", ".to_dict() or .with_changes(...)", name=self.name, conductivity_w_mk=float(self.conductivity), density_kg_m3=float(self.density))
+        return short_repr("Material", ".layer(thickness_mm=...) or .with_changes(...)", name=self.name, conductivity_w_mk=float(self.conductivity), density_kg_m3=float(self.density))
 
     def __post_init__(self) -> None:
         _validate_carbon_reference(self.carbon_reference, self.boverket_id, self.embodied_carbon)
@@ -287,6 +291,90 @@ class OpaqueMaterial(Editable):
             raise ValueError("embodied_carbon must be an EmbodiedCarbon record or None")
         object.__setattr__(self, "roughness", Roughness(self.roughness))
         object.__setattr__(self, "uuid", UUID(str(self.uuid)))
+
+    @classmethod
+    def search_boverket(cls, text=""):
+        """Find materials in Boverket's climate database by name.
+
+        Parameters
+        ----------
+        text : str, optional
+            One or more words, in English or Swedish, that the name or material group
+            must hold, such as ``"hemp"``, ``"träfiber"`` or ``"insulation"``. All
+            materials are listed without it.
+
+        Returns
+        -------
+        tuple of BoverketEntry
+            Prints as a table with the Boverket ID, conductivity, density and climate
+            impact (A1-A3, conservative) of each material.
+
+        Examples
+        --------
+        >>> [entry.boverket_id for entry in Material.search_boverket("hemp insulation")]
+        ['6000000201', '6000000202', '6000000208']
+        """
+        from ..sources.boverket_materials import search_materials
+
+        return search_materials(text)
+
+    @classmethod
+    def from_boverket(cls, boverket_id, *, conductivity=None, density=None,
+                      specific_heat=None, name=None):
+        """Make a material from Boverket's climate database.
+
+        Parameters
+        ----------
+        boverket_id : str
+            The ID from :meth:`search`.
+        conductivity : float, optional
+            W/(m K). Boverket's value is used when its record gives one, as it does for
+            most insulation. Other materials need a value.
+        density : float, optional
+            kg/m³. Boverket's value is used when its record gives one.
+        specific_heat : float, optional
+            J/(kg K). Boverket gives none. EPSM assumes 1600 for materials that store
+            biogenic carbon and 1000 for others, and asks for a value above 3000 kg/m³.
+        name : str, optional
+            Your own name for the material; Boverket's otherwise.
+
+        Returns
+        -------
+        Material
+            With Boverket's climate impact. Change a value with ``.with_changes(...)``
+            and give the material a thickness with ``.layer(thickness_mm=...)``.
+
+        Raises
+        ------
+        ValueError
+            The ID is unknown, or Boverket gives no single conductivity or density and
+            you gave none. The message quotes what Boverket says.
+
+        Examples
+        --------
+        >>> hemp = Material.from_boverket("6000000201")
+        >>> hemp.conductivity, hemp.density
+        (0.04, 36.0)
+        """
+        from ..sources.boverket_materials import material_from_boverket
+
+        return material_from_boverket(
+            boverket_id, conductivity=conductivity, density=density,
+            specific_heat=specific_heat, name=name)
+
+    def layer(self, *, thickness_mm):
+        """A layer of this material, with its thickness in millimetres.
+
+        Examples
+        --------
+        >>> Material.from_boverket("6000000201").layer(thickness_mm=120).thickness
+        0.12
+        """
+        from .layer import Layer, LayerMaterial
+
+        thickness = thickness_mm / 1000
+        return Layer(f"{self.name}, {thickness_mm:g} mm", f"{self.json_id}:{thickness_mm:g}",
+                     thickness, (LayerMaterial(self, 1.0, thickness),))
 
     def to_dict(self) -> dict:
         """Return resolved material properties and source identifiers.
