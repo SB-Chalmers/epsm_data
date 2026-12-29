@@ -411,7 +411,9 @@ services other than the heat pump have no public source yet.
 
 For each conditioned part, with a conditioned basement counted as a storey:
 
-- airflow = `mechanical_vent_l_s_m2` × floor area
+- airflow = the building's own mechanical airflow per m² × floor area, and at least
+  `mechanical_vent_l_s_m2` (0.35 l/s per m², the minimum for homes). A school or an office
+  keeps its larger airflow
 - units = ⌈airflow / `ahu_max_airflow_l_s`⌉
 - risers = ⌈footprint / `riser_area_m2`⌉
 - duct length = new networks × Σ(risers × height + storeys × footprint ×
