@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -63,6 +64,25 @@ def test_roof_alternative_follows_topology(catalogue, renovations):
                               roof_topology="compact", ventilation="FT")
     assert "insulate_roof.attic_loose_glass_wool_200" in attic.candidate_ids
     assert "insulate_roof.roof_stone_wool_board_150" in compact.candidate_ids
+
+
+def test_roof_board_fits_a_compact_roof_held_as_top_floor(catalogue, renovations):
+    """Core releases a compact roof as TOP_FLOOR, so that is where the board goes (#225)."""
+    archetype = catalogue.get("school_se02").construction_set
+    # A flat-roofed building keeps the archetype's top floor and has no separate roof.
+    school = replace(archetype, elements={
+        role: element for role, element in archetype.elements.items()
+        if getattr(role, "value", role) != "ROOF"})
+    roles = {getattr(role, "value", role) for role in school.elements}
+    assert "TOP_FLOOR" in roles and "ROOF" not in roles
+    board = renovations.get("insulate_roof.roof_stone_wool_board_150")
+    assert board.applies_to(school, roof_topology="compact")
+    assert not board.applies_to(school, roof_topology="cold_attic")
+    assert not board.applies_to(school)
+    envelope = renovations.package("envelope").select(
+        renovations, school, roof_topology="compact", ventilation="F")
+    assert envelope.not_applicable == ()
+    assert "insulate_roof.roof_stone_wool_board_150" in envelope.candidate_ids
 
 
 def test_missing_step_is_reported_not_raised(catalogue, renovations):

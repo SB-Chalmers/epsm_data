@@ -286,6 +286,12 @@ import line changes, and there are no deprecated aliases
 
 ### Changed values
 
+- Roof boards now fit a flat roof that a building holds as its top floor, which is how
+  Core hands over a compact roof. Before, no roof insulation applied to flat-roofed
+  buildings made from archetypes of homes, schools and offices built before 1960, so
+  the `envelope` and `deep` packages ran without their roof step. Results of these
+  packages change for such buildings
+  ([#225](https://github.com/SB-Chalmers/epsm_data/issues/225)).
 - Soft wood-fibre board and wood shavings, two historic materials, now have carbon
   factors from open ÖKOBAUDAT datasets (free of charge for all users and uses): the
   generic wet-process wood fibre board (A1–A3 0.722 kg CO₂e/kg) and the Baufritz HOIZ

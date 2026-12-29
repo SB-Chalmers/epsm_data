@@ -415,9 +415,19 @@ class LayerAddition(Payload):
         return replace(self, components=tuple(records.component(i) for i in self.component_ids))
 
     def applies_to(self, construction, *, roof_topology=None, ventilation=None, heating=None):
-        if self.role not in construction.elements:
+        """Whether the element this addition is fixed to exists on the building.
+
+        A compact roof is one boundary, which Core releases as ``TOP_FLOOR``. A
+        ``ROOF`` addition for compact roofs therefore also fits a construction set
+        that holds its roof as ``TOP_FLOOR``, when the building's roof is compact.
+        """
+        if self.roof_topologies and roof_topology not in self.roof_topologies:
             return False
-        return not (self.roof_topologies and roof_topology not in self.roof_topologies)
+        if self.role in construction.elements:
+            return True
+        return (self.role is BuildingElement.ROOF and roof_topology == "compact"
+                and "compact" in self.roof_topologies
+                and BuildingElement.TOP_FLOOR in construction.elements)
 
     def operations_for(self, element):
         """Exterior additions precede the retained stack; interior ones follow it."""
