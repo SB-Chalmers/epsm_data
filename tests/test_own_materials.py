@@ -12,17 +12,17 @@ CELLULOSE_LOOSE_FILL = "6000000137"
 
 
 def test_search_finds_materials_in_english_and_swedish():
-    english = Material.search("hemp insulation")
+    english = Material.search_boverket("hemp insulation")
     assert HEMP in [entry.boverket_id for entry in english]
-    assert HEMP in [entry.boverket_id for entry in Material.search("hampaisolering")]
+    assert HEMP in [entry.boverket_id for entry in Material.search_boverket("hampaisolering")]
     printed = repr(english)
     assert HEMP in printed and "0.04" in printed and "from_boverket" in printed
-    assert "No material found" in repr(Material.search("no such thing"))
+    assert "No material found" in repr(Material.search_boverket("no such thing"))
 
 
 def test_search_leaves_out_what_is_not_a_material_by_weight():
-    assert not Material.search("district heating")
-    assert len(Material.search()) > 150
+    assert not Material.search_boverket("district heating")
+    assert len(Material.search_boverket()) > 150
 
 
 def test_boverket_fills_in_what_it_states():
@@ -52,7 +52,7 @@ def test_several_values_or_a_range_must_be_chosen(identifier):
 
 
 def test_unknown_materials_and_metals():
-    with pytest.raises(ValueError, match="Material.search"):
+    with pytest.raises(ValueError, match="Material.search_boverket"):
         Material.from_boverket("1")
     with pytest.raises(ValueError, match="specific_heat"):
         Material.from_boverket("6000000221", conductivity=50, density=7800)
@@ -87,8 +87,8 @@ def test_own_layers_become_a_candidate_the_catalogue_can_hold():
 
 @pytest.mark.parametrize("part, role, side", [
     ("attic", "TOP_FLOOR", "exterior"), ("roof", "ROOF", "exterior"),
-    ("basement wall", "BASEMENT_WALL", "interior"), ("floor", "GROUND_FLOOR", "interior"),
-    ("basement ceiling", "GROUND_FLOOR", "exterior"),
+    ("basement_wall", "BASEMENT_WALL", "interior"), ("floor", "GROUND_FLOOR", "interior"),
+    ("basement_ceiling", "GROUND_FLOOR", "exterior"),
 ])
 def test_other_parts(part, role, side):
     layer = Material.from_boverket(HEMP).layer(thickness_mm=100)

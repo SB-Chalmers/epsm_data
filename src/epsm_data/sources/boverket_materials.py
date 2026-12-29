@@ -45,7 +45,7 @@ class BoverketEntries(tuple):
 
     def __repr__(self):
         if not self:
-            return "No material found; try one word, such as Material.search('insulation')"
+            return "No material found; try one word, such as Material.search_boverket('insulation')"
         shown = [("boverket_id", "W/(m K)", "kg/m3", "kg CO2e/kg", "name")]
         for entry in self:
             numbers = (entry.conductivity, entry.density, entry.carbon_kgco2e_per_kg)
@@ -110,7 +110,7 @@ def material_from_boverket(boverket_id, *, conductivity=None, density=None,
     resource = _resources().get(identifier)
     if resource is None:
         raise ValueError(f"Boverket has no material {identifier!r}; "
-                         "find one with Material.search('hemp')")
+                         "find one with Material.search_boverket('hemp')")
     entry = _entry(identifier, resource)
     conductivity = entry.conductivity if conductivity is None else conductivity
     density = entry.density if density is None else density

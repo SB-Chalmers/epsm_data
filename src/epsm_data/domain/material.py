@@ -293,7 +293,7 @@ class OpaqueMaterial(Editable):
         object.__setattr__(self, "uuid", UUID(str(self.uuid)))
 
     @classmethod
-    def search(cls, text=""):
+    def search_boverket(cls, text=""):
         """Find materials in Boverket's climate database by name.
 
         Parameters
@@ -311,8 +311,8 @@ class OpaqueMaterial(Editable):
 
         Examples
         --------
-        >>> [entry.boverket_id for entry in Material.search("hemp insulation")]
-        ['6000000201', '6000000202']
+        >>> [entry.boverket_id for entry in Material.search_boverket("hemp insulation")]
+        ['6000000201', '6000000202', '6000000208']
         """
         from ..sources.boverket_materials import search_materials
 

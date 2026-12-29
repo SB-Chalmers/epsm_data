@@ -687,9 +687,9 @@ _INSULATED_PARTS = {
     "attic": ("insulate_roof", BuildingElement.TOP_FLOOR, "exterior",
               {"target_boundaries": ("Outdoors", "Internal"), "roof_topologies": ("cold_attic",)}),
     "roof": ("insulate_roof", BuildingElement.ROOF, "exterior", {"roof_topologies": ("compact",)}),
-    "basement wall": ("insulate_basement", BuildingElement.BASEMENT_WALL, "interior", {}),
+    "basement_wall": ("insulate_basement", BuildingElement.BASEMENT_WALL, "interior", {}),
     "floor": ("insulate_basement", BuildingElement.GROUND_FLOOR, "interior", {}),
-    "basement ceiling": ("insulate_basement", BuildingElement.GROUND_FLOOR, "exterior",
+    "basement_ceiling": ("insulate_basement", BuildingElement.GROUND_FLOOR, "exterior",
                          {"target_boundaries": ("Internal",)}),
 }
 
@@ -753,7 +753,7 @@ class RenovationCandidate:
         ----------
         part : str
             ``"wall"``, ``"attic"`` (the floor of a cold attic), ``"roof"`` (a compact
-            roof), ``"basement wall"``, ``"floor"`` or ``"basement ceiling"``.
+            roof), ``"basement_wall"``, ``"floor"`` or ``"basement_ceiling"``.
         layers : Layer or sequence of Layer
             The added layers in order from the outside to the inside of the building,
             such as ``[hemp.layer(thickness_mm=120), gypsum.layer(thickness_mm=13)]``.

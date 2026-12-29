@@ -66,7 +66,7 @@ describe measures for Core to apply.
 
 ## Your own material, layer and renovation
 
-`Material.search(text)` lists the materials in Boverket's climate database, by English
+`Material.search_boverket(text)` lists the materials in Boverket's climate database, by English
 or Swedish name. `Material.from_boverket(id)` makes one with Boverket's climate impact,
 density and conductivity.
 
@@ -74,7 +74,7 @@ density and conductivity.
 from epsm_data import Material
 from epsm_data.renovation import RenovationCandidate
 
-Material.search("hemp")
+Material.search_boverket("hemp")
 
 hemp = Material.from_boverket("6000000201")
 gypsum = Material.from_boverket("6000000020", conductivity=0.25)
@@ -100,7 +100,7 @@ walls = RenovationCandidate.insulation(
 
 `hemp.with_changes(conductivity=0.038)` gives a copy with a product's own value. Layers
 go from the outside to the inside of the building. The parts are `"wall"`, `"attic"`,
-`"roof"`, `"basement wall"`, `"floor"` and `"basement ceiling"`. EPSM does not check
+`"roof"`, `"basement_wall"`, `"floor"` and `"basement_ceiling"`. EPSM does not check
 moisture, which matters for insulation on the inside of a wall.
 
 `RenovationCatalogue.with_candidates(walls)` gives a copy of the catalogue that holds
