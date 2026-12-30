@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "basis": "Use-stage activities of the renovation catalogue's candidates (EN 15978 B1 in-use emissions, B2 maintenance, B3 repair, B5 refurbishment), as carbon in kg CO2e and cost in SEK per unit of a Core quantity driver, each year (interval_years null) or every interval_years. An empty activity list declares that a candidate has none; status 'missing' means no source has been found and results stay incomplete, never zero. A null kgco2e or cost is a part the source does not give. B7 is the building's water use times the water entry. Costs exclude VAT.",
+  "currency": "SEK",
+  "price_year": 2025,
+  "sources": {
+    "dea-technology-data-heating-0007": {
+      "title": "Technology Data – Heating installations (data sheets)",
+      "publisher": "Danish Energy Agency and Energinet",
+      "version": "0007, April 2026",
+      "year": 2026,
+      "url": "https://ens.dk/media/8518/download",
+      "licence": "CC BY 4.0 (stated on the workbook's Index sheet); cite the Danish Energy Agency and Energinet.",
+      "note": "Sheet alldata_flat of evidence/lifecycle_sources/dea_technology_data_heating_installations_0007.xlsx, 2025 central estimates (est 'ctrl')."
+    },
+    "svensktvatten-taxestatistik-2026": {
+      "title": "2026 års taxestatistik",
+      "publisher": "Svenskt Vatten",
+      "version": "Rapport R2026-02",
+      "year": 2026,
+      "url": "https://www.svensktvatten.se/globalassets/dokument/va-statistik-och-rapporter/resultatrapporter/taxa/sv-rapport---r2026-02---2026-ars-taxestatistik.pdf",
+      "licence": "No reuse terms are stated; one national average is cited as a fact with attribution.",
+      "note": "Table 1: mean annual water and wastewater use charge (brukningsavgift) of Typhus B, a block of 15 flats: 116 027 SEK in 2026."
+    },
+    "goteborg-va-taxa-2026": {
+      "title": "Bilaga 8. Statistik över VA-taxa i svenska kommuner 2026",
+      "publisher": "Göteborgs Stad",
+      "version": "Kretslopp och vatten, 2026",
+      "year": 2026,
+      "url": "https://www4.goteborg.se/prod/Intraservice/Namndhandlingar/SamrumPortal.nsf/698642548FC26BE1C1258DD4005623FF/$File/14.%20Bilaga%208.%20Statistik%20over%20VAtaxa%20i%20svenska%20kommuner%202026.pdf",
+      "licence": "Public municipal document; the type-house definition is cited as a fact.",
+      "note": "Defines Svenskt Vatten's Typhus B: 15 flats on an 800 m2 lot, 2 000 m3 of water a year, amounts including VAT."
+    },
+    "epsm-use-stage-assumption": {
+      "title": "EPSM use-stage assumptions",
+      "publisher": "EPSM (epsm_data)",
+      "version": "2026.12",
+      "year": 2026,
+      "url": "https://github.com/SB-Chalmers/epsm_data",
+      "licence": "MIT (this package)",
+      "note": "Declarations EPSM makes where no source applies; each says why."
+    }
+  },
+  "candidates": {
+    "insulate_basement.ceiling_stone_wool_100": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_basement.floor_eps_45_screed_50": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_basement.wall_stone_wool_40_gypsum": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_roof.attic_cellulose_300": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_roof.attic_loose_glass_wool_200": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_roof.attic_loose_glass_wool_500": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_roof.attic_loose_stone_wool_300": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_roof.attic_wood_fibre_300": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_roof.roof_stone_wool_board_150": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_roof.roof_stone_wool_board_250": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_wall.interior_stone_wool_70": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_wall.interior_wood_fibre_70": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_wall.stone_wool_100": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_wall.stone_wool_200": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "insulate_wall.stone_wool_50_brick_facing": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance, repair or refurbishment within its service life; replacement at the end of its life is B4. Override if the product needs care."
+    },
+    "seal_envelope.renovated_joints": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: sealant and tape are part of the host window or wall work and need no care of their own."
+    },
+    "reduce_dhw.low_flow_fittings": {
+      "status": "assumed",
+      "source": "epsm-use-stage-assumption",
+      "activities": [],
+      "note": "EPSM assumption: no regular maintenance; worn fittings are replaced (B4). Their water saving is B7 through the water use of each state."
+    },
+    "install_heat_pump.air_water": {
+      "status": "sourced",
+      "source": "dea-technology-data-heating-0007",
+      "note": "DEA 207 air-to-water heat pump, existing building, 2025 central estimate, 'Fixed O&M (other)' (service, excluding the electricity counted in B6): single-family 7 kW 350 EUR/y and apartment block 320 kW 3600 EUR/y. A straight line through the two is 277.3 EUR per unit plus 10.38 EUR per kW a year, at 11.0671 SEK per EUR (ECB 2025 average). Danish prices excluding VAT. The source gives no carbon for the service, so its carbon stays unknown.",
+      "activities": [
+        {
+          "module": "B2",
+          "driver": "building",
+          "kgco2e": null,
+          "cost": 3069.0,
+          "interval_years": null,
+          "description": "Heat pump service, per unit"
+        },
+        {
+          "module": "B2",
+          "driver": "heating_capacity_kw",
+          "kgco2e": null,
+          "cost": 114.9,
+          "interval_years": null,
+          "description": "Heat pump service, per kW rated capacity"
+        }
+      ]
+    },
+    "replace_window.u_0_76": {
+      "status": "missing",
+      "source": "epsm-use-stage-assumption",
+      "activities": null,
+      "note": "Wooden frames need repainting every few years, but no public source with permissive terms gives an interval and a cost yet."
+    },
+    "replace_window.u_0_90": {
+      "status": "missing",
+      "source": "epsm-use-stage-assumption",
+      "activities": null,
+      "note": "Wooden frames need repainting every few years, but no public source with permissive terms gives an interval and a cost yet."
+    },
+    "replace_window.u_1_22": {
+      "status": "missing",
+      "source": "epsm-use-stage-assumption",
+      "activities": null,
+      "note": "Wooden frames need repainting every few years, but no public source with permissive terms gives an interval and a cost yet."
+    },
+    "upgrade_window.insulating_glass_inner_sash": {
+      "status": "missing",
+      "source": "epsm-use-stage-assumption",
+      "activities": null,
+      "note": "The refurbished coupled windows need repainting and glazing care; no public source with permissive terms gives an interval and a cost yet."
+    },
+    "upgrade_ventilation.f": {
+      "status": "missing",
+      "source": "epsm-use-stage-assumption",
+      "activities": null,
+      "note": "Filter changes, cleaning and service of air handling units; no public source with permissive terms gives a cost and carbon per unit yet."
+    },
+    "upgrade_ventilation.ftx_075": {
+      "status": "missing",
+      "source": "epsm-use-stage-assumption",
+      "activities": null,
+      "note": "Filter changes, cleaning and service of air handling units; no public source with permissive terms gives a cost and carbon per unit yet."
+    },
+    "upgrade_ventilation.ftx_080": {
+      "status": "missing",
+      "source": "epsm-use-stage-assumption",
+      "activities": null,
+      "note": "Filter changes, cleaning and service of air handling units; no public source with permissive terms gives a cost and carbon per unit yet."
+    },
+    "install_pv.roof_south_15": {
+      "status": "missing",
+      "source": "epsm-use-stage-assumption",
+      "activities": null,
+      "note": "Inverter service and cleaning; the DEA electricity technology catalogue has fixed O&M for rooftop PV but is not yet read."
+    }
+  },
+  "water": {
+    "price_per_m3": 46.41,
+    "price_status": "sourced",
+    "price_source": "svensktvatten-taxestatistik-2026",
+    "price_note": "Typhus B mean charge 116 027 SEK a year (Svenskt Vatten) over its 2 000 m3 (definition as reproduced by Göteborgs Stad) is 58.01 SEK/m3 including VAT, 46.41 SEK/m3 excluding 25 % VAT. It is an average that includes fixed charges, so it overstates what a smaller water use saves. 2026 prices.",
+    "price_year": 2026,
+    "kgco2e_per_m3": null,
+    "carbon_status": "missing",
+    "carbon_source": "epsm-use-stage-assumption",
+    "carbon_note": "No public Swedish factor with permissive terms for supplying and treating one m3 of water has been found yet; B7 carbon stays unknown."
+  },
+  "not_covered": {
+    "B1": "Refrigerant leakage of heat pumps: the IPCC 2006 Guidelines (vol. 3, ch. 7) give 1-10 % of the charge a year for residential and commercial air conditioning including heat pumps, but the charge and refrigerant of the product are not known, so no value is declared."
+  }
+}

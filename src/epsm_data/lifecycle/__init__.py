@@ -1,4 +1,4 @@
-"""Lifecycle inputs: carrier scenarios, service lives, end-of-life factors and cost indices, with sources."""
+"""Lifecycle inputs: carrier scenarios, service lives, use stage, end-of-life factors and cost indices, with sources."""
 
 from .carriers import (
     CarrierScenarios,
@@ -15,6 +15,13 @@ from .end_of_life import (
 )
 from .service_lives import ServiceLife, ServiceLives, load_service_lives
 from .sources import Source
+from .use_stage import (
+    UseStageActivity,
+    UseStageEntry,
+    UseStageValues,
+    WaterFactor,
+    load_use_stage,
+)
 
 __all__ = [
     "CarrierScenarios",
@@ -28,8 +35,13 @@ __all__ = [
     "ServiceLife",
     "ServiceLives",
     "Source",
+    "UseStageActivity",
+    "UseStageEntry",
+    "UseStageValues",
+    "WaterFactor",
     "load_carrier_scenarios",
     "load_cost_indices",
     "load_end_of_life_factors",
     "load_service_lives",
+    "load_use_stage",
 ]

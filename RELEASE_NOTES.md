@@ -4,6 +4,14 @@
 
 ### New
 
+- `epsm_data.lifecycle.load_use_stage()`: use-stage values for every renovation
+  candidate (B1, B2, B3, B5 per quantity driver, yearly or every N years) and a B7
+  water price, each labelled sourced, assumed or missing. The heat pump's yearly
+  service cost comes from DEA Technology Data (CC BY 4.0) and the water price from
+  Svenskt Vatten's 2026 tariff statistics. Insulation, sealing and low-flow fittings are
+  declared as needing no care (an EPSM assumption). Windows, ventilation, PV and water
+  carbon stay missing until a public source is found
+  ([#189](https://github.com/SB-Chalmers/epsm_data/issues/189)).
 - Make a material from Boverket's climate database: `Material.search_boverket("hemp")`
   finds it and `Material.from_boverket(boverket_id)` fills in its climate impact, density
   and, where Boverket gives one value, conductivity. `material.layer(thickness_mm=120)`
