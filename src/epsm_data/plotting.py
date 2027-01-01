@@ -173,18 +173,18 @@ _NAME_MAP: list[tuple[str, str]] = [
     ("air gap", "air_gap"),
     ("acoustic", "acoustic"),
     ("linoleum", "linoleum"),
-    ("expanded plastic", "eps"),
-    ("light insulation", "mineral_wool"),
-    ("under felt", "membrane"),
+    ("roofing underlay", "membrane"),
     ("wood-fibre", "wood_fibre"),
     ("woodfiber", "wood_fibre"),
     ("rubber", "rubber"),
     ("leca", "leca"),
+    ("aerated concrete", "concrete_light"),
     ("lightweight concrete", "concrete_light"),
     ("stone wool", "mineral_wool"),
     ("eps", "eps"),
     ("xps", "xps"),
     ("mortar", "plaster"),
+    ("gypsum", "gypsum"),
     ("plaster", "plaster"),
     ("mineral wool", "mineral_wool"),
     ("brick", "brick"),
@@ -194,8 +194,6 @@ _NAME_MAP: list[tuple[str, str]] = [
     ("concrete roof", "concrete"),
     ("concrete wall", "concrete"),
     ("concrete", "concrete"),
-    ("lightweight concrete", "concrete_light"),
-    ("gypsum", "gypsum"),
     ("plywood", "plywood"),
     ("wood", "wood"),
     ("insulation board", "eps"),
@@ -224,7 +222,7 @@ def _style_for(name: str, is_composite: bool = False) -> dict:
 def _short_name(name: str) -> str:
     """Abbreviate material names for annotation."""
     replacements = [
-        ("Attic loose stone wool", "Loose stone wool"),
+        ("Loose stone wool for attics", "Loose stone wool"),
         ("Facade stone wool board", "Facade stone wool"),
         ("Perimeter XPS 300", "XPS 300"),
         ("gypsum_board", "Gypsum"),
@@ -256,6 +254,7 @@ def _short_name(name: str) -> str:
         if long.lower() == name.lower():
             return short
     # generic shortening
+    name = name.split(",")[0]
     if len(name) > 16:
         return name[:14] + "…"
     return name

@@ -15,7 +15,7 @@ inputs = catalogue.reduced_order_inputs("sf_se02", state="existing")
 inputs["u_values_w_m2k"]["EXT_WALL"]     # 0.31 W/(m² K)
 inputs["infiltration"]                    # 0.4 ACH on the TABULA reference volume
 inputs["ventilation"]["topology"]         # "S": the era default, self-draught
-inputs["room_side_layers"]["EXT_WALL"][0]["name"]   # "Plaster board, 13 mm"
+inputs["room_side_layers"]["EXT_WALL"][0]["name"]   # "Gypsum plasterboard, 13 mm"
 ```
 
 `state` and `ventilation` work as in `Catalogue.get`. To start from a construction

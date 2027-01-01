@@ -45,8 +45,8 @@ def test_old_basement_ceiling_and_soil_slab_are_distinct(catalogue, payload, aid
     ceiling = bundle["core"]["GROUND_FLOOR"]["layers"]
     assert len(soil) == 1
     assert soil[0]["thickness_m"] == 0.1
-    assert "Concrete" in roles[Role.BASEMENT_FLOOR].components[0].layers[0].layer.name
-    assert "Shavings" in roles[Role.GROUND_FLOOR].components[0].layers[2].layer.name
+    assert "concrete" in roles[Role.BASEMENT_FLOOR].components[0].layers[0].layer.name
+    assert "wood shavings" in roles[Role.GROUND_FLOOR].components[0].layers[2].layer.name
     assert ceiling[-1]["thickness_m"] == 0.025
     assert config["boundary_details"]["BASEMENT_FLOOR"]["physical_boundary"] == "soil"
     assert config["boundary_details"]["GROUND_FLOOR"]["physical_boundary"] == "conditioned_to_unconditioned"

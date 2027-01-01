@@ -44,9 +44,9 @@ def test_room_side_layers_keep_the_u_value(catalogue):
 
 def test_layers_start_at_the_room_side(catalogue):
     inputs = catalogue.reduced_order_inputs("sf_se02")
-    assert inputs["room_side_layers"]["EXT_WALL"][0]["name"] == "Plaster board, 13 mm"
+    assert inputs["room_side_layers"]["EXT_WALL"][0]["name"] == "Gypsum plasterboard, 13 mm"
     office = catalogue.reduced_order_inputs("office_se01")
-    assert office["room_side_layers"]["INTERMEDIATE_FLOOR"][0]["name"].startswith("Plaster")
+    assert office["room_side_layers"]["INTERMEDIATE_FLOOR"][0]["name"].startswith("Lime-cement plaster")
 
 
 def test_values_follow_state_and_ventilation(catalogue):

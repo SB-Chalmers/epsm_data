@@ -316,16 +316,16 @@
   ],
   "materials": {
     "Facade stone wool board": "material.stone_wool_board_facade",
-    "Generic rigid stone-wool roof board": "material.stone_wool_board_roof",
+    "Rigid stone wool roof board": "material.stone_wool_board_roof",
     "Stone wool batts": "material.stone_wool_batts",
     "Loose glass wool, open attic, lambda 0.040 W/(m K), 20 kg/m³": "material.loose_glass_wool",
-    "Attic loose stone wool": "material.loose_stone_wool",
+    "Loose stone wool for attics": "material.loose_stone_wool",
     "Cellulose loose fill, open attic, lambda 0.040 W/(m K), 30 kg/m³": "material.cellulose_loose_fill",
     "Wood-fibre loose fill, open attic, lambda 0.039 W/(m K), 35 kg/m³": "material.wood_fibre_loose_fill",
     "Wood-fibre batts, lambda 0.038 W/(m K), 50 kg/m³": "material.wood_fibre_batts",
-    "EPS 100 floor insulation, TABULA conductivity 0.036 W/(m K)": "material.eps",
+    "EPS 100 floor insulation, lambda 0.036 W/(m K)": "material.eps",
     "Gypsum plasterboard, Gyproc GN, 720 kg/m³": "material.gypsum_board",
-    "Normal-weight concrete, unreinforced, 2300 kg/m³": "material.concrete_screed",
+    "Unreinforced concrete, 2300 kg/m³": "material.concrete_screed",
     "Clay brick, lambda 0.60 W/(m K), 1650 kg/m³": "material.facing_brick"
   },
   "products": {
@@ -611,7 +611,7 @@
       "candidate_id": "insulate_wall.stone_wool_100",
       "work_type": "facade_board_render",
       "layers_in_extra_materials": [
-        "Plaster"
+        "Lime-cement plaster"
       ],
       "extra_materials": [
         {
@@ -627,7 +627,7 @@
       "candidate_id": "insulate_wall.stone_wool_200",
       "work_type": "facade_board_render",
       "layers_in_extra_materials": [
-        "Plaster"
+        "Lime-cement plaster"
       ],
       "extra_materials": [
         {
