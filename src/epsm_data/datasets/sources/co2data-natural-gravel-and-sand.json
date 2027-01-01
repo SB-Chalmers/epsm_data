@@ -1,0 +1,22 @@
+{
+  "co2data-7000000360:1.01.009": {
+    "identifier": "co2data-7000000360:1.01.009",
+    "name": "Natural gravel and sand (CO2data, generic)",
+    "url": "https://co2data.fi/rakentaminen/",
+    "method": "CO2data generic value, conservative; GWP fossil, EN 15804 modules",
+    "unit": "kg",
+    "declared_unit": "1 kg",
+    "modules": {
+      "A1A3": 0.0032,
+      "A4": null,
+      "A5": null
+    },
+    "proxy_for": "Retained dry sand fill; a modern natural gravel and sand product, not a verified historic product match",
+    "notes": [
+      "Source: Finnish Environment Institute (Syke), CO2data 1.01.012, Creative Commons Attribution 4.0.",
+      "Record 7000000360, version 1.01.009: typical A1-A3 0.0027 kg CO2e/kg, multiplied by the source's conservative factor 1.2 and rounded there to 0.0032.",
+      "A4 and A5 are not given by the source and stay unknown.",
+      "The catalogue's thermal properties are not changed to fit this carbon reference."
+    ]
+  }
+}

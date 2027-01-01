@@ -120,8 +120,8 @@ def test_real_shared_materials_require_every_affected_archetype_and_keep_carbon_
                 assert any(mid in note and "without quantified carbon" in note
                            for note in catalogue.get(aid, state=state).notes)
     sand = catalogue.materials["material:4857e866ed223064"]
-    assert sand.carbon_reference.identifier == "EPD-IES-0005222:003"
-    assert dict(sand.carbon_reference.modules) == {"A1A3": 0.005, "A4": None, "A5": None}
+    assert sand.carbon_reference.identifier == "co2data-7000000360:1.01.009"
+    assert dict(sand.carbon_reference.modules) == {"A1A3": 0.0032, "A4": None, "A5": None}
     bundle = export_nominal_constructions(catalogue.get("mf_se01"))
     for ref in bundle["material_references"].values():
         if ref.get("json_id") in STOCK:

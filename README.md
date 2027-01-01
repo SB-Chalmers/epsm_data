@@ -152,8 +152,9 @@ license. Cite the provider when you use it.
 | Provider | Data in this package | Terms | Notice |
 |---|---|---|---|
 | Boverket | Climate database 02.07.000 (`datasets/sources/boverket.json`); climate factors in `datasets/lifecycle/` | Open data, free to use; name Boverket as the source | [LICENSE-boverket.txt](src/epsm_data/datasets/sources/LICENSE-boverket.txt) |
-| EPD International | Two EPDs (`datasets/sources/epd-ies-*.json`) | Copyright of the EPD owner; the terms forbid redistribution, so only identifiers and links ship and values are fetched onto your machine ([Licensed data](docs/sources.md#licensed-data)) | [LICENSE-epd-international.txt](src/epsm_data/datasets/sources/LICENSE-epd-international.txt) |
+| EPD International | One EPD (`datasets/sources/epd-ies-0013025.json`) | Copyright of the EPD owner; the terms forbid redistribution, so only identifiers and links ship and values are fetched onto your machine ([Licensed data](docs/sources.md#licensed-data)) | [LICENSE-epd-international.txt](src/epsm_data/datasets/sources/LICENSE-epd-international.txt) |
 | ÖKOBAUDAT (BBSR) | Carbon factors for soft wood-fibre board and wood shavings (`datasets/sources/oekobaudat-*.json`) | Free of charge for all users and uses; name ÖKOBAUDAT as the source | [LICENSE-oekobaudat.txt](src/epsm_data/datasets/sources/LICENSE-oekobaudat.txt) |
+| CO2data (Finnish Environment Institute, Syke) | Carbon factors for sand fill and coke-ash fill (`datasets/sources/co2data-*.json`); end-of-life factors in `datasets/lifecycle/` | CC BY 4.0; name Syke, CO2data as the source | [LICENSE-co2data.txt](src/epsm_data/datasets/sources/LICENSE-co2data.txt) |
 | Statistics Sweden (SCB) | County and municipality boundaries (`datasets/climate_zones/`, `datasets/municipalities/`); electricity prices | CC0 1.0 | `provenance.json`, `boundaries.json.gz` source block, `carrier_scenarios.json` |
 | Danish Energy Agency and Energinet | Heating-equipment service lives | CC BY 4.0 | `service_lives.json` |
 | Energimyndigheten | Electricity and district heating scenarios (LS2025) | Public authority report; no licence stated | `carrier_scenarios.json` |

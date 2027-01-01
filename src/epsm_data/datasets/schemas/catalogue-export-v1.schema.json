@@ -186,6 +186,9 @@
               "elements"
             ],
             "properties": {
+              "name": {
+                "type": "string"
+              },
               "elements": {
                 "type": "object",
                 "additionalProperties": {

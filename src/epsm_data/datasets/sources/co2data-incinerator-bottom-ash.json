@@ -1,0 +1,23 @@
+{
+  "co2data-7000000186:1.01.002": {
+    "identifier": "co2data-7000000186:1.01.002",
+    "name": "Incinerator bottom ash aggregate (CO2data, generic)",
+    "url": "https://co2data.fi/rakentaminen/",
+    "method": "CO2data generic value, conservative; GWP fossil, EN 15804 modules",
+    "unit": "kg",
+    "declared_unit": "1 kg",
+    "modules": {
+      "A1A3": 0.0003,
+      "A4": null,
+      "A5": null
+    },
+    "proxy_for": "Historic coke ash fill; modern bottom ash from waste incineration standing in for ash from coke firing, not an equivalent product",
+    "notes": [
+      "Source: Finnish Environment Institute (Syke), CO2data 1.01.012, Creative Commons Attribution 4.0.",
+      "Record 7000000186, version 1.01.002: typical A1-A3 0.00025 kg CO2e/kg, conservative 0.0003.",
+      "Like coke ash, it is a granular residue of burning. The source assigns the emissions of the burning to the energy produced, not to the ash, and the same is assumed for coke ash.",
+      "A4 and A5 are not given by the source and stay unknown.",
+      "The catalogue's thermal properties are not changed to fit this carbon reference."
+    ]
+  }
+}

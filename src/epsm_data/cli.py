@@ -91,7 +91,7 @@ def main(argv=None):
                         help="List the EPDs whose values you enter yourself, with links and where to read them")
     parser.add_argument("--epd-set", nargs="+", metavar=("ID", "MODULE=VALUE"),
                         help="Save values read from an EPD, as printed per declared unit, e.g. "
-                             "--epd-set EPD-IES-0005222:003 A1A3=12.3")
+                             "--epd-set EPD-IES-0013025:003 A1A3=12.3")
     parser.add_argument("--epd-fetch", metavar="ID",
                         help="Fetch an EPD's values (or 'all') from EPD International's public "
                              "EPD data and save them on this machine")

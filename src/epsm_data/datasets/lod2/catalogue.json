@@ -5233,7 +5233,7 @@
           "position": 0
         }
       ],
-      "name": "Uninsulated concrete ground slab,160mm nominal",
+      "name": "Reinforced concrete, 160 mm",
       "shearing_layer": "Structure"
     },
     "component:03817c07c9afa1f1": {
@@ -5264,7 +5264,7 @@
           "position": 5
         }
       ],
-      "name": "Structure 03817c",
+      "name": "Softwood boards, 28 mm + timber frame with unventilated air gap, 98 mm + timber frame with loose wood shavings, 100 mm + softwood boards, 22 mm + softwood boards, 22 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:03869137304e9bdb": {
@@ -5291,7 +5291,7 @@
           "position": 4
         }
       ],
-      "name": "Structure 038691",
+      "name": "Gypsum plasterboard, 26 mm + air gap, 25 mm + light mineral wool batts, 30 mm + air gap, 25 mm + gypsum plasterboard, 26 mm",
       "shearing_layer": "Structure"
     },
     "component:06d87d02b42551dd": {
@@ -5306,7 +5306,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 06d87d",
+      "name": "Timber frame with historic mineral wool, 100 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:0794eb0fc3bec95a": {
@@ -5329,7 +5329,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 0794eb",
+      "name": "Historic mineral wool, 100 mm + timber frame with historic mineral wool, 200 mm + softwood boards, 22 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:09cae2107485fb03": {
@@ -5348,7 +5348,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 09cae2",
+      "name": "Gypsum plasterboard, 13 mm + timber frame with historic mineral wool, 28.8 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:0ade530e8bdb5e3e": {
@@ -5363,7 +5363,7 @@
           "position": 1
         }
       ],
-      "name": "Internal floating overlay, 40 mm EPS and 30 mm screed",
+      "name": "EPS 100 floor insulation, 40 mm + floating concrete screed, 30 mm",
       "shearing_layer": "Space"
     },
     "component:0f4650a72219f7d6": {
@@ -5374,7 +5374,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 0f4650",
+      "name": "Loose stone wool, 125 mm",
       "shearing_layer": "Skin"
     },
     "component:10d7af5f8c84f5e5": {
@@ -5389,7 +5389,7 @@
           "position": 1
         }
       ],
-      "name": "Space 10d7af",
+      "name": "Historic coke ash fill, 100 mm + loose wood shavings, 150 mm",
       "shearing_layer": "Space"
     },
     "component:1107a6a0f5d6f99f": {
@@ -5412,7 +5412,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 1107a6",
+      "name": "Lime-cement plaster, 15 mm + softwood boards, 22 mm + timber frame with loose wood shavings, 220 mm + softwood boards, 25 mm",
       "shearing_layer": "Structure"
     },
     "component:13dbf631e22e90ce": {
@@ -5423,7 +5423,7 @@
           "position": 0
         }
       ],
-      "name": "TABULA warm-side floor insulation, 40 mm",
+      "name": "EPS 100 floor insulation, 40 mm",
       "shearing_layer": "Skin"
     },
     "component:13ddd6b49ad6bd42": {
@@ -5435,7 +5435,7 @@
           "position": 0
         }
       ],
-      "name": "Nominal original_insulation floor course, 70 mm",
+      "name": "EPS 100 insulation, 70 mm",
       "shearing_layer": "Structure"
     },
     "component:172370f6bea077c1": {
@@ -5446,7 +5446,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 172370",
+      "name": "Facade stone wool board, 100 mm",
       "shearing_layer": "Skin"
     },
     "component:192a5aaf4824534e": {
@@ -5457,7 +5457,7 @@
           "position": 0
         }
       ],
-      "name": "Bonded cement floor finish, 40mm nominal",
+      "name": "Bonded concrete floor finish, 40 mm",
       "shearing_layer": "Space"
     },
     "component:1d1e6c90bd897e3a": {
@@ -5472,7 +5472,7 @@
           "position": 1
         }
       ],
-      "name": "Internal floating overlay, 45 mm EPS and 30 mm screed",
+      "name": "EPS 100 floor insulation, 45 mm + floating concrete screed, 30 mm",
       "shearing_layer": "Space"
     },
     "component:1e1dd526ffddd730": {
@@ -5487,7 +5487,7 @@
           "position": 1
         }
       ],
-      "name": "Insulated concrete slab,50mm EPS below120mm concrete",
+      "name": "EPS 100 insulation, 50 mm + reinforced concrete, 120 mm",
       "shearing_layer": "Structure"
     },
     "component:1e4ce13c49c9e7c1": {
@@ -5506,7 +5506,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 1e4ce1",
+      "name": "EPS 100 insulation, 50 mm + reinforced concrete, 120 mm + softwood boards, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:1f9bbf09dae30698": {
@@ -5534,7 +5534,7 @@
           "position": 4
         }
       ],
-      "name": "Structure 1f9bbf",
+      "name": "Softwood boards, 28 mm + timber frame with unventilated air gap, 150 mm + timber frame with historic mineral wool, 70 mm + softwood boards, 22 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:2031435f415c4c19": {
@@ -5553,7 +5553,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 203143",
+      "name": "Timber frame with loose wood shavings, 150 mm + softwood boards, 22 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:2262240aa513ccc8": {
@@ -5564,7 +5564,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 226224",
+      "name": "Loose stone wool, 150 mm",
       "shearing_layer": "Skin"
     },
     "component:242c0b772f4da956": {
@@ -5586,7 +5586,7 @@
           "position": 2
         }
       ],
-      "name": "Period timber wall, 195 mm main frame plus 70 mm inner cross-frame",
+      "name": "Timber frame with historic mineral wool, 195 mm + timber frame with historic mineral wool, 70 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:26c2d0e92ddf6c58": {
@@ -5601,7 +5601,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 26c2d0",
+      "name": "Timber frame with historic mineral wool, 170 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:273cca97cc8f667d": {
@@ -5616,7 +5616,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 273cca",
+      "name": "Reinforced concrete, 160 mm + loose expanded clay (Leca), 80 mm",
       "shearing_layer": "Structure"
     },
     "component:28d61f95c7a72ba4": {
@@ -5628,7 +5628,7 @@
           "position": 0
         }
       ],
-      "name": "Nominal leca floor course, 125 mm",
+      "name": "Loose expanded clay (Leca), 125 mm",
       "shearing_layer": "Structure"
     },
     "component:29a11601fe1d95bf": {
@@ -5663,7 +5663,7 @@
           "position": 6
         }
       ],
-      "name": "Structure 29a116",
+      "name": "Linoleum flooring, 2.5 mm + softwood boards, 28 mm + timber frame with unventilated air gap, 98 mm + timber frame with dry sand fill, 100 mm + softwood boards, 22 mm + softwood boards, 22 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:2ae2c2461d3d49bf": {
@@ -5682,7 +5682,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 2ae2c2",
+      "name": "Lime-cement plaster, 20 mm + clay brick masonry, 510 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:3022965e35526e9b": {
@@ -5701,7 +5701,7 @@
           "position": 2
         }
       ],
-      "name": "Period insulated timber wall,100mm main frame plus50mm inner cross-frame",
+      "name": "Timber frame with historic mineral wool, 100 mm + timber cross-frame with historic mineral wool, 50 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:30df8003f3d490aa": {
@@ -5716,7 +5716,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 30df80",
+      "name": "Rigid stone wool roof board, 150 mm + reinforced concrete, 180 mm",
       "shearing_layer": "Structure"
     },
     "component:33e9e17f807b82bd": {
@@ -5727,7 +5727,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 33e9e1",
+      "name": "Rigid stone wool roof board, 150 mm",
       "shearing_layer": "Skin"
     },
     "component:36020ca6161dea61": {
@@ -5738,7 +5738,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 36020c",
+      "name": "Gypsum wind sheathing board, 9.5 mm",
       "shearing_layer": "Skin"
     },
     "component:367e1c2e01586438": {
@@ -5757,7 +5757,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 367e1c",
+      "name": "EPS 100 insulation, 250 mm + reinforced concrete, 120 mm + softwood boards, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:39de7a4f29a3ff67": {
@@ -5772,7 +5772,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 39de7a",
+      "name": "Rigid stone wool roof board, 120 mm + reinforced concrete, 180 mm",
       "shearing_layer": "Structure"
     },
     "component:3a0a0011bb08284a": {
@@ -5783,7 +5783,7 @@
           "position": 0
         }
       ],
-      "name": "TABULA warm-side floor insulation, 45 mm",
+      "name": "EPS 100 floor insulation, 45 mm",
       "shearing_layer": "Skin"
     },
     "component:3a79fa4d9e583416": {
@@ -5794,7 +5794,7 @@
           "position": 0
         }
       ],
-      "name": "Structure 3a79fa",
+      "name": "Timber frame with stone wool batts, 95 mm",
       "shearing_layer": "Structure"
     },
     "component:3ad19a3c43306611": {
@@ -5817,7 +5817,7 @@
           "position": 3
         }
       ],
-      "name": "Period timber attic ceiling, 250 mm total shavings",
+      "name": "Loose wood shavings, 30 mm + timber joists 75 × 220 mm at 600 mm with loose wood shavings + softwood boards, 22 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:3c2357b5e176819c": {
@@ -5844,7 +5844,7 @@
           "position": 3
         }
       ],
-      "name": "Period cold-attic ceiling, 300 mm original mineral wool",
+      "name": "Historic mineral wool, 100 mm + timber joists 75 × 200 mm at 1200 mm with historic mineral wool + softwood boards, 22 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:44be1ab23c11dcb2": {
@@ -5867,7 +5867,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 44be1a",
+      "name": "Softwood boards, 15 mm + soft wood-fibre board, 5 mm + reinforced concrete, 200 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:49c1ba663e96cf0a": {
@@ -5890,7 +5890,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 49c1ba",
+      "name": "Reinforced concrete, 70 mm + stone wool batts, 50 mm + reinforced concrete, 150 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:4a6f27a1a58b0b2f": {
@@ -5913,7 +5913,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 4a6f27",
+      "name": "Lime-cement plaster, 20 mm + stone wool batts, 170 mm + reinforced concrete, 180 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:4a8781c409a244b0": {
@@ -5932,7 +5932,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 4a8781",
+      "name": "Linoleum flooring, 2.5 mm + reinforced concrete, 200 mm + cement-bonded wood-wool acoustic board, 25 mm",
       "shearing_layer": "Structure"
     },
     "component:4b2a9f64bc807b44": {
@@ -5947,7 +5947,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 4b2a9f",
+      "name": "Stone wool batts, 220 mm + reinforced concrete, 180 mm",
       "shearing_layer": "Structure"
     },
     "component:4fcbea1b1f42d4cc": {
@@ -5958,7 +5958,7 @@
           "position": 0
         }
       ],
-      "name": "Structure 4fcbea",
+      "name": "Historic aerated concrete masonry, 250 mm",
       "shearing_layer": "Structure"
     },
     "component:5041cf038d473bbe": {
@@ -5977,7 +5977,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 5041cf",
+      "name": "EPS insulation, 100 mm + unreinforced concrete, 100 mm + linoleum flooring, 2.5 mm",
       "shearing_layer": "Structure"
     },
     "component:50661af77f8f3aa1": {
@@ -5996,7 +5996,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 50661a",
+      "name": "Timber frame with historic mineral wool, 200 mm + softwood boards, 22 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:50eec349effbca6e": {
@@ -6007,7 +6007,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 50eec3",
+      "name": "Facade stone wool board, 200 mm",
       "shearing_layer": "Skin"
     },
     "component:514d9aa83fdedf99": {
@@ -6026,7 +6026,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 514d9a",
+      "name": "EPS 100 insulation, 200 mm + reinforced concrete, 120 mm + softwood boards, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:51a4bcd2ee5b9126": {
@@ -6037,7 +6037,7 @@
           "position": 0
         }
       ],
-      "name": "Floating cement floor finish, 50mm nominal",
+      "name": "Floating concrete screed, 50 mm",
       "shearing_layer": "Space"
     },
     "component:52caa4a162c8917d": {
@@ -6052,7 +6052,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 52caa4",
+      "name": "Rigid stone wool roof board, 95 mm + reinforced concrete, 180 mm",
       "shearing_layer": "Structure"
     },
     "component:5572d6023133c06f": {
@@ -6063,7 +6063,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 5572d6",
+      "name": "Rigid stone wool roof board, 200 mm",
       "shearing_layer": "Skin"
     },
     "component:55fd9cd793cb74e4": {
@@ -6080,7 +6080,7 @@
           "position": 1
         }
       ],
-      "name": "Insulated concrete slab, 150 mm EPS below 120 mm concrete",
+      "name": "EPS 100 insulation, 150 mm + reinforced concrete, 120 mm",
       "shearing_layer": "Structure"
     },
     "component:563f5ae8b8add0c0": {
@@ -6091,7 +6091,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 563f5a",
+      "name": "Facade stone wool board, 30 mm",
       "shearing_layer": "Skin"
     },
     "component:567c2d9a5e9ca55f": {
@@ -6102,7 +6102,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 567c2d",
+      "name": "Lime-cement plaster, 10 mm, outside of external wall",
       "shearing_layer": "Skin"
     },
     "component:57656834549f038b": {
@@ -6121,7 +6121,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 576568",
+      "name": "Gypsum plasterboard, 13 mm + timber frame with historic mineral wool, 70 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:5925e94ea6d455d8": {
@@ -6136,7 +6136,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 5925e9",
+      "name": "Rigid stone wool roof board, 200 mm + reinforced concrete, 180 mm",
       "shearing_layer": "Structure"
     },
     "component:5b2fe8eeb4df6047": {
@@ -6147,7 +6147,7 @@
           "position": 0
         }
       ],
-      "name": "Cement-finished concrete topping over loose fill, nominal 80 mm",
+      "name": "Concrete floor topping, 80 mm",
       "shearing_layer": "Space"
     },
     "component:5b5b654ac23c8ebf": {
@@ -6162,7 +6162,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 5b5b65",
+      "name": "Timber frame with stone wool batts, 245 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:5db2c77f04db87e6": {
@@ -6185,7 +6185,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 5db2c7",
+      "name": "Lime-cement plaster, 20 mm + stone wool batts, 150 mm + reinforced concrete, 180 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:5eeebbf298e1bc61": {
@@ -6204,7 +6204,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 5eeebb",
+      "name": "Gypsum plasterboard, 13 mm + timber frame with historic mineral wool, 61.9 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:5f0d1cd443c6916c": {
@@ -6215,7 +6215,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 5f0d1c",
+      "name": "Facade stone wool board, 180 mm",
       "shearing_layer": "Skin"
     },
     "component:62a2336876bedeb0": {
@@ -6227,7 +6227,7 @@
           "position": 0
         }
       ],
-      "name": "Nominal original_insulation floor course, 100 mm",
+      "name": "EPS 100 insulation, 100 mm",
       "shearing_layer": "Structure"
     },
     "component:633f01de5f215d92": {
@@ -6239,7 +6239,7 @@
           "position": 0
         }
       ],
-      "name": "Nominal original_insulation floor course, 50 mm",
+      "name": "EPS 100 insulation, 50 mm",
       "shearing_layer": "Structure"
     },
     "component:67a9e0724a681f18": {
@@ -6250,7 +6250,7 @@
           "position": 0
         }
       ],
-      "name": "TABULA attic addition, 200 mm",
+      "name": "Loose glass wool, 200 mm",
       "shearing_layer": "Skin"
     },
     "component:6a29183e0408237c": {
@@ -6269,7 +6269,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 4a8781",
+      "name": "Cement-bonded wood-wool acoustic board, 25 mm + reinforced concrete, 200 mm + linoleum flooring, 2.5 mm",
       "shearing_layer": "Structure"
     },
     "component:6b601fb7049efe74": {
@@ -6284,7 +6284,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 6b601f",
+      "name": "Timber frame with historic mineral wool, 195 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:6bedfec12d03369d": {
@@ -6295,7 +6295,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 6bedfe",
+      "name": "Facade stone wool board, 75 mm",
       "shearing_layer": "Skin"
     },
     "component:6e664a1cdea13d66": {
@@ -6306,7 +6306,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 6e664a",
+      "name": "Clay brick and mortar facing, 125 mm",
       "shearing_layer": "Skin"
     },
     "component:6ee87f8969b5eed0": {
@@ -6329,7 +6329,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 6ee87f",
+      "name": "Reinforced concrete, 70 mm + stone wool batts, 80 mm + reinforced concrete, 150 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:79188c576259e5e7": {
@@ -6352,7 +6352,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 79188c",
+      "name": "Historic mineral wool, 50 mm + timber frame with historic mineral wool, 200 mm + softwood boards, 22 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:7a08a412b96fd2ed": {
@@ -6379,7 +6379,7 @@
           "position": 4
         }
       ],
-      "name": "Structure 7a08a4",
+      "name": "Softwood boards, 15 mm + soft wood-fibre board, 5 mm + reinforced concrete, 50 mm + reinforced concrete, 160 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:7c6accef75013705": {
@@ -6390,7 +6390,7 @@
           "position": 0
         }
       ],
-      "name": "Skin 7c6acc",
+      "name": "Loose stone wool, 50 mm",
       "shearing_layer": "Skin"
     },
     "component:7d22eba984bfb1d4": {
@@ -6405,7 +6405,7 @@
           "position": 1
         }
       ],
-      "name": "Space 7d22eb",
+      "name": "Gypsum plasterboard, 9.5 mm + gypsum plasterboard, 12.5 mm",
       "shearing_layer": "Space"
     },
     "component:804905e6373ffaf7": {
@@ -6421,7 +6421,7 @@
           "position": 1
         }
       ],
-      "name": "Timber panelling and 70 mm facade insulation",
+      "name": "Softwood boards, 22 mm + facade stone wool board, 70 mm",
       "shearing_layer": "Skin"
     },
     "component:81fd00630fdcb200": {
@@ -6432,7 +6432,7 @@
           "position": 0
         }
       ],
-      "name": "Space 81fd00",
+      "name": "Soft wood-fibre board, 63 mm",
       "shearing_layer": "Space"
     },
     "component:8367d93ced1c70da": {
@@ -6443,7 +6443,7 @@
           "position": 0
         }
       ],
-      "name": "Structure 8367d9",
+      "name": "Lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:83aaaad2860a4b6e": {
@@ -6454,7 +6454,7 @@
           "position": 0
         }
       ],
-      "name": "Structure 83aaaa",
+      "name": "Reinforced concrete, 140 mm",
       "shearing_layer": "Structure"
     },
     "component:8f9751801b36b12c": {
@@ -6473,7 +6473,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 8f9751",
+      "name": "Gypsum plasterboard, 13 mm + timber frame with historic mineral wool, 18.9 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:92a6f3e47618a72b": {
@@ -6496,7 +6496,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 92a6f3",
+      "name": "Softwood boards, 15 mm + soft wood-fibre board, 5 mm + reinforced concrete, 180 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:97a8c2092f684917": {
@@ -6518,7 +6518,7 @@
           "position": 2
         }
       ],
-      "name": "Period insulated timber wall, 145 mm main frame plus 50 mm inner cross-frame",
+      "name": "Timber frame with historic mineral wool, 145 mm + timber cross-frame with historic mineral wool, 50 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:982587b42ba3f295": {
@@ -6537,7 +6537,7 @@
           "position": 2
         }
       ],
-      "name": "Structure 982587",
+      "name": "EPS 100 insulation, 150 mm + reinforced concrete, 120 mm + softwood boards, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:983324a412153218": {
@@ -6552,7 +6552,7 @@
           "position": 1
         }
       ],
-      "name": "TABULA brick facing and 50 mm exterior insulation",
+      "name": "New clay brick facing, 120 mm + facade stone wool board, 50 mm",
       "shearing_layer": "Skin"
     },
     "component:98caca88f3636c34": {
@@ -6575,7 +6575,7 @@
           "position": 3
         }
       ],
-      "name": "Structure 98caca",
+      "name": "Lime-cement plaster, 20 mm + stone wool batts, 220 mm + reinforced concrete, 200 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:9d3d53034345f015": {
@@ -6587,7 +6587,7 @@
           "position": 0
         }
       ],
-      "name": "Nominal slab floor course, 120 mm",
+      "name": "Reinforced concrete, 120 mm",
       "shearing_layer": "Structure"
     },
     "component:9f54c507a6c6337b": {
@@ -6602,7 +6602,7 @@
           "position": 1
         }
       ],
-      "name": "Structure 9f54c5",
+      "name": "Stone wool batts, 270 mm + reinforced concrete, 180 mm",
       "shearing_layer": "Structure"
     },
     "component:a2f4b583bc2e1be2": {
@@ -6621,7 +6621,7 @@
           "position": 2
         }
       ],
-      "name": "Structure a2f4b5",
+      "name": "EPS 100 insulation, 70 mm + reinforced concrete, 120 mm + softwood boards, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:a30afb32ef2f1466": {
@@ -6656,7 +6656,7 @@
           "position": 6
         }
       ],
-      "name": "Structure 29a116",
+      "name": "Lime-cement plaster, 15 mm + softwood boards, 22 mm + softwood boards, 22 mm + timber frame with dry sand fill, 100 mm + timber frame with unventilated air gap, 98 mm + softwood boards, 28 mm + linoleum flooring, 2.5 mm",
       "shearing_layer": "Structure"
     },
     "component:a376f34ea414d3af": {
@@ -6675,7 +6675,7 @@
           "position": 2
         }
       ],
-      "name": "Structure a376f3",
+      "name": "EPS 100 insulation, 100 mm + reinforced concrete, 120 mm + softwood boards, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:a3bd46f13bee5daa": {
@@ -6690,7 +6690,7 @@
           "position": 1
         }
       ],
-      "name": "Internal stone-wool lining, 40 mm, with 13 mm gypsum completion",
+      "name": "Stone wool internal lining, 40 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Space"
     },
     "component:a8d24aa07ef095e1": {
@@ -6701,7 +6701,7 @@
           "position": 0
         }
       ],
-      "name": "Skin a8d24a",
+      "name": "Loose stone wool, 25 mm",
       "shearing_layer": "Skin"
     },
     "component:a9a7d85b710b1d29": {
@@ -6720,7 +6720,7 @@
           "position": 2
         }
       ],
-      "name": "Structure a9a7d8",
+      "name": "Gypsum plasterboard, 13 mm + timber frame with historic mineral wool, 54.3 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:a9af422b6bd16c8a": {
@@ -6736,7 +6736,7 @@
           "position": 1
         }
       ],
-      "name": "Representative roof weather shell",
+      "name": "Bituminous roofing underlay, 3 mm + softwood boards, 22 mm",
       "shearing_layer": "Skin"
     },
     "component:a9b168a30eff2fdb": {
@@ -6753,7 +6753,7 @@
           "position": 1
         }
       ],
-      "name": "Insulated concrete slab, 100 mm EPS below 120 mm concrete",
+      "name": "EPS 100 insulation, 100 mm + reinforced concrete, 120 mm",
       "shearing_layer": "Structure"
     },
     "component:af866e2d881ad920": {
@@ -6768,7 +6768,7 @@
           "position": 1
         }
       ],
-      "name": "Structure af866e",
+      "name": "Clay brick masonry, 380 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:b0b43be0e95834fa": {
@@ -6779,7 +6779,7 @@
           "position": 0
         }
       ],
-      "name": "Structure b0b43b",
+      "name": "Reinforced concrete, 70 mm",
       "shearing_layer": "Structure"
     },
     "component:b1e5690ece16111d": {
@@ -6795,7 +6795,7 @@
           "position": 1
         }
       ],
-      "name": "Timber panelling and 45 mm facade insulation",
+      "name": "Softwood boards, 22 mm + facade stone wool board, 45 mm",
       "shearing_layer": "Skin"
     },
     "component:b223179d82f337fb": {
@@ -6806,7 +6806,7 @@
           "position": 0
         }
       ],
-      "name": "Space b22317",
+      "name": "Lime-cement plaster, 10 mm, inside of partition wall",
       "shearing_layer": "Space"
     },
     "component:b6e65719327d68e9": {
@@ -6817,7 +6817,7 @@
           "position": 0
         }
       ],
-      "name": "Structure b6e657",
+      "name": "Timber frame with stone wool batts, 70 mm (20 % timber)",
       "shearing_layer": "Structure"
     },
     "component:b7562673b12d98bc": {
@@ -6844,7 +6844,7 @@
           "position": 3
         }
       ],
-      "name": "Period cold-attic ceiling, 250 mm original mineral wool",
+      "name": "Historic mineral wool, 50 mm + timber joists 75 × 200 mm at 1200 mm with historic mineral wool + softwood boards, 22 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:b83bab46ec6ff688": {
@@ -6855,7 +6855,7 @@
           "position": 0
         }
       ],
-      "name": "Skin d65bc8",
+      "name": "Loose stone wool, 300 mm",
       "shearing_layer": "Skin"
     },
     "component:b94d814e1bebfef1": {
@@ -6866,7 +6866,7 @@
           "position": 0
         }
       ],
-      "name": "Structure b94d81",
+      "name": "Reinforced concrete, 200 mm",
       "shearing_layer": "Structure"
     },
     "component:ba65dae8ee900fea": {
@@ -6881,7 +6881,7 @@
           "position": 1
         }
       ],
-      "name": "Structure ba65da",
+      "name": "Stone wool batts, 200 mm + reinforced concrete, 180 mm",
       "shearing_layer": "Structure"
     },
     "component:bdef72841d1552c5": {
@@ -6892,7 +6892,7 @@
           "position": 0
         }
       ],
-      "name": "Structure bdef72",
+      "name": "Reinforced concrete, 300 mm",
       "shearing_layer": "Structure"
     },
     "component:c2126357402a00ec": {
@@ -6903,7 +6903,7 @@
           "position": 0
         }
       ],
-      "name": "TABULA attic addition, 500 mm",
+      "name": "Loose glass wool, 500 mm",
       "shearing_layer": "Skin"
     },
     "component:c379e5b943d5cbff": {
@@ -6918,7 +6918,7 @@
           "position": 1
         }
       ],
-      "name": "Structure c379e5",
+      "name": "Stone wool batts, 300 mm + reinforced concrete, 180 mm",
       "shearing_layer": "Structure"
     },
     "component:c4e64a516b555689": {
@@ -6937,7 +6937,7 @@
           "position": 2
         }
       ],
-      "name": "Structure c4e64a",
+      "name": "EPS 100 insulation, 80 mm + reinforced concrete, 120 mm + softwood boards, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:c689ff8540531dfd": {
@@ -6948,7 +6948,7 @@
           "position": 0
         }
       ],
-      "name": "Space c689ff",
+      "name": "Gypsum plasterboard, 12.5 mm",
       "shearing_layer": "Space"
     },
     "component:c9a1ed8fd95a017e": {
@@ -6971,7 +6971,7 @@
           "position": 3
         }
       ],
-      "name": "Structure c9a1ed",
+      "name": "Reinforced concrete, 70 mm + stone wool batts, 95 mm + reinforced concrete, 180 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:c9e539aebbed5093": {
@@ -6993,7 +6993,7 @@
           "position": 2
         }
       ],
-      "name": "Period timber wall, 170 mm main frame plus 70 mm inner cross-frame",
+      "name": "Timber frame with historic mineral wool, 170 mm + timber frame with historic mineral wool, 70 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:cabd3dd391bb9503": {
@@ -7012,7 +7012,7 @@
           "position": 2
         }
       ],
-      "name": "Structure cabd3d",
+      "name": "Lime-cement plaster, 20 mm + clay brick masonry, 380 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:d1668e8b0fe17471": {
@@ -7023,7 +7023,7 @@
           "position": 0
         }
       ],
-      "name": "Skin d1668e",
+      "name": "Rigid stone wool roof board, 230 mm",
       "shearing_layer": "Skin"
     },
     "component:d1aa2c58ae949c01": {
@@ -7040,7 +7040,7 @@
           "position": 1
         }
       ],
-      "name": "Insulated concrete slab, 70 mm EPS below 120 mm concrete",
+      "name": "EPS 100 insulation, 70 mm + reinforced concrete, 120 mm",
       "shearing_layer": "Structure"
     },
     "component:d549975212e0c842": {
@@ -7055,7 +7055,7 @@
           "position": 1
         }
       ],
-      "name": "Structure d54997",
+      "name": "Rigid stone wool roof board, 250 mm + reinforced concrete, 180 mm",
       "shearing_layer": "Structure"
     },
     "component:d704e4b07c80ed88": {
@@ -7066,7 +7066,7 @@
           "position": 0
         }
       ],
-      "name": "Skin d704e4",
+      "name": "Facade stone wool board, 70 mm",
       "shearing_layer": "Skin"
     },
     "component:d7786d6eba83c2cf": {
@@ -7085,7 +7085,7 @@
           "position": 2
         }
       ],
-      "name": "Structure d7786d",
+      "name": "Gypsum plasterboard, 13 mm + timber frame with stone wool batts, 70 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:dbc05e4853281ae2": {
@@ -7100,7 +7100,7 @@
           "position": 1
         }
       ],
-      "name": "Structure dbc05e",
+      "name": "Timber frame with historic mineral wool, 145 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:ddb13c8f5b153a5f": {
@@ -7123,7 +7123,7 @@
           "position": 3
         }
       ],
-      "name": "Structure ddb13c",
+      "name": "Reinforced concrete, 70 mm + stone wool batts, 150 mm + reinforced concrete, 150 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:de334748fe80a0c5": {
@@ -7150,7 +7150,7 @@
           "position": 4
         }
       ],
-      "name": "Structure de3347",
+      "name": "Lime-cement plaster, 15 mm + softwood boards, 8 mm + timber frame with loose wood shavings, 70 mm + softwood boards, 8 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:e1fe9253e770b8a2": {
@@ -7173,7 +7173,7 @@
           "position": 3
         }
       ],
-      "name": "Structure e1fe92",
+      "name": "Reinforced concrete, 70 mm + stone wool batts, 100 mm + reinforced concrete, 150 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:e2a8e8a67b26fcbe": {
@@ -7184,7 +7184,7 @@
           "position": 0
         }
       ],
-      "name": "Skin e2a8e8",
+      "name": "Rigid stone wool roof board, 250 mm",
       "shearing_layer": "Skin"
     },
     "component:e7013efd5d7a41aa": {
@@ -7199,7 +7199,7 @@
           "position": 1
         }
       ],
-      "name": "TABULA brick facing and 300 mm exterior insulation",
+      "name": "New clay brick facing, 120 mm + facade stone wool board, 300 mm",
       "shearing_layer": "Skin"
     },
     "component:ed096570ae81720c": {
@@ -7210,7 +7210,7 @@
           "position": 0
         }
       ],
-      "name": "Structure: retained 100 mm concrete soil slab",
+      "name": "Reinforced concrete, 100 mm",
       "shearing_layer": "Structure"
     },
     "component:ee673d16f07a59c8": {
@@ -7229,7 +7229,7 @@
           "position": 2
         }
       ],
-      "name": "Structure ee673d",
+      "name": "Lime-cement plaster, 15 mm + timber frame with loose wood shavings, 21.3 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:ef83bf6823edcb2b": {
@@ -7244,7 +7244,7 @@
           "position": 1
         }
       ],
-      "name": "Space ef83bf",
+      "name": "Stone wool batts, 170 mm + spruce plywood, 5 mm",
       "shearing_layer": "Space"
     },
     "component:f0183790c068b8e5": {
@@ -7268,7 +7268,7 @@
           "position": 3
         }
       ],
-      "name": "Period cold-attic ceiling,180mm original mineral wool",
+      "name": "Historic mineral wool, 30 mm + timber joists 75 × 150 mm at 1200 mm with historic mineral wool + softwood boards, 22 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:f0724560905bb9bf": {
@@ -7291,7 +7291,7 @@
           "position": 3
         }
       ],
-      "name": "Structure f07245",
+      "name": "Lime-cement plaster, 20 mm + stone wool batts, 195 mm + reinforced concrete, 200 mm + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:f0bf5c0af7a57e1a": {
@@ -7310,7 +7310,7 @@
           "position": 2
         }
       ],
-      "name": "Structure f0bf5c",
+      "name": "Timber frame with historic mineral wool, 150 mm + softwood boards, 22 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:f0e17f3c1fef8820": {
@@ -7321,7 +7321,7 @@
           "position": 0
         }
       ],
-      "name": "Skin f0e17f",
+      "name": "Loose stone wool, 200 mm",
       "shearing_layer": "Skin"
     },
     "component:f0fdd0dabdb5a4ef": {
@@ -7332,7 +7332,7 @@
           "position": 0
         }
       ],
-      "name": "Space f0fdd0",
+      "name": "Lime-cement plaster, 10 mm, inside of external wall",
       "shearing_layer": "Space"
     },
     "component:fc732bf09b825497": {
@@ -7355,7 +7355,7 @@
           "position": 3
         }
       ],
-      "name": "Structure fc732b",
+      "name": "Stone wool batts, 200 mm + timber frame with stone wool batts, 200 mm + softwood boards, 22 mm + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:fcc88e01d2cc6b1d": {
@@ -7370,7 +7370,7 @@
           "position": 1
         }
       ],
-      "name": "Structure fcc88e",
+      "name": "Reinforced concrete, 200 mm + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:ff4e1a017dcf6b84": {
@@ -7383,7 +7383,7 @@
           "position": 0
         }
       ],
-      "name": "Porous wood-fibre wind protection, 12 mm",
+      "name": "Porous wood-fibre wind barrier, 12 mm",
       "shearing_layer": "Skin",
       "side_convention": "outside_to_inside"
     },
@@ -7403,7 +7403,7 @@
           "position": 2
         }
       ],
-      "name": "Structure school_se01 existing STIL2",
+      "name": "Lime-cement plaster, 20 mm + clay brick masonry, 380 mm (fitted to inspected schools up to 1960, STIL2) + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:6ac2d16011c1bfb3": {
@@ -7418,7 +7418,7 @@
           "position": 1
         }
       ],
-      "name": "Structure school_se02 existing STIL2",
+      "name": "Timber frame with mineral wool, 100 mm (fitted to inspected schools 1961–1975, STIL2) + gypsum plasterboard, 13 mm",
       "shearing_layer": "Structure"
     },
     "component:cf4d3185c45a36b0": {
@@ -7437,7 +7437,7 @@
           "position": 2
         }
       ],
-      "name": "Structure office_se01 existing BETSI",
+      "name": "Lime-cement plaster, 20 mm + clay brick masonry, 510 mm (fitted to inspected offices up to 1960, BETSI) + lime-cement plaster, 15 mm",
       "shearing_layer": "Structure"
     },
     "component:5835159164490662": {
@@ -7460,7 +7460,7 @@
           "position": 3
         }
       ],
-      "name": "Structure office_se02 existing STIL2",
+      "name": "Reinforced concrete, 70 mm + stone wool batts, 50 mm + concrete, 150 mm (fitted to inspected schools 1961–1975, STIL2) + lime-cement plaster, 10 mm",
       "shearing_layer": "Structure"
     },
     "component:ccf5494a0d7db17f": {
@@ -7471,12 +7471,13 @@
           "position": 0
         }
       ],
-      "name": "Insulation office_se01 existing BETSI",
+      "name": "Loose stone wool, 73.2 mm (fitted to inspected offices up to 1960, BETSI)",
       "shearing_layer": "Skin"
     }
   },
   "construction_sets": {
     "construction_set:0162ab78e295313a": {
+      "name": "Multi-family 1961–1975, existing",
       "elements": {
         "BASEMENT_WALL": "element:30734c26c8cb3240",
         "EXT_WALL": "element:3aa256789c60365f",
@@ -7488,6 +7489,7 @@
       }
     },
     "construction_set:07ca3e6987d4798c": {
+      "name": "Office 1976–1985, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:2d32f3c5d7ff90fa",
@@ -7499,6 +7501,7 @@
       }
     },
     "construction_set:086b97613daa9d59": {
+      "name": "Office 1961–1975, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:f4681fac805bc536",
@@ -7510,6 +7513,7 @@
       }
     },
     "construction_set:0b78c2d6a229d1a7": {
+      "name": "School up to 1960, existing",
       "elements": {
         "BASEMENT_FLOOR": "element:1027f119c3a2b217",
         "BASEMENT_WALL": "element:880fa768d51a7846",
@@ -7523,6 +7527,7 @@
       }
     },
     "construction_set:0f61d6eb5b1923f7": {
+      "name": "Single-family 1961–1975, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:e1c441d9bd320676",
@@ -7534,6 +7539,7 @@
       }
     },
     "construction_set:11c1b48f16203348": {
+      "name": "Office up to 1960, advanced renovation",
       "elements": {
         "BASEMENT_FLOOR": "element:1027f119c3a2b217",
         "BASEMENT_WALL": "element:880fa768d51a7846",
@@ -7547,6 +7553,7 @@
       }
     },
     "construction_set:16128efb21fb8b97": {
+      "name": "Single-family 1996–2005, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:08d49d0e611a4f99",
@@ -7558,6 +7565,7 @@
       }
     },
     "construction_set:1616aca49422393f": {
+      "name": "School 1996–2005, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:4bc10e39f4e042c8",
@@ -7570,6 +7578,7 @@
       }
     },
     "construction_set:1672c9f0b1ffd049": {
+      "name": "Multi-family 1961–1975, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:30734c26c8cb3240",
         "EXT_WALL": "element:501cd0adaffe2207",
@@ -7581,6 +7590,7 @@
       }
     },
     "construction_set:1f13937370658975": {
+      "name": "Office 1986–1995, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:78cd3b1c014cf683",
@@ -7592,6 +7602,7 @@
       }
     },
     "construction_set:243516d2814e3312": {
+      "name": "School 1961–1975, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:1cdc1dc0ca49e5b4",
@@ -7604,6 +7615,7 @@
       }
     },
     "construction_set:2bc8914ae505b6e9": {
+      "name": "Multi-family 1996–2005, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:674e7b0da59963b4",
@@ -7615,6 +7627,7 @@
       }
     },
     "construction_set:304c7f86220746ab": {
+      "name": "Office 1961–1975, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:ff0fef1476486df8",
@@ -7626,6 +7639,7 @@
       }
     },
     "construction_set:32082c18b1a3ffe9": {
+      "name": "School 2006–2021, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:f59520340f5037c8",
@@ -7638,6 +7652,7 @@
       }
     },
     "construction_set:37ad5728b6a96b4c": {
+      "name": "Multi-family 1986–1995, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:33a040e38889c985",
@@ -7649,6 +7664,7 @@
       }
     },
     "construction_set:4258a8472012761e": {
+      "name": "Multi-family 1976–1985, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:bed247aa88379da7",
@@ -7660,6 +7676,7 @@
       }
     },
     "construction_set:459686f186321de4": {
+      "name": "Office 1986–1995, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:8aa3be409b3667f9",
@@ -7671,6 +7688,7 @@
       }
     },
     "construction_set:462a78729c0a5a7a": {
+      "name": "Multi-family 1976–1985, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:7c44f2d77ef10f70",
@@ -7682,6 +7700,7 @@
       }
     },
     "construction_set:4f3caffadcce01bb": {
+      "name": "Multi-family 1996–2005, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:aad7e87939d3fe40",
         "EXT_WALL": "element:e74c9b16f1694465",
@@ -7693,6 +7712,7 @@
       }
     },
     "construction_set:53232ad058f3e703": {
+      "name": "Office 1976–1985, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:7abc66e42fd042eb",
@@ -7704,6 +7724,7 @@
       }
     },
     "construction_set:5b4b40925abd2e11": {
+      "name": "Single-family 1961–1975, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:3fcdd7b3025e3b7f",
@@ -7715,6 +7736,7 @@
       }
     },
     "construction_set:5b921d9760851686": {
+      "name": "Multi-family 1986–1995, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:287b1648f5457d0d",
@@ -7726,6 +7748,7 @@
       }
     },
     "construction_set:5c044c2e2d8d289b": {
+      "name": "Single-family 2006–2021, advanced renovation / Single-family from 2022, new build",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:d70f76581b3a04d7",
@@ -7737,6 +7760,7 @@
       }
     },
     "construction_set:6362fcce49c02bc1": {
+      "name": "School 1976–1985, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:c49cfaa967e4d65e",
@@ -7749,6 +7773,7 @@
       }
     },
     "construction_set:6436eff922389509": {
+      "name": "Office 1996–2005, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:5578c6cce0213a52",
@@ -7760,6 +7785,7 @@
       }
     },
     "construction_set:6807fd10d058a743": {
+      "name": "School 1961–1975, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:98bf10a51fb817f1",
@@ -7772,6 +7798,7 @@
       }
     },
     "construction_set:6af6feaa3e8a7ebf": {
+      "name": "Single-family up to 1960, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:c712fc07f495fe8f",
@@ -7783,6 +7810,7 @@
       }
     },
     "construction_set:6b5b797b53a074e3": {
+      "name": "Office 1976–1985, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:bafb873d2c95948c",
@@ -7794,6 +7822,7 @@
       }
     },
     "construction_set:6cd9cf9bc2965e27": {
+      "name": "Multi-family up to 1960, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:d7bd3aa6cf634243",
@@ -7805,6 +7834,7 @@
       }
     },
     "construction_set:6d32554442d7052b": {
+      "name": "Multi-family 2006–2021, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:38f6ff5eef3020dd",
@@ -7816,6 +7846,7 @@
       }
     },
     "construction_set:6f87b39babc861d6": {
+      "name": "Multi-family 1986–1995, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:aad7e87939d3fe40",
         "EXT_WALL": "element:b0e0181e77a67f72",
@@ -7827,6 +7858,7 @@
       }
     },
     "construction_set:785f4575e46210a2": {
+      "name": "School 1986–1995, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:be8350ec234de48e",
@@ -7839,6 +7871,7 @@
       }
     },
     "construction_set:795905a1f890e576": {
+      "name": "Multi-family up to 1960, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:aad7e87939d3fe40",
         "EXT_WALL": "element:e25fa252ed3b8442",
@@ -7850,6 +7883,7 @@
       }
     },
     "construction_set:7a34a9f72617578c": {
+      "name": "Office 1961–1975, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:4a4e080fb91fc67b",
@@ -7861,6 +7895,7 @@
       }
     },
     "construction_set:7e926cf98cd3a707": {
+      "name": "Single-family 1976–1985, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:ee0f47f620c558d2",
@@ -7872,6 +7907,7 @@
       }
     },
     "construction_set:878d0912aa6c3f13": {
+      "name": "School 1996–2005, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:3b3f1d132cd62c8e",
@@ -7884,6 +7920,7 @@
       }
     },
     "construction_set:88f6fe188d9ff0fe": {
+      "name": "Office 2006–2021, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:9dbf41c2794187ac",
@@ -7895,6 +7932,7 @@
       }
     },
     "construction_set:908a8ebd84a0d7f2": {
+      "name": "School 1996–2005, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:5ee6828a92338f58",
@@ -7907,6 +7945,7 @@
       }
     },
     "construction_set:93cc55c164466819": {
+      "name": "Single-family 1986–1995, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:c3073a1b4e634aca",
@@ -7918,6 +7957,7 @@
       }
     },
     "construction_set:953e37a2b0aa21bf": {
+      "name": "Single-family 1996–2005, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:917a605c7892394a",
@@ -7929,6 +7969,7 @@
       }
     },
     "construction_set:984bdc659aba971e": {
+      "name": "Single-family 1961–1975, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:b9457e4160c341db",
@@ -7940,6 +7981,7 @@
       }
     },
     "construction_set:9be5bd83377eb137": {
+      "name": "School 1986–1995, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:60b2d1e63ff30eab",
@@ -7952,6 +7994,7 @@
       }
     },
     "construction_set:9e17e9389f32d531": {
+      "name": "School 1961–1975, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:043c5c8c6e83dd08",
@@ -7964,6 +8007,7 @@
       }
     },
     "construction_set:a1e32448959c1174": {
+      "name": "School 1976–1985, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:da1b5516489fe476",
@@ -7976,6 +8020,7 @@
       }
     },
     "construction_set:a43f279f8741c72f": {
+      "name": "Single-family 1986–1995, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:935567c19a28d975",
@@ -7987,6 +8032,7 @@
       }
     },
     "construction_set:a7103107a1c744c2": {
+      "name": "Office 2006–2021, advanced renovation / Office from 2022, new build",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:2347e2f5f77a545d",
@@ -7998,6 +8044,7 @@
       }
     },
     "construction_set:aa1fd478fc785b5d": {
+      "name": "School 2006–2021, advanced renovation / School from 2022, new build",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:fd907653d530c458",
@@ -8010,6 +8057,7 @@
       }
     },
     "construction_set:ac01462dc87f0d36": {
+      "name": "School 1986–1995, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:6645de246b08fac9",
@@ -8022,6 +8070,7 @@
       }
     },
     "construction_set:b44fb5d0f41a0a0a": {
+      "name": "Multi-family 1961–1975, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:9133b865d782502b",
         "EXT_WALL": "element:599f91e14d04fa30",
@@ -8033,6 +8082,7 @@
       }
     },
     "construction_set:b762867c226de902": {
+      "name": "Multi-family 2006–2021, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:38f6ff5eef3020dd",
@@ -8044,6 +8094,7 @@
       }
     },
     "construction_set:b78776c19b9d192b": {
+      "name": "Multi-family 1976–1985, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:aad7e87939d3fe40",
         "EXT_WALL": "element:00e67ee95ba65398",
@@ -8055,6 +8106,7 @@
       }
     },
     "construction_set:ba2d0189923f6f22": {
+      "name": "Office 1996–2005, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:c2e366dff0de7179",
@@ -8066,6 +8118,7 @@
       }
     },
     "construction_set:beca8875a2d5b83b": {
+      "name": "Office up to 1960, standard renovation",
       "elements": {
         "BASEMENT_FLOOR": "element:1027f119c3a2b217",
         "BASEMENT_WALL": "element:880fa768d51a7846",
@@ -8079,6 +8132,7 @@
       }
     },
     "construction_set:c1581319898bd507": {
+      "name": "School up to 1960, advanced renovation",
       "elements": {
         "BASEMENT_FLOOR": "element:1027f119c3a2b217",
         "BASEMENT_WALL": "element:880fa768d51a7846",
@@ -8092,6 +8146,7 @@
       }
     },
     "construction_set:c4d5ad269261ee4b": {
+      "name": "Office 2006–2021, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:d78632dd85037da2",
@@ -8103,6 +8158,7 @@
       }
     },
     "construction_set:c659bd63b15b99c2": {
+      "name": "Single-family 1976–1985, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:eeaaf90d6e9442ad",
@@ -8114,6 +8170,7 @@
       }
     },
     "construction_set:ca1b5e34572678a6": {
+      "name": "School 1976–1985, existing",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:91232344764c9640",
@@ -8126,6 +8183,7 @@
       }
     },
     "construction_set:ce6a21a6981b19cb": {
+      "name": "Multi-family 1996–2005, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:3de3cdbbda8c8255",
@@ -8137,6 +8195,7 @@
       }
     },
     "construction_set:d225d46cb15e3811": {
+      "name": "Multi-family up to 1960, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:211947d53a61f9b2",
@@ -8148,6 +8207,7 @@
       }
     },
     "construction_set:d22e3e8adc031996": {
+      "name": "Office 1996–2005, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:fb96c26252555cd4",
@@ -8159,6 +8219,7 @@
       }
     },
     "construction_set:eb7a9d69a1abdf18": {
+      "name": "Office 1986–1995, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:206edb4c0e9a660f",
@@ -8170,6 +8231,7 @@
       }
     },
     "construction_set:ecc377f16becffe2": {
+      "name": "School up to 1960, standard renovation",
       "elements": {
         "BASEMENT_FLOOR": "element:1027f119c3a2b217",
         "BASEMENT_WALL": "element:880fa768d51a7846",
@@ -8183,6 +8245,7 @@
       }
     },
     "construction_set:ed1513ee8d85d9f9": {
+      "name": "Single-family up to 1960, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:23f8434d4e56e634",
@@ -8194,6 +8257,7 @@
       }
     },
     "construction_set:ef2ac669eaa6bffd": {
+      "name": "Office up to 1960, existing",
       "elements": {
         "BASEMENT_FLOOR": "element:1027f119c3a2b217",
         "BASEMENT_WALL": "element:880fa768d51a7846",
@@ -8207,6 +8271,7 @@
       }
     },
     "construction_set:f552f5ce767ee9f0": {
+      "name": "Single-family 2006–2021, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:bf79a5857c7dbfb4",
@@ -8218,6 +8283,7 @@
       }
     },
     "construction_set:f5873e48cc63368c": {
+      "name": "Single-family 1976–1985, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:305fd08d9a7dc67f",
@@ -8229,6 +8295,7 @@
       }
     },
     "construction_set:f6fde792c97f7568": {
+      "name": "School 2006–2021, standard renovation",
       "elements": {
         "BASEMENT_WALL": "element:5b24821922c88300",
         "EXT_WALL": "element:8f8c3ede1eda4688",
@@ -8241,6 +8308,7 @@
       }
     },
     "construction_set:f9be3ae7b4d7e299": {
+      "name": "Single-family 1986–1995, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:c60e35ab1addd5a9",
@@ -8252,6 +8320,7 @@
       }
     },
     "construction_set:fab5c6fec6baea28": {
+      "name": "Single-family 2006–2021, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:f59520340f5037c8",
@@ -8263,6 +8332,7 @@
       }
     },
     "construction_set:faf62cd5e7bbc365": {
+      "name": "Single-family 1996–2005, advanced renovation",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:57e9a81050f6665d",
@@ -8274,6 +8344,7 @@
       }
     },
     "construction_set:fc5af0458d1f2f2e": {
+      "name": "Multi-family 2006–2021, advanced renovation / Multi-family from 2022, new build",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:b4ac30e905c88883",
@@ -8285,6 +8356,7 @@
       }
     },
     "construction_set:fcbf1f9afc04e89b": {
+      "name": "Single-family up to 1960, existing",
       "elements": {
         "BASEMENT_WALL": "element:086f2aafca57476b",
         "EXT_WALL": "element:211947d53a61f9b2",
@@ -8303,7 +8375,7 @@
       "components": [
         "component:1f9bbf09dae30698"
       ],
-      "name": "Intermediate Floor",
+      "name": "Timber intermediate floor, 70 mm historic mineral wool, wood flooring",
       "role": "INTERMEDIATE_FLOOR",
       "side_convention": "top_to_bottom",
       "side_convention_note": "Layer order runs from the upper room floor finish to the lower room ceiling lining."
@@ -8313,7 +8385,7 @@
         "component:e7013efd5d7a41aa",
         "component:e1fe9253e770b8a2"
       ],
-      "name": "Wall with TABULA brick facing and 300 mm insulation",
+      "name": "Concrete sandwich wall, 100 mm stone wool, 150 mm inner concrete, 300 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -8321,14 +8393,14 @@
       "components": [
         "component:03869137304e9bdb"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Double plasterboard partition wall, 30 mm light mineral wool",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:03b342da86bbf768": {
       "components": [
         "component:92a6f3e47618a72b"
       ],
-      "name": "Intermediate Floor",
+      "name": "Concrete intermediate floor, 180 mm, wood flooring",
       "role": "INTERMEDIATE_FLOOR"
     },
     "element:03dac6d01a99afef": {
@@ -8337,7 +8409,7 @@
         "component:67a9e0724a681f18",
         "component:4b2a9f64bc807b44"
       ],
-      "name": "Cold-attic ceiling with TABULA 200 mm addition",
+      "name": "Concrete attic floor, 200 mm loose glass wool + 220 mm stone wool batts",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8348,7 +8420,7 @@
         "component:ef83bf6823edcb2b",
         "component:83aaaad2860a4b6e"
       ],
-      "name": "Cold-attic ceiling with TABULA 500 mm addition",
+      "name": "Concrete attic floor, 500 mm loose glass wool + 170 mm stone wool batts",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8356,7 +8428,7 @@
       "components": [
         "component:44be1ab23c11dcb2"
       ],
-      "name": "Intermediate Floor",
+      "name": "Concrete intermediate floor, 200 mm, wood flooring",
       "role": "INTERMEDIATE_FLOOR"
     },
     "element:0699ac6dd22a84bc": {
@@ -8366,7 +8438,7 @@
         "component:10d7af5f8c84f5e5",
         "component:83aaaad2860a4b6e"
       ],
-      "name": "Historic attic ceiling with TABULA standard loose-wool addition",
+      "name": "Concrete attic floor, 200 mm loose glass wool + 100 mm historic coke ash fill + 150 mm loose wood shavings",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8376,7 +8448,7 @@
         "component:b94d814e1bebfef1",
         "component:8367d93ced1c70da"
       ],
-      "name": "Basement Wall",
+      "name": "Concrete basement wall, 200 mm, homes",
       "role": "BASEMENT_WALL",
       "side_convention": "outside_to_inside",
       "side_convention_note": "The nominal exterior-to-interior wall stack is reusable; basement presence, soil contact and exposed plinth fraction are selected by project geometry."
@@ -8385,7 +8457,7 @@
       "components": [
         "component:5041cf038d473bbe"
       ],
-      "name": "Ground Floor",
+      "name": "Concrete slab on ground, 100 mm, 100 mm EPS below, linoleum",
       "role": "GROUND_FLOOR"
     },
     "element:08d49d0e611a4f99": {
@@ -8395,17 +8467,17 @@
         "component:ff4e1a017dcf6b84",
         "component:242c0b772f4da956"
       ],
-      "name": "Representative 2000 timber wall, standard",
+      "name": "Timber frame wall, 195 + 70 mm mineral wool, 45 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
     "element:0ab1a7f6c012090e": {
-      "name": "Window",
+      "name": "Window, U 2.36 W/(m² K), solar 0.49, light 0.51",
       "role": "WINDOW",
       "window_material_id": "window:06155ebad2d765f2"
     },
     "element:0b34a7a41ff0fc89": {
-      "name": "Window",
+      "name": "Window, U 1.60 W/(m² K), solar 0.49, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:960babc36a969b6c"
     },
@@ -8413,7 +8485,7 @@
       "components": [
         "component:5eeebbf298e1bc61"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Timber frame partition wall, 61.9 mm historic mineral wool, plasterboard",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:0cab4f6fd3b16883": {
@@ -8424,7 +8496,7 @@
         "component:3a0a0011bb08284a",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1978 insulated slab on ground with TABULA advanced overlay",
+      "name": "Concrete slab on ground, 120 mm, 70 mm EPS below, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8434,7 +8506,7 @@
         "component:c2126357402a00ec",
         "component:4b2a9f64bc807b44"
       ],
-      "name": "Cold-attic ceiling with TABULA 500 mm addition",
+      "name": "Concrete attic floor, 500 mm loose glass wool + 220 mm stone wool batts",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8443,13 +8515,13 @@
       "components": [
         "component:ed096570ae81720c"
       ],
-      "name": "Basement soil slab, 100 mm concrete",
+      "name": "Basement floor, 100 mm concrete on soil",
       "role": "BASEMENT_FLOOR",
       "side_convention": "outside_to_inside",
       "side_convention_note": "Soil-facing side to basement-room side. Source depth retained; existing registered concrete properties are numerical proxies."
     },
     "element:10eebef0f9d798ce": {
-      "name": "Window",
+      "name": "Window, U 2.25 W/(m² K), solar 0.56, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:1a83dd6f25633b6d"
     },
@@ -8457,7 +8529,7 @@
       "components": [
         "component:c4e64a516b555689"
       ],
-      "name": "Ground Floor",
+      "name": "Concrete slab on ground, 120 mm, 80 mm EPS below, wood flooring",
       "role": "GROUND_FLOOR"
     },
     "element:1573e506393debb1": {
@@ -8469,7 +8541,7 @@
         "component:3a0a0011bb08284a",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1988 conditioned-basement floor, advanced",
+      "name": "Concrete basement floor, 120 mm, 70 mm EPS below, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8477,7 +8549,7 @@
       "components": [
         "component:39de7a4f29a3ff67"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 120 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:1cdc1dc0ca49e5b4": {
@@ -8485,7 +8557,7 @@
         "component:172370f6bea077c1",
         "component:06d87d02b42551dd"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 100 mm mineral wool, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:1d05b7250677a158": {
@@ -8495,12 +8567,12 @@
         "component:9d3d53034345f015",
         "component:192a5aaf4824534e"
       ],
-      "name": "Representative 1978 conditioned-basement floor, existing",
+      "name": "Concrete basement floor, 120 mm, 50 mm EPS below, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
     "element:1d0852c821f691d8": {
-      "name": "Window",
+      "name": "Window, U 1.99 W/(m² K), solar 0.49, light 0.51",
       "role": "WINDOW",
       "window_material_id": "window:07eadbfa0215d83e"
     },
@@ -8512,7 +8584,7 @@
         "component:13dbf631e22e90ce",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1950 concrete slab on ground with TABULA standard overlay",
+      "name": "Concrete slab on ground, 160 mm, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8521,7 +8593,7 @@
         "component:5f0d1cd443c6916c",
         "component:c9a1ed8fd95a017e"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 95 mm stone wool, 180 mm inner concrete, 180 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:211947d53a61f9b2": {
@@ -8530,7 +8602,7 @@
         "component:4fcbea1b1f42d4cc",
         "component:f0fdd0dabdb5a4ef"
       ],
-      "name": "Ext Wall",
+      "name": "Aerated concrete wall, 250 mm",
       "role": "EXT_WALL"
     },
     "element:2347e2f5f77a545d": {
@@ -8538,7 +8610,7 @@
         "component:5f0d1cd443c6916c",
         "component:f0724560905bb9bf"
       ],
-      "name": "Ext Wall",
+      "name": "Rendered concrete wall, 195 mm stone wool, 200 mm concrete, 180 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:23f8434d4e56e634": {
@@ -8549,7 +8621,7 @@
         "component:4fcbea1b1f42d4cc",
         "component:f0fdd0dabdb5a4ef"
       ],
-      "name": "Aerated-concrete wall with TABULA 45 mm panelled insulation",
+      "name": "Aerated concrete wall, 250 mm, 45 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -8559,7 +8631,7 @@
         "component:c2126357402a00ec",
         "component:ba65dae8ee900fea"
       ],
-      "name": "Cold-attic ceiling with TABULA 500 mm addition",
+      "name": "Concrete attic floor, 500 mm loose glass wool + 200 mm stone wool batts",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8572,7 +8644,7 @@
         "component:13dbf631e22e90ce",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 2000 conditioned-basement floor, standard",
+      "name": "Concrete basement floor, 120 mm, 100 mm EPS below, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8581,7 +8653,7 @@
         "component:983324a412153218",
         "component:ddb13c8f5b153a5f"
       ],
-      "name": "Wall with TABULA brick facing and 50 mm insulation",
+      "name": "Concrete sandwich wall, 150 mm stone wool, 150 mm inner concrete, 50 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -8590,11 +8662,11 @@
         "component:0f4650a72219f7d6",
         "component:c379e5b943d5cbff"
       ],
-      "name": "Top Floor",
+      "name": "Concrete attic floor, 125 mm loose stone wool + 300 mm stone wool batts",
       "role": "TOP_FLOOR"
     },
     "element:2a510342650971da": {
-      "name": "Window",
+      "name": "Window, U 1.22 W/(m² K), solar 0.42, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:21eac0c64cab887c"
     },
@@ -8603,18 +8675,18 @@
         "component:e2a8e8a67b26fcbe",
         "component:52caa4a162c8917d"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 250 + 95 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:2bb050d8ae1d7f8d": {
       "components": [
         "component:52caa4a162c8917d"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 95 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:2c49e7eb1d1c410e": {
-      "name": "Timber window, TABULA original, U=2.30 W/(m² K)",
+      "name": "Timber window, U 2.30 W/(m² K), solar 0.56, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:d0f83a3b66727a2e"
     },
@@ -8622,16 +8694,16 @@
       "components": [
         "component:6ee87f8969b5eed0"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 80 mm stone wool, 150 mm inner concrete",
       "role": "EXT_WALL"
     },
     "element:2df334cf775c7fa1": {
-      "name": "Window",
+      "name": "Window, U 1.30 W/(m² K), solar 0.42, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:e78dcd6b394ba8db"
     },
     "element:2f754ef20fbb42ac": {
-      "name": "TABULA original two-pane timber window",
+      "name": "Coupled two-pane timber window, U 2.22 W/(m² K), solar 0.56, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:9c16a71829efc1d4"
     },
@@ -8641,7 +8713,7 @@
         "component:d1aa2c58ae949c01",
         "component:192a5aaf4824534e"
       ],
-      "name": "Representative 1978 insulated slab on ground",
+      "name": "Concrete slab on ground, 120 mm, 70 mm EPS below, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8652,7 +8724,7 @@
         "component:ff4e1a017dcf6b84",
         "component:97a8c2092f684917"
       ],
-      "name": "Timber cross-frame wall, 145 + 50 mm with TABULA standard insulation",
+      "name": "Timber frame wall, 145 + 50 mm mineral wool, 45 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -8661,16 +8733,16 @@
         "component:bdef72841d1552c5",
         "component:8367d93ced1c70da"
       ],
-      "name": "Basement Wall",
+      "name": "Concrete basement wall, 300 mm",
       "role": "BASEMENT_WALL"
     },
     "element:310146bffcb423bf": {
-      "name": "TABULA standard replacement window",
+      "name": "Window, U 0.90 W/(m² K), solar 0.35, light 0.52",
       "role": "WINDOW",
       "window_material_id": "window:2a97a2809618c594"
     },
     "element:32033d01b7492d31": {
-      "name": "Window",
+      "name": "Window, U 1.08 W/(m² K), solar 0.42, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:d6983613b5c169a4"
     },
@@ -8678,21 +8750,21 @@
       "components": [
         "component:ddb13c8f5b153a5f"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 150 mm stone wool, 150 mm inner concrete",
       "role": "EXT_WALL"
     },
     "element:37d866c47536eccc": {
       "components": [
         "component:0794eb0fc3bec95a"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 100 mm historic mineral wool + 200 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:38f6ff5eef3020dd": {
       "components": [
         "component:98caca88f3636c34"
       ],
-      "name": "Ext Wall",
+      "name": "Rendered concrete wall, 220 mm stone wool, 200 mm concrete",
       "role": "EXT_WALL"
     },
     "element:3aa256789c60365f": {
@@ -8702,7 +8774,7 @@
         "component:3a79fa4d9e583416",
         "component:7d22eba984bfb1d4"
       ],
-      "name": "Ext Wall",
+      "name": "Brick-faced timber frame wall, 95 mm stone wool",
       "role": "EXT_WALL"
     },
     "element:3af54befff8a003c": {
@@ -8711,7 +8783,7 @@
         "component:0019a1a75b7e0e59",
         "component:192a5aaf4824534e"
       ],
-      "name": "Representative 1950 concrete slab on ground",
+      "name": "Concrete slab on ground, 160 mm, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8719,14 +8791,14 @@
       "components": [
         "component:1e4ce13c49c9e7c1"
       ],
-      "name": "Ground Floor",
+      "name": "Concrete slab on ground, 120 mm, 50 mm EPS below, wood flooring",
       "role": "GROUND_FLOOR"
     },
     "element:3b3f1d132cd62c8e": {
       "components": [
         "component:6b601fb7049efe74"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 195 mm mineral wool",
       "role": "EXT_WALL"
     },
     "element:3de3cdbbda8c8255": {
@@ -8734,7 +8806,7 @@
         "component:983324a412153218",
         "component:4a6f27a1a58b0b2f"
       ],
-      "name": "Wall with TABULA brick facing and 50 mm insulation",
+      "name": "Rendered concrete wall, 170 mm stone wool, 180 mm concrete, 50 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -8745,7 +8817,7 @@
         "component:ff4e1a017dcf6b84",
         "component:3022965e35526e9b"
       ],
-      "name": "Timber cross-frame wall with TABULA advanced panelled insulation",
+      "name": "Timber frame wall, 100 + 50 mm mineral wool, 70 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -8756,7 +8828,7 @@
         "component:10d7af5f8c84f5e5",
         "component:83aaaad2860a4b6e"
       ],
-      "name": "Historic attic ceiling with TABULA advanced loose-wool addition",
+      "name": "Concrete attic floor, 500 mm loose glass wool + 100 mm historic coke ash fill + 150 mm loose wood shavings",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8765,7 +8837,7 @@
         "component:2262240aa513ccc8",
         "component:2031435f415c4c19"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 150 mm loose stone wool + 150 mm loose wood shavings between joists",
       "role": "TOP_FLOOR"
     },
     "element:44cf694cc58082d4": {
@@ -8773,11 +8845,11 @@
         "component:d1668e8b0fe17471",
         "component:39de7a4f29a3ff67"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 230 + 120 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:461434dd49b23ec8": {
-      "name": "Timber window, TABULA original, U=2.04 W/(m² K)",
+      "name": "Timber window, U 2.04 W/(m² K), solar 0.49, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:bb0d14a95270b29f"
     },
@@ -8786,7 +8858,7 @@
       "components": [
         "component:3c2357b5e176819c"
       ],
-      "name": "Timber cold-attic ceiling, 300 mm original wool, existing",
+      "name": "Timber attic floor, 100 mm historic mineral wool + 200 mm historic mineral wool between joists at 1200 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8794,14 +8866,14 @@
       "components": [
         "component:de334748fe80a0c5"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Timber frame partition wall, 70 mm loose wood shavings, plaster",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:4a8b9fe61b5f76ad": {
       "components": [
         "component:8f9751801b36b12c"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Timber frame partition wall, 18.9 mm historic mineral wool, plasterboard",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:4bc10e39f4e042c8": {
@@ -8809,7 +8881,7 @@
         "component:50eec349effbca6e",
         "component:6b601fb7049efe74"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 195 mm mineral wool, 200 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:4d7f426303c4e5a4": {
@@ -8818,7 +8890,7 @@
         "component:c2126357402a00ec",
         "component:b7562673b12d98bc"
       ],
-      "name": "Timber cold-attic ceiling, 250 mm original wool with TABULA advanced addition",
+      "name": "Timber attic floor, 500 mm loose glass wool + 50 mm historic mineral wool + 200 mm historic mineral wool between joists at 1200 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8827,7 +8899,7 @@
       "components": [
         "component:a9af422b6bd16c8a"
       ],
-      "name": "Representative roof weather shell",
+      "name": "Timber roof deck with bituminous underlay",
       "role": "ROOF",
       "side_convention": "outside_to_inside",
       "side_convention_note": "This is the separate representative weather shell, not a complete thermal roof. The cold-attic ceiling or supplied thermal roof remains a distinct boundary."
@@ -8840,7 +8912,7 @@
         "component:3a79fa4d9e583416",
         "component:7d22eba984bfb1d4"
       ],
-      "name": "Wall with TABULA brick facing and 50 mm insulation",
+      "name": "Brick-faced timber frame wall, 95 mm stone wool, 50 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -8849,7 +8921,7 @@
         "component:5f0d1cd443c6916c",
         "component:2ae2c2461d3d49bf"
       ],
-      "name": "Ext Wall",
+      "name": "Solid brick wall, 510 mm, 180 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:524c19e9718475bd": {
@@ -8860,7 +8932,7 @@
         "component:3a0a0011bb08284a",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1988 insulated slab, advanced",
+      "name": "Concrete slab on ground, 120 mm, 100 mm EPS below, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8868,7 +8940,7 @@
       "components": [
         "component:514d9aa83fdedf99"
       ],
-      "name": "Ground Floor",
+      "name": "Concrete slab on ground, 120 mm, 200 mm EPS below, wood flooring",
       "role": "GROUND_FLOOR"
     },
     "element:52a87f125fab78ac": {
@@ -8877,7 +8949,7 @@
         "component:a9b168a30eff2fdb",
         "component:192a5aaf4824534e"
       ],
-      "name": "Representative 1988 insulated slab, existing",
+      "name": "Concrete slab on ground, 120 mm, 100 mm EPS below, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8885,7 +8957,7 @@
       "components": [
         "component:f0bf5c0af7a57e1a"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 150 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:53377fb98c623509": {
@@ -8894,7 +8966,7 @@
         "component:67a9e0724a681f18",
         "component:3c2357b5e176819c"
       ],
-      "name": "Timber cold-attic ceiling, 300 mm original wool, standard",
+      "name": "Timber attic floor, 200 mm loose glass wool + 100 mm historic mineral wool + 200 mm historic mineral wool between joists at 1200 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8903,7 +8975,7 @@
         "component:5f0d1cd443c6916c",
         "component:5db2c77f04db87e6"
       ],
-      "name": "Ext Wall",
+      "name": "Rendered concrete wall, 150 mm stone wool, 180 mm concrete, 180 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:567cfee0ba7c189b": {
@@ -8912,12 +8984,12 @@
         "component:c2126357402a00ec",
         "component:3ad19a3c43306611"
       ],
-      "name": "Timber cold-attic ceiling with 250 mm original shavings and TABULA advanced addition",
+      "name": "Timber attic floor, 500 mm loose glass wool + 30 mm loose wood shavings + 220 mm loose wood shavings between joists at 600 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
     "element:570f3574c6e8a664": {
-      "name": "Window",
+      "name": "Window, U 0.85 W/(m² K), solar 0.37, light 0.52",
       "role": "WINDOW",
       "window_material_id": "window:b30e55556e6d74fc"
     },
@@ -8928,7 +9000,7 @@
         "component:ff4e1a017dcf6b84",
         "component:242c0b772f4da956"
       ],
-      "name": "Representative 2000 timber wall, advanced",
+      "name": "Timber frame wall, 195 + 70 mm mineral wool, 70 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -8940,7 +9012,7 @@
         "component:3a79fa4d9e583416",
         "component:7d22eba984bfb1d4"
       ],
-      "name": "Wall with TABULA brick facing and 300 mm insulation",
+      "name": "Brick-faced timber frame wall, 95 mm stone wool, 300 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -8951,7 +9023,7 @@
         "component:ef83bf6823edcb2b",
         "component:83aaaad2860a4b6e"
       ],
-      "name": "Cold-attic ceiling with TABULA 200 mm addition",
+      "name": "Concrete attic floor, 200 mm loose glass wool + 170 mm stone wool batts",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -8959,7 +9031,7 @@
       "components": [
         "component:fcc88e01d2cc6b1d"
       ],
-      "name": "Basement Wall",
+      "name": "Concrete basement wall, 200 mm, offices and schools",
       "role": "BASEMENT_WALL"
     },
     "element:5ee6828a92338f58": {
@@ -8967,7 +9039,7 @@
         "component:172370f6bea077c1",
         "component:6b601fb7049efe74"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 195 mm mineral wool, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:60b2d1e63ff30eab": {
@@ -8975,7 +9047,7 @@
         "component:172370f6bea077c1",
         "component:26c2d0e92ddf6c58"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 170 mm mineral wool, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:6265f01080fbd51f": {
@@ -8983,7 +9055,7 @@
         "component:f0e17f3c1fef8820",
         "component:f0bf5c0af7a57e1a"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 200 mm loose stone wool + 150 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:632eb80e7dad7149": {
@@ -8991,11 +9063,11 @@
         "component:33e9e17f807b82bd",
         "component:d549975212e0c842"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 150 + 250 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:6519eb785fe202d0": {
-      "name": "Timber window, TABULA original, U=1.80 W/(m² K)",
+      "name": "Timber window, U 1.80 W/(m² K), solar 0.49, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:fc5d69256bd7f50e"
     },
@@ -9004,14 +9076,14 @@
         "component:50eec349effbca6e",
         "component:26c2d0e92ddf6c58"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 170 mm mineral wool, 200 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:674e7b0da59963b4": {
       "components": [
         "component:4a6f27a1a58b0b2f"
       ],
-      "name": "Ext Wall",
+      "name": "Rendered concrete wall, 170 mm stone wool, 180 mm concrete",
       "role": "EXT_WALL"
     },
     "element:675e356e375681af": {
@@ -9019,14 +9091,14 @@
         "component:10d7af5f8c84f5e5",
         "component:83aaaad2860a4b6e"
       ],
-      "name": "Top Floor",
+      "name": "Concrete attic floor, 100 mm historic coke ash fill + 150 mm loose wood shavings",
       "role": "TOP_FLOOR"
     },
     "element:68d631aa70e199aa": {
       "components": [
         "component:c379e5b943d5cbff"
       ],
-      "name": "Top Floor",
+      "name": "Concrete attic floor, 300 mm stone wool batts",
       "role": "TOP_FLOOR"
     },
     "element:6cdf47e452dd5814": {
@@ -9034,25 +9106,25 @@
         "component:f0e17f3c1fef8820",
         "component:0794eb0fc3bec95a"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 200 mm loose stone wool + 100 mm historic mineral wool + 200 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:6d4f08a79ae226bd": {
       "components": [
         "component:2031435f415c4c19"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 150 mm loose wood shavings between joists",
       "role": "TOP_FLOOR"
     },
     "element:6d7db5bb88341643": {
       "components": [
         "component:a9a7d85b710b1d29"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Timber frame partition wall, 54.3 mm historic mineral wool, plasterboard",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:6e9ef8e9b0ec00d6": {
-      "name": "Window",
+      "name": "Window, U 1.14 W/(m² K), solar 0.42, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:effa4af06d1ec2d4"
     },
@@ -9060,7 +9132,7 @@
       "components": [
         "component:30df8003f3d490aa"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 150 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:70411c9a374509e9": {
@@ -9070,7 +9142,7 @@
         "component:5b2fe8eeb4df6047",
         "component:1d1e6c90bd897e3a"
       ],
-      "name": "Basement slab retaining concrete topping with advanced internal floor insulation",
+      "name": "Concrete basement floor, 160 mm, 80 mm expanded clay above, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9081,7 +9153,7 @@
         "component:9d3d53034345f015",
         "component:192a5aaf4824534e"
       ],
-      "name": "Representative 2000 conditioned-basement floor, existing",
+      "name": "Concrete basement floor, 120 mm, 100 mm EPS below, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9092,7 +9164,7 @@
         "component:0019a1a75b7e0e59",
         "component:192a5aaf4824534e"
       ],
-      "name": "Representative 1965 conditioned-basement floor, existing",
+      "name": "Concrete basement floor, 160 mm, 125 mm expanded clay below, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9101,7 +9173,7 @@
       "components": [
         "component:3ad19a3c43306611"
       ],
-      "name": "Timber cold-attic ceiling with 250 mm original shavings",
+      "name": "Timber attic floor, 30 mm loose wood shavings + 220 mm loose wood shavings between joists at 600 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9113,12 +9185,12 @@
         "component:13dbf631e22e90ce",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative1970 insulated slab on ground with TABULA standard overlay",
+      "name": "Concrete slab on ground, 120 mm, 50 mm EPS below, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
     "element:779b9a006267aed4": {
-      "name": "Window",
+      "name": "Window, U 0.80 W/(m² K), solar 0.37, light 0.52",
       "role": "WINDOW",
       "window_material_id": "window:78fe25791859d1b7"
     },
@@ -9126,7 +9198,7 @@
       "components": [
         "component:c9a1ed8fd95a017e"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 95 mm stone wool, 180 mm inner concrete",
       "role": "EXT_WALL"
     },
     "element:7abc66e42fd042eb": {
@@ -9134,7 +9206,7 @@
         "component:5f0d1cd443c6916c",
         "component:6ee87f8969b5eed0"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 80 mm stone wool, 150 mm inner concrete, 180 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:7b1834d48c91ae3b": {
@@ -9145,7 +9217,7 @@
         "component:13dbf631e22e90ce",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1988 insulated slab, standard",
+      "name": "Concrete slab on ground, 120 mm, 100 mm EPS below, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9154,7 +9226,7 @@
         "component:983324a412153218",
         "component:e1fe9253e770b8a2"
       ],
-      "name": "Wall with TABULA brick facing and 50 mm insulation",
+      "name": "Concrete sandwich wall, 100 mm stone wool, 150 mm inner concrete, 50 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9163,7 +9235,7 @@
         "component:172370f6bea077c1",
         "component:cabd3dd391bb9503"
       ],
-      "name": "Ext Wall",
+      "name": "Solid brick wall, 380 mm, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:7f94715e9cb0e74e": {
@@ -9172,7 +9244,7 @@
         "component:67a9e0724a681f18",
         "component:ba65dae8ee900fea"
       ],
-      "name": "Cold-attic ceiling with TABULA 200 mm addition",
+      "name": "Concrete attic floor, 200 mm loose glass wool + 200 mm stone wool batts",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9180,7 +9252,7 @@
       "components": [
         "component:d7786d6eba83c2cf"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Timber frame partition wall, 70 mm stone wool batts, plasterboard",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:839f91cb85ee4056": {
@@ -9192,12 +9264,12 @@
         "component:3a0a0011bb08284a",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1965 conditioned-basement floor, advanced",
+      "name": "Concrete basement floor, 160 mm, 125 mm expanded clay below, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
     "element:84b4a3b3e472e6c2": {
-      "name": "TABULA advanced replacement window",
+      "name": "Window, U 0.76 W/(m² K), solar 0.42, light 0.52",
       "role": "WINDOW",
       "window_material_id": "window:a89c0fe5b1650304"
     },
@@ -9206,7 +9278,7 @@
         "component:33e9e17f807b82bd",
         "component:52caa4a162c8917d"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 150 + 95 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:86d445a2f4db9fc0": {
@@ -9214,7 +9286,7 @@
         "component:2262240aa513ccc8",
         "component:fc732bf09b825497"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 150 mm loose stone wool + 200 mm stone wool batts + 200 mm stone wool batts between joists",
       "role": "TOP_FLOOR"
     },
     "element:87b7bd14a3c52763": {
@@ -9222,14 +9294,14 @@
         "component:33e9e17f807b82bd",
         "component:5925e94ea6d455d8"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 150 + 200 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:880fa768d51a7846": {
       "components": [
         "component:af866e2d881ad920"
       ],
-      "name": "Basement Wall",
+      "name": "Brick basement wall, 380 mm",
       "role": "BASEMENT_WALL"
     },
     "element:8958c81e1dee7b64": {
@@ -9239,7 +9311,7 @@
         "component:81fd00630fdcb200",
         "component:b223179d82f337fb"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Concrete partition wall, 70 mm, with 63 mm soft wood-fibre board",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:89f923e5eaf07ecf": {
@@ -9247,7 +9319,7 @@
         "component:f0e17f3c1fef8820",
         "component:79188c576259e5e7"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 200 mm loose stone wool + 50 mm historic mineral wool + 200 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:8aa3be409b3667f9": {
@@ -9255,7 +9327,7 @@
         "component:172370f6bea077c1",
         "component:c9a1ed8fd95a017e"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 95 mm stone wool, 180 mm inner concrete, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:8cb9dabc76c986b9": {
@@ -9263,7 +9335,7 @@
         "component:2262240aa513ccc8",
         "component:79188c576259e5e7"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 150 mm loose stone wool + 50 mm historic mineral wool + 200 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:8f8c3ede1eda4688": {
@@ -9271,7 +9343,7 @@
         "component:172370f6bea077c1",
         "component:5b5b654ac23c8ebf"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 245 mm stone wool, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:900caf1bd4c3bf0a": {
@@ -9279,7 +9351,7 @@
         "component:a8d24aa07ef095e1",
         "component:fc732bf09b825497"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 25 mm loose stone wool + 200 mm stone wool batts + 200 mm stone wool batts between joists",
       "role": "TOP_FLOOR"
     },
     "element:903bd4107a285440": {
@@ -9287,7 +9359,7 @@
       "components": [
         "component:57656834549f038b"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Timber frame partition wall, 70 mm historic mineral wool, plasterboard",
       "role": "INT_WALL_NONLOADBEARING",
       "side_convention": "outside_to_inside",
       "side_convention_note": "The nominal outside-to-inside convention orders the first room face to the second room face for this symmetric interior partition; it does not imply exterior exposure."
@@ -9301,7 +9373,7 @@
         "component:13dbf631e22e90ce",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1965 conditioned-basement floor, standard",
+      "name": "Concrete basement floor, 160 mm, 125 mm expanded clay below, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9309,14 +9381,14 @@
       "components": [
         "component:09cae2107485fb03"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Timber frame partition wall, 28.8 mm historic mineral wool, plasterboard",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:91232344764c9640": {
       "components": [
         "component:dbc05e4853281ae2"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 145 mm mineral wool",
       "role": "EXT_WALL"
     },
     "element:9133b865d782502b": {
@@ -9326,7 +9398,7 @@
         "component:8367d93ced1c70da",
         "component:a3bd46f13bee5daa"
       ],
-      "name": "Conditioned-basement concrete wall with TABULA internal 40 mm wool lining",
+      "name": "Concrete basement wall, 300 mm, 40 mm internal stone wool lining",
       "role": "BASEMENT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9336,7 +9408,7 @@
         "component:b6e65719327d68e9",
         "component:c689ff8540531dfd"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Timber frame partition wall, 70 mm stone wool batts, plasterboard, 20 % timber",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:917a605c7892394a": {
@@ -9345,7 +9417,7 @@
         "component:ff4e1a017dcf6b84",
         "component:242c0b772f4da956"
       ],
-      "name": "Representative 2000 timber wall, existing",
+      "name": "Timber frame wall, 195 + 70 mm mineral wool",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9356,7 +9428,7 @@
         "component:ff4e1a017dcf6b84",
         "component:c9e539aebbed5093"
       ],
-      "name": "Representative 1988 timber wall, standard",
+      "name": "Timber frame wall, 170 + 70 mm mineral wool, 45 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9366,7 +9438,7 @@
         "component:c2126357402a00ec",
         "component:9f54c507a6c6337b"
       ],
-      "name": "Cold-attic ceiling with TABULA 500 mm addition",
+      "name": "Concrete attic floor, 500 mm loose glass wool + 270 mm stone wool batts",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9375,7 +9447,7 @@
         "component:5572d6023133c06f",
         "component:30df8003f3d490aa"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 200 + 150 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:951e1c02ed4924b3": {
@@ -9383,7 +9455,7 @@
         "component:33e9e17f807b82bd",
         "component:30df8003f3d490aa"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 150 + 150 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:96753b38a62d82ac": {
@@ -9392,7 +9464,7 @@
         "component:55fd9cd793cb74e4",
         "component:192a5aaf4824534e"
       ],
-      "name": "Representative 2000 insulated slab, existing",
+      "name": "Concrete slab on ground, 120 mm, 150 mm EPS below, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9400,21 +9472,21 @@
       "components": [
         "component:4b2a9f64bc807b44"
       ],
-      "name": "Top Floor",
+      "name": "Concrete attic floor, 220 mm stone wool batts",
       "role": "TOP_FLOOR"
     },
     "element:985e34ba4245c8c3": {
       "components": [
         "component:a376f34ea414d3af"
       ],
-      "name": "Ground Floor",
+      "name": "Concrete slab on ground, 120 mm, 100 mm EPS below, wood flooring",
       "role": "GROUND_FLOOR"
     },
     "element:989fae9dffe34b11": {
       "components": [
         "component:ba65dae8ee900fea"
       ],
-      "name": "Top Floor",
+      "name": "Concrete attic floor, 200 mm stone wool batts",
       "role": "TOP_FLOOR"
     },
     "element:98bf10a51fb817f1": {
@@ -9422,14 +9494,14 @@
         "component:50eec349effbca6e",
         "component:06d87d02b42551dd"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 100 mm mineral wool, 200 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:9b87fc8ed09d4b1e": {
       "components": [
         "component:367e1c2e01586438"
       ],
-      "name": "Ground Floor",
+      "name": "Concrete slab on ground, 120 mm, 250 mm EPS below, wood flooring",
       "role": "GROUND_FLOOR"
     },
     "element:9c8466cf2be8db5e": {
@@ -9441,7 +9513,7 @@
         "component:13dbf631e22e90ce",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1978 conditioned-basement floor, standard",
+      "name": "Concrete basement floor, 120 mm, 50 mm EPS below, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9452,7 +9524,7 @@
         "component:5b2fe8eeb4df6047",
         "component:0ade530e8bdb5e3e"
       ],
-      "name": "Basement slab retaining concrete topping with standard internal floor insulation",
+      "name": "Concrete basement floor, 160 mm, 80 mm expanded clay above, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9461,7 +9533,7 @@
       "components": [
         "component:b7562673b12d98bc"
       ],
-      "name": "Timber cold-attic ceiling, 250 mm original wool",
+      "name": "Timber attic floor, 50 mm historic mineral wool + 200 mm historic mineral wool between joists at 1200 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9469,21 +9541,21 @@
       "components": [
         "component:5925e94ea6d455d8"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 200 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:9dbf41c2794187ac": {
       "components": [
         "component:f0724560905bb9bf"
       ],
-      "name": "Ext Wall",
+      "name": "Rendered concrete wall, 195 mm stone wool, 200 mm concrete",
       "role": "EXT_WALL"
     },
     "element:9f173704ddbad69d": {
       "components": [
         "component:7a08a412b96fd2ed"
       ],
-      "name": "Intermediate Floor",
+      "name": "Concrete intermediate floor, 50 + 160 mm, wood flooring",
       "role": "INTERMEDIATE_FLOOR"
     },
     "element:a4d0f636f197052c": {
@@ -9495,7 +9567,7 @@
         "component:13dbf631e22e90ce",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1988 conditioned-basement floor, standard",
+      "name": "Concrete basement floor, 120 mm, 70 mm EPS below, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9504,11 +9576,11 @@
         "component:5572d6023133c06f",
         "component:5925e94ea6d455d8"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 200 + 200 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:a7d128ce96d7e3a7": {
-      "name": "Window",
+      "name": "Window, U 2.80 W/(m² K), solar 0.49, light 0.51",
       "role": "WINDOW",
       "window_material_id": "window:7016079eaf9c1cc0"
     },
@@ -9519,7 +9591,7 @@
         "component:8367d93ced1c70da",
         "component:a3bd46f13bee5daa"
       ],
-      "name": "Concrete basement wall with internal 40 mm stone wool and gypsum lining",
+      "name": "Concrete basement wall, 200 mm, 40 mm internal stone wool lining",
       "role": "BASEMENT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9529,7 +9601,7 @@
         "component:67a9e0724a681f18",
         "component:9f54c507a6c6337b"
       ],
-      "name": "Cold-attic ceiling with TABULA 200 mm addition",
+      "name": "Concrete attic floor, 200 mm loose glass wool + 270 mm stone wool batts",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9537,7 +9609,7 @@
       "components": [
         "component:50661af77f8f3aa1"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 200 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:ad8f4ba36f148526": {
@@ -9546,7 +9618,7 @@
         "component:c2126357402a00ec",
         "component:3c2357b5e176819c"
       ],
-      "name": "Timber cold-attic ceiling, 300 mm original wool, advanced",
+      "name": "Timber attic floor, 500 mm loose glass wool + 100 mm historic mineral wool + 200 mm historic mineral wool between joists at 1200 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9555,7 +9627,7 @@
         "component:f0e17f3c1fef8820",
         "component:50661af77f8f3aa1"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 200 mm loose stone wool + 200 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:b0e0181e77a67f72": {
@@ -9563,7 +9635,7 @@
         "component:e7013efd5d7a41aa",
         "component:ddb13c8f5b153a5f"
       ],
-      "name": "Wall with TABULA brick facing and 300 mm insulation",
+      "name": "Concrete sandwich wall, 150 mm stone wool, 150 mm inner concrete, 300 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9571,7 +9643,7 @@
       "components": [
         "component:ee673d16f07a59c8"
       ],
-      "name": "Int Wall Nonloadbearing",
+      "name": "Timber frame partition wall, 21.3 mm loose wood shavings, plaster",
       "role": "INT_WALL_NONLOADBEARING"
     },
     "element:b38718c935a75efb": {
@@ -9579,7 +9651,7 @@
         "component:ef83bf6823edcb2b",
         "component:83aaaad2860a4b6e"
       ],
-      "name": "Top Floor",
+      "name": "Concrete attic floor, 170 mm stone wool batts",
       "role": "TOP_FLOOR"
     },
     "element:b4ac30e905c88883": {
@@ -9587,7 +9659,7 @@
         "component:6bedfec12d03369d",
         "component:98caca88f3636c34"
       ],
-      "name": "Ext Wall",
+      "name": "Rendered concrete wall, 220 mm stone wool, 200 mm concrete, 75 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:b6509664007ed70a": {
@@ -9595,7 +9667,7 @@
         "component:50eec349effbca6e",
         "component:cabd3dd391bb9503"
       ],
-      "name": "Ext Wall",
+      "name": "Solid brick wall, 380 mm, 200 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:b76f0673603542b1": {
@@ -9603,7 +9675,7 @@
         "component:f0e17f3c1fef8820",
         "component:fc732bf09b825497"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 200 mm loose stone wool + 200 mm stone wool batts + 200 mm stone wool batts between joists",
       "role": "TOP_FLOOR"
     },
     "element:b79b0dcd85d4a0ba": {
@@ -9613,7 +9685,7 @@
         "component:9d3d53034345f015",
         "component:192a5aaf4824534e"
       ],
-      "name": "Representative 1988 conditioned-basement floor, existing",
+      "name": "Concrete basement floor, 120 mm, 70 mm EPS below, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9625,7 +9697,7 @@
         "component:13dbf631e22e90ce",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1978 insulated slab on ground with TABULA standard overlay",
+      "name": "Concrete slab on ground, 120 mm, 70 mm EPS below, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9636,7 +9708,7 @@
         "component:ff4e1a017dcf6b84",
         "component:3022965e35526e9b"
       ],
-      "name": "Timber cross-frame wall with TABULA standard panelled insulation",
+      "name": "Timber frame wall, 100 + 50 mm mineral wool, 45 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9646,7 +9718,7 @@
         "component:c2126357402a00ec",
         "component:f0183790c068b8e5"
       ],
-      "name": "Timber cold-attic ceiling with180mm original wool and TABULA advanced addition",
+      "name": "Timber attic floor, 500 mm loose glass wool + 30 mm historic mineral wool + 150 mm historic mineral wool between joists at 1200 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9654,7 +9726,7 @@
       "components": [
         "component:9f54c507a6c6337b"
       ],
-      "name": "Top Floor",
+      "name": "Concrete attic floor, 270 mm stone wool batts",
       "role": "TOP_FLOOR"
     },
     "element:bafb873d2c95948c": {
@@ -9662,42 +9734,42 @@
         "component:172370f6bea077c1",
         "component:6ee87f8969b5eed0"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 80 mm stone wool, 150 mm inner concrete, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:bc44222b126c4158": {
       "components": [
         "component:982587b42ba3f295"
       ],
-      "name": "Ground Floor",
+      "name": "Concrete slab on ground, 120 mm, 150 mm EPS below, wood flooring",
       "role": "GROUND_FLOOR"
     },
     "element:bcde32f25dbf67ef": {
       "components": [
         "component:fc732bf09b825497"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 200 mm stone wool batts + 200 mm stone wool batts between joists",
       "role": "TOP_FLOOR"
     },
     "element:bd6b049ffbc2b6a3": {
       "components": [
         "component:03817c07c9afa1f1"
       ],
-      "name": "Intermediate Floor",
+      "name": "Timber intermediate floor, 100 mm loose wood shavings, wood flooring",
       "role": "INTERMEDIATE_FLOOR"
     },
     "element:be8350ec234de48e": {
       "components": [
         "component:26c2d0e92ddf6c58"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 170 mm mineral wool",
       "role": "EXT_WALL"
     },
     "element:bed247aa88379da7": {
       "components": [
         "component:e1fe9253e770b8a2"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 100 mm stone wool, 150 mm inner concrete",
       "role": "EXT_WALL"
     },
     "element:bf38c49f635edc56": {
@@ -9705,7 +9777,7 @@
         "component:2262240aa513ccc8",
         "component:0794eb0fc3bec95a"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 150 mm loose stone wool + 100 mm historic mineral wool + 200 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:bf521216f0c63dba": {
@@ -9716,7 +9788,7 @@
         "component:3a0a0011bb08284a",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 2000 insulated slab, advanced",
+      "name": "Concrete slab on ground, 120 mm, 150 mm EPS below, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9725,7 +9797,7 @@
         "component:563f5ae8b8add0c0",
         "component:5b5b654ac23c8ebf"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 245 mm stone wool, 30 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:c2424718882e9c9c": {
@@ -9733,14 +9805,14 @@
         "component:5572d6023133c06f",
         "component:d549975212e0c842"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 200 + 250 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:c2e366dff0de7179": {
       "components": [
         "component:5db2c77f04db87e6"
       ],
-      "name": "Ext Wall",
+      "name": "Rendered concrete wall, 150 mm stone wool, 180 mm concrete",
       "role": "EXT_WALL"
     },
     "element:c3073a1b4e634aca": {
@@ -9750,12 +9822,12 @@
         "component:ff4e1a017dcf6b84",
         "component:c9e539aebbed5093"
       ],
-      "name": "Representative 1988 timber wall, advanced",
+      "name": "Timber frame wall, 170 + 70 mm mineral wool, 70 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
     "element:c330096bdb4933ba": {
-      "name": "Window",
+      "name": "Window, U 1.90 W/(m² K), solar 0.49, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:eff2e1c1069b6225"
     },
@@ -9764,7 +9836,7 @@
         "component:7c6accef75013705",
         "component:c379e5b943d5cbff"
       ],
-      "name": "Top Floor",
+      "name": "Concrete attic floor, 50 mm loose stone wool + 300 mm stone wool batts",
       "role": "TOP_FLOOR"
     },
     "element:c49cfaa967e4d65e": {
@@ -9772,7 +9844,7 @@
         "component:50eec349effbca6e",
         "component:dbc05e4853281ae2"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 145 mm mineral wool, 200 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:c60e35ab1addd5a9": {
@@ -9781,7 +9853,7 @@
         "component:ff4e1a017dcf6b84",
         "component:c9e539aebbed5093"
       ],
-      "name": "Representative 1988 timber wall, existing",
+      "name": "Timber frame wall, 170 + 70 mm mineral wool",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9790,7 +9862,7 @@
         "component:f0e17f3c1fef8820",
         "component:2031435f415c4c19"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 200 mm loose stone wool + 150 mm loose wood shavings between joists",
       "role": "TOP_FLOOR"
     },
     "element:c712fc07f495fe8f": {
@@ -9801,7 +9873,7 @@
         "component:4fcbea1b1f42d4cc",
         "component:f0fdd0dabdb5a4ef"
       ],
-      "name": "Aerated-concrete wall with TABULA 70 mm panelled insulation",
+      "name": "Aerated concrete wall, 250 mm, 70 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9811,7 +9883,7 @@
         "component:67a9e0724a681f18",
         "component:f0183790c068b8e5"
       ],
-      "name": "Timber cold-attic ceiling with180mm original wool and TABULA standard addition",
+      "name": "Timber attic floor, 200 mm loose glass wool + 30 mm historic mineral wool + 150 mm historic mineral wool between joists at 1200 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9820,7 +9892,7 @@
         "component:2262240aa513ccc8",
         "component:50661af77f8f3aa1"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 150 mm loose stone wool + 200 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:ce7043433b7bafd3": {
@@ -9831,7 +9903,7 @@
         "component:3a0a0011bb08284a",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative1970 insulated slab on ground with TABULA advanced overlay",
+      "name": "Concrete slab on ground, 120 mm, 50 mm EPS below, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9840,7 +9912,7 @@
       "components": [
         "component:a30afb32ef2f1466"
       ],
-      "name": "Intermediate Floor",
+      "name": "Timber intermediate floor, 100 mm dry sand fill, linoleum",
       "role": "INTERMEDIATE_FLOOR",
       "side_convention": "bottom_to_top",
       "side_convention_note": "Canonical physical outside-to-inside for the upper floor: lower-room soffit first, upper-room floor finish last. Reciprocal ceiling uses reversed construction.",
@@ -9857,7 +9929,7 @@
         "component:273cca97cc8f667d",
         "component:5b2fe8eeb4df6047"
       ],
-      "name": "Basement slab with cement-finished concrete topping",
+      "name": "Concrete basement floor, 160 mm, 80 mm expanded clay above, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9866,14 +9938,14 @@
         "component:33e9e17f807b82bd",
         "component:39de7a4f29a3ff67"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 150 + 120 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:d49be1afec6a7423": {
       "components": [
         "component:d549975212e0c842"
       ],
-      "name": "Roof",
+      "name": "Concrete roof, 250 mm stone wool roof board",
       "role": "ROOF"
     },
     "element:d70f76581b3a04d7": {
@@ -9881,7 +9953,7 @@
         "component:d704e4b07c80ed88",
         "component:5b5b654ac23c8ebf"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 245 mm stone wool, 70 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:d78632dd85037da2": {
@@ -9889,7 +9961,7 @@
         "component:172370f6bea077c1",
         "component:f0724560905bb9bf"
       ],
-      "name": "Ext Wall",
+      "name": "Rendered concrete wall, 195 mm stone wool, 200 mm concrete, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:d7bd3aa6cf634243": {
@@ -9900,7 +9972,7 @@
         "component:4fcbea1b1f42d4cc",
         "component:f0fdd0dabdb5a4ef"
       ],
-      "name": "Historic AAC wall with TABULA standard exterior package",
+      "name": "Aerated concrete wall, 250 mm, 50 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9908,7 +9980,7 @@
       "components": [
         "component:a2f4b583bc2e1be2"
       ],
-      "name": "Ground Floor",
+      "name": "Concrete slab on ground, 120 mm, 70 mm EPS below, wood flooring",
       "role": "GROUND_FLOOR"
     },
     "element:da1b5516489fe476": {
@@ -9916,11 +9988,11 @@
         "component:172370f6bea077c1",
         "component:dbc05e4853281ae2"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 145 mm mineral wool, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:da90fe6083439637": {
-      "name": "Window",
+      "name": "Window, U 1.30 W/(m² K), solar 0.49, light 0.51",
       "role": "WINDOW",
       "window_material_id": "window:2273fd2ffca2e616"
     },
@@ -9928,7 +10000,7 @@
       "components": [
         "component:79188c576259e5e7"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 50 mm historic mineral wool + 200 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:dd8d8b6c8cda1b98": {
@@ -9939,7 +10011,7 @@
         "component:13dbf631e22e90ce",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 2000 insulated slab, standard",
+      "name": "Concrete slab on ground, 120 mm, 150 mm EPS below, 40 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9949,7 +10021,7 @@
         "component:67a9e0724a681f18",
         "component:3ad19a3c43306611"
       ],
-      "name": "Timber cold-attic ceiling with 250 mm original shavings and TABULA standard addition",
+      "name": "Timber attic floor, 200 mm loose glass wool + 30 mm loose wood shavings + 220 mm loose wood shavings between joists at 600 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9961,7 +10033,7 @@
         "component:3a0a0011bb08284a",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1950 concrete slab on ground with TABULA advanced overlay",
+      "name": "Concrete slab on ground, 160 mm, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -9971,7 +10043,7 @@
         "component:ff4e1a017dcf6b84",
         "component:3022965e35526e9b"
       ],
-      "name": "Timber cross-frame wall",
+      "name": "Timber frame wall, 100 + 50 mm mineral wool",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9983,7 +10055,7 @@
         "component:4fcbea1b1f42d4cc",
         "component:f0fdd0dabdb5a4ef"
       ],
-      "name": "Historic AAC wall with TABULA advanced exterior package",
+      "name": "Aerated concrete wall, 250 mm, 300 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -9992,7 +10064,7 @@
         "component:172370f6bea077c1",
         "component:2ae2c2461d3d49bf"
       ],
-      "name": "Ext Wall",
+      "name": "Solid brick wall, 510 mm, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:e61f5c9ca96a6544": {
@@ -10004,7 +10076,7 @@
         "component:3a0a0011bb08284a",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 2000 conditioned-basement floor, advanced",
+      "name": "Concrete basement floor, 120 mm, 100 mm EPS below, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -10013,17 +10085,17 @@
         "component:e7013efd5d7a41aa",
         "component:4a6f27a1a58b0b2f"
       ],
-      "name": "Wall with TABULA brick facing and 300 mm insulation",
+      "name": "Rendered concrete wall, 170 mm stone wool, 180 mm concrete, 300 mm facade insulation behind new brick",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
     "element:eae438161cf109fa": {
-      "name": "Window",
+      "name": "Window, U 1.50 W/(m² K), solar 0.42, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:16116d82d6365039"
     },
     "element:ebb86c9a6ec83294": {
-      "name": "Timber window, TABULA original, U=2.01 W/(m² K)",
+      "name": "Timber window, U 2.01 W/(m² K), solar 0.49, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:93a845c935a1bba2"
     },
@@ -10034,7 +10106,7 @@
         "component:ff4e1a017dcf6b84",
         "component:97a8c2092f684917"
       ],
-      "name": "Timber cross-frame wall, 145 + 50 mm with TABULA advanced insulation",
+      "name": "Timber frame wall, 145 + 50 mm mineral wool, 70 mm facade insulation behind timber panelling",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -10044,7 +10116,7 @@
         "component:ff4e1a017dcf6b84",
         "component:97a8c2092f684917"
       ],
-      "name": "Timber cross-frame wall, 145 + 50 mm",
+      "name": "Timber frame wall, 145 + 50 mm mineral wool",
       "role": "EXT_WALL",
       "side_convention": "outside_to_inside"
     },
@@ -10053,7 +10125,7 @@
       "components": [
         "component:6a29183e0408237c"
       ],
-      "name": "Intermediate Floor",
+      "name": "Concrete intermediate floor, 200 mm, linoleum and wood-wool acoustic board",
       "role": "INTERMEDIATE_FLOOR",
       "side_convention": "bottom_to_top",
       "side_convention_note": "Canonical physical outside-to-inside for the upper floor: lower-room soffit first, upper-room floor finish last. Reciprocal ceiling uses reversed construction.",
@@ -10069,7 +10141,7 @@
         "component:2262240aa513ccc8",
         "component:f0bf5c0af7a57e1a"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 150 mm loose stone wool + 150 mm historic mineral wool between joists",
       "role": "TOP_FLOOR"
     },
     "element:f4681fac805bc536": {
@@ -10077,7 +10149,7 @@
         "component:5f0d1cd443c6916c",
         "component:49c1ba663e96cf0a"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 50 mm stone wool, 150 mm inner concrete, 180 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:f4717b710bc2c3fe": {
@@ -10086,7 +10158,7 @@
         "component:1e1dd526ffddd730",
         "component:192a5aaf4824534e"
       ],
-      "name": "Representative1970 insulated slab on ground",
+      "name": "Concrete slab on ground, 120 mm, 50 mm EPS below, concrete finish",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -10094,14 +10166,14 @@
       "components": [
         "component:5b5b654ac23c8ebf"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 245 mm stone wool",
       "role": "EXT_WALL"
     },
     "element:f801237a69fa3e0c": {
       "components": [
         "component:1107a6a0f5d6f99f"
       ],
-      "name": "Ground Floor",
+      "name": "Timber ground floor, 220 mm wood shavings between joists",
       "role": "GROUND_FLOOR"
     },
     "element:fb8a3d1c93a91d64": {
@@ -10113,7 +10185,7 @@
         "component:3a0a0011bb08284a",
         "component:51a4bcd2ee5b9126"
       ],
-      "name": "Representative 1978 conditioned-basement floor, advanced",
+      "name": "Concrete basement floor, 120 mm, 50 mm EPS below, 45 mm EPS and screed on top",
       "role": "GROUND_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -10122,11 +10194,11 @@
         "component:172370f6bea077c1",
         "component:5db2c77f04db87e6"
       ],
-      "name": "Ext Wall",
+      "name": "Rendered concrete wall, 150 mm stone wool, 180 mm concrete, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:fc1f13497ba7a24d": {
-      "name": "Timber window,TABULA original,U=2.34 W/(m²K)",
+      "name": "Timber window, U 2.34 W/(m² K), solar 0.56, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:8f5fa38442008403"
     },
@@ -10136,7 +10208,7 @@
         "component:67a9e0724a681f18",
         "component:b7562673b12d98bc"
       ],
-      "name": "Timber cold-attic ceiling, 250 mm original wool with TABULA standard addition",
+      "name": "Timber attic floor, 200 mm loose glass wool + 50 mm historic mineral wool + 200 mm historic mineral wool between joists at 1200 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -10145,7 +10217,7 @@
         "component:50eec349effbca6e",
         "component:5b5b654ac23c8ebf"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 245 mm stone wool, 200 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:fe4656303d133909": {
@@ -10153,7 +10225,7 @@
       "components": [
         "component:f0183790c068b8e5"
       ],
-      "name": "Timber cold-attic ceiling with180mm original wool",
+      "name": "Timber attic floor, 30 mm historic mineral wool + 150 mm historic mineral wool between joists at 1200 mm",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -10162,21 +10234,21 @@
         "component:172370f6bea077c1",
         "component:49c1ba663e96cf0a"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 50 mm stone wool, 150 mm inner concrete, 100 mm facade insulation",
       "role": "EXT_WALL"
     },
     "element:89d8c60471c8367f": {
-      "name": "TABULA original timber window",
+      "name": "Timber window, U 1.97 W/(m² K), solar 0.49, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:286f4782c007c8ed"
     },
     "element:788d9ca6fb8c8380": {
-      "name": "TABULA original timber window",
+      "name": "Timber window, U 1.94 W/(m² K), solar 0.49, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:584fcf193dd236f9"
     },
     "element:41647b6ed061e6ac": {
-      "name": "TABULA original timber window",
+      "name": "Timber window, U 1.87 W/(m² K), solar 0.49, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:5b00d98648e10849"
     },
@@ -10184,18 +10256,18 @@
       "components": [
         "component:2c44f3e9e4ced3f0"
       ],
-      "name": "Ext Wall",
+      "name": "Solid brick wall, 380 mm (fitted to inspected schools up to 1960, STIL2)",
       "role": "EXT_WALL"
     },
     "element:043c5c8c6e83dd08": {
       "components": [
         "component:6ac2d16011c1bfb3"
       ],
-      "name": "Ext Wall",
+      "name": "Timber frame wall, 100 mm mineral wool (fitted to inspected schools 1961–1975, STIL2)",
       "role": "EXT_WALL"
     },
     "element:2b07bd09045a1c1a": {
-      "name": "Window",
+      "name": "Window, U 1.90 W/(m² K), solar 0.56, light 0.53",
       "role": "WINDOW",
       "window_material_id": "window:bffb0a01f987575d"
     },
@@ -10203,11 +10275,11 @@
       "components": [
         "component:cf4d3185c45a36b0"
       ],
-      "name": "Ext Wall",
+      "name": "Solid brick wall, 510 mm (fitted to inspected offices up to 1960, BETSI)",
       "role": "EXT_WALL"
     },
     "element:2a1a377afe55174e": {
-      "name": "Window",
+      "name": "Window, U 2.20 W/(m² K), solar 0.49, light 0.51",
       "role": "WINDOW",
       "window_material_id": "window:99d4ad0c921bbdef"
     },
@@ -10215,11 +10287,11 @@
       "components": [
         "component:5835159164490662"
       ],
-      "name": "Ext Wall",
+      "name": "Concrete sandwich wall, 50 mm stone wool, 150 mm inner concrete (fitted to inspected schools 1961–1975, STIL2)",
       "role": "EXT_WALL"
     },
     "element:eae20c9dcee91c6a": {
-      "name": "Window",
+      "name": "Window, U 1.90 W/(m² K), solar 0.49, light 0.51",
       "role": "WINDOW",
       "window_material_id": "window:0ed490e1523ca07e"
     },
@@ -10230,7 +10302,7 @@
         "component:ccf5494a0d7db17f",
         "component:2031435f415c4c19"
       ],
-      "name": "Attic thermal ceiling",
+      "name": "Timber attic floor, 300 mm loose stone wool + 73.2 mm loose stone wool + 150 mm loose wood shavings between joists (fitted to inspected offices up to 1960, BETSI)",
       "role": "TOP_FLOOR",
       "side_convention": "outside_to_inside"
     },
@@ -10239,7 +10311,7 @@
         "component:ccf5494a0d7db17f",
         "component:2031435f415c4c19"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 73.2 mm loose stone wool + 150 mm loose wood shavings between joists (fitted to inspected offices up to 1960, BETSI)",
       "role": "TOP_FLOOR"
     },
     "element:a3951ebedd10306e": {
@@ -10248,7 +10320,7 @@
         "component:ccf5494a0d7db17f",
         "component:2031435f415c4c19"
       ],
-      "name": "Top Floor",
+      "name": "Timber attic floor, 150 mm loose stone wool + 73.2 mm loose stone wool + 150 mm loose wood shavings between joists (fitted to inspected offices up to 1960, BETSI)",
       "role": "TOP_FLOOR"
     }
   },
@@ -10284,7 +10356,7 @@
           "thickness": 0.07
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 70 mm",
+      "name": "Timber frame with historic mineral wool, 70 mm",
       "thickness": 0.07
     },
     "layer:0324dddfd9d8631a": {
@@ -10296,7 +10368,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "Attic loose stone wool, 150 mm",
+      "name": "Loose stone wool, 150 mm",
       "thickness": 0.15
     },
     "layer:08005e97bbec6689": {
@@ -10338,7 +10410,7 @@
           "thickness": 0.195
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 195 mm",
+      "name": "Timber frame with historic mineral wool, 195 mm",
       "thickness": 0.195
     },
     "layer:0cb7f6c54258159c": {
@@ -10351,7 +10423,7 @@
           "thickness": 0.003
         }
       ],
-      "name": "Under felt, 3 mm",
+      "name": "Bituminous roofing underlay, 3 mm",
       "thickness": 0.003
     },
     "layer:1012007ad74eb536": {
@@ -10364,7 +10436,7 @@
           "thickness": 0.03
         }
       ],
-      "name": "Floating cementitious screed, concrete proxy, 30 mm",
+      "name": "Floating concrete screed, 30 mm",
       "notes": [
         "EPSM construction completion, not a TABULA-prescribed extra layer. Weber floating-floor guidance supports 30 mm screed over EPS S100.",
         "Existing concrete material supplies a labelled approximate thermal/carbon proxy. Reinforcement, separator sheet, perimeter isolation and final finish are project details; no complete quantity for those accessories is asserted."
@@ -10380,7 +10452,7 @@
           "thickness": 0.07
         }
       ],
-      "name": "EPS 100, 70 mm",
+      "name": "EPS 100 insulation, 70 mm",
       "thickness": 0.07
     },
     "layer:12860199f71b3a99": {
@@ -10397,7 +10469,7 @@
           "thickness": 0.095
         }
       ],
-      "name": "Stone wool batts + Wooden stud, 95 mm",
+      "name": "Timber frame with stone wool batts, 95 mm",
       "thickness": 0.095
     },
     "layer:13c758f9e8feecd7": {
@@ -10415,7 +10487,7 @@
           "thickness": 0.22
         }
       ],
-      "name": "75 x 220 mm timber joists at 600 mm centres with wood shavings",
+      "name": "Timber joists 75 × 220 mm at 600 mm with loose wood shavings",
       "thickness": 0.22
     },
     "layer:149a1ab32c2c6168": {
@@ -10428,7 +10500,7 @@
           "thickness": 0.013
         }
       ],
-      "name": "Plaster board, 13 mm",
+      "name": "Gypsum plasterboard, 13 mm",
       "thickness": 0.013
     },
     "layer:14f5b69e4e66a2c5": {
@@ -10446,7 +10518,7 @@
           "thickness": 0.05
         }
       ],
-      "name": "Insulated timber cross-frame,50 mm nominal",
+      "name": "Timber cross-frame with historic mineral wool, 50 mm",
       "thickness": 0.05
     },
     "layer:16798b4238ae11f0": {
@@ -10458,7 +10530,7 @@
           "thickness": 0.012
         }
       ],
-      "name": "Porous wood-fibre windboard, 12 mm (thermal-family proxy)",
+      "name": "Porous wood-fibre wind barrier, 12 mm",
       "notes": [
         "12mm is a declared nominal historic-family completion dimension, supported by current asphalt-windboard product sizes; not fitted to TABULA.",
         "Bjerking R106:1978 printedpp39–40 and88 supports the exterior asphalt-impregnated porous fibreboard role. Existing generic thermal properties are a family proxy; no exact asphalt recipe or air/water-performance claim is made."
@@ -10498,7 +10570,7 @@
           "thickness": 0.026
         }
       ],
-      "name": "Gypsum, 26 mm",
+      "name": "Gypsum plasterboard, 26 mm",
       "thickness": 0.026
     },
     "layer:203f6c16f1bd3b13": {
@@ -10510,7 +10582,7 @@
           "thickness": 0.02
         }
       ],
-      "name": "Plaster, 20 mm",
+      "name": "Lime-cement plaster, 20 mm",
       "thickness": 0.02
     },
     "layer:20a8abec5e319892": {
@@ -10527,7 +10599,7 @@
           "thickness": 0.098
         }
       ],
-      "name": "Wooden stud + Unventilated air gap equivalent 98 mm, 98 mm",
+      "name": "Timber frame with unventilated air gap, 98 mm",
       "thickness": 0.098
     },
     "layer:20eff9443e6731bc": {
@@ -10539,7 +10611,7 @@
           "thickness": 0.38
         }
       ],
-      "name": "Brick, 380 mm",
+      "name": "Clay brick masonry, 380 mm",
       "thickness": 0.38
     },
     "layer:21f805ee8d600f18": {
@@ -10551,7 +10623,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "EPS 100, 150 mm",
+      "name": "EPS 100 insulation, 150 mm",
       "thickness": 0.15
     },
     "layer:22164146c10fdcf6": {
@@ -10563,7 +10635,7 @@
           "thickness": 0.2
         }
       ],
-      "name": "EPS 100, 200 mm",
+      "name": "EPS 100 insulation, 200 mm",
       "thickness": 0.2
     },
     "layer:227f5e40fd1c5529": {
@@ -10575,7 +10647,7 @@
           "thickness": 0.23
         }
       ],
-      "name": "Generic rigid stone-wool roof board, 230 mm",
+      "name": "Rigid stone wool roof board, 230 mm",
       "thickness": 0.23
     },
     "layer:241c09e8e2e97598": {
@@ -10587,7 +10659,7 @@
           "thickness": 0.0125
         }
       ],
-      "name": "Gypsum board, 12.5 mm",
+      "name": "Gypsum plasterboard, 12.5 mm",
       "thickness": 0.0125
     },
     "layer:24b71584c0f8b879": {
@@ -10599,7 +10671,7 @@
           "thickness": 0.05
         }
       ],
-      "name": "Concrete, 50 mm",
+      "name": "Reinforced concrete, 50 mm",
       "thickness": 0.05
     },
     "layer:269a77728251a8bb": {
@@ -10612,7 +10684,7 @@
           "thickness": 0.2
         }
       ],
-      "name": "Concrete, 200 mm",
+      "name": "Reinforced concrete, 200 mm",
       "thickness": 0.2
     },
     "layer:2c5d4b98f4a48693": {
@@ -10629,7 +10701,7 @@
           "thickness": 0.145
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 145 mm",
+      "name": "Timber frame with historic mineral wool, 145 mm",
       "thickness": 0.145
     },
     "layer:2d341d46c71cb621": {
@@ -10654,7 +10726,7 @@
           "thickness": 0.0095
         }
       ],
-      "name": "Gypsum wind sheathing, 9.5 mm",
+      "name": "Gypsum wind sheathing board, 9.5 mm",
       "thickness": 0.0095
     },
     "layer:2e3277efe5c70014": {
@@ -10707,7 +10779,7 @@
           "thickness": 0.25
         }
       ],
-      "name": "Generic rigid stone-wool roof board, 250 mm",
+      "name": "Rigid stone wool roof board, 250 mm",
       "thickness": 0.25
     },
     "layer:34fee4e188106281": {
@@ -10737,7 +10809,7 @@
           "thickness": 0.125
         }
       ],
-      "name": "Brick + Mortar, 125 mm",
+      "name": "Clay brick and mortar facing, 125 mm",
       "thickness": 0.125
     },
     "layer:3818d744f01de5f0": {
@@ -10749,7 +10821,7 @@
           "thickness": 0.03
         }
       ],
-      "name": "Light insulation, 30 mm",
+      "name": "Light mineral wool batts, 30 mm",
       "thickness": 0.03
     },
     "layer:396eb012e7007524": {
@@ -10761,7 +10833,7 @@
           "thickness": 0.025
         }
       ],
-      "name": "Air gap (int.), 25 mm",
+      "name": "Air gap, 25 mm",
       "thickness": 0.025
     },
     "layer:39cf7cd9cc99ffbf": {
@@ -10774,7 +10846,7 @@
           "thickness": 0.045
         }
       ],
-      "name": "Facade stone wool board,45 mm",
+      "name": "Facade stone wool board, 45 mm",
       "thickness": 0.045
     },
     "layer:3b0c21469db0ac3d": {
@@ -10786,7 +10858,7 @@
           "thickness": 0.3
         }
       ],
-      "name": "Concrete, 300 mm",
+      "name": "Reinforced concrete, 300 mm",
       "thickness": 0.3
     },
     "layer:3c9d0578dc22d10e": {
@@ -10799,7 +10871,7 @@
           "thickness": 0.04
         }
       ],
-      "name": "Bonded cement-finished concrete proxy,40 mm",
+      "name": "Bonded concrete floor finish, 40 mm",
       "thickness": 0.04
     },
     "layer:3ebe9a65298fdfa7": {
@@ -10812,7 +10884,7 @@
           "thickness": 0.08
         }
       ],
-      "name": "Cement-finished concrete floor topping, nominal 80 mm",
+      "name": "Concrete floor topping, 80 mm",
       "notes": [
         "Nominal EPSM load-distributing and wearing topping over the retained LECA. The 80 mm depth is a representative construction assumption, not a TABULA requirement or a verified 1943 detail.",
         "LECA grading/compaction, separation, reinforcement, joints, edge support and moisture provisions require project completion; steel and ancillary quantities are not included in this concrete material."
@@ -10840,7 +10912,7 @@
           "thickness": 0.015
         }
       ],
-      "name": "Wooden stud, 15 mm",
+      "name": "Softwood boards, 15 mm",
       "thickness": 0.015
     },
     "layer:45cb2d2c7c66b296": {
@@ -10852,7 +10924,7 @@
           "thickness": 0.0095
         }
       ],
-      "name": "Plaster board, 9.5 mm",
+      "name": "Gypsum plasterboard, 9.5 mm",
       "thickness": 0.0095
     },
     "layer:46e425da123bb751": {
@@ -10876,7 +10948,7 @@
           "thickness": 0.2
         }
       ],
-      "name": "Generic rigid stone-wool roof board, 200 mm",
+      "name": "Rigid stone wool roof board, 200 mm",
       "thickness": 0.2
     },
     "layer:4a2c4fa7e084d624": {
@@ -10889,7 +10961,7 @@
           "thickness": 0.05
         }
       ],
-      "name": "EPS 100, 50 mm",
+      "name": "EPS 100 insulation, 50 mm",
       "thickness": 0.05
     },
     "layer:4c32c1cd8c37f77b": {
@@ -10906,7 +10978,7 @@
           "thickness": 0.018933
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 18.933 mm",
+      "name": "Timber frame with historic mineral wool, 18.9 mm",
       "thickness": 0.018933
     },
     "layer:4e897e3279f5cc3b": {
@@ -10924,7 +10996,7 @@
           "thickness": 0.2
         }
       ],
-      "name": "Nominal 75 x 200 mm timber joists at 1200 mm centres with mineral wool",
+      "name": "Timber joists 75 × 200 mm at 1200 mm with historic mineral wool",
       "thickness": 0.2
     },
     "layer:4ebaaaee411e7b74": {
@@ -10936,7 +11008,7 @@
           "thickness": 0.2
         }
       ],
-      "name": "Attic loose stone wool, 200 mm",
+      "name": "Loose stone wool, 200 mm",
       "thickness": 0.2
     },
     "layer:50072d997eacf9bf": {
@@ -10949,7 +11021,7 @@
           "thickness": 0.05
         }
       ],
-      "name": "Floating cement screed,50mm concrete thermal/carbon proxy",
+      "name": "Floating concrete screed, 50 mm",
       "thickness": 0.05
     },
     "layer:51cc9a87ec3bf662": {
@@ -10966,7 +11038,7 @@
           "thickness": 0.028849
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 28.849 mm",
+      "name": "Timber frame with historic mineral wool, 28.8 mm",
       "thickness": 0.028849
     },
     "layer:5377f839df8925c5": {
@@ -10983,7 +11055,7 @@
           "thickness": 0.22
         }
       ],
-      "name": "Wooden stud + Wood Shavings, 220 mm",
+      "name": "Timber frame with loose wood shavings, 220 mm",
       "thickness": 0.22
     },
     "layer:5498274a0ef1bae3": {
@@ -10996,7 +11068,7 @@
           "thickness": 0.03
         }
       ],
-      "name": "Wood-shavings overfill,30 mm",
+      "name": "Loose wood shavings, 30 mm",
       "thickness": 0.03
     },
     "layer:57c2d5fb28adec9e": {
@@ -11009,7 +11081,7 @@
           "thickness": 0.08
         }
       ],
-      "name": "Leca, 80 mm",
+      "name": "Loose expanded clay (Leca), 80 mm",
       "thickness": 0.08
     },
     "layer:5b2d87e2496635fd": {
@@ -11026,7 +11098,7 @@
           "thickness": 0.07
         }
       ],
-      "name": "Wooden stud + Wood Shavings, 70 mm",
+      "name": "Timber frame with loose wood shavings, 70 mm",
       "thickness": 0.07
     },
     "layer:5bd8a5950f0cfbed": {
@@ -11043,7 +11115,7 @@
           "thickness": 0.245
         }
       ],
-      "name": "Wooden stud + Stone wool batts, 245 mm",
+      "name": "Timber frame with stone wool batts, 245 mm",
       "thickness": 0.245
     },
     "layer:5d44f6e16673e7db": {
@@ -11067,7 +11139,7 @@
           "thickness": 0.18
         }
       ],
-      "name": "Concrete, 180 mm",
+      "name": "Reinforced concrete, 180 mm",
       "thickness": 0.18
     },
     "layer:6254cae50263a56a": {
@@ -11080,7 +11152,7 @@
           "thickness": 0.028
         }
       ],
-      "name": "Wooden stud, 28 mm",
+      "name": "Softwood boards, 28 mm",
       "thickness": 0.028
     },
     "layer:65c739388413815c": {
@@ -11093,7 +11165,7 @@
           "thickness": 0.5
         }
       ],
-      "name": "Loose glass wool, settled thermal depth 500 mm",
+      "name": "Loose glass wool, 500 mm",
       "thickness": 0.5
     },
     "layer:67b96f7725a1401d": {
@@ -11117,7 +11189,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "Concrete, 150 mm",
+      "name": "Reinforced concrete, 150 mm",
       "thickness": 0.15
     },
     "layer:6b4a0264d7f45378": {
@@ -11129,7 +11201,7 @@
           "thickness": 0.05
         }
       ],
-      "name": "Historic Mineral Wool, 50 mm",
+      "name": "Historic mineral wool, 50 mm",
       "thickness": 0.05
     },
     "layer:6b4ba0a47a966c57": {
@@ -11146,7 +11218,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 150 mm",
+      "name": "Timber frame with historic mineral wool, 150 mm",
       "thickness": 0.15
     },
     "layer:6db54266341e08ea": {
@@ -11158,7 +11230,7 @@
           "thickness": 0.025
         }
       ],
-      "name": "Attic loose stone wool, 25 mm",
+      "name": "Loose stone wool, 25 mm",
       "thickness": 0.025
     },
     "layer:7039fcd24d5f0380": {
@@ -11170,7 +11242,7 @@
           "thickness": 0.08
         }
       ],
-      "name": "EPS 100, 80 mm",
+      "name": "EPS 100 insulation, 80 mm",
       "thickness": 0.08
     },
     "layer:718addcf7ca28e49": {
@@ -11194,7 +11266,7 @@
           "thickness": 0.3
         }
       ],
-      "name": "Attic loose stone wool, 300 mm",
+      "name": "Loose stone wool, 300 mm",
       "thickness": 0.3
     },
     "layer:754806d182dcd5ad": {
@@ -11206,7 +11278,7 @@
           "thickness": 0.01
         }
       ],
-      "name": "Wooden stud, 10 mm",
+      "name": "Softwood boards, 10 mm",
       "thickness": 0.01
     },
     "layer:7952c9d019885a93": {
@@ -11219,7 +11291,7 @@
           "thickness": 0.16
         }
       ],
-      "name": "Concrete, 160 mm",
+      "name": "Reinforced concrete, 160 mm",
       "thickness": 0.16
     },
     "layer:7a31aae905e2dfcc": {
@@ -11236,7 +11308,7 @@
           "thickness": 0.07
         }
       ],
-      "name": "Wooden stud + Stone wool batts, 70 mm",
+      "name": "Timber frame with stone wool batts, 70 mm",
       "thickness": 0.07
     },
     "layer:7b12d3ea3df2fa36": {
@@ -11249,7 +11321,7 @@
           "thickness": 0.12
         }
       ],
-      "name": "Concrete, 120 mm",
+      "name": "Reinforced concrete, 120 mm",
       "thickness": 0.12
     },
     "layer:7debc5ada17f1da4": {
@@ -11266,7 +11338,7 @@
           "thickness": 0.021306
         }
       ],
-      "name": "Wooden stud + Wood Shavings, 21.306 mm",
+      "name": "Timber frame with loose wood shavings, 21.3 mm",
       "thickness": 0.021306
     },
     "layer:83f5071b124bac69": {
@@ -11279,7 +11351,7 @@
           "thickness": 0.1
         }
       ],
-      "name": "Concrete, 100 mm",
+      "name": "Reinforced concrete, 100 mm",
       "thickness": 0.1
     },
     "layer:848d19b33e51e0bd": {
@@ -11291,7 +11363,7 @@
           "thickness": 0.095
         }
       ],
-      "name": "Generic rigid stone-wool roof board, 95 mm",
+      "name": "Rigid stone wool roof board, 95 mm",
       "thickness": 0.095
     },
     "layer:887e34bd2e07bcf9": {
@@ -11304,7 +11376,7 @@
           "thickness": 0.14
         }
       ],
-      "name": "Concrete, 140 mm",
+      "name": "Reinforced concrete, 140 mm",
       "thickness": 0.14
     },
     "layer:8a31c77815099dbc": {
@@ -11316,7 +11388,7 @@
           "thickness": 0.51
         }
       ],
-      "name": "Brick, 510 mm",
+      "name": "Clay brick masonry, 510 mm",
       "thickness": 0.51
     },
     "layer:8fa8805004a95fab": {
@@ -11345,7 +11417,7 @@
           "thickness": 0.1
         }
       ],
-      "name": "Wooden stud + Wood Shavings, 100 mm",
+      "name": "Timber frame with loose wood shavings, 100 mm",
       "thickness": 0.1
     },
     "layer:90fec920eee83e57": {
@@ -11357,7 +11429,7 @@
           "thickness": 0.05
         }
       ],
-      "name": "Attic loose stone wool, 50 mm",
+      "name": "Loose stone wool, 50 mm",
       "thickness": 0.05
     },
     "layer:91740a64c496eacd": {
@@ -11370,7 +11442,7 @@
           "thickness": 0.25
         }
       ],
-      "name": "Historic aerated concrete masonry, 500 kg/m³, 250 mm",
+      "name": "Historic aerated concrete masonry, 250 mm",
       "thickness": 0.25
     },
     "layer:9598b886b8afeaf4": {
@@ -11387,7 +11459,7 @@
           "thickness": 0.1
         }
       ],
-      "name": "Wooden stud + Retained dry sand fill, 100 mm",
+      "name": "Timber frame with dry sand fill, 100 mm",
       "thickness": 0.1
     },
     "layer:9ea1b5c4365e3092": {
@@ -11404,7 +11476,7 @@
           "thickness": 0.07
         }
       ],
-      "name": "Stone wool batts + Wooden stud, 70 mm",
+      "name": "Timber frame with stone wool batts, 70 mm (20 % timber)",
       "thickness": 0.07
     },
     "layer:9f58a982670deed3": {
@@ -11417,7 +11489,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "Wood Shavings, 150 mm",
+      "name": "Loose wood shavings, 150 mm",
       "thickness": 0.15
     },
     "layer:a3105f9d12366fc6": {
@@ -11429,7 +11501,7 @@
           "thickness": 0.025
         }
       ],
-      "name": "Wooden stud, 25 mm",
+      "name": "Softwood boards, 25 mm",
       "thickness": 0.025
     },
     "layer:a977634321375184": {
@@ -11441,7 +11513,7 @@
           "thickness": 0.125
         }
       ],
-      "name": "Attic loose stone wool, 125 mm",
+      "name": "Loose stone wool, 125 mm",
       "thickness": 0.125
     },
     "layer:ab7b05d9239ab7ab": {
@@ -11466,7 +11538,7 @@
           "thickness": 0.03
         }
       ],
-      "name": "Historic mineral-wool mat above joists,30 mm",
+      "name": "Historic mineral wool, 30 mm",
       "thickness": 0.03
     },
     "layer:af8c69f054c910da": {
@@ -11484,7 +11556,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "Wooden stud + Unventilated air gap equivalent 150 mm, 150 mm",
+      "name": "Timber frame with unventilated air gap, 150 mm",
       "thickness": 0.15
     },
     "layer:b0defc85419466ab": {
@@ -11496,7 +11568,7 @@
           "thickness": 0.1
         }
       ],
-      "name": "EPS 100, 100 mm",
+      "name": "EPS 100 insulation, 100 mm",
       "thickness": 0.1
     },
     "layer:b289bcdd9266a1ff": {
@@ -11508,7 +11580,7 @@
           "thickness": 0.07
         }
       ],
-      "name": "Concrete, 70 mm",
+      "name": "Reinforced concrete, 70 mm",
       "thickness": 0.07
     },
     "layer:b6db8f613def5d43": {
@@ -11520,7 +11592,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "Generic rigid stone-wool roof board, 150 mm",
+      "name": "Rigid stone wool roof board, 150 mm",
       "thickness": 0.15
     },
     "layer:bdc224063c71b531": {
@@ -11538,7 +11610,7 @@
           "thickness": 0.1
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 100 mm",
+      "name": "Timber frame with historic mineral wool, 100 mm",
       "thickness": 0.1
     },
     "layer:bf32aa2a9aefbb78": {
@@ -11550,7 +11622,7 @@
           "thickness": 0.0025
         }
       ],
-      "name": "Linoleum, 2.5 mm",
+      "name": "Linoleum flooring, 2.5 mm",
       "thickness": 0.0025
     },
     "layer:c1473bda98e2054a": {
@@ -11563,7 +11635,7 @@
           "thickness": 0.015
         }
       ],
-      "name": "Plaster, 15 mm",
+      "name": "Lime-cement plaster, 15 mm",
       "thickness": 0.015
     },
     "layer:c20d6f5c50bf09c2": {
@@ -11581,7 +11653,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "Nominal75x150mm timber joists at1200mm centres with mineral wool",
+      "name": "Timber joists 75 × 150 mm at 1200 mm with historic mineral wool",
       "thickness": 0.15
     },
     "layer:c7b6c36c8ee1aaea": {
@@ -11598,7 +11670,7 @@
           "thickness": 0.17
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 170 mm",
+      "name": "Timber frame with historic mineral wool, 170 mm",
       "thickness": 0.17
     },
     "layer:c7de66c52d82f310": {
@@ -11610,7 +11682,7 @@
           "thickness": 0.25
         }
       ],
-      "name": "EPS 100, 250 mm",
+      "name": "EPS 100 insulation, 250 mm",
       "thickness": 0.25
     },
     "layer:cf85b4f39216423a": {
@@ -11622,7 +11694,7 @@
           "thickness": 0.025
         }
       ],
-      "name": "Generic wood-wool acoustic lining, 25 mm",
+      "name": "Cement-bonded wood-wool acoustic board, 25 mm",
       "thickness": 0.025
     },
     "layer:cf8c6d8f93adb8da": {
@@ -11634,7 +11706,7 @@
           "thickness": 0.008
         }
       ],
-      "name": "Wooden stud, 8 mm",
+      "name": "Softwood boards, 8 mm",
       "thickness": 0.008
     },
     "layer:cff24ce75431032c": {
@@ -11671,7 +11743,7 @@
           "thickness": 0.01
         }
       ],
-      "name": "Plaster, 10 mm",
+      "name": "Lime-cement plaster, 10 mm",
       "thickness": 0.01
     },
     "layer:dd1e0004268f459b": {
@@ -11688,7 +11760,7 @@
           "thickness": 0.2
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 200 mm",
+      "name": "Timber frame with historic mineral wool, 200 mm",
       "thickness": 0.2
     },
     "layer:dd881e6b82916b85": {
@@ -11712,7 +11784,7 @@
           "thickness": 0.005
         }
       ],
-      "name": "Plywood separator, 5 mm",
+      "name": "Spruce plywood, 5 mm",
       "thickness": 0.005
     },
     "layer:e2c7b67da874d2aa": {
@@ -11729,7 +11801,7 @@
           "thickness": 0.054258
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 54.258 mm",
+      "name": "Timber frame with historic mineral wool, 54.3 mm",
       "thickness": 0.054258
     },
     "layer:e347c1b06175aa61": {
@@ -11742,7 +11814,7 @@
           "thickness": 0.125
         }
       ],
-      "name": "Nominal leca layer, 125 mm",
+      "name": "Loose expanded clay (Leca), 125 mm",
       "thickness": 0.125
     },
     "layer:e5bcd51add729b05": {
@@ -11767,7 +11839,7 @@
           "thickness": 0.04
         }
       ],
-      "name": "Stone wool internal lining, nominal 40 mm",
+      "name": "Stone wool internal lining, 40 mm",
       "thickness": 0.04
     },
     "layer:e741c9caaf64a7b5": {
@@ -11779,7 +11851,7 @@
           "thickness": 0.1
         }
       ],
-      "name": "Historic Mineral Wool, 100 mm",
+      "name": "Historic mineral wool, 100 mm",
       "thickness": 0.1
     },
     "layer:e742d0e086d5796d": {
@@ -11808,7 +11880,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "Wooden stud + Wood Shavings, 150 mm",
+      "name": "Timber frame with loose wood shavings, 150 mm",
       "thickness": 0.15
     },
     "layer:f0922507a8bc1a87": {
@@ -11825,7 +11897,7 @@
           "thickness": 0.061881
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 61.881 mm",
+      "name": "Timber frame with historic mineral wool, 61.9 mm",
       "thickness": 0.061881
     },
     "layer:f1b58415cdbdc8eb": {
@@ -11849,7 +11921,7 @@
           "thickness": 0.1
         }
       ],
-      "name": "Concrete, 100 mm",
+      "name": "Unreinforced concrete, 100 mm",
       "thickness": 0.1
     },
     "layer:f4cb41e41dc390fa": {
@@ -11874,7 +11946,7 @@
           "thickness": 0.12
         }
       ],
-      "name": "New brick facing, TABULA nominal 120 mm",
+      "name": "New clay brick facing, 120 mm",
       "thickness": 0.12
     },
     "layer:f5f338c60f731dad": {
@@ -11886,7 +11958,7 @@
           "thickness": 0.022
         }
       ],
-      "name": "Softwood board, 22 mm",
+      "name": "Softwood boards, 22 mm",
       "thickness": 0.022
     },
     "layer:f6de5e57eff7c69a": {
@@ -11898,7 +11970,7 @@
           "thickness": 0.1
         }
       ],
-      "name": "Expanded plastic, 100 mm",
+      "name": "EPS insulation, 100 mm",
       "thickness": 0.1
     },
     "layer:f7ea4fed13219f1d": {
@@ -11910,7 +11982,7 @@
           "thickness": 0.12
         }
       ],
-      "name": "Generic rigid stone-wool roof board, 120 mm",
+      "name": "Rigid stone wool roof board, 120 mm",
       "thickness": 0.12
     },
     "layer:fb6894179b4d514f": {
@@ -11923,7 +11995,7 @@
           "thickness": 0.2
         }
       ],
-      "name": "Loose glass wool, settled thermal depth 200 mm",
+      "name": "Loose glass wool, 200 mm",
       "thickness": 0.2
     },
     "layer:fc9e91d0d2aea5f7": {
@@ -11940,7 +12012,7 @@
           "thickness": 0.2
         }
       ],
-      "name": "Wooden stud + Stone wool batts, 200 mm",
+      "name": "Timber frame with stone wool batts, 200 mm",
       "thickness": 0.2
     },
     "layer:289704d97ec7f047": {
@@ -11952,7 +12024,7 @@
           "thickness": 0.38
         }
       ],
-      "name": "Brick, 380 mm (as found, STIL2)",
+      "name": "Clay brick masonry, 380 mm (fitted to inspected schools up to 1960, STIL2)",
       "thickness": 0.38
     },
     "layer:fa111babc3b09466": {
@@ -11970,7 +12042,7 @@
           "thickness": 0.1
         }
       ],
-      "name": "Wooden stud + Historic Mineral Wool, 100 mm (as found, STIL2)",
+      "name": "Timber frame with mineral wool, 100 mm (fitted to inspected schools 1961–1975, STIL2)",
       "thickness": 0.1
     },
     "layer:7ecd216b6066b2c3": {
@@ -11982,7 +12054,7 @@
           "thickness": 0.51
         }
       ],
-      "name": "Brick, 510 mm (as found, BETSI)",
+      "name": "Clay brick masonry, 510 mm (fitted to inspected offices up to 1960, BETSI)",
       "thickness": 0.51
     },
     "layer:32f459d6d3e59b33": {
@@ -11994,7 +12066,7 @@
           "thickness": 0.15
         }
       ],
-      "name": "Concrete, 150 mm (as found, STIL2)",
+      "name": "Concrete, 150 mm (fitted to inspected schools 1961–1975, STIL2)",
       "thickness": 0.15
     },
     "layer:3e883ea908065f3b": {
@@ -12006,7 +12078,7 @@
           "thickness": 0.0732341958041958
         }
       ],
-      "name": "Attic loose stone wool, 73 mm (as found, BETSI)",
+      "name": "Loose stone wool, 73.2 mm (fitted to inspected offices up to 1960, BETSI)",
       "thickness": 0.0732341958041958
     }
   },
@@ -12044,7 +12116,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Generic wood-wool acoustic lining",
+      "epsm_material_name": "Cement-bonded wood-wool acoustic board",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_v1_1_acoustic_wood_wool"
@@ -12076,7 +12148,7 @@
       "notes": [
         "Swedish design grade replacing the former US Honeybee record 'Generic HW Concrete'; sources are stated in the thermal record's provenance."
       ],
-      "epsm_material_name": "Normal-weight concrete, unreinforced, 2300 kg/m³",
+      "epsm_material_name": "Unreinforced concrete, 2300 kg/m³",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_concrete_unreinforced_2300"
@@ -12102,28 +12174,26 @@
       }
     },
     "material:24606d33cd33ee52": {
-      "carbon_assessment": {
-        "reason": "No suitable historic coke-ash carbon source was found; expanded clay is a different manufactured material and its former proxy is removed.",
-        "status": "retained_existing_unmapped"
-      },
       "kind": "opaque",
       "notes": [
-        "No suitable historic coke-ash carbon source was found; expanded clay is a different manufactured material and its former proxy is removed.",
-        "This material belongs to retained existing stock in the authored catalogue. Carbon factors remain unknown; new installation, removal, or an assessment including original construction still requires the relevant sourced factors."
+        "No carbon source for historic coke ash exists. Carbon is CO2data's generic incinerator bottom ash, a stand-in: both are granular residues of burning, and the emissions of the burning are not assigned to the ash. A4 and A5 remain unknown."
       ],
       "epsm_material_name": "Historic coke ash fill",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_mfh_coke_ash"
       },
-      "carbon_ref": null
+      "carbon_ref": {
+        "source": "co2data-7000000186",
+        "identifier": "co2data-7000000186:1.01.002"
+      }
     },
     "material:270bd5e5fdac3b12": {
       "kind": "opaque",
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Gypsum wind sheathing",
+      "epsm_material_name": "Gypsum wind sheathing board",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_gypsum_wind_sheathing"
@@ -12188,16 +12258,16 @@
     "material:4857e866ed223064": {
       "kind": "opaque",
       "notes": [
-        "Boverket has no suitable loose-sand resource. Carbon production uses an explicit Tagene crushed-granite proxy; A4 and A5 remain unknown."
+        "Boverket has no loose-sand resource. Carbon is CO2data's generic natural gravel and sand; A4 and A5 remain unknown."
       ],
-      "epsm_material_name": "Retained dry sand fill",
+      "epsm_material_name": "Dry sand fill",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_v1_2_sand_fill"
       },
       "carbon_ref": {
-        "source": "epd-ies-0005222",
-        "identifier": "EPD-IES-0005222:003"
+        "source": "co2data-7000000360",
+        "identifier": "co2data-7000000360:1.01.009"
       }
     },
     "material:596c3826b8c18ab7": {
@@ -12211,7 +12281,7 @@
         "Mortar joints are represented thermally by the effective masonry conductivity; separate joint geometry and mortar quantities are not established by the workbook. Carbon quantities use the declared representative AAC density.",
         "Source locators and grade rationale: evidence/mf_se01_wall_material.json. Full A5 remains unknown; Boverket declares A5.1 only."
       ],
-      "epsm_material_name": "Historic aerated concrete masonry, 500 kg/m³ — BABS 1946",
+      "epsm_material_name": "Historic aerated concrete masonry, 500 kg/m³",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_historic_aac_masonry_500_babs1946"
@@ -12244,7 +12314,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Light insulation",
+      "epsm_material_name": "Light mineral wool batts for partition walls",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_office_light_insulation"
@@ -12260,7 +12330,7 @@
       "notes": [
         "Equivalent source-model air layer; not a solid product. Boverket mapping and product mass are not applicable."
       ],
-      "epsm_material_name": "Air gap (int.)",
+      "epsm_material_name": "Air gap inside partition wall, 25 mm",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_office_air_gap_internal"
@@ -12296,7 +12366,7 @@
     },
     "material:6a5a38869d647c6d": {
       "kind": "opaque",
-      "epsm_material_name": "Mortar",
+      "epsm_material_name": "Lime-cement masonry mortar",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_lime_cement_render_1800"
@@ -12326,7 +12396,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Linoleum",
+      "epsm_material_name": "Linoleum flooring",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_office_linoleum"
@@ -12357,7 +12427,7 @@
         "BEWI construction EPS 100 technical data supports lambda 0.036 and compressive strength class 100 kPa. Density 20 kg/m³, heat capacity and surface properties retain the declared EPS family assumptions.",
         "Boverket generic EPS is a declared carbon proxy, not a matched manufacturer EPD. Boards are used under a floating load-distributing screed."
       ],
-      "epsm_material_name": "EPS 100 floor insulation, TABULA conductivity 0.036 W/(m K)",
+      "epsm_material_name": "EPS 100 floor insulation, lambda 0.036 W/(m K)",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_floor_eps100_lambda036"
@@ -12369,7 +12439,7 @@
     },
     "material:ab1fcd9a68303dc7": {
       "kind": "opaque",
-      "epsm_material_name": "Historic Mineral Wool",
+      "epsm_material_name": "Historic mineral wool",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_sf_historic_mineral_wool"
@@ -12394,7 +12464,7 @@
     },
     "material:cb6437506c8a07cd": {
       "kind": "opaque",
-      "epsm_material_name": "Plaster",
+      "epsm_material_name": "Lime-cement plaster",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_lime_cement_render_1800"
@@ -12409,7 +12479,7 @@
     },
     "material:d479d6d7f0424d78": {
       "kind": "opaque",
-      "epsm_material_name": "Attic loose stone wool",
+      "epsm_material_name": "Loose stone wool for attics",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_attic_loose_stone_wool"
@@ -12421,7 +12491,7 @@
     },
     "material:d774f6945f513e3c": {
       "kind": "opaque",
-      "epsm_material_name": "Generic rigid stone-wool roof board",
+      "epsm_material_name": "Rigid stone wool roof board",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_v1_roof_board"
@@ -12436,7 +12506,7 @@
       "notes": [
         "Carbon from the Baufritz HOIZ planer-shavings insulation EPD on ÖKOBAUDAT (2025), as a modern proxy for historic loose shavings; GWP-GHG basis. Particleboard, the former proxy, includes pressing and binders that loose shavings lack."
       ],
-      "epsm_material_name": "Wood Shavings",
+      "epsm_material_name": "Loose wood shavings",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_sf_wood_shavings"
@@ -12449,7 +12519,7 @@
     "material:f1cfc49793192104": {
       "carbon_source_grade": "EPS 100",
       "kind": "opaque",
-      "epsm_material_name": "EPS 100",
+      "epsm_material_name": "EPS 100 insulation, lambda 0.037 W/(m K)",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_cellular_plastic"
@@ -12461,7 +12531,7 @@
     },
     "material:fb1929f1268c3f31": {
       "kind": "opaque",
-      "epsm_material_name": "Expanded plastic",
+      "epsm_material_name": "EPS insulation, lambda 0.035 W/(m K)",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_office_expanded_plastic"
@@ -12476,7 +12546,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=2.3595 W/(m² K), SHGC=0.485721, VT=0.510141",
+      "epsm_material_name": "Window, U 2.36 W/(m² K), solar 0.49, light 0.51",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_office_se04_existing"
@@ -12491,7 +12561,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.98829 W/(m² K), SHGC=0.485721, VT=0.510141",
+      "epsm_material_name": "Window, U 1.99 W/(m² K), solar 0.49, light 0.51",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_office_se05_existing"
@@ -12506,7 +12576,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.5 W/(m² K), SHGC=0.42, VT=0.525",
+      "epsm_material_name": "Window, U 1.50 W/(m² K), solar 0.42, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_mf_se06_existing"
@@ -12521,7 +12591,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=2.25 W/(m² K), SHGC=0.56, VT=0.525",
+      "epsm_material_name": "Window, U 2.25 W/(m² K), solar 0.56, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_school_se03_existing"
@@ -12536,7 +12606,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.22 W/(m² K), SHGC=0.42, VT=0.525",
+      "epsm_material_name": "Window, U 1.22 W/(m² K), solar 0.42, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_mf_1940_standard"
@@ -12551,7 +12621,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.3 W/(m² K), SHGC=0.485721, VT=0.510141",
+      "epsm_material_name": "Window, U 1.30 W/(m² K), solar 0.49, light 0.51",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_office_se06_existing"
@@ -12569,7 +12639,7 @@
         "Glazing visible transmittance 0.65 is an explicit selected glazing assumption using the prior nominal VT number; the same frame fraction gives whole-aperture VT=0.455. TABULA does not specify VT.",
         "Boverket is a declared generic window carbon proxy. The advanced triple-glazed wood/aluminium carbon resource is an approximate family proxy for the TABULA 2+2 construction, not an exact product match."
       ],
-      "epsm_material_name": "Whole window U=0.9 W/(m² K), SHGC=0.35, VT=0.518",
+      "epsm_material_name": "Window, U 0.90 W/(m² K), solar 0.35, light 0.52",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_mf_window_standard"
@@ -12584,7 +12654,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=2.8 W/(m² K), SHGC=0.485721, VT=0.510141",
+      "epsm_material_name": "Window, U 2.80 W/(m² K), solar 0.49, light 0.51",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_office_se01_existing"
@@ -12599,7 +12669,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=0.8 W/(m² K), SHGC=0.371, VT=0.518",
+      "epsm_material_name": "Window, U 0.80 W/(m² K), solar 0.37, light 0.52",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_sf_se01_advanced"
@@ -12616,7 +12686,7 @@
         "Glazing g=0.8 and frame fraction 0.30 give whole-window SHGC=0.56. Glazing VT=0.75 is an explicit default, giving whole-window VT=0.525. No external shading or angular correction is bundled.",
         "Boverket 6000000104 is an approximate modern painted-timber triple-glazed carbon-family proxy; no exact historic product match is claimed."
       ],
-      "epsm_material_name": "Timber window,TABULA original,U=2.34 W/(m²K)",
+      "epsm_material_name": "Timber window, U 2.34 W/(m² K), solar 0.56, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_original_timber_window_234"
@@ -12634,7 +12704,7 @@
         "Glazing visible transmittance 0.75 is an explicit EPSM default, giving whole-aperture VT 0.525; TABULA supplies no measured VT.",
         "Boverket 6000000104 is an approximate modern painted-timber triple-glazed product-family carbon proxy; historic manufacturing emissions and exact original pane configuration are not established."
       ],
-      "epsm_material_name": "Timber window, TABULA original, U=2.01 W/(m² K)",
+      "epsm_material_name": "Timber window, U 2.01 W/(m² K), solar 0.49, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_original_timber_window_2_01"
@@ -12649,7 +12719,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.6 W/(m² K), SHGC=0.49, VT=0.525",
+      "epsm_material_name": "Window, U 1.60 W/(m² K), solar 0.49, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_school_se05_existing"
@@ -12667,7 +12737,7 @@
         "Glazing visible transmittance 0.75 is an explicit EPSM default; applying the 0.30 frame fraction gives whole-aperture VT=0.525. TABULA does not supply this VT.",
         "Boverket 6000000104 is an explicitly approximate modern three-pane painted-timber carbon-family proxy; no plain two-pane timber entry exists in the pinned edition. It is not an exact match for the original window."
       ],
-      "epsm_material_name": "Coupled two-pane timber window, TABULA original, U=2.22 W/(m² K)",
+      "epsm_material_name": "Coupled two-pane timber window, U 2.22 W/(m² K), solar 0.56, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_original_timber_window_222"
@@ -12685,7 +12755,7 @@
         "Glazing visible transmittance 0.6 is an explicit selected glazing assumption using the prior nominal VT number; the same frame fraction gives whole-aperture VT=0.42. TABULA does not specify VT.",
         "Boverket is a declared generic window carbon proxy. The advanced triple-glazed wood/aluminium carbon resource is an approximate family proxy for the TABULA 2+2 construction, not an exact product match."
       ],
-      "epsm_material_name": "Whole window U=0.76 W/(m² K), SHGC=0.42, VT=0.518",
+      "epsm_material_name": "Window, U 0.76 W/(m² K), solar 0.42, light 0.52",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_mf_window_advanced"
@@ -12700,7 +12770,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=0.85 W/(m² K), SHGC=0.371, VT=0.518",
+      "epsm_material_name": "Window, U 0.85 W/(m² K), solar 0.37, light 0.52",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_mf_1940_advanced"
@@ -12718,7 +12788,7 @@
         "Glazing visible transmittance 0.75 is an explicit EPSM default, giving whole-aperture VT 0.525; TABULA supplies no measured VT.",
         "Boverket 6000000104 is an approximate modern painted-timber triple-glazed product-family carbon proxy; historic manufacturing emissions and exact original pane configuration are not established."
       ],
-      "epsm_material_name": "Timber window, TABULA original, U=2.04 W/(m² K)",
+      "epsm_material_name": "Timber window, U 2.04 W/(m² K), solar 0.49, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_original_timber_window_2_04"
@@ -12736,7 +12806,7 @@
         "Glazing visible transmittance 0.75 is an explicit EPSM default, giving whole-aperture VT 0.525; TABULA supplies no measured VT.",
         "Boverket 6000000104 is an approximate modern painted-timber triple-glazed product-family carbon proxy; historic manufacturing emissions and exact original pane configuration are not established."
       ],
-      "epsm_material_name": "Timber window, TABULA original, U=2.30 W/(m² K)",
+      "epsm_material_name": "Timber window, U 2.30 W/(m² K), solar 0.56, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_original_timber_window_2_3"
@@ -12751,7 +12821,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.08 W/(m² K), SHGC=0.42, VT=0.525",
+      "epsm_material_name": "Window, U 1.08 W/(m² K), solar 0.42, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_school_se06_standard"
@@ -12766,7 +12836,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.3 W/(m² K), SHGC=0.42, VT=0.525",
+      "epsm_material_name": "Window, U 1.30 W/(m² K), solar 0.42, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_sf_se06_existing"
@@ -12781,7 +12851,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.9 W/(m² K), SHGC=0.49, VT=0.525",
+      "epsm_material_name": "Window, U 1.90 W/(m² K), solar 0.49, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_school_se04_existing"
@@ -12796,7 +12866,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.14286 W/(m² K), SHGC=0.42, VT=0.525",
+      "epsm_material_name": "Window, U 1.14 W/(m² K), solar 0.42, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_lod2_school_se06_existing"
@@ -12814,7 +12884,7 @@
         "Glazing visible transmittance 0.75 is an explicit EPSM default, giving whole-aperture VT 0.525; TABULA supplies no measured VT.",
         "Boverket 6000000104 is an approximate modern painted-timber triple-glazed product-family carbon proxy; historic manufacturing emissions and exact original pane configuration are not established."
       ],
-      "epsm_material_name": "Timber window, TABULA original, U=1.80 W/(m² K)",
+      "epsm_material_name": "Timber window, U 1.80 W/(m² K), solar 0.49, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_original_timber_window_1_8"
@@ -12832,7 +12902,7 @@
         "Glazing visible transmittance 0.75 is an explicit EPSM default, giving whole-aperture VT 0.525; TABULA supplies no measured VT.",
         "Boverket 6000000104 is an approximate modern painted-timber triple-glazed product-family carbon proxy; historic manufacturing emissions are not established."
       ],
-      "epsm_material_name": "Timber window, TABULA original, U=1.97 W/(m² K)",
+      "epsm_material_name": "Timber window, U 1.97 W/(m² K), solar 0.49, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_original_timber_window_1_97"
@@ -12850,7 +12920,7 @@
         "Glazing visible transmittance 0.75 is an explicit EPSM default, giving whole-aperture VT 0.525; TABULA supplies no measured VT.",
         "Boverket 6000000104 is an approximate modern painted-timber triple-glazed product-family carbon proxy; historic manufacturing emissions are not established."
       ],
-      "epsm_material_name": "Timber window, TABULA original, U=1.94 W/(m² K)",
+      "epsm_material_name": "Timber window, U 1.94 W/(m² K), solar 0.49, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_original_timber_window_1_94"
@@ -12868,7 +12938,7 @@
         "Glazing visible transmittance 0.75 is an explicit EPSM default, giving whole-aperture VT 0.525; TABULA supplies no measured VT.",
         "Boverket 6000000104 is an approximate modern painted-timber triple-glazed product-family carbon proxy; historic manufacturing emissions are not established."
       ],
-      "epsm_material_name": "Timber window, TABULA original, U=1.87 W/(m² K)",
+      "epsm_material_name": "Timber window, U 1.87 W/(m² K), solar 0.49, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_tabula_original_timber_window_1_87"
@@ -12884,7 +12954,7 @@
       "notes": [
         "Equivalent conductivity of the 380 mm masonry layer that gives the STIL2 median wall U 0.70 W/(m² K) of the 43 inspected schools built before 1961 (IQR 0.65-0.82; only 3 had added wall insulation). Mass and heat capacity unchanged."
       ],
-      "epsm_material_name": "Masonry, school SE.01 as found (STIL2 effective), 1650 kg/m³",
+      "epsm_material_name": "Clay brick, lambda fitted to inspected schools up to 1960 (STIL2)",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_school_se01_masonry_as_found_stil2"
@@ -12896,7 +12966,7 @@
     },
     "material:e9a54852a99a0d5b": {
       "kind": "opaque",
-      "epsm_material_name": "Mineral wool, school SE.02 as found (STIL2 effective)",
+      "epsm_material_name": "Mineral wool, lambda fitted to inspected schools 1961–1975 (STIL2)",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_school_se02_wool_as_found_stil2"
@@ -12914,7 +12984,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.9 W/(m² K), SHGC=0.56, VT=0.525",
+      "epsm_material_name": "Window, U 1.90 W/(m² K), solar 0.56, light 0.53",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_school_se02_existing_stil2"
@@ -12930,7 +13000,7 @@
       "notes": [
         "Equivalent conductivity of the 510 mm brick layer that gives wall U 0.52 W/(m² K), the BETSI external-wall value for inspected offices; calibrated on the office SE.01 EPC cohort, not validated. Mass and heat capacity unchanged."
       ],
-      "epsm_material_name": "Brick, office SE.01 as found (BETSI, effective)",
+      "epsm_material_name": "Clay brick, lambda fitted to inspected offices up to 1960 (BETSI)",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_office_se01_brick_as_found_betsi"
@@ -12945,7 +13015,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=2.2 W/(m² K), SHGC=0.4857214787019664, VT=0.5101413579674405",
+      "epsm_material_name": "Window, U 2.20 W/(m² K), solar 0.49, light 0.51",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_office_se01_existing_betsi"
@@ -12958,7 +13028,7 @@
     "material:083e77ac66bad9d0": {
       "kind": "opaque",
       "material_family": "concrete",
-      "epsm_material_name": "Concrete layer, office SE.02 as found (STIL2 school proxy, effective)",
+      "epsm_material_name": "Concrete, lambda fitted to inspected schools 1961–1975 (STIL2), used for offices",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_office_se02_concrete_as_found_stil2"
@@ -12976,7 +13046,7 @@
       "notes": [
         "Boverket reference is a representative product-family proxy."
       ],
-      "epsm_material_name": "Whole window U=1.9 W/(m² K), SHGC=0.4857214787019664, VT=0.5101413579674405",
+      "epsm_material_name": "Window, U 1.90 W/(m² K), solar 0.49, light 0.51",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_window_office_se02_existing_stil2"
@@ -12990,7 +13060,8 @@
   "schema_version": 2,
   "source_versions": {
     "boverket": "02.07.000",
-    "epd-ies-0005222": "003",
+    "co2data-7000000186": "1.01.002",
+    "co2data-7000000360": "1.01.009",
     "epd-ies-0013025": "003",
     "epsm-custom": "0.9.0",
     "oekobaudat-bcf5c14e": "00.00.010",

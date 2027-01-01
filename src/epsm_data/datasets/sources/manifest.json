@@ -17,12 +17,19 @@
       },
       "format": "boverket_database"
     },
-    "epd-ies-0005222": {
-      "release": "003",
-      "records_path": "epd-ies-0005222.json",
-      "sha256": "790862f5030f9ab98a0df3bf18b9bb2066457fec491cefb81fa203f70977d997",
+    "co2data-7000000186": {
+      "release": "1.01.002",
+      "records_path": "co2data-incinerator-bottom-ash.json",
+      "sha256": "351aa27c4fe5ae3d28529e9621ddb847065e5c157c662020bdb1b9bb70f95037",
       "kind": "carbon_reference",
-      "source_url": "https://www.environdec.com/library/epd5222"
+      "source_url": "https://co2data.fi/rakentaminen/"
+    },
+    "co2data-7000000360": {
+      "release": "1.01.009",
+      "records_path": "co2data-natural-gravel-and-sand.json",
+      "sha256": "279c3143925a08d46150e297162f166b8f40e221d14f86140b6658cee3091bc2",
+      "kind": "carbon_reference",
+      "source_url": "https://co2data.fi/rakentaminen/"
     },
     "epd-ies-0013025": {
       "release": "003",

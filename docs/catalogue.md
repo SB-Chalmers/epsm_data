@@ -203,6 +203,23 @@ A material mapping holds `epsm_material_name` (the catalogue's display name),
 themselves live in the [source cache](sources.md). `material_mappings` returns
 the reference form and `material_records` the resolved one.
 
+### How records are named
+
+Every name is unique within its kind and says what the record is, so a list can be read
+without looking up IDs. Names can be improved between releases. Store the ID, not the name.
+
+| Record | Pattern | Example |
+|---|---|---|
+| Material | product, then the property that sets it apart | `EPS insulation, lambda 0.035 W/(m K)` |
+| Window | type, U-value, solar and light transmittance | `Window, U 1.30 W/(m² K), solar 0.42, light 0.53` |
+| Layer | material, thickness | `Facade stone wool board, 100 mm` |
+| Wall, floor or roof | construction, main insulation, what a renovation added | `Solid brick wall, 380 mm, 100 mm facade insulation` |
+| Construction set | building type, years, state | `Multi-family 1976–1985, existing` |
+
+"Fitted to inspected offices" means that EPSM chose the value so that the construction
+reaches the U-value inspectors found, not that the product was measured.
+`tests/test_catalogue_names.py` checks these rules.
+
 ## Catalogue export for other tools
 
 Tools that cannot import Python, such as EPSM Studio, read the catalogue from a

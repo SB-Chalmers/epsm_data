@@ -124,7 +124,7 @@
     },
     {
       "family": "mortar",
-      "pattern": "mortar|^plaster$"
+      "pattern": "mortar|\\bplaster$"
     },
     {
       "family": "finish",

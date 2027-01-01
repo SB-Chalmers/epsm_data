@@ -162,7 +162,7 @@ connection, so it is not run here:
 ```text
 epsm-catalogue --epd                      # list them, with links and where to read
 epsm-catalogue --epd-fetch all            # fetch the values; nothing is uploaded
-epsm-catalogue --epd-set EPD-IES-0005222:003 A1A3=<value from the EPD>
+epsm-catalogue --epd-set EPD-IES-0013025:003 A1A3=<value from the EPD>
 ```
 
 Check a fetched value against the EPD's PDF. See
