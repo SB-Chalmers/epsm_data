@@ -12102,21 +12102,19 @@
       }
     },
     "material:24606d33cd33ee52": {
-      "carbon_assessment": {
-        "reason": "No suitable historic coke-ash carbon source was found; expanded clay is a different manufactured material and its former proxy is removed.",
-        "status": "retained_existing_unmapped"
-      },
       "kind": "opaque",
       "notes": [
-        "No suitable historic coke-ash carbon source was found; expanded clay is a different manufactured material and its former proxy is removed.",
-        "This material belongs to retained existing stock in the authored catalogue. Carbon factors remain unknown; new installation, removal, or an assessment including original construction still requires the relevant sourced factors."
+        "No carbon source for historic coke ash exists. Carbon is CO2data's generic incinerator bottom ash, a stand-in: both are granular residues of burning, and the emissions of the burning are not assigned to the ash. A4 and A5 remain unknown."
       ],
       "epsm_material_name": "Historic coke ash fill",
       "thermal_ref": {
         "source": "epsm-custom",
         "identifier": "EPSM_mfh_coke_ash"
       },
-      "carbon_ref": null
+      "carbon_ref": {
+        "source": "co2data-7000000186",
+        "identifier": "co2data-7000000186:1.01.002"
+      }
     },
     "material:270bd5e5fdac3b12": {
       "kind": "opaque",
@@ -12188,7 +12186,7 @@
     "material:4857e866ed223064": {
       "kind": "opaque",
       "notes": [
-        "Boverket has no suitable loose-sand resource. Carbon production uses an explicit Tagene crushed-granite proxy; A4 and A5 remain unknown."
+        "Boverket has no loose-sand resource. Carbon is CO2data's generic natural gravel and sand; A4 and A5 remain unknown."
       ],
       "epsm_material_name": "Retained dry sand fill",
       "thermal_ref": {
@@ -12196,8 +12194,8 @@
         "identifier": "EPSM_v1_2_sand_fill"
       },
       "carbon_ref": {
-        "source": "epd-ies-0005222",
-        "identifier": "EPD-IES-0005222:003"
+        "source": "co2data-7000000360",
+        "identifier": "co2data-7000000360:1.01.009"
       }
     },
     "material:596c3826b8c18ab7": {
@@ -12990,7 +12988,8 @@
   "schema_version": 2,
   "source_versions": {
     "boverket": "02.07.000",
-    "epd-ies-0005222": "003",
+    "co2data-7000000186": "1.01.002",
+    "co2data-7000000360": "1.01.009",
     "epd-ies-0013025": "003",
     "epsm-custom": "0.9.0",
     "oekobaudat-bcf5c14e": "00.00.010",

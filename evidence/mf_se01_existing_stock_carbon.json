@@ -58,5 +58,11 @@
     "still_retained_unmapped": [
       "material:24606d33cd33ee52"
     ]
+  },
+  "update_2027_01_01": {
+    "issue": "https://github.com/SB-Chalmers/epsm_data/issues/232",
+    "adopted": {
+      "material:24606d33cd33ee52": "CO2data 7000000186, incinerator bottom ash aggregate (Syke, CC BY 4.0), conservative A1-A3. Used as a declared stand-in, not as an equivalent product; this replaces the earlier choice to leave the factor unknown."
+    }
   }
 }

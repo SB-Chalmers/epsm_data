@@ -68,7 +68,6 @@ def archetype():
 # Synthetic stand-ins for EPD values. EPD International's terms do not allow EPD data
 # to be redistributed, so tests never use the real figures.
 SYNTHETIC_EPD = {
-    "EPD-IES-0005222:003": ({"A1A3": 5.0}, 1000),
     "EPD-IES-0013025:003": ({"A1A3": 3.0, "A4": 0.2, "A5": 0.1}, 2),
     "S-P-07034": ({"A1A3": 4.0}, 1),
     "EPD-IES-0014428": ({"A1A3": 6.0}, 1),

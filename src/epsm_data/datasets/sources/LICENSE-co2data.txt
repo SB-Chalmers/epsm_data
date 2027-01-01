@@ -1,0 +1,16 @@
+CO2data
+
+Files: co2data-natural-gravel-and-sand.json (record 7000000360, version 1.01.009)
+       co2data-incinerator-bottom-ash.json (record 7000000186, version 1.01.002)
+Provider: Finnish Environment Institute (Syke)
+Source: https://co2data.fi/rakentaminen/ (database version 1.01.012)
+Terms: Creative Commons Attribution 4.0 International
+       https://www.syke.fi/en/environmental-data/use-license-and-responsibilities
+
+The files copy the published conservative A1-A3 values unchanged. The names, notes
+and the choice of material each record stands in for are EPSM's.
+
+Required attribution:
+    Source: Finnish Environment Institute (Syke), CO2data.
+
+This data is not covered by the MIT licence of epsm_data.

@@ -4,6 +4,12 @@
 
 ### New
 
+- Sand fill and coke-ash fill have a public A1–A3 carbon value, from CO2data (Syke,
+  CC BY 4.0). Existing offices, schools and multi-family buildings from before 1961 now
+  have a production factor for every product without any download. The coke-ash value is
+  a stand-in, incinerator bottom ash. The expired crushed-granite EPD
+  (EPD-IES-0005222) is no longer used
+  ([#232](https://github.com/SB-Chalmers/epsm_data/issues/232)).
 - Make a material from Boverket's climate database: `Material.search_boverket("hemp")`
   finds it and `Material.from_boverket(boverket_id)` fills in its climate impact, density
   and, where Boverket gives one value, conductivity. `material.layer(thickness_mm=120)`

@@ -14,7 +14,8 @@ needs no network. The code is in `epsm_data/sources/cache.py` and
 | --- | --- | --- |
 | `boverket` | 02.07.000 | Boverket's climate database: the full response, 230 resources and metadata |
 | `epsm-custom` | 0.9.0 | 57 EPSM-authored thermal records |
-| `epd-ies-0005222`, `epd-ies-0013025` | 003 | Two external carbon records (EPDs); values entered on your machine, see below |
+| `epd-ies-0013025` | 003 | One external carbon record (an EPD); values entered on your machine, see below |
+| `co2data-7000000360`, `co2data-7000000186` | 1.01.009, 1.01.002 | Two open CO2data carbon records for sand fill and coke-ash fill, see [Historic materials](#historic-materials) |
 | `oekobaudat-c91aa879`, `oekobaudat-bcf5c14e` | 20.26.070, 00.00.010 | Two open ÖKOBAUDAT carbon records for historic materials, see [Historic materials](#historic-materials) |
 
 `manifest.json` records each source's kind, release, file path, format and
@@ -65,8 +66,8 @@ given per 1000 kg of product is divided by 1000 to give kg CO₂e per kg.
 - An unknown factor is `None`; zero is a known zero.
 - Undeclared life-cycle modules stay `null`. A5.1 (installation waste) is only
   part of A5.
-- The retained sand fill uses the Tagene rock-fines EPD as a proxy. A4 and A5 are
-  not declared in that EPD and stay unknown.
+- The retained sand fill and the coke-ash fill use CO2data records without A4 and
+  A5, so those modules stay unknown.
 
 ### EPD values are entered on your machine
 
@@ -103,11 +104,11 @@ one for the product with `--dataset`. Check the saved value against the EPD's PD
 whose page and row the `--epd` listing names.
 
 Or enter a value yourself, exactly as printed in the EPD, per its declared unit. The command
-divides by the listed `per_declared_unit` (for example 1000 for a declared unit of
-1000 kg) and saves the result:
+divides by the listed `per_declared_unit` (for example 2 for a declared unit that
+contains 2 kg) and saves the result:
 
 ```bash
-epsm-catalogue --epd-set EPD-IES-0005222:003 A1A3=<value from the EPD>
+epsm-catalogue --epd-set EPD-IES-0013025:003 A1A3=<value from the EPD>
 ```
 
 Values are saved as one small JSON file per EPD in `~/.cache/epsm_data/epd`
@@ -144,9 +145,6 @@ and the EPD values replace it once saved:
 | Loose glass wool (EPD-IES-0013025:003) | A1–A3 1.13, A4 0.045, A5.1 0.0117 kg CO₂e/kg | Boverket, glass wool blown onto an attic floor (6000000005), conservative |
 | Low-flow mixer set | A1–A3 0.26 kg CO₂e per m² | CO2data's generic faucets; Boverket has no faucet or brass record |
 
-The rock fines (EPD-IES-0005222:003) have no fallback: Boverket has no aggregate record,
-and the material is existing fill that stays in place.
-
 The low-flow mixer set in the renovation catalogue combines two EPDs
 (S-P-07034 and EPD-IES-0014428). Enter each one per kg of product and the set's
 factor per m² is worked out from the masses in the catalogue.
@@ -155,24 +153,25 @@ shower faucet at the same masses.
 
 ### Historic materials
 
-Three materials in the existing stock have no Boverket record. Boverket and ÖKOBAUDAT
-were searched for each:
+Four materials in the existing stock have no Boverket record, so they use other open
+sources:
 
 | Material | Carbon factor | Source |
 |---|---|---|
 | Soft wood-fibre board | A1–A3 0.722 kg CO₂e/kg; A4 and A5 unknown | ÖKOBAUDAT generic dataset *Holzfaserdämmplatte (Nassverfahren)*, Sphera, 2023 |
 | Wood shavings | A1–A3 0.211, A4 0.027 kg CO₂e/kg; A5 unknown | Baufritz HOIZ planer-shavings insulation EPD on ÖKOBAUDAT (BAU-EPD-Baufritz-2025-1-GaBi-Hoiz) |
-| Historic coke-ash fill | Unknown (known gap) | No open dataset for coke ash or slag fill was found |
+| Dry sand fill | A1–A3 0.0032 kg CO₂e/kg; A4 and A5 unknown | CO2data (Syke), natural gravel and sand, record 7000000360, conservative |
+| Historic coke-ash fill | A1–A3 0.0003 kg CO₂e/kg; A4 and A5 unknown | CO2data (Syke), incinerator bottom ash aggregate, record 7000000186, conservative |
 
-Both factors are GWP-fossil plus GWP-luluc from the EN 15804+A2 datasets, which is the
-GWP-GHG basis Boverket uses (biogenic uptake and release left out). Both are modern
+The two ÖKOBAUDAT factors are GWP-fossil plus GWP-luluc from the EN 15804+A2 datasets, which is the
+GWP-GHG basis Boverket uses (biogenic uptake and release left out). All four are modern
 products standing in for historic ones, and each record says so in `proxy_for`. The
 EPD Norge softboard candidate in `evidence/mf_se01_existing_stock_carbon.json` is not
 used, because EPD Norge figures are not shipped. ÖKOBAUDAT's coal fly ash
 (*Steinkohleflugasche*) is a fine power-station by-product, not a granular fill, so it
-is not used for coke ash. Coke-ash fill keeps its retained-stock declaration below:
-removing it, or counting original construction, leaves its carbon unknown and the
-result incomplete.
+is not used for coke ash. Incinerator bottom ash is the closest open record: like coke
+ash, it is a granular residue of burning, and the emissions of the burning are assigned
+to the energy, not to the ash. It is a stand-in, not an equivalent product.
 
 Unchanged historic stock with no suitable factor can declare
 `carbon_assessment.status = "retained_existing_unmapped"` with a reason. This
